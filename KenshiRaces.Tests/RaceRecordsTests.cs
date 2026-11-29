@@ -143,14 +143,17 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void The_beepbot_the_Kat_Lon_and_the_chibot_join_the_games_Skeleton_race()
+    public void The_beepbot_the_Kat_Lon_the_chibot_and_the_cat_lady_join_the_games_Skeleton_race_each_from_its_own_pack()
     {
-        Assert.Equal([Races.Beepbot, Races.Katlon, Races.Chibot], Races.SkeletonRaces.Subraces);
+        Assert.Equal([Races.Beepbot, Races.Katlon, Races.Chibot, Races.Catlady], Races.SkeletonRaces.Subraces);
+        RaceGroup[] packs = [Races.BeepbotRaces, Races.KatlonRaces, Races.ChibotRaces, Races.CatladyRaces];
+        Assert.All(packs, p => Assert.True(p.Existing && p.Id == Races.SkeletonGroup && p.Subraces.Count == 1));
         Assert.Equal("42903-rebirth.mod", Races.SkeletonRaces.Id);
         Assert.True(Races.SkeletonRaces.Existing);
         Assert.All(Races.Groups.Where(g => g != Races.SkeletonRaces), g => Assert.False(g.Existing));
         Assert.Same(Races.BeepbotTraits, Races.Katlon.Traits);
         Assert.Same(Races.BeepbotTraits, Races.Chibot.Traits);
+        Assert.Same(Races.BeepbotTraits, Races.Catlady.Traits);
     }
 
     [Fact]
@@ -162,6 +165,8 @@ public sealed class RaceRecordsTests
         Assert.Equal("48-KenshiRaces.mod", Races.KatlonCharacter);
         Assert.Equal("49-KenshiRaces.mod", Races.ChibotRace);
         Assert.Equal("51-KenshiRaces.mod", Races.ChibotCharacter);
+        Assert.Equal("52-KenshiRaces.mod", Races.CatladyRace);
+        Assert.Equal("53-KenshiRaces.mod", Races.CatladyCharacter);
     }
 
     [Fact]

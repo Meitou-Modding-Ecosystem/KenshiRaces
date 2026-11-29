@@ -39,7 +39,7 @@ public sealed class IntroductionTests
     }
 
     [Fact]
-    public void Each_race_character_is_offered_for_the_price_only_while_none_is_on_its_way_and_pays_and_orders_it()
+    public void Each_race_character_is_offered_for_the_price_only_while_none_is_on_its_way_and_its_subrace_is_loaded_and_pays_and_orders_it()
     {
         var records = Records();
         var picks = records.Values.Where(r => r.References.GetValueOrDefault("effects") is { Count: 2 }).ToList();
@@ -49,7 +49,10 @@ public sealed class IntroductionTests
             int number = IntroducerData.Number(character);
             var pick = Assert.Single(picks, p => p.References["effects"][1].Value0 == number);
             var conditions = pick.References["conditions"].Select(c => (records[c.TargetStringId].Ints["condition name"], c.Value0));
-            Assert.Equal([(2, IntroducerData.Price), (IntroducerData.NoneOnTheWay, 1)], conditions);
+            Assert.Equal([(2, IntroducerData.Price), (IntroducerData.NoneOnTheWay, 1), (IntroducerData.RaceLoaded, 1)], conditions);
+            var loaded = records[pick.References["conditions"][2].TargetStringId];
+            var subrace = Races.All.Single(s => s.Characters.Contains(character));
+            Assert.Equal(subrace.RaceId, IntroducerData.RaceOf(loaded.Ints["tag"]));
             Assert.Equal(8, records[pick.References["effects"][0].TargetStringId].Ints["action name"]);
             Assert.Equal(IntroducerData.Price, pick.References["effects"][0].Value0);
             Assert.Equal(IntroducerData.Introduce, records[pick.References["effects"][1].TargetStringId].Ints["action name"]);
@@ -57,7 +60,7 @@ public sealed class IntroductionTests
     }
 
     [Fact]
-    public void Each_race_is_offered_only_while_its_first_subraces_race_is_loaded()
+    public void Each_race_is_offered_only_while_a_subrace_of_it_is_loaded()
     {
         var records = Records();
         var offer = records.Values.Single(r => r.Strings.GetValueOrDefault("text0")?.StartsWith("Ten thousand cats.") == true);
@@ -69,8 +72,8 @@ public sealed class IntroductionTests
             var link = Assert.Single(pick.References["conditions"]);
             var condition = records[link.TargetStringId];
             Assert.Equal(1, link.Value0);
-            Assert.Equal(IntroducerData.RaceLoaded, condition.Ints["condition name"]);
-            Assert.Equal(group.Subraces[0].RaceId, IntroducerData.RaceOf(condition.Ints["tag"]));
+            Assert.Equal(IntroducerData.GroupLoaded, condition.Ints["condition name"]);
+            Assert.Same(group, Races.Groups[condition.Ints["tag"]]);
         }
     }
 
@@ -128,6 +131,7 @@ public sealed class IntroductionTests
     [InlineData("beepbot hostile", Races.BeepbotCharacter, true)]
     [InlineData("katlon", Races.KatlonCharacter, false)]
     [InlineData("chibot hostile", Races.ChibotCharacter, true)]
+    [InlineData("catlady", Races.CatladyCharacter, false)]
     public void The_spawn_field_names_a_character_or_a_subrace_and_hostile_or_not(string field, string id, bool hostile)
     {
         var parsed = SpawnRaceRow.Parse(field);

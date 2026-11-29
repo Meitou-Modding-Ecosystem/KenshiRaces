@@ -28,7 +28,10 @@ public sealed class ManifestTests
         new(Races.TieflingFolder, typeof(KenshiRacesTiefling.TieflingPack), KenshiRacesTiefling.TieflingPack.Id, KenshiRacesMod.Id),
         new(Races.BatfolkFolder, typeof(KenshiRacesBatfolk.BatfolkPack), KenshiRacesBatfolk.BatfolkPack.Id, KenshiRacesMod.Id),
         new(Races.WolfkinFolder, typeof(KenshiRacesWolfkin.WolfkinPack), KenshiRacesWolfkin.WolfkinPack.Id, KenshiRacesMod.Id),
-        new(Races.SkeletonFolder, typeof(KenshiRacesSkeletons.SkeletonsPack), KenshiRacesSkeletons.SkeletonsPack.Id, KenshiRacesMod.Id),
+        new(Races.BeepbotFolder, typeof(KenshiRacesBeepbot.BeepbotPack), KenshiRacesBeepbot.BeepbotPack.Id, KenshiRacesMod.Id),
+        new(Races.KatlonFolder, typeof(KenshiRacesKatlon.KatlonPack), KenshiRacesKatlon.KatlonPack.Id, KenshiRacesMod.Id),
+        new(Races.ChibotFolder, typeof(KenshiRacesChibot.ChibotPack), KenshiRacesChibot.ChibotPack.Id, KenshiRacesMod.Id),
+        new(Races.CatladyFolder, typeof(KenshiRacesCatlady.CatladyPack), KenshiRacesCatlady.CatladyPack.Id, KenshiRacesMod.Id),
         new(Races.OwlkindFolder, typeof(KenshiRacesOwlkind.OwlkindPack), KenshiRacesOwlkind.OwlkindPack.Id, KenshiRacesMod.Id),
     ];
 
@@ -61,13 +64,14 @@ public sealed class ManifestTests
     }
 
     [Fact]
-    public void Each_race_group_has_its_own_pack_holding_every_body_of_its_subraces()
+    public void Each_pack_holds_every_body_of_its_subraces_and_every_subrace_is_in_one_pack()
     {
-        var folders = Races.Groups.Select(g => g.Subraces.SelectMany(s => new[] { s.Male, s.Female }).OfType<RaceBody>().Select(b => b.Folder).Distinct());
+        Assert.Equal(Races.All, Races.Packs.SelectMany(p => p.Subraces).OrderBy(s => Races.All.ToList().IndexOf(s)));
+        var folders = Races.Packs.Select(g => g.Subraces.SelectMany(s => new[] { s.Male, s.Female }).OfType<RaceBody>().Select(b => b.Folder).Distinct());
 
         var packs = folders.Select(f => Assert.Single(f)).ToList();
 
-        Assert.Equal(Races.Groups.Count, packs.Distinct().Count());
+        Assert.Equal(Races.Packs.Count, packs.Distinct().Count());
         Assert.All(packs, p => Assert.Contains(All, package => package.Folder == p));
     }
 

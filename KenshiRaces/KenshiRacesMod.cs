@@ -33,6 +33,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         c.AddFrame(_ => editor.Open(c.Interface));
         RaceRules.Register(c);
         c.AddDialogueCondition(IntroducerData.NoneOnTheWay, IntroductionSystem.NoneOnTheWay);
+        c.AddDialogueCondition(IntroducerData.GroupLoaded, check => check.Matches(IntroducerData.AnyLoaded(c.Data, check.Condition.Tag)));
         c.AddDialogueCondition(IntroducerData.RaceLoaded, check => RaceLoaded(c, check));
         c.AddDialogueEffect(IntroducerData.Introduce, IntroductionSystem.Introduce);
         c.AddSystem("introductions", b => new IntroductionSystem(b.Find<PopulationSystem>(), Id, c.Log, editor), SystemAnchor.End);

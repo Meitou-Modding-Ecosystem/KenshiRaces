@@ -4,7 +4,7 @@ using Meitou.Modding;
 namespace KenshiRaces;
 
 /// <summary>
-/// What a race pack adds in its data phase (docs/kenshi-races.md "Packages"): one race of <see cref="Races.Groups"/>, its subraces and characters
+/// What a race pack adds in its data phase (docs/kenshi-races.md "Packages"): one entry of <see cref="Races.Packs"/>, its subraces and characters
 /// (<see cref="RaceRecords.AddGroup"/>), the fists its traits name (<see cref="RaceFists"/>), and the squads Marlo's friends of that race arrive
 /// in. Each pack is a mod of its own (e.g. <c>KenshiRacesLeoma</c>) depending on Kenshi Races, so a player installs only the races they want.
 /// </summary>

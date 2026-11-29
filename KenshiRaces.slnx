@@ -12,7 +12,10 @@
     <Project Path="KenshiRacesTiefling/KenshiRacesTiefling.csproj" />
     <Project Path="KenshiRacesBatfolk/KenshiRacesBatfolk.csproj" />
     <Project Path="KenshiRacesWolfkin/KenshiRacesWolfkin.csproj" />
-    <Project Path="KenshiRacesSkeletons/KenshiRacesSkeletons.csproj" />
+    <Project Path="KenshiRacesBeepbot/KenshiRacesBeepbot.csproj" />
+    <Project Path="KenshiRacesKatlon/KenshiRacesKatlon.csproj" />
+    <Project Path="KenshiRacesChibot/KenshiRacesChibot.csproj" />
+    <Project Path="KenshiRacesCatlady/KenshiRacesCatlady.csproj" />
     <Project Path="KenshiRacesOwlkind/KenshiRacesOwlkind.csproj" />
   </Folder>
   <Folder Name="/tools/">

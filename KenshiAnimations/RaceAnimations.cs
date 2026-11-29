@@ -8,8 +8,8 @@ namespace KenshiAnimations;
 /// <c>100-</c> to <c>158-KenshiRaces.mod</c> in name order for the first models' 59 clips, then <c>159-</c> to <c>171-</c> for the
 /// spidercrab's 13, <c>172-</c> to <c>187-</c> for the ghostcrab's 16, <c>188-</c> to <c>199-</c> and <c>400-</c> to <c>411-</c> for the
 /// Batfolk's 24, <c>412-</c> to <c>434-</c> for the Wolfkin's 23 (moved off <c>200-</c> to <c>234-</c>, the introducer's records), <c>435-</c>
-/// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, each new
-/// clip taking the next free id.
+/// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, <c>490-</c> to
+/// <c>492-</c> in name order for the cat lady's 3, each new clip taking the next free id.
 /// </summary>
 public static class RaceAnimations
 {
@@ -965,6 +965,21 @@ public static class RaceAnimations
         Technique(489));
 
     /// <summary>
+    /// Meshy's <c>Floorscrubbing</c>, 4.97 s.
+    /// </summary>
+    public static readonly RaceAnimation FloorScrubbing = new("kr_floorscrubbing", "Floorscrubbing", 4.967f, Technique(490));
+
+    /// <summary>
+    /// Meshy's <c>Get_On_Knees_and_Crawl</c>, 4.97 s (1.32 m of travel removed).
+    /// </summary>
+    public static readonly RaceAnimation GetOnKneesAndCrawl = new("kr_get_on_knees_and_crawl", "Get_On_Knees_and_Crawl", 4.967f, Technique(491));
+
+    /// <summary>
+    /// Meshy's <c>Scrubbing</c>, 4.97 s.
+    /// </summary>
+    public static readonly RaceAnimation Scrubbing = new("kr_scrubbing", "Scrubbing", 4.967f, Technique(492));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -994,7 +1009,7 @@ public static class RaceAnimations
         FemaleRunForwardPickUpRight, FemaleStandPickFruitBasket, FemaleThrowingStanceCharge, FemaleThrowingStanceChargeInplace, FemaleWalkPickPutInPocket, RIP, SailorScout, StandUp1,
         Stirring, SwordJudgment, SwordParry, SwordParryBackward, SwordParryBackward1, SwordParryBackward2, SwordParryBackward3, SwordParryBackward4,
         SwordParryBackward5, SwordAndShieldAlertTurnLeft, SwordAndShieldAlertTurnRight, TalkWithRightHandOpen, TightropeWalkInplace,
-        HusbandryTraining, HusbandryTrainingAdvanced
+        HusbandryTraining, HusbandryTrainingAdvanced, FloorScrubbing, GetOnKneesAndCrawl, Scrubbing
     ];
 
     /// <summary>

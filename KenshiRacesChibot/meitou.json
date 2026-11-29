@@ -1,12 +1,12 @@
 {
-  "id": "kenshi.races.skeletons",
+  "id": "kenshi.races.chibot",
   "version": "0.20.0",
   "apiVersion": 3,
   "gameVersion": ">=0.24.1",
   "assemblies": [
-    "KenshiRacesSkeletons.dll"
+    "KenshiRacesChibot.dll"
   ],
-  "entry": "KenshiRacesSkeletons.SkeletonsPack",
+  "entry": "KenshiRacesChibot.ChibotPack",
   "dependencies": [
     { "id": "kenshi.races", "version": ">=0.20.0 <0.21.0" }
   ]

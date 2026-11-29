@@ -1,13 +1,14 @@
 # Kenshi Races
 
-Seven new races for the character editor, each with subraces, and three new subraces of the game's Skeleton (the beepbot, the Kat-Lon and the
-chibot), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
-skeletons plays the [animation library](animations.md) of 190 clips, a mod of its own. Mods use the races and clips, add subraces or add
+Seven new races for the character editor, each with subraces, and three new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
+chibot and the cat lady), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
+skeletons plays the [animation library](animations.md) of 193 clips, a mod of its own. Mods use the races and clips, add subraces or add
 their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
 
 ## Packages
 
-One repo, released as separate mods so a player installs only the races they want. In `data/mods.cfg` each goes below the one it depends on
+One repo, released as separate mods so a player installs only the races they want: one pack per race of the editor, and one per subrace
+of the game's Skeleton (those join a race every game has). In `data/mods.cfg` each goes below the one it depends on
 (the launcher's Arrange does it); the loader refuses a mod whose dependency is missing or below it. The folders are listed in `packages.json`,
 which the release and beta workflows package one zip each from.
 
@@ -21,17 +22,20 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Tiefling (`KenshiRacesTiefling`) | `kenshi.races.tiefling` | `kenshi.races` | Tiefling |
 | Kenshi Races: Batfolk (`KenshiRacesBatfolk`) | `kenshi.races.batfolk` | `kenshi.races` | Batfolk |
 | Kenshi Races: Wolfkin (`KenshiRacesWolfkin`) | `kenshi.races.wolfkin` | `kenshi.races` | Wolfkin |
-| Kenshi Races: Skeletons (`KenshiRacesSkeletons`) | `kenshi.races.skeletons` | `kenshi.races` | beepbot, Kat-Lon, chibot |
+| Kenshi Races: Beepbot (`KenshiRacesBeepbot`) | `kenshi.races.beepbot` | `kenshi.races` | beepbot (Skeleton subrace) |
+| Kenshi Races: Katlon (`KenshiRacesKatlon`) | `kenshi.races.katlon` | `kenshi.races` | Kat-Lon (Skeleton subrace) |
+| Kenshi Races: Chibot (`KenshiRacesChibot`) | `kenshi.races.chibot` | `kenshi.races` | chibot (Skeleton subrace) |
+| Kenshi Races: Catlady (`KenshiRacesCatlady`) | `kenshi.races.catlady` | `kenshi.races` | cat lady (Skeleton subrace) |
 | Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
-saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, Races.<Group>)` (its subraces, RACE_GROUP, fists and Marlo's
-arrival squads) and its bodies' files in its own `items/races`.
+saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
+the Skeleton's, fists and Marlo's arrival squads) and its bodies' files in its own `items/races`.
 
 ## Races
 
-The editor lists each RACE_GROUP as a race and its RACEs as subraces (engine docs/characters.md "Character editor"). The beepbot, the Kat-Lon and the
-chibot join the game's own Skeleton RACE_GROUP (an edit adding them to its list), so the editor shows them beside the Skeleton's own subraces.
+The editor lists each RACE_GROUP as a race and its RACEs as subraces (engine docs/characters.md "Character editor"). The beepbot, the Kat-Lon, the chibot and the
+cat lady join the game's own Skeleton RACE_GROUP (an edit adding them to its list), so the editor shows them beside the Skeleton's own subraces.
 
 | Race (RACE_GROUP) | Subrace (RACE) | Genders | CHARACTERs |
 | --- | --- | --- | --- |
@@ -47,10 +51,11 @@ chibot join the game's own Skeleton RACE_GROUP (an edit adding them to its list)
 | Skeleton (the game's, `42903-rebirth.mod`) | beepbot `16-` | single | beepbot `20-` |
 | | katlon `47-` | single | katlon `48-` |
 | | chibot `49-` | single | chibot `51-` |
+| | catlady `52-` | single | catlady `53-` |
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon and the chibot). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot and the cat lady). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
 hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
@@ -59,7 +64,7 @@ Greenlander's heads, hair and face sliders on their own bodies, their arm-wing m
 wolf ears on the skull, and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
 ([race import](race-import.md#rigid)): its ribs, springs and joints keep their shape and its own weights. The Kat-Lon, a skeletal robot with a broad
 swept-back helmet head, and the chibot, a slim one with a woman's figure and looped braids (a male fit, single gender like
-every Skeleton subrace), are imported the same way. The Owlkind keep their own beaked,
+every Skeleton subrace), are imported the same way, as is the cat lady, a skeletal robot with cat ears in a long rag dress. The Owlkind keep their own beaked,
 feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), the man's palms, which face forward in his model, hang to the
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
@@ -68,7 +73,8 @@ Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.g
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
-(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid`.
+(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
+`Bip001`, unrigged twin `catlady.glb`) `male rigid`.
 
 ## Records
 
@@ -100,11 +106,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | leoma | strength, sabres, athletics, weapon smith, labouring | armour smith, farming, polearms, heavy weapons, robotics | 100 / 120 / 120 / 120 / 120 | all |
 | crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
-| beepbot, katlon, chibot (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
+| beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
-- The beepbot, the Kat-Lon and the chibot keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
+- The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
 - Gear limits beyond the RACE's slot flags are a wear rule (engine docs/modding.md "Wear rules", `RaceRules`) read from the RACE's own
@@ -150,8 +156,9 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   adds his platoon at the bar's first general node (else bar node), holds it in its name (saved, so he is added once) and walks him back
   whenever he stands idle away from it.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
-  race (only those whose pack is loaded: condition 5001, true while the RACE whose record number is its DIALOG_ACTION's `tag` is in the data;
-  actions `230-` on, one per race group, tagged with its first subrace's number), then a character; each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
+  race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
+  actions `230-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
+  number is the `tag` is in the data; actions `240-` on, one per subrace); each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
   orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
   the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
   once and it waits until there is one. Loaded, it walks to the outpost's centre and offers to join with the [recruit talk](#recruiting).

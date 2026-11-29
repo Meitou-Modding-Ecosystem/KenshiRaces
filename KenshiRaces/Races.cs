@@ -4,7 +4,7 @@ namespace KenshiRaces;
 
 /// <summary>
 /// The races Kenshi Races adds (docs/kenshi-races.md "Races"): seven races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin and Owlkind, with their subraces, and the beepbot, the Kat-Lon and the chibot as subraces of the game's Skeleton. Dependents use the
+/// Wolfkin and Owlkind, with their subraces, and the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
 public static class Races
@@ -15,12 +15,13 @@ public static class Races
     public const string FileName = "KenshiRaces.mod", Folder = "KenshiRaces";
 
     /// <summary>
-    /// The race packs' folders (docs/kenshi-races.md "Packages"): one mod per race of the editor, holding its bodies' files in its items/races and
-    /// adding its records with <see cref="RacePack.Add"/>.
+    /// The race packs' folders (docs/kenshi-races.md "Packages"): one mod per race of the editor, and one per Skeleton subrace, holding its
+    /// bodies' files in its items/races and adding its records with <see cref="RacePack.Add"/> (<see cref="Packs"/>).
     /// </summary>
     public const string LeomaFolder = "KenshiRacesLeoma", CrevanFolder = "KenshiRacesCrevan", CrabfolkFolder = "KenshiRacesCrabfolk",
         TieflingFolder = "KenshiRacesTiefling", BatfolkFolder = "KenshiRacesBatfolk", WolfkinFolder = "KenshiRacesWolfkin",
-        SkeletonFolder = "KenshiRacesSkeletons", OwlkindFolder = "KenshiRacesOwlkind";
+        BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
+        CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -33,7 +34,7 @@ public static class Races
     public const string LeomaRace = "10-" + FileName, CrabmanRace = "12-" + FileName, CrabQueenRace = "14-" + FileName,
         CrevanRace = "18-" + FileName, SpidercrabRace = "22-" + FileName, GhostcrabRace = "24-" + FileName, TieflingRace = "26-" + FileName,
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
-        KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName;
+        KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -45,7 +46,7 @@ public static class Races
         BatfolkMaleCharacter = "29-" + FileName, BatfolkFemaleCharacter = "35-" + FileName,
         WolfkinMaleCharacter = "37-" + FileName, WolfkinFemaleCharacter = "38-" + FileName, BeepbotCharacter = "20-" + FileName,
         OwlkindFemaleCharacter = "44-" + FileName, OwlkindMaleCharacter = "46-" + FileName, KatlonCharacter = "48-" + FileName,
-        ChibotCharacter = "51-" + FileName;
+        ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName;
 
     /// <summary>
     /// The RACE_GROUP ids: the races the character editor lists.
@@ -54,7 +55,7 @@ public static class Races
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName;
 
     /// <summary>
-    /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon and the chibot join (<see cref="SkeletonRaces"/>).
+    /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
     /// </summary>
     public const string SkeletonGroup = "42903-rebirth.mod";
 
@@ -189,7 +190,7 @@ public static class Races
     /// Scrap-built skeletal robots in a rag skirt (male fit, single gender), imported <c>rigid</c> so their ribs and joints keep their shape;
     /// a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Beepbot = new("beepbot", BeepbotRace, Body(SkeletonFolder, "beepbot", true),
+    public static readonly Subrace Beepbot = new("beepbot", BeepbotRace, Body(BeepbotFolder, "beepbot", true),
         null, [new("beepbot", BeepbotCharacter, false)],
         BeepbotTraits);
 
@@ -197,7 +198,7 @@ public static class Races
     /// Kat-Lon: skeletal robots with a broad, swept-back helmet head (male fit, single gender), imported <c>rigid</c> like the beepbot; a
     /// skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Katlon = new("katlon", KatlonRace, Body(SkeletonFolder, "katlon", true),
+    public static readonly Subrace Katlon = new("katlon", KatlonRace, Body(KatlonFolder, "katlon", true),
         null, [new("katlon", KatlonCharacter, false)],
         BeepbotTraits);
 
@@ -205,9 +206,16 @@ public static class Races
     /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid</c> like the beepbot;
     /// a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body(SkeletonFolder, "chibot", true),
+    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body(ChibotFolder, "chibot", true),
         null, [new("chibot", ChibotCharacter, false)],
         BeepbotTraits);
+
+    /// <summary>
+    /// Cat lady: a skeletal robot with cat ears and a long rag dress (male fit, single gender), imported <c>rigid</c> like the beepbot; a
+    /// skeleton subrace (<see cref="BeepbotTraits"/>).
+    /// </summary>
+    public static readonly Subrace Catlady = new("catlady", CatladyRace, Body(CatladyFolder, "catlady", true), null,
+        [new("catlady", CatladyCharacter, false)], BeepbotTraits);
 
     /// <summary>
     /// Owl people: their own feathered, beaked heads and taloned hands and feet, imported <c>palms</c> so their hands hang palm to thigh; a
@@ -224,8 +232,23 @@ public static class Races
         Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
         TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
-        SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot], Existing: true),
+        SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
         OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]);
+
+    /// <summary>
+    /// What each Skeleton subrace's pack adds: the subrace, joined to the game's Skeleton.
+    /// </summary>
+    public static readonly RaceGroup BeepbotRaces = new("Skeleton", SkeletonGroup, [Beepbot], Existing: true),
+        KatlonRaces = new("Skeleton", SkeletonGroup, [Katlon], Existing: true),
+        ChibotRaces = new("Skeleton", SkeletonGroup, [Chibot], Existing: true),
+        CatladyRaces = new("Skeleton", SkeletonGroup, [Catlady], Existing: true);
+
+    /// <summary>
+    /// What each race pack adds (<see cref="RacePack.Add"/>), in the order of <see cref="Groups"/>: a race of the editor whole, and each
+    /// Skeleton subrace on its own.
+    /// </summary>
+    public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
+        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.

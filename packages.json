@@ -7,6 +7,9 @@
   { "folder": "KenshiRacesTiefling", "slug": "kenshi-races-tiefling", "tests": "" },
   { "folder": "KenshiRacesBatfolk", "slug": "kenshi-races-batfolk", "tests": "" },
   { "folder": "KenshiRacesWolfkin", "slug": "kenshi-races-wolfkin", "tests": "" },
-  { "folder": "KenshiRacesSkeletons", "slug": "kenshi-races-skeletons", "tests": "" },
+  { "folder": "KenshiRacesBeepbot", "slug": "kenshi-races-beepbot", "tests": "" },
+  { "folder": "KenshiRacesKatlon", "slug": "kenshi-races-katlon", "tests": "" },
+  { "folder": "KenshiRacesChibot", "slug": "kenshi-races-chibot", "tests": "" },
+  { "folder": "KenshiRacesCatlady", "slug": "kenshi-races-catlady", "tests": "" },
   { "folder": "KenshiRacesOwlkind", "slug": "kenshi-races-owlkind", "tests": "" }
 ]

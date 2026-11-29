@@ -1,6 +1,6 @@
 ---
 name: kenshi-races-dependent
-description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin or Owlkind races, the Skeleton subraces beepbot, Kat-Lon and chibot, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
+description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin or Owlkind races, the Skeleton subraces beepbot, Kat-Lon, chibot and cat lady, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
 ---
 
 # Build on Kenshi Races
@@ -27,7 +27,7 @@ copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and
 2. **Project**: add a `meitou.lock.json` entry per package from its release notes (`kenshi-races-v<version>`, `kenshi-animations-v<version>`,
    `kenshi-races-<race>-v<version>`), with the packages below them (`kenshi.animations` under `kenshi.races`), and move `engine/` to their
    engine commit.
-3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `OwlkindRace`) in your CHARACTER's `race` list; set
+3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`) in your CHARACTER's `race` list; set
    `female chance` for leoma, crevan, batfolk and wolfkin, which have both genders.
 4. **New subrace**: per body `dotnet run --project <KenshiRaces>/tools/RaceImport -c Release -- <model.glb> <Kenshi> <Mod>/items/races <stem>
    [male|female] [slim] [bust=female] [neck=<share>] [wings] [headless] [ears] [palms] [rigid] [attach=<part.glb>]`; check the log line (scale near 10 to 13 for a human-sized model, hideable vertices

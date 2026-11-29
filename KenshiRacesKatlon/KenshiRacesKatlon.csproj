@@ -1,13 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Kenshi Races: Skeletons (docs/kenshi-races.md "Packages"): the beepbot, the Kat-Lon and the chibot, skeletal robots joining the game's Skeleton. Its records come from Kenshi Races' catalogue in the data phase; its
-    fitted bodies in items/races are copied by Play and the release. Built against the game's assemblies and Kenshi Races, never copied.
+    Kenshi Races: Katlon (docs/kenshi-races.md "Packages"): the Kat-Lon, a skeletal robot with a broad swept-back helmet head, a subrace of the game's Skeleton. Its records come from Kenshi
+    Races' catalogue in the data phase; its fitted body in items/races is copied by Play and the release. Built against the game's assemblies
+    and Kenshi Races, never copied.
   -->
 
   <PropertyGroup>
-    <AssemblyName>KenshiRacesSkeletons</AssemblyName>
-    <RootNamespace>KenshiRacesSkeletons</RootNamespace>
+    <AssemblyName>KenshiRacesKatlon</AssemblyName>
+    <RootNamespace>KenshiRacesKatlon</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
