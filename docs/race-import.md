@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> KenshiRaces/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -33,7 +33,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
   vertex count, scale, bounds, how many vertices fall in hideable parts, the wing membrane's vertices and the face poses.
-- Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `*/items/races/*.mesh` and `*.dds` through.
+- Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `KenshiRaces*/items/races/*.mesh` and `*.dds` through; `<pack>` is the race's pack folder ([packages](kenshi-races.md#packages)).
 - A dependent mod runs it from a KenshiRaces clone with its own output folder (`<Mod>/items/races`) and stem.
 
 ## Re-import every race

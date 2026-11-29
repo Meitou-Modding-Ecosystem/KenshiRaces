@@ -19,7 +19,7 @@ public sealed class RaceRecordsTests
         Assert.Equal(1.25f, race.Floats["walk speed"]);
         foreach (string gender in new[] { "male", "female" })
         {
-            string stem = @".\mods\KenshiRaces\items\races\kenshiraces_leoma" + gender;
+            string stem = @".\mods\KenshiRacesLeoma\items\races\kenshiraces_leoma" + gender;
             Assert.Equal(stem + ".mesh", race.Filenames[$"{gender} mesh"]);
             Assert.Equal(stem + "_d.dds", race.Filenames[$"body texture {gender}"]);
             Assert.Equal(stem + "_n.dds", race.Filenames[$"nm {gender}"]);
@@ -57,8 +57,8 @@ public sealed class RaceRecordsTests
 
         RaceRecords.FillRace(race, Game(), Races.Tiefling);
 
-        Assert.Equal(@".\mods\KenshiRaces\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
-        Assert.Equal(@".\mods\KenshiRaces\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
+        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
+        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
         Assert.Equal(RaceRecords.TintedEditorLimits, race.Filenames["editor limits"]);
         Assert.Equal("1-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
         Assert.False(race.Bools["single gender"]);
@@ -143,14 +143,17 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void The_beepbot_the_Kat_Lon_and_the_chibot_join_the_games_Skeleton_race()
+    public void The_beepbot_the_Kat_Lon_the_chibot_and_the_cat_lady_join_the_games_Skeleton_race_each_from_its_own_pack()
     {
-        Assert.Equal([Races.Beepbot, Races.Katlon, Races.Chibot], Races.SkeletonRaces.Subraces);
+        Assert.Equal([Races.Beepbot, Races.Katlon, Races.Chibot, Races.Catlady], Races.SkeletonRaces.Subraces);
+        RaceGroup[] packs = [Races.BeepbotRaces, Races.KatlonRaces, Races.ChibotRaces, Races.CatladyRaces];
+        Assert.All(packs, p => Assert.True(p.Existing && p.Id == Races.SkeletonGroup && p.Subraces.Count == 1));
         Assert.Equal("42903-rebirth.mod", Races.SkeletonRaces.Id);
         Assert.True(Races.SkeletonRaces.Existing);
         Assert.All(Races.Groups.Where(g => g != Races.SkeletonRaces), g => Assert.False(g.Existing));
         Assert.Same(Races.BeepbotTraits, Races.Katlon.Traits);
         Assert.Same(Races.BeepbotTraits, Races.Chibot.Traits);
+        Assert.Same(Races.BeepbotTraits, Races.Catlady.Traits);
     }
 
     [Fact]
@@ -162,6 +165,8 @@ public sealed class RaceRecordsTests
         Assert.Equal("48-KenshiRaces.mod", Races.KatlonCharacter);
         Assert.Equal("49-KenshiRaces.mod", Races.ChibotRace);
         Assert.Equal("51-KenshiRaces.mod", Races.ChibotCharacter);
+        Assert.Equal("52-KenshiRaces.mod", Races.CatladyRace);
+        Assert.Equal("53-KenshiRaces.mod", Races.CatladyCharacter);
     }
 
     [Fact]

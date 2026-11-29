@@ -4,7 +4,7 @@ using Meitou.Data.Ogre;
 namespace KenshiRaces.Tests;
 
 /// <summary>
-/// Every body's fitted files are committed where its records point (items/races, which Play and the release copy), and each mesh is skinned to
+/// Every body's fitted files are committed where its records point (its pack's items/races, which Play and the release copy), and each mesh is skinned to
 /// the game's skeleton of its gender (a single-gender subrace's one body: the male) with at most the four bones a vertex blends.
 /// </summary>
 public sealed class BodyFileTests
@@ -17,11 +17,11 @@ public sealed class BodyFileTests
     {
         var body = Bodies().Single(b => b.Body.Stem == stem).Body;
 
-        Assert.True(File.Exists(Path.Combine(Folder(), stem + ".mesh")));
-        Assert.True(File.Exists(Path.Combine(Folder(), stem + "_d.dds")));
-        Assert.True(File.Exists(Path.Combine(Folder(), stem + "_parts.png")));
-        Assert.Equal(body.NormalMap, File.Exists(Path.Combine(Folder(), stem + "_n.dds")));
-        Assert.Equal(body.SkinTone, File.Exists(Path.Combine(Folder(), stem + "_mask.dds")));
+        Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + "_d.dds")));
+        Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+        Assert.Equal(body.NormalMap, File.Exists(Path.Combine(BodyFolder(stem), stem + "_n.dds")));
+        Assert.Equal(body.SkinTone, File.Exists(Path.Combine(BodyFolder(stem), stem + "_mask.dds")));
     }
 
     [Theory]
@@ -29,7 +29,7 @@ public sealed class BodyFileTests
     public void The_mesh_is_skinned_to_the_skeleton_of_its_gender(string stem)
     {
         bool female = Bodies().Single(b => b.Body.Stem == stem).Female;
-        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(Folder(), stem + ".mesh")));
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
         var sub = Assert.Single(mesh.SubMeshes);
 
         Assert.Equal(female ? "female_skeleton.skeleton" : "male_skeleton.skeleton", mesh.SkeletonName);
@@ -41,7 +41,7 @@ public sealed class BodyFileTests
     /// Bodies imported <c>rigid</c> that keep a model rig carrying the chest on <c>Spine1</c> and the neck on the head (docs/race-import.md
     /// "Rigid"), so the editor's Chest and Neck sliders barely move them.
     /// </summary>
-    static readonly string[] RigidChests = ["kenshiraces_katlon", "kenshiraces_chibot"];
+    static readonly string[] RigidChests = ["kenshiraces_katlon", "kenshiraces_chibot", "kenshiraces_catlady"];
 
     public static TheoryData<string> SliderStems => [.. Bodies().Select(b => b.Body.Stem).Except(RigidChests)];
 
@@ -50,7 +50,7 @@ public sealed class BodyFileTests
     public void The_chest_and_neck_ride_the_bones_the_editor_sliders_scale(string stem)
     {
         bool female = Bodies().Single(b => b.Body.Stem == stem).Female;
-        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(Folder(), stem + ".mesh")));
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
         var weights = Assert.Single(mesh.SubMeshes).BoneAssignments.GroupBy(a => a.BoneIndex).ToDictionary(g => g.Key, g => g.Sum(a => a.Weight));
 
         // Handles of both rigs: Bip01 Spine2 14 and Neck 20; the female rig's L Boob 28 and R Boob 29 (docs/race-import.md "Human weights").
@@ -79,7 +79,7 @@ public sealed class BodyFileTests
     [MemberData(nameof(HeadedStems))]
     public void A_body_wearing_the_human_head_carries_its_face_poses_on_head_textured_vertices(string stem)
     {
-        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(Folder(), stem + ".mesh")));
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
         var data = Assert.Single(mesh.SubMeshes).VertexData!;
         var uv = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
 
@@ -110,16 +110,21 @@ public sealed class BodyFileTests
         Races.All.SelectMany(s => new[] { (s.Male, false), (s.Female, true) }).Where(b => b.Item1 is not null).Select(b => (b.Item1!, b.Item2));
 
     /// <summary>
-    /// The repo's KenshiRaces/items/races, found walking up from the test's output folder.
+    /// The items/races of the pack holding a body's files.
     /// </summary>
-    static string Folder()
+    static string BodyFolder(string stem) => Folder(Bodies().Single(b => b.Body.Stem == stem).Body.Folder);
+
+    /// <summary>
+    /// The repo's &lt;mod&gt;/items/races (default: Kenshi Races' own, holding the editor limits), found walking up from the test's output folder.
+    /// </summary>
+    static string Folder(string mod = Races.Folder)
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            string path = Path.Combine(dir.FullName, "KenshiRaces", "items", "races");
+            string path = Path.Combine(dir.FullName, mod, "items", "races");
             if (Directory.Exists(path)) return path;
         }
 
-        throw new DirectoryNotFoundException("No KenshiRaces/items/races above " + AppContext.BaseDirectory);
+        throw new DirectoryNotFoundException($"No {mod}/items/races above " + AppContext.BaseDirectory);
     }
 }

@@ -1,6 +1,8 @@
 # Publishing to the Steam Workshop
 
-You create the mod's Workshop item once, by hand, from a release ZIP. After that, [Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md)
+Each package of this repo ([packages](kenshi-races.md#packages): Kenshi Animations, Kenshi Races, each race pack) is its own Workshop item,
+so players subscribe to the races they want; each item's description lists the packages it needs above it. Run this guide once per package,
+with that package's `$Slug` and `$Mod`. You create a package's Workshop item once, by hand, from a release ZIP. After that, [Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md)
 runs on your Windows PC and uploads each new GitHub release to that item on a schedule. All steps run in **Windows PowerShell** on your PC,
 signed in to the Steam account that will own the item.
 
@@ -19,8 +21,8 @@ $SteamUser = "your Steam account name"
 | Value | What it is | Where to find it |
 | --- | --- | --- |
 | `$Repo` | The GitHub repository, `<owner>/<name>`. | The repository's URL. |
-| `$Slug` | The tag prefix. Never changes. | `slug` in `.github/workflows/release.yml`. |
-| `$Mod` | The mod's folder name, which starts the ZIP's name. Never changes. | `mod-folder` in `.github/workflows/release.yml`. |
+| `$Slug` | The package's tag prefix. Never changes. | `slug` in `packages.json` (e.g. `kenshi-races-leoma`). |
+| `$Mod` | The package's folder name, which starts the ZIP's name. Never changes. | `folder` in `packages.json` (e.g. `KenshiRacesLeoma`). |
 | `$Version` | The release's version, without a `v`. Changes with each release. | `version` in the mod's `meitou.json`, or the release's title. |
 | `$SteamUser` | The name you sign in to Steam with, as given to the Workshop Watcher installer. | Your Steam login. |
 
@@ -32,8 +34,9 @@ marked **Pre-release**: the `kenshi-races-beta` and `kenshi-races-<version>-beta
 
 1. Merge `beta` into `main`, then open and merge a PR from `main` into `release` ([Branches](../README.md#branches)).
 2. Wait for the Release workflow on `release`. It tags the merge `<slug>-v<version>` with the version in `meitou.json` (for example
-   `kenshi-races-v0.10.3`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. If that run fails before
-   tagging, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1` pushes the tag by hand (`-DryRun` only prints the commands).
+   `kenshi-races-v0.10.3`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. A package whose version did not move
+   releases nothing. If that run fails before tagging, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1 -Slug $Slug` pushes
+   the tag by hand (`-DryRun` only prints the commands).
 
 ## 2. Install Workshop Watcher and sign in to Steam
 

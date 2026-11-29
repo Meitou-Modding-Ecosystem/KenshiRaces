@@ -3,16 +3,17 @@
 [Français](translations/fr/README.md) · [Deutsch](translations/de/README.md) · [Español](translations/es/README.md) · [Italiano](translations/it/README.md) · [Português do Brasil](translations/pt-BR/README.md) · [Русский](translations/ru/README.md) · [日本語](translations/ja/README.md) · [한국어](translations/ko/README.md) · [简体中文](translations/zh-CN/README.md)
 
 New races for [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) on the game's human skeletons, playable in the character
-editor: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon and the chibot (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), an animation library of 190 clips for every human-skeleton race, and the framework
+editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), an animation library of 193 clips for every human-skeleton race (Kenshi Animations), and the framework
 other mods add their own races and subraces with. GPL-3.0-or-later.
 
-- **Mod order:** a mod that adds races goes above every mod that links animations to races (Kenshi Races, Husbandry, ...) in the mod list.
-  Those mods link their clips in their data phase, which only sees the races of mods loaded before them
-  ([docs/animations.md](docs/animations.md#mod-order)).
+- **Mod order:** Kenshi Animations, then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...; each Skeleton subrace is its own pack)
+  ([packages](docs/kenshi-races.md#packages)). Race packs go above other mods that link animations to races (Husbandry, ...), and a race mod
+  that doesn't use Kenshi Races goes above Kenshi Animations: those mods link their clips in their data phase, which only sees the races of
+  mods loaded before them ([docs/animations.md](docs/animations.md#mod-order)).
 - The races, their records and testing them in game: [docs/kenshi-races.md](docs/kenshi-races.md).
 - Using these races or adding your own from another mod: [docs/depending-on-kenshi-races.md](docs/depending-on-kenshi-races.md) (agent skill
   `.claude/skills/kenshi-races-dependent`).
-- The animation library (190 clips for every race on the human skeletons) and how it was made: [docs/animations.md](docs/animations.md).
+- The animation library (193 clips for every race on the human skeletons) and how it was made: [docs/animations.md](docs/animations.md).
 - Fitting a rigged `.glb` body (Meshy, Hi3D "3ds Max Biped") onto the game's skeleton: [docs/race-import.md](docs/race-import.md).
 - The whole character pipeline, `.glb` to playable race (hands, chest, clothing, sliders), and how it compares with the Motion Lab: [docs/character-pipeline.md](docs/character-pipeline.md).
 
@@ -37,13 +38,16 @@ Block 5000-5099.
 | --- | --- | --- |
 | 5000 | Dialogue condition | No introduction from Marlo is on its way (value 1), or one is (value 0) |
 | 5000 | Dialogue effect | Marlo sends for the race character whose record number is the value |
+| 5001 | Dialogue condition | A subrace of the race at index `tag` of `Races.Groups` is loaded (value 1), i.e. a pack of it is installed, or none is (value 0) |
+| 5002 | Dialogue condition | The RACE whose record number is the condition's `tag` is loaded (value 1), i.e. its pack is installed, or not (value 0) |
 
 ## Layout
 
 - `engine/`: MeitouClient as a git submodule, pinned to the engine commit the mod builds against. `git pull` does not move it: after
   every pull run `powershell -ExecutionPolicy Bypass -File tools\Update-Local.ps1 -Clean -Build`
   ([keep clones current](docs/local-development.md#keep-clones-current)).
-- `KenshiRaces/`: the mod's project and `meitou.json`; `KenshiRaces/items/races/`: the fitted bodies (committed import output).
+- `KenshiAnimations/`, `KenshiRaces/`, `KenshiRaces<Race>/`: each package's project and `meitou.json` (listed in `packages.json`);
+  `KenshiAnimations/items/animations/` the clips, `KenshiRaces<Race>/items/races/` the fitted bodies (committed export and import output).
   `KenshiRaces.Tests/`: its tests (synthetic data, no game install needed).
   `<Mod>.Data/` (optional): a generator that writes `<Mod>.mod` from the installed game. `<Mod>/Structures/` (optional): `.glb` models
   imported as buildable structures on deploy ([docs/structures.md](docs/structures.md)).
