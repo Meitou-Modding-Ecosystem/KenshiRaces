@@ -203,10 +203,10 @@ public static class Races
         BeepbotTraits);
 
     /// <summary>
-    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid</c> like the beepbot;
+    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid conform platetone</c>;
     /// a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body(ChibotFolder, "chibot", true),
+    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body(ChibotFolder, "chibot", true) with { PlateTone = true },
         null, [new("chibot", ChibotCharacter, false)],
         BeepbotTraits);
 

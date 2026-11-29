@@ -27,6 +27,12 @@ public enum SkinPull
     /// Everything a full import pulls.
     /// </summary>
     All = Torso | Arms | Groin,
+
+    /// <summary>
+    /// A rigid shell (docs/race-import.md "Rigid"): the torso pull also counts the neck's and clavicles' weights, since a shell's back and
+    /// collar ride them, and only the upper arms and forearms make a vertex an arm's.
+    /// </summary>
+    Shell = 8,
 }
 
 /// <summary>
@@ -67,9 +73,20 @@ public sealed class SkinConform
     static readonly string[] PelvisSkinBones = ["Bip01 Pelvis", "Bip01 Spine"];
 
     /// <summary>
+    /// The bones a <see cref="SkinPull.Shell"/> pull counts with the torso's.
+    /// </summary>
+    static readonly string[] ShellBones = ["Bip01 Neck", "Bip01 L Clavicle", "Bip01 R Clavicle"];
+
+    /// <summary>
     /// Room left for tight cloth beyond the human skin (game units, 0.1 m).
     /// </summary>
-    const float Margin = 0.05f;
+    public const float Margin = 0.05f;
+
+    /// <summary>
+    /// A rigid body's depth under the human skin (game units): its shell keeps its own weights, so the clothing, which bends with the human's, needs
+    /// room to move over it (docs/race-import.md "Rigid").
+    /// </summary>
+    public const float RigidInset = -0.1f;
 
     /// <summary>
     /// A vertex outside the skin by up to <see cref="Full"/> is pulled fully; the pull fades out to <see cref="Reach"/>, beyond which the vertex is
@@ -135,10 +152,17 @@ public sealed class SkinConform
     readonly Vector3 _pelvis;
 
     /// <summary>
-    /// Prepares the pull of <paramref name="pulls"/> onto <paramref name="human"/> for the bones of <paramref name="kenshi"/>.
+    /// Where a pulled vertex ends: this far outside the skin (below 0: under it).
     /// </summary>
-    public SkinConform(KenshiSkeleton kenshi, HumanBody human, SkinPull pulls = SkinPull.All)
+    readonly float _margin;
+
+    /// <summary>
+    /// Prepares the pull of <paramref name="pulls"/> onto <paramref name="human"/> for the bones of <paramref name="kenshi"/>, leaving each pulled
+    /// vertex <paramref name="margin"/> outside the skin (below 0: under it).
+    /// </summary>
+    public SkinConform(KenshiSkeleton kenshi, HumanBody human, SkinPull pulls = SkinPull.All, float margin = Margin)
     {
+        _margin = margin;
         _skin = human.Positions;
         _triangles = Outward(human.Positions, human.Indices);
         _around = [.. _skin.Select(_ => new List<int>())];
@@ -146,8 +170,9 @@ public sealed class SkinConform
             for (int k = 0; k < 3; k++) _around[_triangles[t + k]].Add(t);
 
         _pulls = pulls;
-        _pulled = Handles(kenshi, Bones);
-        _arms = [.. ArmBones.Select(side => Handles(kenshi, side))];
+        bool shell = pulls.HasFlag(SkinPull.Shell);
+        _pulled = Handles(kenshi, shell ? [.. Bones, .. ShellBones] : Bones);
+        _arms = [.. ArmBones.Select(side => Handles(kenshi, shell ? side.Skip(1) : side))];
         _skins =
         [
             [.. Enumerable.Range(0, _skin.Length)],
@@ -233,10 +258,16 @@ public sealed class SkinConform
 
             var (closest, outside) = Nearest(positions[v], _skins[(int)skin]);
             float distance = Vector3.Distance(positions[v], closest);
-            if (!outside || distance <= Margin || distance >= Reach) return;
+            float signed = outside ? distance : -distance;
+            if (distance < 1e-5f || signed <= _margin || distance >= Reach) return;
 
             float fade = Math.Clamp((Reach - distance) / (Reach - Full), 0, 1);
-            offsets[v] = (closest - positions[v]) * ((distance - Margin) / distance) * fade * share;
+
+            // To _margin outside the skin: outside, along the way to the skin; inside (a negative margin), further in.
+            var move = outside
+                ? (closest - positions[v]) * ((distance - _margin) / distance)
+                : (positions[v] - closest) * (-_margin / distance - 1);
+            offsets[v] = move * fade * share;
         });
 
         return offsets;

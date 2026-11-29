@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -29,6 +29,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `armfill`: arms thinner from side to side than the human's are widened ([Arm fill](#arm-fill)).
 - `palms`: turn the hands palm to thigh ([Hands](#hands)); not for claws or pincers.
 - `rigid`: keep the model's own shape and weights ([Rigid](#rigid)); for mechanical bodies.
+- `conform`: with `rigid`, still slim the body and pull it under the human skin, keeping the model's weights ([Rigid](#rigid)).
+- `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
@@ -308,6 +310,20 @@ a spring spine): the human weights gave the ribs clavicle and upper-arm weights,
 the rib cage into a sheet; with `rigid` ribs and joints stay solid. The editor's Chest and Neck sliders do nothing on such a body (Meshy
 leaves `Spine2` and `Neck` without vertices, [Human weights](#human-weights)), and clothing fits only as far as the body sits inside the
 human's.
+
+With `rigid conform` the body is still slimmed and [skin-conformed](#skin-conform), its own weights kept, with two changes for a shell that
+does not bend with the human's skin as the clothing does: each pulled vertex ends 0.1 units under the human skin instead of 0.05 outside it
+(a vertex less deep moves in too), and the torso pull also counts the neck's and clavicles' weights, so only the upper arms and forearms make a
+vertex an arm's. **Observed** (chibot, a robot with a protruding chest plate and back plates; torso vertices more than 0.15 units outside the
+human skin, front / back): 84 / 130 → 2 / 61, the chest at most 0.92 → 0.54 out; the plate poked through a Dustcoat in game.
+
+## Plate tone
+
+With `platetone` (`PlateTone`) the tool writes `<stem>_mask.dds` (1024², BC1) from the base colour without repainting it: a texel's score is its
+luma less 0.6 times its saturation beyond 0.25, white at 0.46 and up, black at 0.32 and down, smoothstepped between, so light plain plates take
+the editor's skin tone and dark joints, rust and lights keep their colour. **Observed** (chibot texture): plate texels median saturation 0.27,
+rust 0.48; 22% of the mask at least half white. The race takes the mask and `kenshiraces_editor_plates.xml`
+([kenshi-races.md](kenshi-races.md#character-editor)).
 
 ## Textures
 

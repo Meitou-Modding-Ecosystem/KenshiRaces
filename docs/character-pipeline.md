@@ -116,6 +116,7 @@ Check each body before committing:
    | Own head | `kenshiraces_editor.xml` | Bone sliders only; Chest, Stomach, Waist, Hips, Legs and bust sliders left out |
    | `headless` | `kenshiraces_editor_faces.xml` | Those plus the human face sliders, Chest and the bust sliders |
    | `headless skintone` | `kenshiraces_editor_tinted.xml` | Those plus Skin Tone |
+   | `rigid platetone` | `kenshiraces_editor_plates.xml` | Bone sliders plus Skin Tone over the light plates, white by default |
 
 3. Add the body to the tables in [kenshi-races.md](kenshi-races.md#races) with its source model and options.
 4. Commit the import's files with the code, and bump the version in `KenshiRaces\meitou.json`.
