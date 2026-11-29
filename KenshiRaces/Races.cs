@@ -49,6 +49,11 @@ public static class Races
         ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName;
 
     /// <summary>
+    /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
+    /// </summary>
+    internal const string ChibotBraids = "54-" + FileName, ChibotBraidColour = "55-" + FileName;
+
+    /// <summary>
     /// The RACE_GROUP ids: the races the character editor lists.
     /// </summary>
     public const string LeomaGroup = "30-" + FileName, CrevanGroup = "31-" + FileName, CrabfolkGroup = "32-" + FileName, TieflingGroup = "33-" + FileName,
@@ -203,10 +208,11 @@ public static class Races
         BeepbotTraits);
 
     /// <summary>
-    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid conform platetone</c>;
-    /// a skeleton subrace (<see cref="BeepbotTraits"/>).
+    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid conform platetone hair</c>,
+    /// the braids her hairstyle in their tan (0xFFC191, the import's tint); a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body(ChibotFolder, "chibot", true) with { PlateTone = true },
+    public static readonly Subrace Chibot = new("chibot", ChibotRace,
+        Body(ChibotFolder, "chibot", true) with { PlateTone = true, Hair = new(ChibotBraids, ChibotBraidColour, 0xFFC191) },
         null, [new("chibot", ChibotCharacter, false)],
         BeepbotTraits);
 

@@ -23,6 +23,8 @@ public sealed class BodyFileTests
         Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
         Assert.Equal(body.NormalMap, File.Exists(Path.Combine(BodyFolder(stem), stem + "_n.dds")));
         Assert.Equal(body.Mask.Length > 0, File.Exists(Path.Combine(BodyFolder(stem), stem + "_mask.dds")));
+        Assert.Equal(body.Hair is not null, File.Exists(Path.Combine(BodyFolder(stem), stem + "_hair.mesh")));
+        Assert.Equal(body.Hair is not null, File.Exists(Path.Combine(BodyFolder(stem), stem + "_hair.dds")));
     }
 
     [Theory]
@@ -36,6 +38,18 @@ public sealed class BodyFileTests
         Assert.Equal(female ? "female_skeleton.skeleton" : "male_skeleton.skeleton", mesh.SkeletonName);
         Assert.Equal(sub.VertexData!.VertexCount, (uint)sub.BoneAssignments.Select(a => a.VertexIndex).Distinct().Count());
         Assert.True(sub.BoneAssignments.GroupBy(a => a.VertexIndex).All(g => g.Count() <= 4));
+    }
+
+    [Fact]
+    public void The_chibots_braids_are_a_hairstyle_skinned_to_her_skeleton()
+    {
+        string stem = Races.Chibot.Male!.Stem;
+        var hair = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_hair.mesh")));
+        var sub = Assert.Single(hair.SubMeshes);
+
+        Assert.Equal("male_skeleton.skeleton", hair.SkeletonName);
+        Assert.InRange(sub.Indices.Indices.Length / 3, 300, 600);
+        Assert.Equal(sub.VertexData!.VertexCount, (uint)sub.BoneAssignments.Select(a => a.VertexIndex).Distinct().Count());
     }
 
     /// <summary>

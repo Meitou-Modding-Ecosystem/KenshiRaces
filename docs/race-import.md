@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [hair] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -31,6 +31,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `rigid`: keep the model's own shape and weights ([Rigid](#rigid)); for mechanical bodies.
 - `conform`: with `rigid`, still slim the body and pull it under the human skin, keeping the model's weights ([Rigid](#rigid)).
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
+- `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
+  `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
@@ -324,6 +326,20 @@ luma less 0.6 times its saturation beyond 0.25, white at 0.46 and up, black at 0
 the editor's skin tone and dark joints, rust and lights keep their colour. **Observed** (chibot texture): plate texels median saturation 0.27,
 rust 0.48; 22% of the mask at least half white. The race takes the mask and `kenshiraces_editor_plates.xml`
 ([kenshi-races.md](kenshi-races.md#character-editor)).
+
+## Hair
+
+The game's hair colour sliders (`Hair Colour` hue, `Hair Saturation`, `Hair Brightness`) tint only a hairstyle ATTACHMENT, never the body (engine
+`CharacterContent.HairMaterial`). With `hair` (`HairSplit`) the model's triangles carried at least half by its head joint that stand more than
+0.5 head heights (head joint to the model's top) sideways of the head joint seed the hair, which grows along welded vertices into head
+triangles more than 0.35 sideways and 0.12 behind the head joint. The body keeps the rest, its openings fanned closed; the hair is its own mesh
+on the same skeleton with the model's weights. **Observed** (chibot): the skull reaches 0.43 head heights sideways, the looped braids 1.07; 459
+of 4,500 triangles split off, the head closed again (no open edges).
+
+The game draws a hairstyle as one texture channel times the hair colour, cut out by another (`hair diffuse channel`, `hair alpha channel`). So
+`<stem>_hair.dds` (1024², BC1) holds each base colour texel's brightness along the hair's tint (its projection onto it, at most 1) in every
+colour channel with an opaque alpha, and the log gives the tint (`0xRRGGBB`: the hair's mean base colour, scaled to a brightest channel of
+1). That tint as the race's hair colour gives back the model's look ([kenshi-races.md](kenshi-races.md#hairstyles)).
 
 ## Textures
 

@@ -50,7 +50,29 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     /// them and the subrace gets <see cref="RaceRecords.PlateEditorLimits"/>.
     /// </summary>
     internal bool PlateTone { get; init; }
+
+    /// <summary>
+    /// The body's own hair as a hairstyle (imported <c>hair</c>, docs/race-import.md "Hair"), null for none: the race lists it as its only
+    /// hairstyle, so the editor's hair sliders tint it, and its colour is the race's hair colour.
+    /// </summary>
+    internal RaceHair? Hair { get; init; }
+
+    /// <summary>
+    /// The hairstyle's mesh path.
+    /// </summary>
+    internal string HairMesh => File("_hair.mesh");
+
+    /// <summary>
+    /// The hairstyle's texture path (brightness in every colour channel, opaque).
+    /// </summary>
+    internal string HairTexture => File("_hair.dds");
 }
+
+/// <summary>
+/// A body's own hairstyle (<see cref="RaceBody.Hair"/>): its ATTACHMENT's id, and the COLOR_DATA's id and colour (<c>0xRRGGBB</c>, the tint the
+/// race import logs) that give its look as modelled.
+/// </summary>
+internal sealed record RaceHair(string Id, string ColourId, int Colour);
 
 /// <summary>
 /// A CHARACTER of a subrace: what the console's <c>spawn</c> and squads use.
