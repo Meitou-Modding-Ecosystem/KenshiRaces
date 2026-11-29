@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Kenshi Races (docs/kenshi-races.md): the races' records, added in the data phase, and the helper dependents add their own races with.
-    Built against the game's assemblies, never copied: the game loads them. The fitted bodies in items/races are copied by Play and the release.
+    Kenshi Races (docs/kenshi-races.md): the races' rules, the introducer and the helpers the race packs and dependents add races with.
+    Built against the game's assemblies, never copied: the game loads them. The editor limits in items/races are copied by Play and the release.
   -->
 
   <PropertyGroup>
@@ -15,6 +15,8 @@
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+    <!-- A dependency (meitou.json): the game shares the loaded Kenshi Animations, so its assembly is never copied. -->
+    <ProjectReference Include="../KenshiAnimations/KenshiAnimations.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

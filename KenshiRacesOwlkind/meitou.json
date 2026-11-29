@@ -1,0 +1,13 @@
+{
+  "id": "kenshi.races.owlkind",
+  "version": "0.20.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.24.1",
+  "assemblies": [
+    "KenshiRacesOwlkind.dll"
+  ],
+  "entry": "KenshiRacesOwlkind.OwlkindPack",
+  "dependencies": [
+    { "id": "kenshi.races", "version": ">=0.20.0 <0.21.0" }
+  ]
+}

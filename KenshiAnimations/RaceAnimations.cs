@@ -1,4 +1,4 @@
-namespace KenshiRaces;
+namespace KenshiAnimations;
 
 /// <summary>
 /// The animation library (docs/animations.md): every clip of the bodies' source models, retargeted onto the game's male and female skeletons and
@@ -1005,5 +1005,5 @@ public static class RaceAnimations
     /// <summary>
     /// A clip's COMBAT_TECHNIQUE id.
     /// </summary>
-    static string Technique(int number) => $"{number}-{Races.FileName}";
+    static string Technique(int number) => $"{number}-{KenshiAnimationsMod.IdFile}";
 }

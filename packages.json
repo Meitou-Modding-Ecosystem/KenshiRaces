@@ -1,0 +1,12 @@
+[
+  { "folder": "KenshiAnimations", "slug": "kenshi-animations", "tests": "" },
+  { "folder": "KenshiRaces", "slug": "kenshi-races", "tests": "." },
+  { "folder": "KenshiRacesLeoma", "slug": "kenshi-races-leoma", "tests": "" },
+  { "folder": "KenshiRacesCrevan", "slug": "kenshi-races-crevan", "tests": "" },
+  { "folder": "KenshiRacesCrabfolk", "slug": "kenshi-races-crabfolk", "tests": "" },
+  { "folder": "KenshiRacesTiefling", "slug": "kenshi-races-tiefling", "tests": "" },
+  { "folder": "KenshiRacesBatfolk", "slug": "kenshi-races-batfolk", "tests": "" },
+  { "folder": "KenshiRacesWolfkin", "slug": "kenshi-races-wolfkin", "tests": "" },
+  { "folder": "KenshiRacesSkeletons", "slug": "kenshi-races-skeletons", "tests": "" },
+  { "folder": "KenshiRacesOwlkind", "slug": "kenshi-races-owlkind", "tests": "" }
+]

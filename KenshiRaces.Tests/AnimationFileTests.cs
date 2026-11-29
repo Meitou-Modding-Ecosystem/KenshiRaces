@@ -26,8 +26,8 @@ public sealed class AnimationFileTests
     [Fact]
     public void The_record_paths_name_the_committed_files()
     {
-        Assert.EndsWith(@"\items\animations\kenshiraces_anims_male.skeleton", AnimationRecords.MaleFile);
-        Assert.EndsWith(@"\items\animations\kenshiraces_anims_female.skeleton", AnimationRecords.FemaleFile);
+        Assert.Equal(@".\mods\KenshiAnimations\items\animations\kenshiraces_anims_male.skeleton", AnimationRecords.MaleFile);
+        Assert.Equal(@".\mods\KenshiAnimations\items\animations\kenshiraces_anims_female.skeleton", AnimationRecords.FemaleFile);
     }
 
     [Fact]
@@ -39,16 +39,16 @@ public sealed class AnimationFileTests
     }
 
     /// <summary>
-    /// The repo's KenshiRaces/items/animations, found walking up from the test's output folder.
+    /// The repo's KenshiAnimations/items/animations, found walking up from the test's output folder.
     /// </summary>
     static string Folder()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            string path = Path.Combine(dir.FullName, "KenshiRaces", "items", "animations");
+            string path = Path.Combine(dir.FullName, KenshiAnimationsMod.Folder, "items", "animations");
             if (Directory.Exists(path)) return path;
         }
 
-        throw new DirectoryNotFoundException("No KenshiRaces/items/animations above " + AppContext.BaseDirectory);
+        throw new DirectoryNotFoundException("No KenshiAnimations/items/animations above " + AppContext.BaseDirectory);
     }
 }

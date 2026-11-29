@@ -7,10 +7,10 @@ using Meitou.Simulation.Population;
 namespace KenshiRaces;
 
 /// <summary>
-/// Kenshi Races' entry (docs/kenshi-races.md): adds the recruit talk, the Crabfolk's fists and every race of <see cref="Races"/> in the data
-/// phase, from the loaded game's own records, so the shipped KenshiRaces.mod is empty; then the races' gear and damage rules (<see cref="RaceRules"/>),
-/// the introducer in Black Scratch's bar and the debug spawns (<see cref="IntroductionSystem"/>). Dependents add their own races with
-/// <see cref="RaceRecords"/> (docs/depending-on-kenshi-races.md).
+/// Kenshi Races' entry (docs/kenshi-races.md): adds the recruit talk and the introducer's records in the data phase, from the loaded game's own
+/// records, so the shipped KenshiRaces.mod is empty; then the races' gear and damage rules (<see cref="RaceRules"/>), the introducer in Black
+/// Scratch's bar and the debug spawns (<see cref="IntroductionSystem"/>). The races themselves come from the race packs (<see cref="RacePack"/>),
+/// loaded after it; dependents add their own races with <see cref="RaceRecords"/> (docs/depending-on-kenshi-races.md).
 /// </summary>
 public sealed class KenshiRacesMod : IMod, IModDataPhase
 {
@@ -22,9 +22,6 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
     public void EditData(ModDataContext c)
     {
         RecruitTalk.Add(c);
-        AnimationRecords.Add(c);
-        RaceFists.Add(c);
-        foreach (var group in Races.Groups) RaceRecords.AddGroup(c, group);
         foreach (var record in IntroducerData.Build(c.Data)) c.Apply(record);
     }
 
@@ -36,10 +33,16 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         c.AddFrame(_ => editor.Open(c.Interface));
         RaceRules.Register(c);
         c.AddDialogueCondition(IntroducerData.NoneOnTheWay, IntroductionSystem.NoneOnTheWay);
+        c.AddDialogueCondition(IntroducerData.RaceLoaded, check => RaceLoaded(c, check));
         c.AddDialogueEffect(IntroducerData.Introduce, IntroductionSystem.Introduce);
         c.AddSystem("introductions", b => new IntroductionSystem(b.Find<PopulationSystem>(), Id, c.Log, editor), SystemAnchor.End);
-        if (c.Data.Find(Races.LeomaRace) is null) c.LogError("Kenshi Races' records are missing: the data phase did not add them (see the log).");
+        if (c.Data.Find(Races.Recruit) is null) c.LogError("Kenshi Races' records are missing: the data phase did not add them (see the log).");
     }
+
+    /// <summary>
+    /// The race-loaded dialogue condition: whether the RACE whose record number is the condition's tag is in the data (its race pack loaded).
+    /// </summary>
+    static bool RaceLoaded(ModContext c, DialogueCheck check) => check.Matches(c.Data.Find(IntroducerData.RaceOf(check.Condition.Tag)) is not null);
 
     /// <summary>
     /// Every fitted race loaded (this mod's and dependents'): name, id and mesh, one per line.

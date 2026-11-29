@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Kenshi Races: Skeletons (docs/kenshi-races.md "Packages"): the beepbot, the Kat-Lon and the chibot, skeletal robots joining the game's Skeleton. Its records come from Kenshi Races' catalogue in the data phase; its
+    fitted bodies in items/races are copied by Play and the release. Built against the game's assemblies and Kenshi Races, never copied.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>KenshiRacesSkeletons</AssemblyName>
+    <RootNamespace>KenshiRacesSkeletons</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Core/Meitou.Core.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+    <ProjectReference Include="../KenshiAnimations/KenshiAnimations.csproj" Private="false" />
+    <ProjectReference Include="../KenshiRaces/KenshiRaces.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

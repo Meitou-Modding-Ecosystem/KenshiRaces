@@ -1,14 +1,16 @@
 # Animations
 
-Kenshi Races ships an animation library: every clip of the races' source models (Meshy's animation library, 190 clips), retargeted onto the
-game's male and female skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as the fitted
-races. Mods play them through Kenshi Races' API ([depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)).
+Kenshi Animations (`kenshi.animations`, folder `KenshiAnimations`, its own mod in this repo: [packages](kenshi-races.md#packages)) is an
+animation library: every clip of the races' source models (Meshy's animation library, 190 clips), retargeted onto the game's male and female
+skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as the fitted races. Kenshi Races
+depends on it; other mods play the clips through its API (namespace `KenshiAnimations`,
+[depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)) without depending on Kenshi Races.
 
 ## Files and records
 
-- `KenshiRaces/items/animations/kenshiraces_anims_male.skeleton` and `_female.skeleton`: each starts with its game skeleton's bones byte for
+- `KenshiAnimations/items/animations/kenshiraces_anims_male.skeleton` and `_female.skeleton`: each starts with its game skeleton's bones byte for
   byte (an animation file's tracks apply by bone handle, and the female rig's handles differ), then the clips, 30 keys a second.
-- ANIMATION_FILE `40-KenshiRaces.mod` (`AnimationRecords.File`) names both. The data phase links it into the `animation files` of every race
+- ANIMATION_FILE `40-KenshiRaces.mod` (`AnimationRecords.File`; the ids keep the file name of the mod that first shipped them) names both. The data phase links it into the `animation files` of every race
   whose `male mesh` is under `data/character/meshes/` (except the Hive Queen's, which has its own skeleton) or is a fitted body
   (`/items/races/`), and `RaceRecords.FillRace` links it into new subraces, a dependent's too.
 - A disabled COMBAT_TECHNIQUE per clip (`100-` to `199-` and `400-` to `489-KenshiRaces.mod`: the first models' clips in name order, then
@@ -19,9 +21,10 @@ races. Mods play them through Kenshi Races' API ([depending-on-kenshi-races.md](
 ## Mod order
 
 A mod links an animation file to races in its data phase, which runs in mod list order and sees only the races of mods loaded before it
-(engine docs/modding.md, "Data phase"). So a mod that adds races goes above every mod that links animations to races: above Kenshi Races for
-races it adds itself (`c.Add`), and above any other animation mod (Husbandry links its throw and drill clips the same way). Kenshi Races' own
-races, and subraces a dependent adds with `RaceRecords.Add`, get this library from `FillRace` whatever the order.
+(engine docs/modding.md, "Data phase"). So a mod that adds races goes above every mod that links animations to races: above Kenshi
+Animations for races it adds itself (`c.Add`), and above any other animation mod (Husbandry links its throw and drill clips the same way).
+Kenshi Races' packs, and subraces a dependent adds with `RaceRecords.Add`, get this library from `FillRace` whatever the order, but go above
+Husbandry for its clips.
 
 ## Making them
 
@@ -37,7 +40,7 @@ races, and subraces a dependent adds with `RaceRecords.Add`, get this library fr
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
 3. `python tools/AnimationExport/export.py <out>/human_<gender>_rigged.glb <gender>_skeleton.skeleton
-   KenshiRaces/items/animations/kenshiraces_anims_<gender>.skeleton <clips>.json`: names them `kr_<clip lower case>` and writes the file.
+   KenshiAnimations/items/animations/kenshiraces_anims_<gender>.skeleton <clips>.json`: names them `kr_<clip lower case>` and writes the file.
 
 Every clip plays in place: where a source clip travelled (the Travel column, metres), the root's ground travel is taken out as a straight
 line, sway and bob kept. All face the game's forward: the root's yaw matches the bind pose's -90°, as the game's own idles do (**Verified**,

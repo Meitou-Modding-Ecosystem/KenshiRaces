@@ -1,4 +1,4 @@
-namespace KenshiRaces;
+namespace KenshiAnimations;
 
 /// <summary>
 /// One clip of the animation library (<see cref="RaceAnimations"/>).

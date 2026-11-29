@@ -19,7 +19,7 @@ public sealed class RaceRecordsTests
         Assert.Equal(1.25f, race.Floats["walk speed"]);
         foreach (string gender in new[] { "male", "female" })
         {
-            string stem = @".\mods\KenshiRaces\items\races\kenshiraces_leoma" + gender;
+            string stem = @".\mods\KenshiRacesLeoma\items\races\kenshiraces_leoma" + gender;
             Assert.Equal(stem + ".mesh", race.Filenames[$"{gender} mesh"]);
             Assert.Equal(stem + "_d.dds", race.Filenames[$"body texture {gender}"]);
             Assert.Equal(stem + "_n.dds", race.Filenames[$"nm {gender}"]);
@@ -57,8 +57,8 @@ public sealed class RaceRecordsTests
 
         RaceRecords.FillRace(race, Game(), Races.Tiefling);
 
-        Assert.Equal(@".\mods\KenshiRaces\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
-        Assert.Equal(@".\mods\KenshiRaces\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
+        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
+        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
         Assert.Equal(RaceRecords.TintedEditorLimits, race.Filenames["editor limits"]);
         Assert.Equal("1-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
         Assert.False(race.Bools["single gender"]);

@@ -1,9 +1,32 @@
 # Kenshi Races
 
-Seven new races for the character editor, each with subraces, and three new subraces of the game's Skeleton (the beepbot, the Kat-Lon and the chibot), on the game's human skeletons (`kenshi.races`, no dependencies): every record
-added at load, the bodies fitted by the [race import](race-import.md). It also ships an [animation library](animations.md) of 190 clips for
-every race on those skeletons. Mods use the races and clips, add subraces or add their own races:
-[depending-on-kenshi-races.md](depending-on-kenshi-races.md).
+Seven new races for the character editor, each with subraces, and three new subraces of the game's Skeleton (the beepbot, the Kat-Lon and the
+chibot), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
+skeletons plays the [animation library](animations.md) of 190 clips, a mod of its own. Mods use the races and clips, add subraces or add
+their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
+
+## Packages
+
+One repo, released as separate mods so a player installs only the races they want. In `data/mods.cfg` each goes below the one it depends on
+(the launcher's Arrange does it); the loader refuses a mod whose dependency is missing or below it. The folders are listed in `packages.json`,
+which the release and beta workflows package one zip each from.
+
+| Mod (folder) | Id | Depends on | Holds |
+| --- | --- | --- | --- |
+| Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
+| Kenshi Races (`KenshiRaces`) | `kenshi.races` | `kenshi.animations` | the framework: `Races`, `RaceRecords`, traits and gear rules, recruit talk, Marlo, editor limits |
+| Kenshi Races: Leoma (`KenshiRacesLeoma`) | `kenshi.races.leoma` | `kenshi.races` | Leoma |
+| Kenshi Races: Crevan (`KenshiRacesCrevan`) | `kenshi.races.crevan` | `kenshi.races` | Crevan |
+| Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`) | `kenshi.races.crabfolk` | `kenshi.races` | Crabfolk and their fists |
+| Kenshi Races: Tiefling (`KenshiRacesTiefling`) | `kenshi.races.tiefling` | `kenshi.races` | Tiefling |
+| Kenshi Races: Batfolk (`KenshiRacesBatfolk`) | `kenshi.races.batfolk` | `kenshi.races` | Batfolk |
+| Kenshi Races: Wolfkin (`KenshiRacesWolfkin`) | `kenshi.races.wolfkin` | `kenshi.races` | Wolfkin |
+| Kenshi Races: Skeletons (`KenshiRacesSkeletons`) | `kenshi.races.skeletons` | `kenshi.races` | beepbot, Kat-Lon, chibot |
+| Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
+
+The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
+saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, Races.<Group>)` (its subraces, RACE_GROUP, fists and Marlo's
+arrival squads) and its bodies' files in its own `items/races`.
 
 ## Races
 
@@ -27,7 +50,7 @@ chibot join the game's own Skeleton RACE_GROUP (an edit adding them to its list)
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `KenshiRaces/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon and the chibot). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon and the chibot). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
 hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
@@ -49,7 +72,8 @@ that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigge
 
 ## Records
 
-Added in the data phase from the loaded game's own records (`RaceRecords`), so `KenshiRaces.mod` ships empty and CI needs no game:
+Added in the data phase from the loaded game's own records (`RaceRecords`, each pack's through `RacePack`), so every `.mod` ships empty and CI
+needs no game:
 
 - RACE_GROUP: the race's name and its subraces' RACEs, in the editor's order.
 - RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices) with each gender's mesh, colour texture, normal map
@@ -126,9 +150,10 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   adds his platoon at the bar's first general node (else bar node), holds it in its name (saved, so he is added once) and walks him back
   whenever he stands idle away from it.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
-  race, then a character; each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
-  orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, the
-  character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
+  race (only those whose pack is loaded: condition 5001, true while the RACE whose record number is its DIALOG_ACTION's `tag` is in the data;
+  actions `230-` on, one per race group, tagged with its first subrace's number), then a character; each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
+  orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
+  the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
   once and it waits until there is one. Loaded, it walks to the outpost's centre and offers to join with the [recruit talk](#recruiting).
   The introduction ends when the friend joins, dies or leaves the world; until then Marlo refuses another. Messages tell the player each step.
 - **F10 Kenshi Races: spawn race**: the field takes a character's or subrace's name from the [table](#races) (`crabman`, `leomafemale`,
@@ -139,10 +164,10 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
 
 ## Testing in game
 
-1. Enable Kenshi Races in the launcher (or `data/mods.cfg`).
+1. Enable Kenshi Animations, Kenshi Races and the race packs you want, in that order, in the launcher (or `data/mods.cfg`).
 2. F10 **Kenshi Races: spawn race** with `leomafemale` spawns her at the camera target in a Dustcoat and opens the editor on her (`crabman
    hostile` spawns a hostile one); the console's `spawn leomafemale` also works (talk to recruit).
-3. F10 **Kenshi Races: races** lists every fitted race loaded (this mod's and dependents').
+3. F10 **Kenshi Races: races** lists every fitted race loaded (the packs' and dependents').
 4. New game: the editor's race arrows reach Leoma, Crevan and Crabfolk.
 5. Black Scratch's bar: Marlo sells an introduction for 10,000 cats; it arrives at your outpost three game days later.
 

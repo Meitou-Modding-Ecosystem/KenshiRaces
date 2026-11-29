@@ -57,6 +57,24 @@ public sealed class IntroductionTests
     }
 
     [Fact]
+    public void Each_race_is_offered_only_while_its_first_subraces_race_is_loaded()
+    {
+        var records = Records();
+        var offer = records.Values.Single(r => r.Strings.GetValueOrDefault("text0")?.StartsWith("Ten thousand cats.") == true);
+        var groupPicks = offer.References["lines"].Select(l => records[l.TargetStringId]).Where(l => l.References.ContainsKey("conditions")).ToList();
+
+        Assert.Equal(Races.Groups.Count, groupPicks.Count);
+        foreach (var (group, pick) in Races.Groups.Zip(groupPicks))
+        {
+            var link = Assert.Single(pick.References["conditions"]);
+            var condition = records[link.TargetStringId];
+            Assert.Equal(1, link.Value0);
+            Assert.Equal(IntroducerData.RaceLoaded, condition.Ints["condition name"]);
+            Assert.Equal(group.Subraces[0].RaceId, IntroducerData.RaceOf(condition.Ints["tag"]));
+        }
+    }
+
+    [Fact]
     public void Asking_for_a_friend_gets_the_offer_while_none_is_on_its_way_else_a_refusal()
     {
         var records = Records();
@@ -70,7 +88,7 @@ public sealed class IntroductionTests
     [Fact]
     public void Each_race_character_has_a_squad_of_its_own_that_it_leads()
     {
-        var records = Records();
+        var records = Races.Groups.SelectMany(g => IntroducerData.ArrivalSquads(Game(), g)).ToDictionary(r => r.StringId);
 
         foreach (var character in Races.All.SelectMany(s => s.Characters))
         {
@@ -85,7 +103,8 @@ public sealed class IntroductionTests
     [Fact]
     public void The_records_take_no_id_twice_nor_one_of_the_races_or_the_animation_library()
     {
-        var ids = IntroducerData.Build(Game()).Select(r => r.StringId).ToList();
+        var squads = Races.Groups.SelectMany(g => IntroducerData.ArrivalSquads(Game(), g));
+        var ids = IntroducerData.Build(Game()).Concat(squads).Select(r => r.StringId).ToList();
         var races = Races.All.SelectMany(s => s.Characters.Select(c => c.Id).Append(s.RaceId)).ToHashSet();
         var techniques = RaceAnimations.All.Select(a => a.TechniqueId).ToHashSet();
 
