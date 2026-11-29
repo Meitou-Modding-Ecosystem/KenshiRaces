@@ -1,3 +1,4 @@
+using System.Numerics;
 using Meitou.Data.Characters;
 using Meitou.Data.Ogre;
 
@@ -21,7 +22,7 @@ public sealed class BodyFileTests
         Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + "_d.dds")));
         Assert.True(File.Exists(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
         Assert.Equal(body.NormalMap, File.Exists(Path.Combine(BodyFolder(stem), stem + "_n.dds")));
-        Assert.Equal(body.SkinTone, File.Exists(Path.Combine(BodyFolder(stem), stem + "_mask.dds")));
+        Assert.Equal(body.Mask.Length > 0, File.Exists(Path.Combine(BodyFolder(stem), stem + "_mask.dds")));
     }
 
     [Theory]
@@ -101,6 +102,25 @@ public sealed class BodyFileTests
         Assert.Equal(female, limits.Ranges.Any(r => r.Name == "Breast size"));
         string[] torso = ["Stomach", "Waist", "Hips", "Legs bulk", "Legs shape"];
         Assert.DoesNotContain(limits.Ranges, r => torso.Contains(r.Name));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_plate_editor_limits_add_a_skin_tone_from_white_by_default_darkening_to_the_skeletons_grey(bool female)
+    {
+        var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_plates.xml"), female, 0.2f);
+
+        Assert.NotNull(plain);
+        Assert.NotNull(limits);
+        Assert.Equal(plain.Ranges.Select(r => r.Name), limits.Ranges.Select(r => r.Name));
+        var tone = Assert.Single(limits.Colours, c => c.Name == "Skin Tone");
+        Assert.Equal(0, tone.Mid);
+        Assert.Equal(Vector3.One, tone.Colours[0]);
+        var brightness = tone.Colours.Select(c => c.X + c.Y + c.Z).ToList();
+        Assert.Equal(brightness.OrderDescending(), brightness);
+        Assert.InRange(brightness[^1], 0.9f, 1.2f);
     }
 
     /// <summary>

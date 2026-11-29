@@ -65,6 +65,17 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void The_chibots_plates_take_the_skin_tone_with_their_mask_and_the_plate_editor_limits()
+    {
+        var race = new FcsRecord { StringId = Races.ChibotRace, RecordType = FcsRecordType.Race, Name = "chibot" };
+
+        RaceRecords.FillRace(race, Game(), Races.Chibot);
+
+        Assert.Equal(@".\mods\KenshiRacesChibot\items\races\kenshiraces_chibot_mask.dds", race.Filenames["body mask male"]);
+        Assert.Equal(RaceRecords.PlateEditorLimits, race.Filenames["editor limits"]);
+    }
+
+    [Fact]
     public void A_subrace_without_a_skin_tone_has_no_body_mask()
     {
         var race = new FcsRecord { StringId = Races.BatfolkRace, RecordType = FcsRecordType.Race, Name = "batfolk" };

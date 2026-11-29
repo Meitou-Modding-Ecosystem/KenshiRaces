@@ -43,6 +43,12 @@ public static class RaceRecords
     public const string TintedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_tinted.xml";
 
     /// <summary>
+    /// The character editor's limits for bodies whose bright plates take the skin tone (<see cref="RaceBody.PlateTone"/>): <see cref="EditorLimits"/>
+    /// with a Skin Tone slider from the plates' own colour (the default) down to the Skeleton's dark brownish grey.
+    /// </summary>
+    internal const string PlateEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_plates.xml";
+
+    /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
     /// </summary>
     internal static readonly string[] KitLists = ["backpack", "clothing", "inventory", "shopping", "weapons"];
@@ -112,7 +118,12 @@ public static class RaceRecords
     /// The editor limits a subrace's RACE uses: tinted with a skin tone, with faces with the human head, else the fitted bodies'.
     /// </summary>
     static string EditorLimitsOf(Subrace subrace) =>
-        (subrace.Male ?? subrace.Female)?.SkinTone == true ? TintedEditorLimits : subrace.HumanHead ? FaceEditorLimits : EditorLimits;
+        (subrace.Male ?? subrace.Female) switch
+        {
+            { SkinTone: true } => TintedEditorLimits,
+            { PlateTone: true } => PlateEditorLimits,
+            _ => subrace.HumanHead ? FaceEditorLimits : EditorLimits,
+        };
 
     /// <summary>
     /// The RACE fields <see cref="RaceRules"/> reads back: head gear allowed by name, footwear refused by name, no weapons, damage taken.

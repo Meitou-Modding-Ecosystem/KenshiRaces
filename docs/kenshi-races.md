@@ -87,7 +87,7 @@ Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.g
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
-(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
+(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
 `Bip001`, unrigged twin `catlady.glb`) `male rigid`.
 
 ## Records
@@ -154,6 +154,10 @@ Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces 
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.
+
+The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a Skin Tone slider over her light plates only
+([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128
+and 104/101/104 to 88/88/92, which turns the plates (about 198/173/146) the Skeleton's dark brownish grey.
 
 ## Recruiting
 
