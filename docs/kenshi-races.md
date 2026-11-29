@@ -32,6 +32,20 @@ The core keeps the whole catalogue (`Races`: every id, body and trait), so recor
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
 the Skeleton's, fists and Marlo's arrival squads) and its bodies' files in its own `items/races`.
 
+### Load check
+
+A character whose CHARACTER or race the data lacks (its pack not enabled, or below Kenshi Races) is made from the game's Exile with its saved
+states, or left out, and the next save keeps it so (MeitouClient docs/formats/save.md "Missing character records"). Kenshi Races warns before
+that save, in the log and in a window over the game with an OK button (`LoadCheck/`):
+
+- at start, when no race pack is loaded;
+- after each loaded save whose platoon files (read off the tick thread from the save folder, which still names the records it was made with)
+  name a CHARACTER or a look's `race` the data lacks: one line per mod, a Kenshi Races record by its pack's folder and any other by its data
+  file, with up to six character names, and the advice not to save.
+
+It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is missing or below it) only the
+loader's own refusal notice shows.
+
 ## Races
 
 The editor lists each RACE_GROUP as a race and its RACEs as subraces (engine docs/characters.md "Character editor"). The beepbot, the Kat-Lon, the chibot and the

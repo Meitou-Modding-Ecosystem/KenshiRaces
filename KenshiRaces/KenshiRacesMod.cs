@@ -1,4 +1,5 @@
 using KenshiRaces.Introductions;
+using KenshiRaces.LoadCheck;
 using Meitou.Data.Fcs;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -38,6 +39,22 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         c.AddDialogueEffect(IntroducerData.Introduce, IntroductionSystem.Introduce);
         c.AddSystem("introductions", b => new IntroductionSystem(b.Find<PopulationSystem>(), Id, c.Log, editor), SystemAnchor.End);
         if (c.Data.Find(Races.Recruit) is null) c.LogError("Kenshi Races' records are missing: the data phase did not add them (see the log).");
+        RegisterLoadCheck(c);
+    }
+
+    /// <summary>
+    /// The load check (docs/kenshi-races.md "Load check"): a warning now when no race pack is loaded, and after each loaded save whose characters
+    /// name records the data lacks.
+    /// </summary>
+    static void RegisterLoadCheck(ModContext c)
+    {
+        var warning = new LoadWarning();
+        c.AddUi(warning);
+        c.AddSystem("load-check", _ => new LoadCheckSystem(c.Data, warning, c.LogError), SystemAnchor.End);
+        if (Races.All.Any(s => c.Data.Find(s.RaceId) is not null)) return;
+
+        c.LogError(WarningText.NoPacks);
+        warning.Show([WarningText.NoPacks]);
     }
 
     /// <summary>
