@@ -2,12 +2,15 @@
   "id": "kenshi.races",
   "version": "0.20.3",
   "apiVersion": 3,
-  "gameVersion": ">=0.24.1",
+  "gameVersion": ">=0.24.3",
   "assemblies": [
     "KenshiRaces.dll"
   ],
   "entry": "KenshiRaces.KenshiRacesMod",
   "dependencies": [
-    { "id": "kenshi.animations", "version": ">=0.20.0 <0.21.0" }
+    {
+      "id": "kenshi.animations",
+      "version": ">=0.20.0 <0.21.0"
+    }
   ]
 }

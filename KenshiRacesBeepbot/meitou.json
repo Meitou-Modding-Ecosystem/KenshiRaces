@@ -2,12 +2,15 @@
   "id": "kenshi.races.beepbot",
   "version": "0.20.0",
   "apiVersion": 3,
-  "gameVersion": ">=0.24.1",
+  "gameVersion": ">=0.24.3",
   "assemblies": [
     "KenshiRacesBeepbot.dll"
   ],
   "entry": "KenshiRacesBeepbot.BeepbotPack",
   "dependencies": [
-    { "id": "kenshi.races", "version": ">=0.20.0 <0.21.0" }
+    {
+      "id": "kenshi.races",
+      "version": ">=0.20.0 <0.21.0"
+    }
   ]
 }
