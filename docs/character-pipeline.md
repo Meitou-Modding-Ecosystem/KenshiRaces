@@ -118,6 +118,8 @@ Check each body before committing:
    | `headless skintone` | `kenshiraces_editor_tinted.xml` | Those plus Skin Tone |
    | `rigid platetone` | `kenshiraces_editor_plates.xml` | Bone sliders plus Skin Tone over the light plates, white by default |
 
+   With `hair` the body's `RaceBody` takes `Hair = new(<ATTACHMENT id>, <COLOR_DATA id>, <logged tint>)` ([hairstyles](kenshi-races.md#hairstyles)).
+
 3. Add the body to the tables in [kenshi-races.md](kenshi-races.md#races) with its source model and options.
 4. Commit the import's files with the code, and bump the version in `KenshiRaces\meitou.json`.
 

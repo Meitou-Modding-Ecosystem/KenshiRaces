@@ -87,7 +87,7 @@ Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.g
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
-(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
+(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone hair`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
 `Bip001`, unrigged twin `catlady.glb`) `male rigid`.
 
 ## Records
@@ -106,6 +106,7 @@ needs no game:
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
 - WEAPON `50-` "FISTS- crab": the Crabfolk's fists ([Traits](#traits)).
+- ATTACHMENT `54-` "chibot hair" and COLOR_DATA `55-`: the chibot's braids ([Hairstyles](#hairstyles)).
 
 ## Traits
 
@@ -158,6 +159,15 @@ over that, at most 255 a channel (blue cannot rise above 112). Head and body tak
 The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a Skin Tone slider over her light plates only
 ([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128
 and 104/101/104 to 88/88/92, which turns the plates (about 198/173/146) the Skeleton's dark brownish grey.
+
+## Hairstyles
+
+A body imported with [`hair`](race-import.md#hair) carries its hair as a hairstyle (`RaceBody.Hair`, internal): an ATTACHMENT in the hair slot
+(`attach slot` 2, the brightness in red, `hair alpha channel` 3, `alpha rejection` 30, `mipmap bias` -2, `specular` 0 like the game's haircuts)
+with `<stem>_hair.mesh` and `<stem>_hair.dds` and no head texture, and a COLOR_DATA of its tint. The race lists them as its only `hairs` and
+`hair colors`, so generated characters wear it in the model's colour, and the editor's Hair tab offers it or none, tinted by the hair colour,
+saturation and brightness sliders. A worn hat hides it like any hair. The chibot's braids are `54-` in tan `0xFFC191` (`55-`); her hair
+colour slider runs round the colour wheel (the game's hue), black at brightness 0.
 
 ## Recruiting
 

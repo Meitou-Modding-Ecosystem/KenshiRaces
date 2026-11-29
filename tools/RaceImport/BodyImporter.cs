@@ -46,10 +46,11 @@ public static class BodyImporter
                 options.HairBack ? ModelSkin(body, hair) : null);
         var parts = options.Attach.Select(Attachment.Load).ToArray();
         (mesh, source) = Attachments.Apply(mesh, source, parts, kenshi);
+        Directory.CreateDirectory(outFolder);
+        var (hairMesh, hairTint) = options.Hair ? WriteHair(ref mesh, ref source, body, outFolder, stem, rig) : (null, Vector3.Zero);
         mesh = mesh with { Tangents = Tangents(mesh.Positions, mesh.Normals, mesh.Uvs, mesh.Indices) };
         sleeved = [.. source.Select(v => v >= 0 && sleeved[v])];
 
-        Directory.CreateDirectory(outFolder);
         SkinnedMeshWriter.Write(Path.Combine(outFolder, stem + ".mesh"), mesh, stem, rig.Skeleton);
         var painted = options.SkinTone && classes is not null ? SkinTone.Repainted(body, classes, TextureSide, options.Relief) : body;
         bool normalMap = BodyTextures.Write(painted, parts, outFolder, stem, TextureSide);
@@ -62,7 +63,28 @@ public static class BodyImporter
         var max = mesh.Positions.Aggregate(Vector3.Max);
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
             $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
-            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands";
+            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
+            (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}");
+    }
+
+    /// <summary>
+    /// Splits the model's hair off <paramref name="mesh"/> (<see cref="HairSplit"/>) and writes it as <c>&lt;stem&gt;_hair.mesh</c> with its
+    /// texture; returns the hair and its tint. <paramref name="mesh"/> and <paramref name="source"/> become the body's without it.
+    /// </summary>
+    static (SkinnedMesh Hair, Vector3 Tint) WriteHair(ref SkinnedMesh mesh, ref int[] source, SourceBody body, string outFolder, string stem,
+        HumanRig rig)
+    {
+        var image = Rgba.Decode(body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture"));
+        var (split, hair, kept) = HairSplit.Split(mesh, source, body.Indices, HairSplit.Select(body));
+        mesh = split;
+        source = kept;
+        if (hair.Indices.Length == 0) throw new InvalidDataException("the model has no hair standing out of its head");
+
+        var tint = HairTexture.Tint(image, hair.Uvs);
+        HairTexture.Write(outFolder, stem, image, tint);
+        hair = hair with { Tangents = Tangents(hair.Positions, hair.Normals, hair.Uvs, hair.Indices) };
+        SkinnedMeshWriter.Write(Path.Combine(outFolder, stem + "_hair.mesh"), hair, stem + "_hair", rig.Skeleton);
+        return (hair, tint);
     }
 
     /// <summary>

@@ -76,6 +76,37 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void The_chibots_only_hairstyle_and_hair_colour_are_her_braids()
+    {
+        var race = new FcsRecord { StringId = Races.ChibotRace, RecordType = FcsRecordType.Race, Name = "chibot" };
+
+        RaceRecords.FillRace(race, Game(), Races.Chibot);
+
+        Assert.Equal(Races.ChibotBraids, Assert.Single(race.References["hairs"]).TargetStringId);
+        Assert.Equal(Races.ChibotBraidColour, Assert.Single(race.References["hair colors"]).TargetStringId);
+        Assert.Empty(race.References["heads male"]);
+    }
+
+    [Fact]
+    public void A_body_hairstyle_is_a_hair_slot_attachment_with_its_mesh_and_texture_and_no_head_texture()
+    {
+        var body = Races.Chibot.Male!;
+        var hair = new FcsRecord { StringId = Races.ChibotBraids, RecordType = FcsRecordType.Attachment, Name = "chibot hair" };
+        var colour = new FcsRecord { StringId = Races.ChibotBraidColour, RecordType = FcsRecordType.ColorData, Name = "chibot hair" };
+
+        RaceRecords.FillHair(hair, body);
+        RaceRecords.FillHairColour(colour, body.Hair!);
+
+        Assert.Equal(2, hair.Ints["attach slot"]);
+        Assert.True(hair.Bools["playable"]);
+        Assert.Equal(@".\mods\KenshiRacesChibot\items\races\kenshiraces_chibot_hair.mesh", hair.Filenames["mesh"]);
+        Assert.Equal(@".\mods\KenshiRacesChibot\items\races\kenshiraces_chibot_hair.dds", hair.Filenames["texture map"]);
+        Assert.Equal(hair.Filenames["mesh"], hair.Filenames["mesh female"]);
+        Assert.False(hair.Filenames.ContainsKey("head texture"));
+        Assert.Equal(0xFFC191, colour.Ints["color 1"]);
+    }
+
+    [Fact]
     public void A_subrace_without_a_skin_tone_has_no_body_mask()
     {
         var race = new FcsRecord { StringId = Races.BatfolkRace, RecordType = FcsRecordType.Race, Name = "batfolk" };
