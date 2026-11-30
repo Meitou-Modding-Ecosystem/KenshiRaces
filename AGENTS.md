@@ -69,7 +69,7 @@ A `needs-release` label means the merged change only reaches players after promo
 ## This repo
 
 - Kenshi Races, released as separate packages listed in `packages.json` (docs/kenshi-races.md "Packages"): Kenshi Animations
-  (`kenshi.animations`, `KenshiAnimations/`), the framework (`kenshi.races`, `KenshiRaces/`, depends on it) and one race pack per race
+  (`kenshi.animations`, `KenshiAnimations/`), the framework (`kenshi.races`, `KenshiRaces/`, Kenshi Animations optional: it names the library by id only) and one race pack per race
   of the editor and per subrace of a game race, the Skeleton or the Shek (`kenshi.races.<race>`, `KenshiRaces<Race>/`, each depends on the framework; the catalogue `Races`
   and `Races.Packs` stay in the framework). Records are added
   in the data phase (every `.mod` ships empty). A new package goes into `packages.json`, `KenshiRaces.slnx`, the tests' project references and

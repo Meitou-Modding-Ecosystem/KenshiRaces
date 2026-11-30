@@ -62,6 +62,10 @@ public sealed class ManifestTests
         var link = Assert.Single(root.GetProperty("dependencies").EnumerateArray());
         Assert.Equal(dependency, link.GetProperty("id").GetString());
         Assert.Matches(@"^>=\d+\.\d+\.\d+ " + NextMinor(DependencyFolder(dependency)) + "$", link.GetProperty("version").GetString());
+
+        // Kenshi Animations is optional for Kenshi Races (docs/kenshi-races.md "Packages"); each pack needs Kenshi Races.
+        bool optional = link.TryGetProperty("optional", out var flag) && flag.GetBoolean();
+        Assert.Equal(dependency == KenshiAnimationsMod.Id, optional);
     }
 
     [Fact]

@@ -1,7 +1,7 @@
 # Depending on Kenshi Races
 
 How a code mod uses Kenshi Races' races and animations, adds subraces to them or adds its own races. Kenshi Races ships as several mods
-([packages](kenshi-races.md#packages)): Kenshi Animations (`kenshi.animations`), the framework (`kenshi.races`, depends on it) and one race
+([packages](kenshi-races.md#packages)): Kenshi Animations (`kenshi.animations`), the framework (`kenshi.races`, Kenshi Animations optional) and one race
 pack per race (`kenshi.races.<race>`, each depending on the framework). Depend on the ones you use. Loader rules: engine
 [modding-dependencies.md](https://github.com/Meitou-Modding-Ecosystem/MeitouClient/blob/master/docs/modding-dependencies.md). An agent skill
 walks through the same steps: [.claude/skills/kenshi-races-dependent](../.claude/skills/kenshi-races-dependent/SKILL.md).
@@ -11,7 +11,7 @@ walks through the same steps: [.claude/skills/kenshi-races-dependent](../.claude
 In a repo made from [MeitouModTemplate](https://github.com/Meitou-Modding-Ecosystem/MeitouModTemplate), add each package's release zip to
 `meitou.lock.json`; the build downloads, checks and references it, and Play deploys it. Every value comes from the release's notes
 (`kenshi-races-v<version>`, `kenshi-animations-v<version>`, `kenshi-races-<race>-v<version>`). Lock every package below the ones you use
-too: `kenshi.races` needs `kenshi.animations` in the lock, and a pack needs `kenshi.races`.
+too: a pack needs `kenshi.races`. `kenshi.races` takes `kenshi.animations` only optionally: lock it when you play its clips.
 
 ```json
 {
@@ -45,7 +45,7 @@ Kenshi Animations' entry has `"id": "kenshi.animations"`, `"tag": "kenshi-animat
 ```
 
 - `kenshi.races` for its API (`Races`, `RaceRecords`); a race's pack when your records need that race's records loaded (a CHARACTER of it,
-  `JoinGroup` into its group); `kenshi.animations` alone when you only play clips (section 6).
+  `JoinGroup` into its group); `kenshi.animations` when you play clips (section 6): players may run Kenshi Races without it.
 - Before 1.0 a minor version may break the API, so cap the range at the next minor.
 - They must sit above your mod in `data/mods.cfg` (the launcher's Arrange does it), so their records exist when your data phase runs.
 

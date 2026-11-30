@@ -32,7 +32,7 @@ static class WarningText
     /// The closing line of a save's warning.
     /// </summary>
     public const string Closing =
-        "Don't save: a save now keeps them that way. Quit, enable these mods (Kenshi Animations, then Kenshi Races, then its packs) and load again.";
+        "Don't save: a save now keeps them that way. Quit, enable these mods (Kenshi Races, then its packs) and load again.";
 
     /// <summary>
     /// The warning's lines for a save's missing records: the opening line, one line per mod that has them, the closing line.

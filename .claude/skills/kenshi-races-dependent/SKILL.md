@@ -6,7 +6,7 @@ description: Use when making a Meitou code mod depend on Kenshi Races, using the
 # Build on Kenshi Races
 
 Kenshi Races ships as separate mods (docs/kenshi-races.md "Packages"): Kenshi Animations (`kenshi.animations`, the clips), the framework
-(`kenshi.races`: `Races`, `RaceRecords`, the body-fitting tool) depending on it, and one pack per race (`kenshi.races.<race>`, e.g.
+(`kenshi.races`: `Races`, `RaceRecords`, the body-fitting tool), which takes it only optionally, and one pack per race (`kenshi.races.<race>`, e.g.
 `kenshi.races.crabfolk`) depending on the framework. Your mod refers to its races by id or adds its own fitted races with its helper; it never
 copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and `docs/race-import.md` for a new body.
 
@@ -25,7 +25,7 @@ copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and
    (`kenshi.races.crabfolk`...), or only `kenshi.animations` to play clips (match each package's current `meitou.json` minor), `gameVersion`
    floor at least the packages'.
 2. **Project**: add a `meitou.lock.json` entry per package from its release notes (`kenshi-races-v<version>`, `kenshi-animations-v<version>`,
-   `kenshi-races-<race>-v<version>`), with the packages below them (`kenshi.animations` under `kenshi.races`), and move `engine/` to their
+   `kenshi-races-<race>-v<version>`), with the packages below them (a pack's `kenshi.races`; `kenshi.animations` only when you play clips), and move `engine/` to their
    engine commit.
 3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`) in your CHARACTER's `race` list; set
    `female chance` for leoma, crevan, tiefling, batfolk, wolfkin, owlkind and shekdom, which have both genders.
