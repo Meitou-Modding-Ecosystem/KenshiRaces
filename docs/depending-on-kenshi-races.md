@@ -66,7 +66,7 @@ public void EditData(ModDataContext c)
 - RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`.
 - CHARACTERs (kitless, recruitable): `LeomaMaleCharacter`, `LeomaFemaleCharacter`, `CrevanMaleCharacter`, `CrevanFemaleCharacter`,
   `CrabmanCharacter`, `CrabQueenCharacter`, `SpidercrabCharacter`, `GhostcrabCharacter`, `TieflingMaleCharacter`, `TieflingFemaleCharacter`, `BatfolkMaleCharacter`, `BatfolkFemaleCharacter`,
-  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomCharacter`.
+  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomMaleCharacter`, `ShekdomFemaleCharacter`.
 - The ids are constants of the framework, but the records exist only while the race's pack is loaded: `c.Data.Find(Races.LeomaRace)` is null
   without it.
 - RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join, and `ShekGroup` (`42902-rebirth.mod`), which the Shekdom joins. `Races.Recruit` is the "Join us." talk.

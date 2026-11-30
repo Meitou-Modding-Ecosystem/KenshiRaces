@@ -210,7 +210,8 @@ public sealed class RaceRecordsTests
         Assert.Equal("52-KenshiRaces.mod", Races.CatladyRace);
         Assert.Equal("53-KenshiRaces.mod", Races.CatladyCharacter);
         Assert.Equal("56-KenshiRaces.mod", Races.ShekdomRace);
-        Assert.Equal("57-KenshiRaces.mod", Races.ShekdomCharacter);
+        Assert.Equal("57-KenshiRaces.mod", Races.ShekdomMaleCharacter);
+        Assert.Equal("58-KenshiRaces.mod", Races.ShekdomFemaleCharacter);
     }
 
     [Fact]
@@ -221,11 +222,12 @@ public sealed class RaceRecordsTests
         Assert.True(Races.ShekRaces.Existing);
         Assert.Contains(Races.ShekRaces, Races.Packs);
         Assert.Equal(Races.ShekdomFolder, Races.Shekdom.Male!.Folder);
-        Assert.True(Races.Shekdom.SingleGender);
+        Assert.False(Races.Shekdom.SingleGender);
+        Assert.Equal(Races.ShekdomFolder, Races.Shekdom.Female!.Folder);
     }
 
     [Fact]
-    public void The_Shekdom_copies_the_Sheks_race_with_his_own_body_no_head_and_the_red_skin_tone()
+    public void The_Shekdom_copies_the_Sheks_race_with_their_own_bodies_no_head_and_the_red_skin_tone()
     {
         var race = new FcsRecord { StringId = Races.ShekdomRace, RecordType = FcsRecordType.Race, Name = "shekdom" };
 
@@ -236,10 +238,14 @@ public sealed class RaceRecordsTests
         Assert.Equal([10, 16], race.Ints.Where(p => p.Key.StartsWith("stats bad")).Select(p => p.Value));
         Assert.Empty(race.References["heads male"]);
         Assert.Equal(0, race.Ints["morph num"]);
-        Assert.True(race.Bools["single gender"]);
-        Assert.Equal(@".\mods\KenshiRacesShekdom\items\races\kenshiraces_shekdom.mesh", race.Filenames["male mesh"]);
-        Assert.Equal(race.Filenames["male mesh"], race.Filenames["female mesh"]);
-        Assert.Equal(@".\mods\KenshiRacesShekdom\items\races\kenshiraces_shekdom_mask.dds", race.Filenames["body mask male"]);
+        Assert.False(race.Bools["single gender"]);
+        foreach (string gender in new[] { "male", "female" })
+        {
+            string stem = @".\mods\KenshiRacesShekdom\items\races\kenshiraces_shekdom" + gender;
+            Assert.Equal(stem + ".mesh", race.Filenames[$"{gender} mesh"]);
+            Assert.Equal(stem + "_mask.dds", race.Filenames[$"body mask {gender}"]);
+        }
+
         Assert.Equal(RaceRecords.RedEditorLimits, race.Filenames["editor limits"]);
         Assert.Contains(race.References["animation files"], f => f.TargetStringId == AnimationRecords.File);
     }

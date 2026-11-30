@@ -28,7 +28,7 @@ copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and
    `kenshi-races-<race>-v<version>`), with the packages below them (`kenshi.animations` under `kenshi.races`), and move `engine/` to their
    engine commit.
 3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`) in your CHARACTER's `race` list; set
-   `female chance` for leoma, crevan, batfolk and wolfkin, which have both genders.
+   `female chance` for leoma, crevan, tiefling, batfolk, wolfkin, owlkind and shekdom, which have both genders.
 4. **New subrace**: per body `dotnet run --project <KenshiRaces>/tools/RaceImport -c Release -- <model.glb> <Kenshi> <Mod>/items/races <stem>
    [male|female] [slim] [bust=female] [neck=<share>] [wings] [headless] [ears] [palms] [rigid] [attach=<part.glb>]`; check the log line (scale near 10 to 13 for a human-sized model, hideable vertices
    above 0, human weights on hundreds of vertices (none with `rigid`, for mechanical bodies whose parts must not stretch), a tail's vertices on the pelvis for a tailed body). Then `RaceRecords.Add(c, new Subrace(...))` and `RaceRecords.JoinGroup(c, Races.CrabfolkGroup, id)`

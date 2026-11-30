@@ -49,7 +49,7 @@ public static class Races
         WolfkinMaleCharacter = "37-" + FileName, WolfkinFemaleCharacter = "38-" + FileName, BeepbotCharacter = "20-" + FileName,
         OwlkindFemaleCharacter = "44-" + FileName, OwlkindMaleCharacter = "46-" + FileName, KatlonCharacter = "48-" + FileName,
         ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName,
-        ShekdomCharacter = "57-" + FileName;
+        ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -237,11 +237,12 @@ public static class Races
         [new("catlady", CatladyCharacter, false)], BeepbotTraits);
 
     /// <summary>
-    /// Shekdom: red, bone-plated Shek with antlers and a tail, in patched shorts (male fit, single gender), imported <c>palms redtone</c>, so
-    /// the editor's Skin Tone takes his red skin from an orange red to black; the antlers ride the head bone and the tail the pelvis. A subrace of the game's Shek (<see cref="ShekTraits"/>).
+    /// Shekdom: red, bone-plated Shek with antlers and a tail, in patched shorts (the woman also a chest wrap and a braid), imported
+    /// <c>palms redtone rigid conform</c> (their own weights, so the flanks don't stretch with the arms; the woman slimmed by half), so the editor's Skin Tone takes their red skin from an orange red to black; the antlers ride the head bone and the tail
+    /// the pelvis. A subrace of the game's Shek (<see cref="ShekTraits"/>).
     /// </summary>
-    public static readonly Subrace Shekdom = new("shekdom", ShekdomRace, Body(ShekdomFolder, "shekdom", true) with { RedTone = true }, null,
-        [new("shekdom", ShekdomCharacter, false)], ShekTraits);
+    public static readonly Subrace Shekdom = new("shekdom", ShekdomRace, RedBody(ShekdomFolder, "shekdommale"), RedBody(ShekdomFolder, "shekdomfemale"),
+        [new("shekdommale", ShekdomMaleCharacter, false), new("shekdomfemale", ShekdomFemaleCharacter, true)], ShekTraits);
 
     /// <summary>
     /// Owl people: their own feathered, beaked heads and taloned hands and feet, imported <c>palms</c> so their hands hang palm to thigh; a
@@ -297,6 +298,11 @@ public static class Races
     /// One of the races' bodies wearing the human head (<see cref="RaceBody.HumanHead"/>).
     /// </summary>
     static RaceBody HeadedBody(string folder, string name, bool normalMap) => Body(folder, name, normalMap) with { HumanHead = true };
+
+    /// <summary>
+    /// One of the races' bodies, with a normal map, whose red skin takes the editor's skin tone (<see cref="RaceBody.RedTone"/>).
+    /// </summary>
+    static RaceBody RedBody(string folder, string name) => Body(folder, name, true) with { RedTone = true };
 
     /// <summary>
     /// One of the races' bodies wearing the human head whose skin takes the editor's skin tone (<see cref="RaceBody.SkinTone"/>).

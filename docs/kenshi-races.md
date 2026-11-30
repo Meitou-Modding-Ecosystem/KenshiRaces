@@ -69,7 +69,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | | chibot `49-` | single | chibot `51-` |
 | | catlady `52-` | single | catlady `53-` |
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
-| Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | single | shekdom `57-` |
+| Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
 files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady and the Shekdom). Male bodies are fitted to `male_skeleton`,
@@ -91,10 +91,13 @@ Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.g
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
 (3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone hair`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
-`Bip001`, unrigged twin `catlady.glb`) `male rigid`; shekdom from `shekdom-rigged.glb` (6,511 vertices, Meshy rig on `Bip001`, unrigged twin
-`shekdom-male.glb`) `male palms redtone`. The Shekdom, a red, bone-plated Shek with antlers and a tail in patched shorts, keeps his own head:
-the antlers ride the head bone and the tail the pelvis (the game's skeleton has no spare bones), and his red skin, face included, takes the
-editor's skin tone ([red tone](race-import.md#red-tone)).
+`Bip001`, unrigged twin `catlady.glb`) `male rigid`; shekdommale from `shekdom-rigged.glb` (6,511 vertices, Meshy rig on `Bip001`, unrigged twin
+`shekdom-male.glb`) `male palms redtone rigid conform` and shekdomfemale from `shekdomfemale-rigged.glb` (6,678 vertices, unrigged twin
+`shekdomfemale.glb`) `female palms redtone rigid conform 0.5`. The Shekdom, red, bone-plated Shek with antlers and a tail in patched shorts
+(the woman also a chest wrap and a braid), keep their own heads: the antlers and braid ride the head bone and the tail the model's own weights
+(the game's skeleton has no spare bones). Imported without `rigid` their flanks stretched out with raised arms (the human weights), so they
+keep the model's weights with the slimming and skin conform (`conform`); the woman is slimmed by half, which keeps her bust and hips. Their red
+skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)).
 
 ## Records
 
@@ -168,8 +171,8 @@ The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a
 ([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128
 and 104/101/104 to 88/88/92, which turns the plates (about 198/173/146) the Skeleton's dark brownish grey.
 
-The Shekdom uses `kenshiraces_editor_reds.xml`: `kenshiraces_editor.xml` (his own head: no face, hair or torso sliders) with a Skin Tone
-slider over his red skin only ([red tone](race-import.md#red-tone)), from 255/225/190 (an orange red) through white (his own red, the default,
+The Shekdom use `kenshiraces_editor_reds.xml`: `kenshiraces_editor.xml` (their own heads: no face, hair or torso sliders; their chests ride `Spine1`, so Chest and Neck barely move them) with a Skin Tone
+slider over their red skin only ([red tone](race-import.md#red-tone)), from 255/225/190 (an orange red) through white (their own red, the default,
 `mid="10"`), 225/170/170, 185/120/120, 140/80/82, 100/55/58 and 62/38/40 to 28/24/26, which turns the skin (about 170/50/45) nearly black;
 the bone plates and shorts keep their colour.
 
