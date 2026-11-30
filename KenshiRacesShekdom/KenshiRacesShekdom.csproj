@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Kenshi Races: Shekdom (docs/kenshi-races.md "Packages"): the Shekdom, red, bone-plated Shek with antlers and a tail, a subrace of the game's Shek. Its records come from Kenshi
+    Races' catalogue in the data phase; its fitted body in items/races is copied by Play and the release. Built against the game's assemblies
+    and Kenshi Races, never copied.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>KenshiRacesShekdom</AssemblyName>
+    <RootNamespace>KenshiRacesShekdom</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Core/Meitou.Core.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+    <ProjectReference Include="../KenshiAnimations/KenshiAnimations.csproj" Private="false" />
+    <ProjectReference Include="../KenshiRaces/KenshiRaces.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

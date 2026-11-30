@@ -43,13 +43,19 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     /// <summary>
     /// The skin-tone body mask's path (white where the skin takes the editor's skin tone), empty without <see cref="SkinTone"/>.
     /// </summary>
-    public string Mask => SkinTone || PlateTone ? File("_mask.dds") : "";
+    public string Mask => SkinTone || PlateTone || RedTone ? File("_mask.dds") : "";
 
     /// <summary>
     /// Whether the editor's skin tone tints the body's bright plates (imported <c>platetone</c>, docs/race-import.md "Plate tone"): the mask covers
     /// them and the subrace gets <see cref="RaceRecords.PlateEditorLimits"/>.
     /// </summary>
     internal bool PlateTone { get; init; }
+
+    /// <summary>
+    /// Whether the editor's skin tone tints the body's red skin (imported <c>redtone</c>, docs/race-import.md "Red tone"): the mask covers it and
+    /// the subrace gets <see cref="RaceRecords.RedEditorLimits"/>, reds down to black.
+    /// </summary>
+    internal bool RedTone { get; init; }
 
     /// <summary>
     /// The body's own hair as a hairstyle (imported <c>hair</c>, docs/race-import.md "Hair"), null for none: the race lists it as its only

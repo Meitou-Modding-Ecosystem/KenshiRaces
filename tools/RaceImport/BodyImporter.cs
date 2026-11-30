@@ -55,7 +55,9 @@ public static class BodyImporter
         var painted = options.SkinTone && classes is not null ? SkinTone.Repainted(body, classes, TextureSide, options.Relief) : body;
         bool normalMap = BodyTextures.Write(painted, parts, outFolder, stem, TextureSide);
         int toned = options.SkinTone && classes is not null ? WriteMask(outFolder, stem, mesh, source, body, classes) : 0;
-        float plates = options.PlateTone ? PlateTone.WriteMask(outFolder, stem, body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture")) : 0;
+        float plates = options.PlateTone ? PlateTone.WriteMask(outFolder, stem, BaseColour(body))
+            : options.RedTone ? RedTone.WriteMask(outFolder, stem, BaseColour(body))
+            : 0;
         bool[] attached = [.. source.Select(v => v == -1)];
         int hideable = WritePartMap(kenshiFolder, rig, Path.Combine(outFolder, stem + "_parts.png"), mesh, human, sleeved, parts.Length > 0 ? attached : null);
 
@@ -63,9 +65,14 @@ public static class BodyImporter
         var max = mesh.Positions.Aggregate(Vector3.Max);
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
             $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
-            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
+            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates or red skin, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
             (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}");
     }
+
+    /// <summary>
+    /// The model's encoded base colour image; throws without one.
+    /// </summary>
+    static byte[] BaseColour(SourceBody body) => body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture");
 
     /// <summary>
     /// Splits the model's hair off <paramref name="mesh"/> (<see cref="HairSplit"/>) and writes it as <c>&lt;stem&gt;_hair.mesh</c> with its

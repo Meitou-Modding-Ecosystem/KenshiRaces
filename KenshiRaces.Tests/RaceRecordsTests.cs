@@ -192,7 +192,7 @@ public sealed class RaceRecordsTests
         Assert.All(packs, p => Assert.True(p.Existing && p.Id == Races.SkeletonGroup && p.Subraces.Count == 1));
         Assert.Equal("42903-rebirth.mod", Races.SkeletonRaces.Id);
         Assert.True(Races.SkeletonRaces.Existing);
-        Assert.All(Races.Groups.Where(g => g != Races.SkeletonRaces), g => Assert.False(g.Existing));
+        Assert.All(Races.Groups.Where(g => g != Races.SkeletonRaces && g != Races.ShekRaces), g => Assert.False(g.Existing));
         Assert.Same(Races.BeepbotTraits, Races.Katlon.Traits);
         Assert.Same(Races.BeepbotTraits, Races.Chibot.Traits);
         Assert.Same(Races.BeepbotTraits, Races.Catlady.Traits);
@@ -209,6 +209,45 @@ public sealed class RaceRecordsTests
         Assert.Equal("51-KenshiRaces.mod", Races.ChibotCharacter);
         Assert.Equal("52-KenshiRaces.mod", Races.CatladyRace);
         Assert.Equal("53-KenshiRaces.mod", Races.CatladyCharacter);
+        Assert.Equal("56-KenshiRaces.mod", Races.ShekdomRace);
+        Assert.Equal("57-KenshiRaces.mod", Races.ShekdomMaleCharacter);
+        Assert.Equal("58-KenshiRaces.mod", Races.ShekdomFemaleCharacter);
+    }
+
+    [Fact]
+    public void The_Shekdom_joins_the_games_Shek_race_from_its_own_pack()
+    {
+        Assert.Equal([Races.Shekdom], Races.ShekRaces.Subraces);
+        Assert.Equal("42902-rebirth.mod", Races.ShekRaces.Id);
+        Assert.True(Races.ShekRaces.Existing);
+        Assert.Contains(Races.ShekRaces, Races.Packs);
+        Assert.Equal(Races.ShekdomFolder, Races.Shekdom.Male!.Folder);
+        Assert.False(Races.Shekdom.SingleGender);
+        Assert.Equal(Races.ShekdomFolder, Races.Shekdom.Female!.Folder);
+    }
+
+    [Fact]
+    public void The_Shekdom_copies_the_Sheks_race_with_their_own_bodies_no_head_and_the_red_skin_tone()
+    {
+        var race = new FcsRecord { StringId = Races.ShekdomRace, RecordType = FcsRecordType.Race, Name = "shekdom" };
+
+        RaceRecords.FillRace(race, Game(), Races.Shekdom);
+
+        Assert.Equal(1.1f, race.Floats["strength"]);
+        Assert.Equal([2, 21], race.Ints.Where(p => p.Key.StartsWith("stats good")).Select(p => p.Value));
+        Assert.Equal([10, 16], race.Ints.Where(p => p.Key.StartsWith("stats bad")).Select(p => p.Value));
+        Assert.Empty(race.References["heads male"]);
+        Assert.Equal(0, race.Ints["morph num"]);
+        Assert.False(race.Bools["single gender"]);
+        foreach (string gender in new[] { "male", "female" })
+        {
+            string stem = @".\mods\KenshiRacesShekdom\items\races\kenshiraces_shekdom" + gender;
+            Assert.Equal(stem + ".mesh", race.Filenames[$"{gender} mesh"]);
+            Assert.Equal(stem + "_mask.dds", race.Filenames[$"body mask {gender}"]);
+        }
+
+        Assert.Equal(RaceRecords.RedEditorLimits, race.Filenames["editor limits"]);
+        Assert.Contains(race.References["animation files"], f => f.TargetStringId == AnimationRecords.File);
     }
 
     [Fact]
@@ -291,6 +330,15 @@ public sealed class RaceRecordsTests
         skeleton.References["combat anatomy"] = [new("32-test.mod", 80, 200, 0)];
         skeleton.References["heads male"] = [new("4-heads.mod", 100, 0, 0)];
         skeleton.References["fists lv1"] = [new("robo-fists.mod", 0, 0, 0)];
+        var shek = new FcsRecord { StringId = RaceModel.Shek.Id, RecordType = FcsRecordType.Race, Name = "Shek" };
+        shek.Floats["strength"] = 1.1f;
+        shek.Ints["stats good0"] = 2;
+        shek.Ints["stats good1"] = 21;
+        shek.Ints["stats bad0"] = 10;
+        shek.Ints["stats bad1"] = 16;
+        shek.Ints["morph num"] = 4;
+        shek.Filenames["body mask male"] = "bone_male_body_mask_HI.dds";
+        shek.References["heads male"] = [new("5-heads.mod", 100, 0, 0)];
         var drifter = new FcsRecord { StringId = RaceRecords.Drifter, RecordType = FcsRecordType.Character, Name = "Drifter" };
         drifter.Ints["strength"] = 7;
         drifter.Ints["female chance"] = 50;
@@ -298,7 +346,7 @@ public sealed class RaceRecordsTests
         var sword = new FcsRecord { StringId = "9-test.mod", RecordType = FcsRecordType.Weapon, Name = "Sword" };
 
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
-        return Load([greenlander, skeleton, drifter, sword, .. parts]);
+        return Load([greenlander, skeleton, shek, drifter, sword, .. parts]);
     }
 
     /// <summary>

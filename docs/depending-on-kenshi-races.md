@@ -39,8 +39,8 @@ Kenshi Animations' entry has `"id": "kenshi.animations"`, `"tag": "kenshi-animat
 "apiVersion": 2,
 "gameVersion": ">=0.23.0",
 "dependencies": [
-  { "id": "kenshi.races", "version": ">=0.20.0 <0.21.0" },
-  { "id": "kenshi.races.crabfolk", "version": ">=0.20.0 <0.21.0" }
+  { "id": "kenshi.races", "version": ">=0.21.0 <0.22.0" },
+  { "id": "kenshi.races.crabfolk", "version": ">=0.21.0 <0.22.0" }
 ]
 ```
 
@@ -63,16 +63,16 @@ public void EditData(ModDataContext c)
 }
 ```
 
-- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`.
+- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`.
 - CHARACTERs (kitless, recruitable): `LeomaMaleCharacter`, `LeomaFemaleCharacter`, `CrevanMaleCharacter`, `CrevanFemaleCharacter`,
   `CrabmanCharacter`, `CrabQueenCharacter`, `SpidercrabCharacter`, `GhostcrabCharacter`, `TieflingMaleCharacter`, `TieflingFemaleCharacter`, `BatfolkMaleCharacter`, `BatfolkFemaleCharacter`,
-  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`.
+  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomMaleCharacter`, `ShekdomFemaleCharacter`.
 - The ids are constants of the framework, but the records exist only while the race's pack is loaded: `c.Data.Find(Races.LeomaRace)` is null
   without it.
-- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join. `Races.Recruit` is the "Join us." talk.
+- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join, and `ShekGroup` (`42902-rebirth.mod`), which the Shekdom joins. `Races.Recruit` is the "Join us." talk.
 - `Races.LeomaFolder`, `CrevanFolder`, ... name each pack's folder; `RacePack.Add(c, group)` with an entry of `Races.Packs` is what a pack's data
-  phase runs (each Skeleton subrace has its own pack: `Races.BeepbotRaces`, `KatlonRaces`, `ChibotRaces`, `CatladyRaces`).
-- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Catlady`, `Owlkind` (`Subrace`) and `Races.Groups` describe them. Table:
+  phase runs (each subrace of a game race has its own pack: `Races.BeepbotRaces`, `KatlonRaces`, `ChibotRaces`, `CatladyRaces`, `ShekRaces`).
+- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Catlady`, `Owlkind`, `Shekdom` (`Subrace`) and `Races.Groups` describe them. Table:
   [kenshi-races.md "Races"](kenshi-races.md#races).
 
 ## 4. Add a subrace or a race

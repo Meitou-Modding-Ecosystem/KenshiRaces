@@ -9,7 +9,7 @@ namespace KenshiAnimations;
 /// spidercrab's 13, <c>172-</c> to <c>187-</c> for the ghostcrab's 16, <c>188-</c> to <c>199-</c> and <c>400-</c> to <c>411-</c> for the
 /// Batfolk's 24, <c>412-</c> to <c>434-</c> for the Wolfkin's 23 (moved off <c>200-</c> to <c>234-</c>, the introducer's records), <c>435-</c>
 /// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, <c>490-</c> to
-/// <c>492-</c> in name order for the cat lady's 3, each new clip taking the next free id.
+/// <c>492-</c> in name order for the cat lady's 3, <c>493-</c> for the Shekdom's 1, each new clip taking the next free id.
 /// </summary>
 public static class RaceAnimations
 {
@@ -980,6 +980,11 @@ public static class RaceAnimations
     public static readonly RaceAnimation Scrubbing = new("kr_scrubbing", "Scrubbing", 4.967f, Technique(492));
 
     /// <summary>
+    /// Meshy's <c>Mounted_Crossbow</c>, 3.97 s.
+    /// </summary>
+    public static readonly RaceAnimation MountedCrossbow = new("kr_mounted_crossbow", "Mounted_Crossbow", 3.967f, Technique(493));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1009,7 +1014,7 @@ public static class RaceAnimations
         FemaleRunForwardPickUpRight, FemaleStandPickFruitBasket, FemaleThrowingStanceCharge, FemaleThrowingStanceChargeInplace, FemaleWalkPickPutInPocket, RIP, SailorScout, StandUp1,
         Stirring, SwordJudgment, SwordParry, SwordParryBackward, SwordParryBackward1, SwordParryBackward2, SwordParryBackward3, SwordParryBackward4,
         SwordParryBackward5, SwordAndShieldAlertTurnLeft, SwordAndShieldAlertTurnRight, TalkWithRightHandOpen, TightropeWalkInplace,
-        HusbandryTraining, HusbandryTrainingAdvanced, FloorScrubbing, GetOnKneesAndCrawl, Scrubbing
+        HusbandryTraining, HusbandryTrainingAdvanced, FloorScrubbing, GetOnKneesAndCrawl, Scrubbing, MountedCrossbow
     ];
 
     /// <summary>

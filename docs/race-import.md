@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [hair] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [redtone] [hair] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -31,6 +31,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `rigid`: keep the model's own shape and weights ([Rigid](#rigid)); for mechanical bodies.
 - `conform`: with `rigid`, still slim the body and pull it under the human skin, keeping the model's weights ([Rigid](#rigid)).
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
+- `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
@@ -326,6 +327,14 @@ luma less 0.6 times its saturation beyond 0.25, white at 0.46 and up, black at 0
 the editor's skin tone and dark joints, rust and lights keep their colour. **Observed** (chibot texture): plate texels median saturation 0.27,
 rust 0.48; 22% of the mask at least half white. The race takes the mask and `kenshiraces_editor_plates.xml`
 ([kenshi-races.md](kenshi-races.md#character-editor)).
+
+## Red tone
+
+With `redtone` (`RedTone`) the tool writes `<stem>_mask.dds` the same way over red skin: a texel's weight is how red its hue is (full within
+15° of red, none beyond 25°) times how saturated it is (none at 0.3 and down, full at 0.45 and up), each smoothstepped, so the skin, face
+included, takes the editor's skin tone and tan plates, cloth and dark texels keep their colour. **Observed** (Shekdom texture): skin texels at
+0 to 15° with median saturation 0.79, plates and shorts at 25 to 35°; 34% of the mask at least half white. The race takes the mask and
+`kenshiraces_editor_reds.xml` ([kenshi-races.md](kenshi-races.md#character-editor)).
 
 ## Hair
 
