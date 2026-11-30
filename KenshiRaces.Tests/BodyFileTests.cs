@@ -1,6 +1,7 @@
 using System.Numerics;
 using Meitou.Data.Characters;
 using Meitou.Data.Ogre;
+using RaceImport;
 
 namespace KenshiRaces.Tests;
 
@@ -156,6 +157,44 @@ public sealed class BodyFileTests
         Assert.Equal(darker.OrderDescending(), darker);
         Assert.All(tone.Colours.Skip(tone.Mid / 10 + 1), c => Assert.True(c.X >= c.Y && c.X >= c.Z));
         Assert.InRange(darker[^1], 0, 0.35f);
+    }
+
+    /// <summary>
+    /// The Shekdom keep the model's own build (<c>rigid</c> without <c>conform</c>, docs/kenshi-races.md "Bodies"): pulled under the human skin
+    /// their belly was about 2 units deep front to back, which read as a pinched waist in a deep crouch (<c>kr_mounted_crossbow</c>) and left the
+    /// head on a thin neck.
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_shekdommale")]
+    [InlineData("kenshiraces_shekdomfemale")]
+    public void The_shekdom_keep_their_belly(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var positions = Assert.Single(mesh.SubMeshes).VertexData!.ReadPositions()!;
+
+        // The belly between the shorts and the ribs, away from the arms.
+        var belly = positions.Where(p => p.Y is >= 12 and <= 13 && MathF.Abs(p.X) < 1.2f).Select(p => p.Z).ToArray();
+
+        Assert.True(belly.Max() - belly.Min() > 2.3f, $"belly {belly.Max() - belly.Min():0.00} deep");
+    }
+
+    /// <summary>
+    /// Imported with <c>hips</c>, the Shekdom's thighs carry nothing over the hip (docs/race-import.md "Hips"): their Meshy rig let the thighs carry
+    /// the belly up to the ribs, so the crouch of <c>kr_mounted_crossbow</c> dragged it down and pinched the waist.
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_shekdommale")]
+    [InlineData("kenshiraces_shekdomfemale")]
+    public void The_shekdoms_thighs_end_at_the_hip(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+
+        // Both rigs: Bip01 L Thigh 2, R Thigh 7, their joints at height 9.93 to 9.96.
+        var over = sub.BoneAssignments.Where(a => a.BoneIndex is 2 or 7 && a.Weight > 0.01f && positions[a.VertexIndex].Y > 9.96f + HipWeights.Above);
+
+        Assert.Empty(over);
     }
 
     /// <summary>
