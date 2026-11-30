@@ -6,7 +6,7 @@ New races for [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouC
 editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), the Shekdom (male and female, an antlered subrace of the game's Shek), an animation library of 194 clips for every human-skeleton race (Kenshi Animations), and the framework
 other mods add their own races and subraces with. GPL-3.0-or-later.
 
-- **Mod order:** Kenshi Animations, then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...: Shekdom, ...; each subrace of a game race is its own pack)
+- **Mod order:** Kenshi Animations (optional: the extra clips), then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...: Shekdom, ...; each subrace of a game race is its own pack)
   ([packages](docs/kenshi-races.md#packages)). Race packs go above other mods that link animations to races (Husbandry, ...), and a race mod
   that doesn't use Kenshi Races goes above Kenshi Animations: those mods link their clips in their data phase, which only sees the races of
   mods loaded before them ([docs/animations.md](docs/animations.md#mod-order)).

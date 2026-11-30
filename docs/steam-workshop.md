@@ -5,11 +5,12 @@ Each package of this repo ([packages](kenshi-races.md#packages)) is its own Work
 | Item | `$Mod` (folder) | `$Slug` (tag prefix) | Required items on Steam |
 | --- | --- | --- | --- |
 | Kenshi Animations | `KenshiAnimations` | `kenshi-animations` | none |
-| Kenshi Races | `KenshiRaces` | `kenshi-races` | Kenshi Animations |
-| Each race pack, e.g. Kenshi Races: Leoma | `KenshiRacesLeoma` | `kenshi-races-leoma` | Kenshi Races, Kenshi Animations |
+| Kenshi Races | `KenshiRaces` | `kenshi-races` | none (Kenshi Animations is optional) |
+| Each race pack, e.g. Kenshi Races: Leoma | `KenshiRacesLeoma` | `kenshi-races-leoma` | Kenshi Races |
 
-Every race pack in `packages.json` follows the Leoma row (`folder` and `slug`). Every pack needs Kenshi Races and Kenshi Animations: the loader
-refuses a pack without them, and Marlo comes with Kenshi Races.
+Every race pack in `packages.json` follows the Leoma row (`folder` and `slug`). Every pack needs Kenshi Races: the loader
+refuses a pack without it, and Marlo comes with Kenshi Races. Kenshi Animations adds its extra clips to the races when it is installed; leave it
+off the required items.
 
 You create each item once, by hand, from its release ZIP, in the table's order (a pack's required items must exist first). After that,
 [Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md) on your Windows PC uploads each new
@@ -101,7 +102,7 @@ Repeat this step for each package, in the table's order, after setting `$Mod`, `
        "previewfile"     "$Dir/$Mod.png"
        "visibility"      "2"
        "title"           "[Meitou] Kenshi Races: Leoma"
-       "description"     "Leoma for the character editor. Requires MeitouClient, Kenshi Races and Kenshi Animations."
+       "description"     "Leoma for the character editor. Requires MeitouClient and Kenshi Races."
        "changenote"      "$Mod $Version"
    }
    "@ | Set-Content "$Work\$Mod.vdf" -Encoding ASCII
@@ -143,7 +144,7 @@ the cause, put the item ID after `publishedfileid` in step 4 and run steps 4 and
 On each item's page in Steam:
 
 1. Accept the Steam Workshop legal agreement if the page shows the banner. Until you do, only you can see the item.
-2. Write the full description, with the required items and the load order: Kenshi Animations, Kenshi Races, then the race packs.
+2. Write the full description, with the required items and the load order: Kenshi Animations (optional), Kenshi Races, then the race packs.
 3. Under **Add/Remove Required Items**, add the items in the table's last column. Subscribers are then asked to subscribe to them too.
 4. Change the visibility to **Public** when the page is ready.
 

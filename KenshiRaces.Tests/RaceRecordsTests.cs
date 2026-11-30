@@ -282,6 +282,23 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void Without_Kenshi_Animations_a_race_keeps_only_its_models_animations()
+    {
+        var race = new FcsRecord { StringId = Races.LeomaRace, RecordType = FcsRecordType.Race, Name = "leoma" };
+
+        RaceRecords.FillRace(race, Game(animations: false), Races.Leoma);
+
+        Assert.DoesNotContain(race.References.GetValueOrDefault("animation files") ?? [], f => f.TargetStringId == AnimationRecords.File);
+        Assert.True(race.Bools["playable"]);
+    }
+
+    [Fact]
+    public void Kenshi_Races_names_Kenshi_Animations_file_by_its_id()
+    {
+        Assert.Equal(AnimationRecords.File, RaceRecords.AnimationFile);
+    }
+
+    [Fact]
     public void Ids_are_unique()
     {
         string[] ids =
@@ -301,7 +318,7 @@ public sealed class RaceRecordsTests
     /// <summary>
     /// A database holding a Greenlander, a Skeleton and a Drifter (with a sword in its kit), from a data file written to a temporary folder.
     /// </summary>
-    static GameDatabase Game()
+    static GameDatabase Game(bool animations = true)
     {
         var greenlander = new FcsRecord { StringId = RaceRecords.Greenlander, RecordType = FcsRecordType.Race, Name = "Greenlander" };
         greenlander.Floats["walk speed"] = 1.25f;
@@ -346,7 +363,9 @@ public sealed class RaceRecordsTests
         var sword = new FcsRecord { StringId = "9-test.mod", RecordType = FcsRecordType.Weapon, Name = "Sword" };
 
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
-        return Load([greenlander, skeleton, shek, drifter, sword, .. parts]);
+        var library = new FcsRecord { StringId = AnimationRecords.File, RecordType = FcsRecordType.AnimationFile, Name = "Kenshi Animations" };
+        FcsRecord[] optional = animations ? [library] : [];
+        return Load([greenlander, skeleton, shek, drifter, sword, .. parts, .. optional]);
     }
 
     /// <summary>

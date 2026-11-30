@@ -16,7 +16,6 @@
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
     <!-- A dependency (meitou.json): the game shares the loaded Kenshi Animations, so its assembly is never copied. -->
-    <ProjectReference Include="../KenshiAnimations/KenshiAnimations.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>

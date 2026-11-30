@@ -1,4 +1,3 @@
-using KenshiAnimations;
 using Meitou.Data;
 using Meitou.Data.Gameplay.Bodies;
 using Meitou.Data.Fcs;
@@ -18,6 +17,12 @@ public static class RaceRecords
     /// The game's RACE the races are copied from (Greenlander: the human stats, animations, voices and limits), and its name as a fallback.
     /// </summary>
     public const string Greenlander = "17-gamedata.quack", GreenlanderName = "Greenlander";
+
+    /// <summary>
+    /// Kenshi Animations' ANIMATION_FILE (its <c>AnimationRecords.File</c>): an optional dependency, so Kenshi Races names it by id and never by
+    /// its types, and links it only when it is loaded.
+    /// </summary>
+    public const string AnimationFile = "40-KenshiRaces.mod";
 
     /// <summary>
     /// The game's CHARACTER a race's character is copied from (Drifter: a plain wanderer), and its name as a fallback.
@@ -103,7 +108,7 @@ public static class RaceRecords
     /// Fills a new RACE: its model's fields and lists (<see cref="RaceTraits.Model"/>, else the Greenlander's), then each gender's body files (a single-gender race wears its one body for both), no
     /// heads, hair or random faces (the body has its own head) unless it wears the human head, no shirts (they paint the human body's uv layout),
     /// playable in the character editor with <see cref="EditorLimits"/> (<see cref="FaceEditorLimits"/> with the human head), the animation
-    /// library linked (<see cref="AnimationRecords"/>) and the subrace's traits.
+    /// library linked when Kenshi Animations is loaded (<see cref="LinkAnimations"/>) and the subrace's traits.
     /// </summary>
     public static void FillRace(FcsRecord race, GameDatabase game, Subrace subrace)
     {
@@ -118,8 +123,19 @@ public static class RaceRecords
 
         if (!subrace.HumanHead) DropHead(race);
         if (HairOf(subrace) is { } hair) SetHair(race, hair);
-        AnimationRecords.Link(race);
+        LinkAnimations(race, game);
         if (subrace.Traits is { } traits) SetTraits(race, game, traits);
+    }
+
+    /// <summary>
+    /// Adds Kenshi Animations' file to a new race's <c>animation files</c> when its records are loaded (it links the races it finds itself, and
+    /// Kenshi Races' races come later in the data phase); without it the race keeps its model's animations only.
+    /// </summary>
+    static void LinkAnimations(FcsRecord race, GameDatabase game)
+    {
+        if (game.Find(AnimationFile) is null) return;
+
+        race.References["animation files"] = [.. race.References.GetValueOrDefault("animation files") ?? [], new FcsReference(AnimationFile, 0, 0, 0)];
     }
 
     /// <summary>

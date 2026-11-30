@@ -9,13 +9,15 @@ their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
 
 One repo, released as separate mods so a player installs only the races they want: one pack per race of the editor, and one per subrace
 of a game race, the Skeleton or the Shek (those join a race every game has). In `data/mods.cfg` each goes below the one it depends on
-(the launcher's Arrange does it); the loader refuses a mod whose dependency is missing or below it. The folders are listed in `packages.json`,
+(the launcher's Arrange does it); the loader refuses a mod whose dependency is missing or below it. Kenshi Animations is optional: nothing in
+Kenshi Races or its packs plays a clip, so without it the races keep only their model race's animations (`RaceRecords.FillRace` links the
+library only when its ANIMATION_FILE is loaded, `RaceRecords.AnimationFile`). The folders are listed in `packages.json`,
 which the release and beta workflows package one zip each from.
 
 | Mod (folder) | Id | Depends on | Holds |
 | --- | --- | --- | --- |
 | Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
-| Kenshi Races (`KenshiRaces`) | `kenshi.races` | `kenshi.animations` | the framework: `Races`, `RaceRecords`, traits and gear rules, recruit talk, Marlo, editor limits |
+| Kenshi Races (`KenshiRaces`) | `kenshi.races` | `kenshi.animations` (optional) | the framework: `Races`, `RaceRecords`, traits and gear rules, recruit talk, Marlo, editor limits |
 | Kenshi Races: Leoma (`KenshiRacesLeoma`) | `kenshi.races.leoma` | `kenshi.races` | Leoma |
 | Kenshi Races: Crevan (`KenshiRacesCrevan`) | `kenshi.races.crevan` | `kenshi.races` | Crevan |
 | Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`) | `kenshi.races.crabfolk` | `kenshi.races` | Crabfolk and their fists |
@@ -44,7 +46,7 @@ that save, in the log and in a window over the game with an OK button (`LoadChec
   name a CHARACTER or a look's `race` the data lacks: one line per mod, a Kenshi Races record by its pack's folder and any other by its data
   file, with up to six character names, and the advice not to save.
 
-It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is missing or below it) only the
+It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is loaded below it) only the
 loader's own refusal notice shows.
 
 ## Races
@@ -218,7 +220,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
 
 ## Testing in game
 
-1. Enable Kenshi Animations, Kenshi Races and the race packs you want, in that order, in the launcher (or `data/mods.cfg`).
+1. Enable Kenshi Animations (optional), Kenshi Races and the race packs you want, in that order, in the launcher (or `data/mods.cfg`).
 2. F10 **Kenshi Races: spawn race** with `leomafemale` spawns her at the camera target in a Dustcoat and opens the editor on her (`crabman
    hostile` spawns a hostile one); the console's `spawn leomafemale` also works (talk to recruit).
 3. F10 **Kenshi Races: races** lists every fitted race loaded (the packs' and dependents').

@@ -12,7 +12,7 @@ depends on it; other mods play the clips through its API (namespace `KenshiAnima
   byte (an animation file's tracks apply by bone handle, and the female rig's handles differ), then the clips, 30 keys a second.
 - ANIMATION_FILE `40-KenshiRaces.mod` (`AnimationRecords.File`; the ids keep the file name of the mod that first shipped them) names both. The data phase links it into the `animation files` of every race
   whose `male mesh` is under `data/character/meshes/` (except the Hive Queen's, which has its own skeleton) or is a fitted body
-  (`/items/races/`), and `RaceRecords.FillRace` links it into new subraces, a dependent's too.
+  (`/items/races/`), and `RaceRecords.FillRace` links it into new subraces, a dependent's too, when Kenshi Animations is loaded (it is optional for Kenshi Races).
 - A disabled COMBAT_TECHNIQUE per clip (`100-` to `199-` and `400-` to `493-KenshiRaces.mod`: the first models' clips in name order, then
   the spidercrab's, the ghostcrab's, the Batfolk's, the Wolfkin's, then the tieflings', the beepbot's and the Owlkind's, then the chibot's, then the cat lady's, then the Shekdom's; `200-` to `399-`
   are the introducer's and its arrival squads'), `anim name` = the clip: disabled, so no fight picks it;
