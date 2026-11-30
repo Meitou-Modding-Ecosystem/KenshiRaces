@@ -1,50 +1,74 @@
 # Publishing to the Steam Workshop
 
-Each package of this repo ([packages](kenshi-races.md#packages): Kenshi Animations, Kenshi Races, each race pack) is its own Workshop item,
-so players subscribe to the races they want; each item's description lists the packages it needs above it. Run this guide once per package,
-with that package's `$Slug` and `$Mod`. You create a package's Workshop item once, by hand, from a release ZIP. After that, [Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md)
-runs on your Windows PC and uploads each new GitHub release to that item on a schedule. All steps run in **Windows PowerShell** on your PC,
-signed in to the Steam account that will own the item.
+Each package of this repo ([packages](kenshi-races.md#packages)) is its own Workshop item, so players subscribe to the races they want:
 
-The commands use these values. Set them once per PowerShell window:
+| Item | `$Mod` (folder) | `$Slug` (tag prefix) | Required items on Steam |
+| --- | --- | --- | --- |
+| Kenshi Animations | `KenshiAnimations` | `kenshi-animations` | none |
+| Kenshi Races | `KenshiRaces` | `kenshi-races` | Kenshi Animations |
+| Each race pack, e.g. Kenshi Races: Leoma | `KenshiRacesLeoma` | `kenshi-races-leoma` | Kenshi Races, Kenshi Animations |
+
+Every race pack in `packages.json` follows the Leoma row (`folder` and `slug`). Every pack needs Kenshi Races and Kenshi Animations: the loader
+refuses a pack without them, and Marlo comes with Kenshi Races.
+
+You create each item once, by hand, from its release ZIP, in the table's order (a pack's required items must exist first). After that,
+[Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md) on your Windows PC uploads each new
+release of each package to its own item. All steps run in **Windows PowerShell** on your PC, signed in to the Steam account that will own the
+items.
+
+## Values
+
+Set these once per PowerShell window:
 
 ```powershell
 $Repo = "Meitou-Modding-Ecosystem/KenshiRaces"
-$Slug = "kenshi-races"
-$Mod = "KenshiRaces"
-$Version = "0.10.3"
-$Work = "$HOME\Downloads\$Mod-Workshop"
+$Work = "$HOME\Downloads\KenshiRaces-Workshop"
 $Watcher = "$env:LOCALAPPDATA\WorkshopWatcher\WorkshopWatcher.ps1"
 $SteamUser = "your Steam account name"
 ```
 
-| Value | What it is | Where to find it |
-| --- | --- | --- |
-| `$Repo` | The GitHub repository, `<owner>/<name>`. | The repository's URL. |
-| `$Slug` | The package's tag prefix. Never changes. | `slug` in `packages.json` (e.g. `kenshi-races-leoma`). |
-| `$Mod` | The package's folder name, which starts the ZIP's name. Never changes. | `folder` in `packages.json` (e.g. `KenshiRacesLeoma`). |
-| `$Version` | The release's version, without a `v`. Changes with each release. | `version` in the mod's `meitou.json`, or the release's title. |
-| `$SteamUser` | The name you sign in to Steam with, as given to the Workshop Watcher installer. | Your Steam login. |
+Set these for each package, from its row of the table or `packages.json`:
 
-A release's tag is `$Slug-v$Version` (`kenshi-races-v0.10.3`) and its ZIP is `$Mod-$Version.zip` (`KenshiRaces-0.10.3.zip`), so the ZIP
-downloads from `https://github.com/$Repo/releases/download/$Slug-v$Version/$Mod-$Version.zip`. Copy `$Version` from a release that is not
-marked **Pre-release**: the `kenshi-races-beta` and `kenshi-races-<version>-beta.<commit>` prereleases have other tags and ZIP names.
+```powershell
+$Mod = "KenshiAnimations"
+$Slug = "kenshi-animations"
+```
 
-## 1. Release the mod
+`$Version` is that package's newest release. Each package has its own version (`version` in `$Mod\meitou.json`); this reads it from GitHub:
+
+```powershell
+$Tag = (Invoke-RestMethod "https://api.github.com/repos/$Repo/releases?per_page=100" | ForEach-Object { $_ } |
+    Where-Object { -not $_.prerelease -and $_.tag_name -like "$Slug-v*" } | Select-Object -First 1).tag_name
+$Version = $Tag.Substring("$Slug-v".Length)
+$Version
+```
+
+It must print a version such as `0.21.0`. A package's release tag is `$Slug-v$Version` and its ZIP is `$Mod-$Version.zip`. The
+`<slug>-beta` and `<slug>-<version>-beta.<commit>` prereleases are for testers and never go to the Workshop.
+
+## 1. Release
 
 1. Merge `beta` into `main`, then open and merge a PR from `main` into `release` ([Branches](../README.md#branches)).
-2. Wait for the Release workflow on `release`. It tags the merge `<slug>-v<version>` with the version in `meitou.json` (for example
-   `kenshi-races-v0.10.3`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. A package whose version did not move
-   releases nothing. If that run fails before tagging, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1 -Slug $Slug` pushes
-   the tag by hand (`-DryRun` only prints the commands).
+2. Wait for the Release workflow on `release`. It releases every package whose `meitou.json` version has no release yet: tag
+   `<slug>-v<version>`, assets `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. A package whose version did not move releases
+   nothing. If the run fails before tagging a package, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1 -Slug $Slug` pushes its
+   tag by hand (`-DryRun` only prints the commands).
 
 ## 2. Install Workshop Watcher and sign in to Steam
 
-Follow [Install](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md#install) in the Workshop Watcher
-guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steamcmd` and signs it in to your Steam account. When it asks
-`Add a mod to watch now?`, answer `n`: the item doesn't exist yet. Skip this step if Workshop Watcher is already installed.
+Follow [Install](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md#install) in the Workshop Watcher guide.
+When it asks `Add a mod to watch now?`, answer `n`: the items don't exist yet.
 
-## 3. Prepare the item's files
+If Workshop Watcher is already installed, replace its script with the current one, which picks each item's release by its ZIP name (older
+copies only update an item when its package released last):
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/TheIvoryDisaster/GutenStructure/main/tools/workshop-watcher/WorkshopWatcher.ps1 -OutFile $Watcher
+```
+
+## 3. Create one item
+
+Repeat this step for each package, in the table's order, after setting `$Mod`, `$Slug` and `$Version`.
 
 1. Download the release ZIP and unpack it into `$Work`:
 
@@ -52,95 +76,90 @@ guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steam
    New-Item -ItemType Directory -Force $Work
    $ProgressPreference = "SilentlyContinue"
    Invoke-WebRequest "https://github.com/$Repo/releases/download/$Slug-v$Version/$Mod-$Version.zip" -OutFile "$Work\$Mod.zip"
-   Expand-Archive "$Work\$Mod.zip" -DestinationPath $Work
+   Expand-Archive "$Work\$Mod.zip" -DestinationPath $Work -Force
    ```
 
-   `$Work\$Mod` now holds `$Mod.dll`, `meitou.json` and `$Mod.mod`.
-2. Save the item's preview image as `$Work\preview.png`: PNG or JPG, under 1 MB, square (512 x 512 pixels works). Use exactly that
-   name, or change `previewfile` in step 4 to match.
+   `$Work\$Mod` now holds `$Mod.dll`, `meitou.json`, `$Mod.mod` and (a race pack) `items\races`.
+2. Save the item's preview image as `$Work\$Mod.png`: PNG or JPG, under 1 MB, square (512 x 512 pixels works).
 3. Check both paths. Each line must print `True`:
 
    ```powershell
    Test-Path "$Work\$Mod\meitou.json"
-   Test-Path "$Work\preview.png"
+   Test-Path "$Work\$Mod.png"
    ```
 
-## 4. Write the VDF
+4. Write the VDF. Edit `title` and `description` first:
 
-steamcmd creates the item from a VDF file: a text file of `"key" "value"` pairs inside a `"workshopitem"` block. This command writes
-`$Work\create.vdf` with the paths filled in. Edit `title` and `description` first:
+   ```powershell
+   $Dir = $Work.Replace('\', '/')
+   @"
+   "workshopitem"
+   {
+       "appid"           "233860"
+       "publishedfileid" "0"
+       "contentfolder"   "$Dir/$Mod"
+       "previewfile"     "$Dir/$Mod.png"
+       "visibility"      "2"
+       "title"           "[Meitou] Kenshi Races: Leoma"
+       "description"     "Leoma for the character editor. Requires MeitouClient, Kenshi Races and Kenshi Animations."
+       "changenote"      "$Mod $Version"
+   }
+   "@ | Set-Content "$Work\$Mod.vdf" -Encoding ASCII
+   ```
 
-```powershell
-$Dir = $Work.Replace('\', '/')
-@"
-"workshopitem"
-{
-    "appid"           "233860"
-    "publishedfileid" "0"
-    "contentfolder"   "$Dir/$Mod"
-    "previewfile"     "$Dir/preview.png"
-    "visibility"      "2"
-    "title"           "[Meitou] My Mod"
-    "description"     "What the mod does. Requires MeitouClient."
-    "changenote"      "$Mod $Version"
-}
-"@ | Set-Content "$Work\create.vdf" -Encoding ASCII
-```
+5. Create the item:
 
-| Key | Value |
+   ```powershell
+   & "$env:LOCALAPPDATA\WorkshopWatcher\steamcmd\steamcmd.exe" +login $SteamUser +workshop_build_item "$Work\$Mod.vdf" +quit
+   ```
+
+   steamcmd prints `Create new workshop item ( PublishFileID <item ID>)` and ends with `Success.`. Note the item ID next to the package. If
+   it asks for a password or Steam Guard code, run `powershell -ExecutionPolicy Bypass -File $Watcher login`, then run it again.
+6. Watch the item, with the package's own ZIP name so it takes only that package's releases:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File $Watcher add-item -Repo $Repo -AppId 233860 -ItemId <item ID> -Asset "$Mod-*.zip"
+   ```
+
+   It prints `Current release $Slug-v$Version is treated as already uploaded.`
+
+| VDF key | Value |
 | --- | --- |
 | `appid` | `233860`, Kenshi's Steam app ID. |
 | `publishedfileid` | `0` creates a new item. Any other number updates that existing item. |
-| `contentfolder` | Full path to the folder whose files become the item's content: the mod folder from the ZIP, not its parent. |
+| `contentfolder` | Full path to the package's folder from the ZIP, not its parent. |
 | `previewfile` | Full path to the preview image. |
 | `visibility` | `0` public, `1` friends only, `2` private, `3` unlisted. Start with `2` and change it on the item's page. |
-| `title` | The item's name on the Workshop. Start it with `[Meitou]`, as other Meitou code mods do. |
-| `description` | One line of text. Write the full description on the item's page afterwards (it supports Steam's BBCode). |
+| `title` | The item's name on the Workshop: `[Meitou]` and the package's name (`Kenshi Animations`, `Kenshi Races`, `Kenshi Races: <Race>`). |
+| `description` | One line of text, naming the required items. Write the full description on the item's page afterwards (Steam's BBCode). |
 | `changenote` | The first entry of the item's Change Notes tab. |
 
-Rules for values:
+Write paths with forward slashes, a double quote inside a value as `\"`, and keep the file ASCII. If steamcmd fails after printing the item
+ID (`ERROR! Failed to update workshop item (File Not Found)`: `contentfolder` or `previewfile` does not exist), the item already exists: fix
+the cause, put the item ID after `publishedfileid` in step 4 and run steps 4 and 5 again. With `0`, it creates another item.
 
-- Write paths with forward slashes (`C:/Users/me/Downloads/...`). A backslash must be doubled (`C:\\Users\\me\\...`).
-- A double quote inside a value is written `\"`.
-- Keep the file ASCII.
+## 4. Finish each item's page
 
-## 5. Create the item
-
-```powershell
-& "$env:LOCALAPPDATA\WorkshopWatcher\steamcmd\steamcmd.exe" +login $SteamUser +workshop_build_item "$Work\create.vdf" +quit
-```
-
-steamcmd uses the saved login. If it asks for a password or Steam Guard code, run
-`powershell -ExecutionPolicy Bypass -File $Watcher login`, then run the command again.
-
-steamcmd creates the item first and prints `Create new workshop item ( PublishFileID <item ID>)`: that number is the item ID. The run ends
-with `Success.`.
-
-If the run fails after that line (for example `ERROR! Failed to update workshop item (File Not Found)`, which means `contentfolder` or
-`previewfile` does not exist), the item already exists. Fix the cause, change `"0"` after `publishedfileid` in the step 4 command to the item ID, run that command,
-then run this one again. With `0`, it creates another item.
-
-## 6. Finish the item's page
-
-On the item's page in Steam:
+On each item's page in Steam:
 
 1. Accept the Steam Workshop legal agreement if the page shows the banner. Until you do, only you can see the item.
-2. Write the full description.
-3. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
-   asked to subscribe to it too. With the dependency in `meitou.json` `dependencies`, the launcher's Arrange puts it first in the load order.
+2. Write the full description, with the required items and the load order: Kenshi Animations, Kenshi Races, then the race packs.
+3. Under **Add/Remove Required Items**, add the items in the table's last column. Subscribers are then asked to subscribe to them too.
 4. Change the visibility to **Public** when the page is ready.
 
-## 7. Watch the item
+Then check the watcher sees every item. Each line of the dry run must say `already uploaded`:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File $Watcher add-item -Repo $Repo -AppId 233860 -ItemId <item ID> -Asset "$Mod-*.zip"
 powershell -ExecutionPolicy Bypass -File $Watcher run -DryRun
 ```
 
-The dry run reports the current release as already uploaded. Remove `$Work` once it does.
+Remove `$Work` once it does.
 
 ## Each release after that
 
-Release the mod as in step 1. The watcher's next scheduled run downloads the ZIP, checks its SHA-256 and uploads it to the item, with the
-release title and link as the change note. It never changes the item's title, description, preview or visibility: change those on the
-item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next run and the last upload.
+Release as in step 1. The watcher's next scheduled run uploads each new package release to its own item, with the release title and link as
+the change note; items whose package did not release stay as they are. It never changes an item's title, description, preview, required
+items or visibility: change those on the item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next
+run and the last upload of each item.
+
+A new race pack in `packages.json` needs its own item: after its first release, run step 3 and step 4 for it.
