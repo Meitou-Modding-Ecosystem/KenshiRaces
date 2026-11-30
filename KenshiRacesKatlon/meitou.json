@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.katlon",
+  "version": "0.21.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.24.4",
+  "assemblies": [
+    "KenshiRacesKatlon.dll"
+  ],
+  "entry": "KenshiRacesKatlon.KatlonPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.21.0 <0.22.0"
+    }
+  ]
+}

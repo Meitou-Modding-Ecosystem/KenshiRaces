@@ -19,6 +19,12 @@ public static class RaceRecords
     public const string Greenlander = "17-gamedata.quack", GreenlanderName = "Greenlander";
 
     /// <summary>
+    /// Kenshi Animations' ANIMATION_FILE (its <c>AnimationRecords.File</c>): an optional dependency, so Kenshi Races names it by id and never by
+    /// its types, and links it only when it is loaded.
+    /// </summary>
+    public const string AnimationFile = "40-KenshiRaces.mod";
+
+    /// <summary>
     /// The game's CHARACTER a race's character is copied from (Drifter: a plain wanderer), and its name as a fallback.
     /// </summary>
     public const string Drifter = "2205-gamedata.base", DrifterName = "Drifter";
@@ -40,6 +46,18 @@ public static class RaceRecords
     /// with a skin tone slider from human tones through red and purple to blue-grey (docs/kenshi-races.md "Character editor").
     /// </summary>
     public const string TintedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_tinted.xml";
+
+    /// <summary>
+    /// The character editor's limits for bodies whose bright plates take the skin tone (<see cref="RaceBody.PlateTone"/>): <see cref="EditorLimits"/>
+    /// with a Skin Tone slider from the plates' own colour (the default) down to the Skeleton's dark brownish grey.
+    /// </summary>
+    internal const string PlateEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_plates.xml";
+
+    /// <summary>
+    /// The character editor's limits for bodies whose red skin takes the skin tone (<see cref="RaceBody.RedTone"/>): <see cref="EditorLimits"/> with
+    /// a Skin Tone slider from an orange red through the skin's own red (the default) and darker reds to black.
+    /// </summary>
+    internal const string RedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_reds.xml";
 
     /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
@@ -71,6 +89,7 @@ public static class RaceRecords
     public static void Add(ModDataContext c, Subrace subrace, string? talk = Races.Recruit)
     {
         FillRace(c.Add(subrace.RaceId, FcsRecordType.Race, subrace.Name), c.Data, subrace);
+        if (HairOf(subrace) is { } hair) AddHair(c, subrace, hair);
         foreach (var character in subrace.Characters)
             FillCharacter(c.Add(character.Id, FcsRecordType.Character, character.Name), c.Data, subrace, character, talk);
     }
@@ -89,7 +108,7 @@ public static class RaceRecords
     /// Fills a new RACE: its model's fields and lists (<see cref="RaceTraits.Model"/>, else the Greenlander's), then each gender's body files (a single-gender race wears its one body for both), no
     /// heads, hair or random faces (the body has its own head) unless it wears the human head, no shirts (they paint the human body's uv layout),
     /// playable in the character editor with <see cref="EditorLimits"/> (<see cref="FaceEditorLimits"/> with the human head), the animation
-    /// library linked (<see cref="AnimationRecords"/>) and the subrace's traits.
+    /// library linked when Kenshi Animations is loaded (<see cref="LinkAnimations"/>) and the subrace's traits.
     /// </summary>
     public static void FillRace(FcsRecord race, GameDatabase game, Subrace subrace)
     {
@@ -103,15 +122,33 @@ public static class RaceRecords
         SetBody(race, "female", subrace.Body(female: true));
 
         if (!subrace.HumanHead) DropHead(race);
-        AnimationRecords.Link(race);
+        if (HairOf(subrace) is { } hair) SetHair(race, hair);
+        LinkAnimations(race, game);
         if (subrace.Traits is { } traits) SetTraits(race, game, traits);
+    }
+
+    /// <summary>
+    /// Adds Kenshi Animations' file to a new race's <c>animation files</c> when its records are loaded (it links the races it finds itself, and
+    /// Kenshi Races' races come later in the data phase); without it the race keeps its model's animations only.
+    /// </summary>
+    static void LinkAnimations(FcsRecord race, GameDatabase game)
+    {
+        if (game.Find(AnimationFile) is null) return;
+
+        race.References["animation files"] = [.. race.References.GetValueOrDefault("animation files") ?? [], new FcsReference(AnimationFile, 0, 0, 0)];
     }
 
     /// <summary>
     /// The editor limits a subrace's RACE uses: tinted with a skin tone, with faces with the human head, else the fitted bodies'.
     /// </summary>
     static string EditorLimitsOf(Subrace subrace) =>
-        (subrace.Male ?? subrace.Female)?.SkinTone == true ? TintedEditorLimits : subrace.HumanHead ? FaceEditorLimits : EditorLimits;
+        (subrace.Male ?? subrace.Female) switch
+        {
+            { SkinTone: true } => TintedEditorLimits,
+            { PlateTone: true } => PlateEditorLimits,
+            { RedTone: true } => RedEditorLimits,
+            _ => subrace.HumanHead ? FaceEditorLimits : EditorLimits,
+        };
 
     /// <summary>
     /// The RACE fields <see cref="RaceRules"/> reads back: head gear allowed by name, footwear refused by name, no weapons, damage taken.
@@ -218,6 +255,58 @@ public static class RaceRecords
         race.Filenames[$"nm {gender} strong"] = "";
         race.Filenames[$"body mask {gender}"] = body.Mask;
         race.Filenames[$"part map {gender}"] = body.PartMap;
+    }
+
+    /// <summary>
+    /// The hairstyle of the subrace's body (its male one, else its female one), null for none.
+    /// </summary>
+    static RaceHair? HairOf(Subrace subrace) => (subrace.Male ?? subrace.Female)?.Hair;
+
+    /// <summary>
+    /// The race's only hairstyle and hair colour are its body's own (docs/kenshi-races.md "Hairstyles").
+    /// </summary>
+    static void SetHair(FcsRecord race, RaceHair hair)
+    {
+        race.References["hairs"] = [new FcsReference(hair.Id, 100, 0, 0)];
+        race.References["hair colors"] = [new FcsReference(hair.ColourId, 100, 0, 0)];
+    }
+
+    /// <summary>
+    /// Adds the body's hairstyle (<see cref="FillHair"/>) and the COLOR_DATA of its colour (<see cref="FillHairColour"/>).
+    /// </summary>
+    static void AddHair(ModDataContext c, Subrace subrace, RaceHair hair)
+    {
+        var body = (subrace.Male ?? subrace.Female)!;
+        FillHair(c.Add(hair.Id, FcsRecordType.Attachment, subrace.Name + " hair"), body);
+        FillHairColour(c.Add(hair.ColourId, FcsRecordType.ColorData, subrace.Name + " hair"), hair);
+    }
+
+    /// <summary>
+    /// Fills a body's hairstyle ATTACHMENT: the hair slot with the game's hair fields (<c>Haircut06- ponydreds</c>'s), its brightness in the
+    /// red channel, opaque, and no head texture, since the body has its own head.
+    /// </summary>
+    internal static void FillHair(FcsRecord record, RaceBody body)
+    {
+        record.Bools["playable"] = true;
+        record.Ints["attach slot"] = 2;
+        record.Ints["hair diffuse channel"] = 0;
+        record.Ints["hair alpha channel"] = 3;
+        record.Ints["alpha rejection"] = 30;
+        record.Floats["mipmap bias"] = -2;
+        record.Floats["specular"] = 0;
+        record.Filenames["mesh"] = body.HairMesh;
+        record.Filenames["mesh female"] = body.HairMesh;
+        record.Filenames["texture map"] = body.HairTexture;
+        record.Filenames["texture map female"] = body.HairTexture;
+    }
+
+    /// <summary>
+    /// Fills the COLOR_DATA of a hairstyle's colour.
+    /// </summary>
+    internal static void FillHairColour(FcsRecord record, RaceHair hair)
+    {
+        record.Ints["color 1"] = hair.Colour;
+        record.Ints["color 2"] = hair.Colour;
     }
 
     /// <summary>

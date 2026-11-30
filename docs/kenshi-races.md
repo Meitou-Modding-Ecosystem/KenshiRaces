@@ -1,14 +1,59 @@
 # Kenshi Races
 
-Seven new races for the character editor, each with subraces, and three new subraces of the game's Skeleton (the beepbot, the Kat-Lon and the chibot), on the game's human skeletons (`kenshi.races`, no dependencies): every record
-added at load, the bodies fitted by the [race import](race-import.md). It also ships an [animation library](animations.md) of 190 clips for
-every race on those skeletons. Mods use the races and clips, add subraces or add their own races:
-[depending-on-kenshi-races.md](depending-on-kenshi-races.md).
+Seven new races for the character editor, each with subraces, four new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
+chibot and the cat lady) and one of the game's Shek (the Shekdom), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
+skeletons plays the [animation library](animations.md) of 194 clips, a mod of its own. Mods use the races and clips, add subraces or add
+their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
+
+## Packages
+
+One repo, released as separate mods so a player installs only the races they want: one pack per race of the editor, and one per subrace
+of a game race, the Skeleton or the Shek (those join a race every game has). In `data/mods.cfg` each goes below the one it depends on
+(the launcher's Arrange does it); the loader refuses a mod whose dependency is missing or below it. Kenshi Animations is optional: nothing in
+Kenshi Races or its packs plays a clip, so without it the races keep only their model race's animations (`RaceRecords.FillRace` links the
+library only when its ANIMATION_FILE is loaded, `RaceRecords.AnimationFile`). The folders are listed in `packages.json`,
+which the release and beta workflows package one zip each from.
+
+| Mod (folder) | Id | Depends on | Holds |
+| --- | --- | --- | --- |
+| Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
+| Kenshi Races (`KenshiRaces`) | `kenshi.races` | `kenshi.animations` (optional) | the framework: `Races`, `RaceRecords`, traits and gear rules, recruit talk, Marlo, editor limits |
+| Kenshi Races: Leoma (`KenshiRacesLeoma`) | `kenshi.races.leoma` | `kenshi.races` | Leoma |
+| Kenshi Races: Crevan (`KenshiRacesCrevan`) | `kenshi.races.crevan` | `kenshi.races` | Crevan |
+| Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`) | `kenshi.races.crabfolk` | `kenshi.races` | Crabfolk and their fists |
+| Kenshi Races: Tiefling (`KenshiRacesTiefling`) | `kenshi.races.tiefling` | `kenshi.races` | Tiefling |
+| Kenshi Races: Batfolk (`KenshiRacesBatfolk`) | `kenshi.races.batfolk` | `kenshi.races` | Batfolk |
+| Kenshi Races: Wolfkin (`KenshiRacesWolfkin`) | `kenshi.races.wolfkin` | `kenshi.races` | Wolfkin |
+| Kenshi Races: Beepbot (`KenshiRacesBeepbot`) | `kenshi.races.beepbot` | `kenshi.races` | beepbot (Skeleton subrace) |
+| Kenshi Races: Katlon (`KenshiRacesKatlon`) | `kenshi.races.katlon` | `kenshi.races` | Kat-Lon (Skeleton subrace) |
+| Kenshi Races: Chibot (`KenshiRacesChibot`) | `kenshi.races.chibot` | `kenshi.races` | chibot (Skeleton subrace) |
+| Kenshi Races: Catlady (`KenshiRacesCatlady`) | `kenshi.races.catlady` | `kenshi.races` | cat lady (Skeleton subrace) |
+| Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
+| Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
+
+The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
+saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
+the game's group, fists and Marlo's arrival squads) and its bodies' files in its own `items/races`.
+
+### Load check
+
+A character whose CHARACTER or race the data lacks (its pack not enabled, or below Kenshi Races) is made from the game's Exile with its saved
+states, or left out, and the next save keeps it so (MeitouClient docs/formats/save.md "Missing character records"). Kenshi Races warns before
+that save, in the log and in a window over the game with an OK button (`LoadCheck/`):
+
+- at start, when no race pack is loaded;
+- after each loaded save whose platoon files (read off the tick thread from the save folder, which still names the records it was made with)
+  name a CHARACTER or a look's `race` the data lacks: one line per mod, a Kenshi Races record by its pack's folder and any other by its data
+  file, with up to six character names, and the advice not to save.
+
+It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is loaded below it) only the
+loader's own refusal notice shows.
 
 ## Races
 
-The editor lists each RACE_GROUP as a race and its RACEs as subraces (engine docs/characters.md "Character editor"). The beepbot, the Kat-Lon and the
-chibot join the game's own Skeleton RACE_GROUP (an edit adding them to its list), so the editor shows them beside the Skeleton's own subraces.
+The editor lists each RACE_GROUP as a race and its RACEs as subraces (engine docs/characters.md "Character editor"). The beepbot, the Kat-Lon, the chibot and the
+cat lady join the game's own Skeleton RACE_GROUP (an edit adding them to its list), so the editor shows them beside the Skeleton's own subraces;
+the Shekdom joins the game's Shek RACE_GROUP the same way.
 
 | Race (RACE_GROUP) | Subrace (RACE) | Genders | CHARACTERs |
 | --- | --- | --- | --- |
@@ -24,10 +69,12 @@ chibot join the game's own Skeleton RACE_GROUP (an edit adding them to its list)
 | Skeleton (the game's, `42903-rebirth.mod`) | beepbot `16-` | single | beepbot `20-` |
 | | katlon `47-` | single | katlon `48-` |
 | | chibot `49-` | single | chibot `51-` |
+| | catlady `52-` | single | catlady `53-` |
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
+| Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `KenshiRaces/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon and the chibot). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady and the Shekdom). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
 hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
@@ -36,37 +83,50 @@ Greenlander's heads, hair and face sliders on their own bodies, their arm-wing m
 wolf ears on the skull, and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
 ([race import](race-import.md#rigid)): its ribs, springs and joints keep their shape and its own weights. The Kat-Lon, a skeletal robot with a broad
 swept-back helmet head, and the chibot, a slim one with a woman's figure and looped braids (a male fit, single gender like
-every Skeleton subrace), are imported the same way. The Owlkind keep their own beaked,
+every Skeleton subrace), are imported the same way, as is the cat lady, a skeletal robot with cat ears in a long rag dress. The Owlkind keep their own beaked,
 feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), the man's palms, which face forward in his model, hang to the
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
 Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `spidercrab.glb`, `ghostcrab.glb` and
-`tiefling-female.glb` (female, `hairback skintone attach=horns.glb`) and `tieflingmale-rigged.glb` (male, `nohair palms relief=0.4 attach=horns.glb`: its palms faced forward, its muscles too defined), `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless attach=wolfears.glb attach=batwings.glb`, and
+`tiefling-female.glb` (female, `hairback skintone attach=horns.glb`) and `tieflingmale-rigged.glb` (male, `nohair palms relief=0.4 attach=horns.glb`: its palms faced forward, its muscles too defined), `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
-(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid`.
+(3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone hair`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
+`Bip001`, unrigged twin `catlady.glb`) `male rigid`; shekdommale from `shekdom-rigged.glb` (6,511 vertices, Meshy rig on `Bip001`, unrigged twin
+`shekdom-male.glb`) `male palms redtone rigid hips` and shekdomfemale from `shekdomfemale-rigged.glb` (6,678 vertices, unrigged twin
+`shekdomfemale.glb`) `female palms redtone rigid hips`. The Shekdom, red, bone-plated Shek with antlers and a tail in patched shorts
+(the woman also a chest wrap and a braid), keep their own heads: the antlers and braid ride the head bone and the tail the model's own weights
+(the game's skeleton has no spare bones). Imported without `rigid` their flanks stretched out with raised arms (the human weights), so they
+keep the model's weights and build. **Observed** (pose renders): with `conform` the belly was pulled to about 2 units deep (2.15 / 2.02, the human's
+2.1 to 2.4) and read as a pinched waist in `kr_mounted_crossbow`'s crouch, and the neck as a thin stalk under the head; without it the belly is 3.0 / 2.7
+deep, so clothing covers them less closely than a slimmed body. Their Meshy thighs carried the belly too, which pinched it in the crouch, so
+their thigh weights end at the hip ([hips](race-import.md#hips)). Their red
+skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)).
 
 ## Records
 
-Added in the data phase from the loaded game's own records (`RaceRecords`), so `KenshiRaces.mod` ships empty and CI needs no game:
+Added in the data phase from the loaded game's own records (`RaceRecords`, each pack's through `RacePack`), so every `.mod` ships empty and CI
+needs no game:
 
 - RACE_GROUP: the race's name and its subraces' RACEs, in the editor's order.
 - RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices) with each gender's mesh, colour texture, normal map
   and part map (a single-gender subrace wears its one body for both); `single gender` unless it has both bodies; no heads, hair or random faces
   (`morph num` 0; a race listing no head draws none; the body has its own) unless its bodies wear the human head (`RaceBody.HumanHead`),
   which keep the Greenlander's; `no shirts` (shirts and pants paint the human body's uv layout); `body mask` the body's skin-tone mask
-  (`RaceBody.SkinTone`) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
-  (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone).
+  (`RaceBody.SkinTone`, the plate and red tones' masks) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
+  (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone, `kenshiraces_editor_plates.xml` and
+  `kenshiraces_editor_reds.xml` with the plate and red tones).
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
 - WEAPON `50-` "FISTS- crab": the Crabfolk's fists ([Traits](#traits)).
+- ATTACHMENT `54-` "chibot hair" and COLOR_DATA `55-`: the chibot's braids ([Hairstyles](#hairstyles)).
 
 ## Traits
 
 Each subrace's `RaceTraits` replace those of the game RACE it is copied from (`RaceTraits.Model`, `RaceRecords.FillRace`): the Greenlander,
-or the Skeleton (`17946-stick_people.mod`) for a skeleton subrace. Empty aptitude lists keep the model's, as do unset part health and fists. Aptitudes are the RACE's `stats good` (x1.2 starting value and
+the Skeleton (`17946-stick_people.mod`) for a skeleton subrace, or the Shek (`5276-chareditor.mod`) for the Shekdom. Empty aptitude lists keep the model's, as do unset part health and fists. Aptitudes are the RACE's `stats good` (x1.2 starting value and
 XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays over the lists (engine docs/game/character-stats.md "Races");
 "all weapons but ranged" are Katanas, Sabres, Hackers, Heavy Weapons, Blunt and Polearms; precision shooting is stat 36. Part health is each
 `combat anatomy` entry's value 1, the part's base hit points (the Greenlander's 100).
@@ -76,11 +136,12 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | leoma | strength, sabres, athletics, weapon smith, labouring | armour smith, farming, polearms, heavy weapons, robotics | 100 / 120 / 120 / 120 / 120 | all |
 | crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
-| beepbot, katlon, chibot (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
+| beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
+| shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
 | tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
-- The beepbot, the Kat-Lon and the chibot keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
+- The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
 - Gear limits beyond the RACE's slot flags are a wear rule (engine docs/modding.md "Wear rules", `RaceRules`) read from the RACE's own
@@ -111,6 +172,24 @@ Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces 
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.
 
+The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a Skin Tone slider over her light plates only
+([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128
+and 104/101/104 to 88/88/92, which turns the plates (about 198/173/146) the Skeleton's dark brownish grey.
+
+The Shekdom use `kenshiraces_editor_reds.xml`: `kenshiraces_editor.xml` (their own heads: no face, hair or torso sliders; their chests ride `Spine1`, so Chest and Neck barely move them) with a Skin Tone
+slider over their red skin only ([red tone](race-import.md#red-tone)), from 255/225/190 (an orange red) through white (their own red, the default,
+`mid="10"`), 225/170/170, 185/120/120, 140/80/82, 100/55/58 and 62/38/40 to 28/24/26, which turns the skin (about 170/50/45) nearly black;
+the bone plates and shorts keep their colour.
+
+## Hairstyles
+
+A body imported with [`hair`](race-import.md#hair) carries its hair as a hairstyle (`RaceBody.Hair`, internal): an ATTACHMENT in the hair slot
+(`attach slot` 2, the brightness in red, `hair alpha channel` 3, `alpha rejection` 30, `mipmap bias` -2, `specular` 0 like the game's haircuts)
+with `<stem>_hair.mesh` and `<stem>_hair.dds` and no head texture, and a COLOR_DATA of its tint. The race lists them as its only `hairs` and
+`hair colors`, so generated characters wear it in the model's colour, and the editor's Hair tab offers it or none, tinted by the hair colour,
+saturation and brightness sliders. A worn hat hides it like any hair. The chibot's braids are `54-` in tan `0xFFC191` (`55-`); her hair
+colour slider runs round the colour wheel (the game's hue), black at brightness 0.
+
 ## Recruiting
 
 DIALOGUE `1-KenshiRaces.mod`: the character says "You look like you could use another pair of hands.", the player answers "Join us." and
@@ -126,28 +205,27 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   adds his platoon at the bar's first general node (else bar node), holds it in its name (saved, so he is added once) and walks him back
   whenever he stands idle away from it.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
-  race, then a character; each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
-  orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, the
-  character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
+  race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
+  actions `230-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
+  number is the `tag` is in the data; actions `240-` on, one per subrace); each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
+  orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
+  the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
   once and it waits until there is one. Loaded, it walks to the outpost's centre and offers to join with the [recruit talk](#recruiting).
   The introduction ends when the friend joins, dies or leaves the world; until then Marlo refuses another. Messages tell the player each step.
 - **F10 Kenshi Races: spawn race**: the field takes a character's or subrace's name from the [table](#races) (`crabman`, `leomafemale`,
   `leoma female`) and `join` (default: into the selected character's squad, else the first player squad) or `hostile` (alone, as a Dust
-  Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target.
-- **F10 Kenshi Races: try every race in the character editor**: one recruit of every race character joins the selected character's squad
-  (else the first player squad) in a ring 25 units round the camera target, and the character editor opens on all of them as a recruit's
-  edit, so each race's sliders can be tried; the editor keeps each character's race and gender. Dismiss the ones you don't keep.
+  Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target. A joining character puts on a Standard (quality 40)
+  Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept).
 - The pending introduction is saved in the mod's save data (system `introductions`).
 
 ## Testing in game
 
-1. Enable Kenshi Races in the launcher (or `data/mods.cfg`).
-2. F10 **Kenshi Races: spawn race** with `leomafemale` (or `crabman hostile`) spawns at the camera target; the console's `spawn leomafemale`
-   also works (talk to recruit).
-3. F10 **Kenshi Races: try every race in the character editor** adds one of each and opens the editor on them.
-4. F10 **Kenshi Races: races** lists every fitted race loaded (this mod's and dependents').
-5. New game: the editor's race arrows reach Leoma, Crevan and Crabfolk.
-6. Black Scratch's bar: Marlo sells an introduction for 10,000 cats; it arrives at your outpost three game days later.
+1. Enable Kenshi Animations (optional), Kenshi Races and the race packs you want, in that order, in the launcher (or `data/mods.cfg`).
+2. F10 **Kenshi Races: spawn race** with `leomafemale` spawns her at the camera target in a Dustcoat and opens the editor on her (`crabman
+   hostile` spawns a hostile one); the console's `spawn leomafemale` also works (talk to recruit).
+3. F10 **Kenshi Races: races** lists every fitted race loaded (the packs' and dependents').
+4. New game: the editor's race arrows reach Leoma, Crevan and Crabfolk.
+5. Black Scratch's bar: Marlo sells an introduction for 10,000 cats; it arrives at your outpost three game days later.
 
 ## Clothing
 

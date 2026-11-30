@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.tiefling",
+  "version": "0.21.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.24.4",
+  "assemblies": [
+    "KenshiRacesTiefling.dll"
+  ],
+  "entry": "KenshiRacesTiefling.TieflingPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.21.0 <0.22.0"
+    }
+  ]
+}

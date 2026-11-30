@@ -76,6 +76,12 @@ public sealed record RaceModel(string Id, string Name)
     /// (<c>heal stat</c>), weather immunity and robot fists.
     /// </summary>
     public static readonly RaceModel Skeleton = new("17946-stick_people.mod", "Skeleton");
+
+    /// <summary>
+    /// The Shek (chareditor.mod): strength 1.1, good at melee attack and toughness, bad at robotics, thieving, stealth, athletics, science,
+    /// labouring, farming and dodge; its voices and gear.
+    /// </summary>
+    public static readonly RaceModel Shek = new("5276-chareditor.mod", "Shek");
 }
 
 /// <summary>

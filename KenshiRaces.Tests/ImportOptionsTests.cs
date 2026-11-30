@@ -22,6 +22,14 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Rigid_redtone_and_hips_are_flags()
+    {
+        var options = ImportOptions.Parse(["female", "palms", "redtone", "rigid", "hips"]);
+
+        Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true, Rigid: true, RedTone: true, Hips: true), options);
+    }
+
+    [Fact]
     public void Wings_and_headless_are_flags()
     {
         var options = ImportOptions.Parse(["female", "headless", "wings"]);
@@ -59,6 +67,12 @@ public sealed class ImportOptionsTests
         Assert.Equal(new ImportOptions(HumanRig.Male, SkinTone: true, Relief: 0.4f), ImportOptions.Parse(["relief=0.4"]));
         Assert.Equal(0, ImportOptions.Parse(["relief=-2"])!.Relief);
         Assert.Null(ImportOptions.Parse(["relief=soft"]));
+    }
+
+    [Fact]
+    public void Armfill_is_a_flag()
+    {
+        Assert.Equal(new ImportOptions(HumanRig.Female, ArmFill: true), ImportOptions.Parse(["female", "armfill"]));
     }
 
     [Fact]

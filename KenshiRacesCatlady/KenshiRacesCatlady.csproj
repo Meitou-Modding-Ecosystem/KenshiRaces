@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Kenshi Races: Catlady (docs/kenshi-races.md "Packages"): the cat lady, a skeletal robot with cat ears in a long rag dress, a subrace of the game's Skeleton. Its records come from Kenshi
+    Races' catalogue in the data phase; its fitted body in items/races is copied by Play and the release. Built against the game's assemblies
+    and Kenshi Races, never copied.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>KenshiRacesCatlady</AssemblyName>
+    <RootNamespace>KenshiRacesCatlady</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Core/Meitou.Core.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+    <ProjectReference Include="../KenshiRaces/KenshiRaces.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -4,7 +4,8 @@ namespace KenshiRaces;
 
 /// <summary>
 /// The races Kenshi Races adds (docs/kenshi-races.md "Races"): seven races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin and Owlkind, with their subraces, and the beepbot, the Kat-Lon and the chibot as subraces of the game's Skeleton. Dependents use the
+/// Wolfkin and Owlkind, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
 public static class Races
@@ -13,6 +14,15 @@ public static class Races
     /// The mod's data file name and folder; record ids end with the file name.
     /// </summary>
     public const string FileName = "KenshiRaces.mod", Folder = "KenshiRaces";
+
+    /// <summary>
+    /// The race packs' folders (docs/kenshi-races.md "Packages"): one mod per race of the editor, and one per subrace of a game race, holding its
+    /// bodies' files in its items/races and adding its records with <see cref="RacePack.Add"/> (<see cref="Packs"/>).
+    /// </summary>
+    public const string LeomaFolder = "KenshiRacesLeoma", CrevanFolder = "KenshiRacesCrevan", CrabfolkFolder = "KenshiRacesCrabfolk",
+        TieflingFolder = "KenshiRacesTiefling", BatfolkFolder = "KenshiRacesBatfolk", WolfkinFolder = "KenshiRacesWolfkin",
+        BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
+        CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind", ShekdomFolder = "KenshiRacesShekdom";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -25,7 +35,8 @@ public static class Races
     public const string LeomaRace = "10-" + FileName, CrabmanRace = "12-" + FileName, CrabQueenRace = "14-" + FileName,
         CrevanRace = "18-" + FileName, SpidercrabRace = "22-" + FileName, GhostcrabRace = "24-" + FileName, TieflingRace = "26-" + FileName,
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
-        KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName;
+        KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
+        ShekdomRace = "56-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -37,7 +48,13 @@ public static class Races
         BatfolkMaleCharacter = "29-" + FileName, BatfolkFemaleCharacter = "35-" + FileName,
         WolfkinMaleCharacter = "37-" + FileName, WolfkinFemaleCharacter = "38-" + FileName, BeepbotCharacter = "20-" + FileName,
         OwlkindFemaleCharacter = "44-" + FileName, OwlkindMaleCharacter = "46-" + FileName, KatlonCharacter = "48-" + FileName,
-        ChibotCharacter = "51-" + FileName;
+        ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName,
+        ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName;
+
+    /// <summary>
+    /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
+    /// </summary>
+    internal const string ChibotBraids = "54-" + FileName, ChibotBraidColour = "55-" + FileName;
 
     /// <summary>
     /// The RACE_GROUP ids: the races the character editor lists.
@@ -46,9 +63,14 @@ public static class Races
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName;
 
     /// <summary>
-    /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon and the chibot join (<see cref="SkeletonRaces"/>).
+    /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
     /// </summary>
     public const string SkeletonGroup = "42903-rebirth.mod";
+
+    /// <summary>
+    /// The game's own Shek RACE_GROUP (rebirth.mod), which the Shekdom joins (<see cref="ShekRaces"/>).
+    /// </summary>
+    public const string ShekGroup = "42902-rebirth.mod";
 
     /// <summary>
     /// The WEAPON the Crabfolk punch with (<see cref="RaceFists"/>).
@@ -64,6 +86,11 @@ public static class Races
         NoHats = false,
         NoShoes = true,
     };
+
+    /// <summary>
+    /// A Shek's RACE whole (<see cref="RaceModel.Shek"/>): the Shek's aptitudes, strength, health and gear.
+    /// </summary>
+    public static readonly RaceTraits ShekTraits = new([], []) { Model = RaceModel.Shek };
 
     /// <summary>
     /// Strong, sword-loving lions: tougher all over, bad at armour, farming, polearms, heavy weapons and robotics.
@@ -118,86 +145,111 @@ public static class Races
     /// <summary>
     /// Lion people with manes and tails.
     /// </summary>
-    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body("leomamale", true), Body("leomafemale", true),
+    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body(LeomaFolder, "leomamale", true), Body(LeomaFolder, "leomafemale", true),
         [new("leomamale", LeomaMaleCharacter, false), new("leomafemale", LeomaFemaleCharacter, true)], LeomaTraits);
 
     /// <summary>
     /// Feathered crow people.
     /// </summary>
-    public static readonly Subrace Crevan = new("crevan", CrevanRace, Body("crevanmale", true), Body("crevanfemale", true),
+    public static readonly Subrace Crevan = new("crevan", CrevanRace, Body(CrevanFolder, "crevanmale", true),
+        Body(CrevanFolder, "crevanfemale", true),
         [new("crevanmale", CrevanMaleCharacter, false), new("crevanfemale", CrevanFemaleCharacter, true)], CrevanTraits);
 
     /// <summary>
     /// Crab-shelled men.
     /// </summary>
-    public static readonly Subrace Crabman = new("crabman", CrabmanRace, Body("crabman", false), null, [new("crabman", CrabmanCharacter, false)],
+    public static readonly Subrace Crabman = new("crabman", CrabmanRace, Body(CrabfolkFolder, "crabman", false),
+        null, [new("crabman", CrabmanCharacter, false)],
         CrabfolkTraits);
 
     /// <summary>
     /// The crab people's queens (fitted to the male skeleton, so single gender as the crabmen).
     /// </summary>
-    public static readonly Subrace CrabQueen = new("crabqueen", CrabQueenRace, Body("crabqueen", false), null,
+    public static readonly Subrace CrabQueen = new("crabqueen", CrabQueenRace, Body(CrabfolkFolder, "crabqueen", false), null,
         [new("crabqueen", CrabQueenCharacter, false)], CrabfolkTraits);
 
     /// <summary>
     /// The spider crabs (male fit, single gender), with the Crabfolk's traits until their own are settled.
     /// </summary>
-    public static readonly Subrace Spidercrab = new("spidercrab", SpidercrabRace, Body("spidercrab", true), null,
+    public static readonly Subrace Spidercrab = new("spidercrab", SpidercrabRace, Body(CrabfolkFolder, "spidercrab", true), null,
         [new("spidercrab", SpidercrabCharacter, false)], CrabfolkTraits);
 
     /// <summary>
     /// The ghost crabs (male fit, single gender), with the Crabfolk's traits until their own are settled.
     /// </summary>
-    public static readonly Subrace Ghostcrab = new("ghostcrab", GhostcrabRace, Body("ghostcrab", true), null,
+    public static readonly Subrace Ghostcrab = new("ghostcrab", GhostcrabRace, Body(CrabfolkFolder, "ghostcrab", true), null,
         [new("ghostcrab", GhostcrabCharacter, false)], CrabfolkTraits);
 
     /// <summary>
     /// The tieflings: a human head and face (the Greenlander's heads, hair and face sliders) with ram horns, on horned-tailed bodies whose skin
     /// takes the editor's skin tone with the head (<see cref="RaceBody.SkinTone"/>); a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Tiefling = new("tiefling", TieflingRace, TonedBody("tieflingmale", true), TonedBody("tieflingfemale", false),
+    public static readonly Subrace Tiefling = new("tiefling", TieflingRace, TonedBody(TieflingFolder, "tieflingmale", true),
+        TonedBody(TieflingFolder, "tieflingfemale", false),
         [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)]);
 
     /// <summary>
     /// Bat people: a human head and face (the Greenlander's heads, hair and face sliders) on a furred body with wing membranes along the arms,
     /// folded behind them; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, HeadedBody("batfolkmale", true), HeadedBody("batfolkfemale", false),
+    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, HeadedBody(BatfolkFolder, "batfolkmale", true),
+        HeadedBody(BatfolkFolder, "batfolkfemale", false),
         [new("batfolkmale", BatfolkMaleCharacter, false), new("batfolkfemale", BatfolkFemaleCharacter, true)]);
 
     /// <summary>
     /// Wolf people: a human head and face (the Greenlander's heads, hair and face sliders) with the model's wolf ears on the skull, on a furred
     /// body; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, HeadedBody("wolfkinmale", true), HeadedBody("wolfkinfemale", true),
+    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, HeadedBody(WolfkinFolder, "wolfkinmale", true),
+        HeadedBody(WolfkinFolder, "wolfkinfemale", true),
         [new("wolfkinmale", WolfkinMaleCharacter, false), new("wolfkinfemale", WolfkinFemaleCharacter, true)]);
 
     /// <summary>
     /// Scrap-built skeletal robots in a rag skirt (male fit, single gender), imported <c>rigid</c> so their ribs and joints keep their shape;
     /// a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Beepbot = new("beepbot", BeepbotRace, Body("beepbot", true), null, [new("beepbot", BeepbotCharacter, false)],
+    public static readonly Subrace Beepbot = new("beepbot", BeepbotRace, Body(BeepbotFolder, "beepbot", true),
+        null, [new("beepbot", BeepbotCharacter, false)],
         BeepbotTraits);
 
     /// <summary>
     /// Kat-Lon: skeletal robots with a broad, swept-back helmet head (male fit, single gender), imported <c>rigid</c> like the beepbot; a
     /// skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Katlon = new("katlon", KatlonRace, Body("katlon", true), null, [new("katlon", KatlonCharacter, false)],
+    public static readonly Subrace Katlon = new("katlon", KatlonRace, Body(KatlonFolder, "katlon", true),
+        null, [new("katlon", KatlonCharacter, false)],
         BeepbotTraits);
 
     /// <summary>
-    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid</c> like the beepbot;
-    /// a skeleton subrace (<see cref="BeepbotTraits"/>).
+    /// Chibot: slim skeletal robots with a woman's figure and looped braids (male fit, single gender), imported <c>rigid conform platetone hair</c>,
+    /// the braids her hairstyle in their tan (0xFFC191, the import's tint); a skeleton subrace (<see cref="BeepbotTraits"/>).
     /// </summary>
-    public static readonly Subrace Chibot = new("chibot", ChibotRace, Body("chibot", true), null, [new("chibot", ChibotCharacter, false)],
+    public static readonly Subrace Chibot = new("chibot", ChibotRace,
+        Body(ChibotFolder, "chibot", true) with { PlateTone = true, Hair = new(ChibotBraids, ChibotBraidColour, 0xFFC191) },
+        null, [new("chibot", ChibotCharacter, false)],
         BeepbotTraits);
+
+    /// <summary>
+    /// Cat lady: a skeletal robot with cat ears and a long rag dress (male fit, single gender), imported <c>rigid</c> like the beepbot; a
+    /// skeleton subrace (<see cref="BeepbotTraits"/>).
+    /// </summary>
+    public static readonly Subrace Catlady = new("catlady", CatladyRace, Body(CatladyFolder, "catlady", true), null,
+        [new("catlady", CatladyCharacter, false)], BeepbotTraits);
+
+    /// <summary>
+    /// Shekdom: red, bone-plated Shek with antlers and a tail, in patched shorts (the woman also a chest wrap and a braid), imported
+    /// <c>palms redtone rigid conform</c> (their own weights, so the flanks don't stretch with the arms; the woman slimmed by half), so the editor's Skin Tone takes their red skin from an orange red to black; the antlers ride the head bone and the tail
+    /// the pelvis. A subrace of the game's Shek (<see cref="ShekTraits"/>).
+    /// </summary>
+    public static readonly Subrace Shekdom = new("shekdom", ShekdomRace, RedBody(ShekdomFolder, "shekdommale"), RedBody(ShekdomFolder, "shekdomfemale"),
+        [new("shekdommale", ShekdomMaleCharacter, false), new("shekdomfemale", ShekdomFemaleCharacter, true)], ShekTraits);
 
     /// <summary>
     /// Owl people: their own feathered, beaked heads and taloned hands and feet, imported <c>palms</c> so their hands hang palm to thigh; a
     /// Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Owlkind = new("owlkind", OwlkindRace, Body("owlkindmale", true), Body("owlkindfemale", true),
+    public static readonly Subrace Owlkind = new("owlkind", OwlkindRace, Body(OwlkindFolder, "owlkindmale", true),
+        Body(OwlkindFolder, "owlkindfemale", true),
         [new("owlkindmale", OwlkindMaleCharacter, false), new("owlkindfemale", OwlkindFemaleCharacter, true)]);
 
     /// <summary>
@@ -207,14 +259,30 @@ public static class Races
         Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
         TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
-        SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot], Existing: true),
-        OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]);
+        SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
+        OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]),
+        ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
+
+    /// <summary>
+    /// What each Skeleton subrace's pack adds: the subrace, joined to the game's Skeleton. The Shekdom's pack adds <see cref="ShekRaces"/>.
+    /// </summary>
+    public static readonly RaceGroup BeepbotRaces = new("Skeleton", SkeletonGroup, [Beepbot], Existing: true),
+        KatlonRaces = new("Skeleton", SkeletonGroup, [Katlon], Existing: true),
+        ChibotRaces = new("Skeleton", SkeletonGroup, [Chibot], Existing: true),
+        CatladyRaces = new("Skeleton", SkeletonGroup, [Catlady], Existing: true);
+
+    /// <summary>
+    /// What each race pack adds (<see cref="RacePack.Add"/>), in the order of <see cref="Groups"/>: a race of the editor whole, and each
+    /// subrace of a game race on its own.
+    /// </summary>
+    public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
+        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
-        SkeletonRaces, OwlkindRaces];
+        SkeletonRaces, OwlkindRaces, ShekRaces];
 
     /// <summary>
     /// Every subrace of the mod.
@@ -222,17 +290,22 @@ public static class Races
     public static IReadOnlyList<Subrace> All { get; } = [.. Groups.SelectMany(g => g.Subraces)];
 
     /// <summary>
-    /// One of the mod's bodies: its files are <c>kenshiraces_&lt;name&gt;*</c> in the mod's folder.
+    /// One of the races' bodies: its files are <c>kenshiraces_&lt;name&gt;*</c> in its pack's folder.
     /// </summary>
-    static RaceBody Body(string name, bool normalMap) => new(Folder, "kenshiraces_" + name, normalMap);
+    static RaceBody Body(string folder, string name, bool normalMap) => new(folder, "kenshiraces_" + name, normalMap);
 
     /// <summary>
-    /// One of the mod's bodies wearing the human head (<see cref="RaceBody.HumanHead"/>).
+    /// One of the races' bodies wearing the human head (<see cref="RaceBody.HumanHead"/>).
     /// </summary>
-    static RaceBody HeadedBody(string name, bool normalMap) => Body(name, normalMap) with { HumanHead = true };
+    static RaceBody HeadedBody(string folder, string name, bool normalMap) => Body(folder, name, normalMap) with { HumanHead = true };
 
     /// <summary>
-    /// One of the mod's bodies wearing the human head whose skin takes the editor's skin tone (<see cref="RaceBody.SkinTone"/>).
+    /// One of the races' bodies, with a normal map, whose red skin takes the editor's skin tone (<see cref="RaceBody.RedTone"/>).
     /// </summary>
-    static RaceBody TonedBody(string name, bool normalMap) => HeadedBody(name, normalMap) with { SkinTone = true };
+    static RaceBody RedBody(string folder, string name) => Body(folder, name, true) with { RedTone = true };
+
+    /// <summary>
+    /// One of the races' bodies wearing the human head whose skin takes the editor's skin tone (<see cref="RaceBody.SkinTone"/>).
+    /// </summary>
+    static RaceBody TonedBody(string folder, string name, bool normalMap) => HeadedBody(folder, name, normalMap) with { SkinTone = true };
 }

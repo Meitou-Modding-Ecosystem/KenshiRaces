@@ -1,14 +1,17 @@
 # Depending on Kenshi Races
 
-How a code mod uses Kenshi Races' races and animations, adds subraces to them or adds its own races (`kenshi.races`). Loader rules: engine
+How a code mod uses Kenshi Races' races and animations, adds subraces to them or adds its own races. Kenshi Races ships as several mods
+([packages](kenshi-races.md#packages)): Kenshi Animations (`kenshi.animations`), the framework (`kenshi.races`, Kenshi Animations optional) and one race
+pack per race (`kenshi.races.<race>`, each depending on the framework). Depend on the ones you use. Loader rules: engine
 [modding-dependencies.md](https://github.com/Meitou-Modding-Ecosystem/MeitouClient/blob/master/docs/modding-dependencies.md). An agent skill
 walks through the same steps: [.claude/skills/kenshi-races-dependent](../.claude/skills/kenshi-races-dependent/SKILL.md).
 
 ## 1. Reference it at build time, never ship it
 
-In a repo made from [MeitouModTemplate](https://github.com/Meitou-Modding-Ecosystem/MeitouModTemplate), add Kenshi Races' release zip to
+In a repo made from [MeitouModTemplate](https://github.com/Meitou-Modding-Ecosystem/MeitouModTemplate), add each package's release zip to
 `meitou.lock.json`; the build downloads, checks and references it, and Play deploys it. Every value comes from the release's notes
-(`kenshi-races-v<version>`):
+(`kenshi-races-v<version>`, `kenshi-animations-v<version>`, `kenshi-races-<race>-v<version>`). Lock every package below the ones you use
+too: a pack needs `kenshi.races`. `kenshi.races` takes `kenshi.animations` only optionally: lock it when you play its clips.
 
 ```json
 {
@@ -22,20 +25,29 @@ In a repo made from [MeitouModTemplate](https://github.com/Meitou-Modding-Ecosys
 }
 ```
 
+Kenshi Animations' entry has `"id": "kenshi.animations"`, `"tag": "kenshi-animations-v<version>"`, `"asset": "KenshiAnimations-<version>.zip"`,
+`"folder": "KenshiAnimations"`; a pack's `"id": "kenshi.races.crabfolk"`, `"tag": "kenshi-races-crabfolk-v<version>"`,
+`"asset": "KenshiRacesCrabfolk-<version>.zip"`, `"folder": "KenshiRacesCrabfolk"`.
+
 - Your `engine/` pin moves to that engine commit (GutenStructure
   [framework lock](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/framework-lock.md)).
-- Never list `KenshiRaces.dll` in your own `assemblies`; the loaded `kenshi.races` serves the types.
+- Never list `KenshiRaces.dll` or `KenshiAnimations.dll` in your own `assemblies`; the loaded mods serve the types.
 
 ## 2. Declare it in `meitou.json`
 
 ```json
 "apiVersion": 2,
 "gameVersion": ">=0.23.0",
-"dependencies": [{ "id": "kenshi.races", "version": ">=0.10.0 <0.11.0" }]
+"dependencies": [
+  { "id": "kenshi.races", "version": ">=0.21.0 <0.22.0" },
+  { "id": "kenshi.races.crabfolk", "version": ">=0.21.0 <0.22.0" }
+]
 ```
 
+- `kenshi.races` for its API (`Races`, `RaceRecords`); a race's pack when your records need that race's records loaded (a CHARACTER of it,
+  `JoinGroup` into its group); `kenshi.animations` when you play clips (section 6): players may run Kenshi Races without it.
 - Before 1.0 a minor version may break the API, so cap the range at the next minor.
-- Kenshi Races must sit above your mod in `data/mods.cfg` (the launcher's Arrange does it), so its records exist when your data phase runs.
+- They must sit above your mod in `data/mods.cfg` (the launcher's Arrange does it), so their records exist when your data phase runs.
 
 ## 3. Use its races
 
@@ -51,12 +63,16 @@ public void EditData(ModDataContext c)
 }
 ```
 
-- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `OwlkindRace`.
+- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`.
 - CHARACTERs (kitless, recruitable): `LeomaMaleCharacter`, `LeomaFemaleCharacter`, `CrevanMaleCharacter`, `CrevanFemaleCharacter`,
   `CrabmanCharacter`, `CrabQueenCharacter`, `SpidercrabCharacter`, `GhostcrabCharacter`, `TieflingMaleCharacter`, `TieflingFemaleCharacter`, `BatfolkMaleCharacter`, `BatfolkFemaleCharacter`,
-  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`.
-- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon and the chibot join. `Races.Recruit` is the "Join us." talk.
-- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Owlkind` (`Subrace`) and `Races.Groups` describe them. Table:
+  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomMaleCharacter`, `ShekdomFemaleCharacter`.
+- The ids are constants of the framework, but the records exist only while the race's pack is loaded: `c.Data.Find(Races.LeomaRace)` is null
+  without it.
+- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join, and `ShekGroup` (`42902-rebirth.mod`), which the Shekdom joins. `Races.Recruit` is the "Join us." talk.
+- `Races.LeomaFolder`, `CrevanFolder`, ... name each pack's folder; `RacePack.Add(c, group)` with an entry of `Races.Packs` is what a pack's data
+  phase runs (each subrace of a game race has its own pack: `Races.BeepbotRaces`, `KatlonRaces`, `ChibotRaces`, `CatladyRaces`, `ShekRaces`).
+- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Catlady`, `Owlkind`, `Shekdom` (`Subrace`) and `Races.Groups` describe them. Table:
   [kenshi-races.md "Races"](kenshi-races.md#races).
 
 ## 4. Add a subrace or a race
@@ -90,6 +106,9 @@ public void EditData(ModDataContext c)
 - Subraces are `playable` with Kenshi Races' editor limits (`RaceRecords.EditorLimits`); `FillRace` / `FillCharacter` fill records you add
   yourself (`c.Add`) when you want to change more fields after.
 - The ids are yours: records of your own `.mod` file name.
+- Mod order: put your mod above every other mod that links animations to races (Husbandry, for one), or its clips miss your races: those mods
+  link only the races loaded before them ([animations.md](animations.md#mod-order)). `RaceRecords.Add` gives your subraces Kenshi Races'
+  own library whatever the order.
 - Traits: `new Subrace(..., Traits: new RaceTraits(good, bad) { Model, Health = ..., NoHats, NoShoes, HatsOnly, NoFootwear, NoWeapons, Fists,
   DamageTaken })` sets aptitudes (x1.2 / x0.8), part hit points, gear limits, fists and the share of each blow that lands
   ([kenshi-races.md](kenshi-races.md#traits)); a hermit crab can reuse `Races.CrabfolkTraits`. Without traits a subrace keeps the Greenlander's. `Model = RaceModel.Skeleton`
@@ -99,7 +118,8 @@ public void EditData(ModDataContext c)
 ## 6. Play its animations
 
 Every clip of [animations.md](animations.md) is linked to every race on the game's human skeletons (a subrace added with `RaceRecords` too),
-so a mod only plays it. A mod combat move is animation only, asked whenever the game plays nothing of its own (engine docs/modding.md,
+so a mod only plays it. The clips are Kenshi Animations' (`using KenshiAnimations;`): depend on `kenshi.animations` (lock and manifest as in
+sections 1 and 2) and reference `KenshiAnimations` with `Private="false"`; no dependency on Kenshi Races is needed. A mod combat move is animation only, asked whenever the game plays nothing of its own (engine docs/modding.md,
 "Combat moves"):
 
 ```csharp
@@ -114,7 +134,7 @@ public void Initialize(ModContext c)
 
 - `Waving` is yours: a cheap, thread-safe, read-only answer from your own state, the clip's progress 0 to 1 (seconds / `clip.Length`).
 - Clips play in place and face forward; a clip shorter than your move holds its last frame unless you wrap the progress.
-- Animations need only the dependency (sections 1 and 2), no records of your own.
+- Animations need only the `kenshi.animations` dependency, no records of your own.
 
 ## 5. Check it
 
