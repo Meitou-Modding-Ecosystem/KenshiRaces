@@ -2,7 +2,7 @@
   "id": "kenshi.races.crabfolk",
   "version": "0.20.0",
   "apiVersion": 3,
-  "gameVersion": ">=0.24.3",
+  "gameVersion": ">=0.24.4",
   "assemblies": [
     "KenshiRacesCrabfolk.dll"
   ],
