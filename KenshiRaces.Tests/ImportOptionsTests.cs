@@ -22,6 +22,14 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Rigid_redtone_and_hips_are_flags()
+    {
+        var options = ImportOptions.Parse(["female", "palms", "redtone", "rigid", "hips"]);
+
+        Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true, Rigid: true, RedTone: true, Hips: true), options);
+    }
+
+    [Fact]
     public void Wings_and_headless_are_flags()
     {
         var options = ImportOptions.Parse(["female", "headless", "wings"]);

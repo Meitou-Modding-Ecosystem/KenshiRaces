@@ -111,12 +111,14 @@ public static class BodyImporter
 
     /// <summary>
     /// A rigid body (docs/race-import.md "Rigid"): as fitted, or with <c>conform</c> slimmed and pulled onto the human skin with the model's own
-    /// weights kept (no tail move, no human weights), so a shell that stands out of the human body goes back under the clothing.
+    /// weights kept (no tail move, no human weights), so a shell that stands out of the human body goes back under the clothing; with <c>hips</c>
+    /// its thigh weights end at the hip (<see cref="HipWeights"/>).
     /// </summary>
     static (Vector3[] Positions, int Conformed, int Copied, bool[] Tail) RigidConformed(Vector3[] lifted, int[] indices,
         Dictionary<ushort, float>[] weights, bool[] membrane, KenshiSkeleton kenshi, HumanBody human, ImportOptions options)
     {
         var none = new bool[lifted.Length];
+        if (options.Hips) HipWeights.Apply(lifted, weights, kenshi, membrane);
         if (!options.Conform) return (lifted, 0, 0, none);
 
         var slimmed = new BodyConform(kenshi, human).Apply(lifted, weights, indices, options.Slim, membrane);

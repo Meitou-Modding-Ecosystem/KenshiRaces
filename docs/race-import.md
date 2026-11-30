@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [platetone] [redtone] [hair] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -30,6 +30,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `palms`: turn the hands palm to thigh ([Hands](#hands)); not for claws or pincers.
 - `rigid`: keep the model's own shape and weights ([Rigid](#rigid)); for mechanical bodies.
 - `conform`: with `rigid`, still slim the body and pull it under the human skin, keeping the model's weights ([Rigid](#rigid)).
+- `hips`: with `rigid`, the thigh weights end at the hip ([Hips](#hips)).
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
 - `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
@@ -319,6 +320,14 @@ does not bend with the human's skin as the clothing does: each pulled vertex end
 (a vertex less deep moves in too), and the torso pull also counts the neck's and clavicles' weights, so only the upper arms and forearms make a
 vertex an arm's. **Observed** (chibot, a robot with a protruding chest plate and back plates; torso vertices more than 0.15 units outside the
 human skin, front / back): 84 / 130 → 2 / 61, the chest at most 0.92 → 0.54 out; the plate poked through a Dustcoat in game.
+
+## Hips
+
+With `rigid hips` (`HipWeights`) each vertex's thigh weight is capped by its height over the hip joints: kept whole up to 0.5 units under them,
+none from 0.75 over them, linear between; the cut goes to the pelvis. A tail or wing membrane is left alone. **Observed** (human bodies, front of
+the belly): the man's thigh weights end 0.05 over the joints and the woman's 0.55. **Observed** (Shekdom, Meshy rig): the thighs carried the belly
+up to 3 units over the joints (half their weight 1.5 over), so `kr_mounted_crossbow`'s deep crouch dragged the belly down after them and pinched
+the waist; with `hips` it keeps its depth.
 
 ## Plate tone
 

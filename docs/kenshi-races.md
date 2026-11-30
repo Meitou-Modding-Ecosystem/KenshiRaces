@@ -92,11 +92,14 @@ triangles with its normals baked, carrying the weights of the Meshy rig of the l
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
 (3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone hair`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on
 `Bip001`, unrigged twin `catlady.glb`) `male rigid`; shekdommale from `shekdom-rigged.glb` (6,511 vertices, Meshy rig on `Bip001`, unrigged twin
-`shekdom-male.glb`) `male palms redtone rigid conform` and shekdomfemale from `shekdomfemale-rigged.glb` (6,678 vertices, unrigged twin
-`shekdomfemale.glb`) `female palms redtone rigid conform 0.5`. The Shekdom, red, bone-plated Shek with antlers and a tail in patched shorts
+`shekdom-male.glb`) `male palms redtone rigid hips` and shekdomfemale from `shekdomfemale-rigged.glb` (6,678 vertices, unrigged twin
+`shekdomfemale.glb`) `female palms redtone rigid hips`. The Shekdom, red, bone-plated Shek with antlers and a tail in patched shorts
 (the woman also a chest wrap and a braid), keep their own heads: the antlers and braid ride the head bone and the tail the model's own weights
 (the game's skeleton has no spare bones). Imported without `rigid` their flanks stretched out with raised arms (the human weights), so they
-keep the model's weights with the slimming and skin conform (`conform`); the woman is slimmed by half, which keeps her bust and hips. Their red
+keep the model's weights and build. **Observed** (pose renders): with `conform` the belly was pulled to about 2 units deep (2.15 / 2.02, the human's
+2.1 to 2.4) and read as a pinched waist in `kr_mounted_crossbow`'s crouch, and the neck as a thin stalk under the head; without it the belly is 3.0 / 2.7
+deep, so clothing covers them less closely than a slimmed body. Their Meshy thighs carried the belly too, which pinched it in the crouch, so
+their thigh weights end at the hip ([hips](race-import.md#hips)). Their red
 skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)).
 
 ## Records
