@@ -137,6 +137,25 @@ public sealed class BodyFileTests
         Assert.InRange(brightness[^1], 0.9f, 1.2f);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_red_editor_limits_add_a_skin_tone_from_the_skins_own_red_by_default_through_darker_reds_to_black(bool female)
+    {
+        var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_reds.xml"), female, 0.2f);
+
+        Assert.NotNull(plain);
+        Assert.NotNull(limits);
+        Assert.Equal(plain.Ranges.Select(r => r.Name), limits.Ranges.Select(r => r.Name));
+        var tone = Assert.Single(limits.Colours, c => c.Name == "Skin Tone");
+        Assert.Equal(Vector3.One, tone.Colours[tone.Mid / 10]);
+        var darker = tone.Colours.Skip(tone.Mid / 10).Select(c => c.X + c.Y + c.Z).ToList();
+        Assert.Equal(darker.OrderDescending(), darker);
+        Assert.All(tone.Colours.Skip(tone.Mid / 10 + 1), c => Assert.True(c.X >= c.Y && c.X >= c.Z));
+        Assert.InRange(darker[^1], 0, 0.35f);
+    }
+
     /// <summary>
     /// Every body of the mod's subraces with whether it is a female one.
     /// </summary>

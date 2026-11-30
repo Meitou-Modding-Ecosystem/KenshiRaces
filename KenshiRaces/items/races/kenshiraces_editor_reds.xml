@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kenshi Races character editor limits for bodies whose red skin takes the skin tone (docs/kenshi-races.md "Character editor"):
+     kenshiraces_editor.xml with a Skin Tone slider from an orange red through white (the skin's own red, the default) and darker reds to
+     black. The tone multiplies only the red skin the body mask covers (docs/race-import.md "Red tone"). -->
+<Editor>
+ <Config gender="Male">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head size" random_variation="10"/>
+   <Range max="110" min="90" name="Head shape"/>
+   <Range max="150" min="65" mid="100" name="Neck"/>
+   <Range max="150" min="70" mid="100" name="Neck width"/>
+   <Range max="110" min="90" name="Neck length"/>
+  </Category>
+  <Category name="Body">
+   <Range max="120" min="80" name="Height" random_group="0"/>
+   <Range max="120" min="80" name="Frame"/>
+   <Range max="70" min="0" name="Posture"/>
+   <Range max="90" min="45" name="Shoulder set"/>
+   <Range max="80" min="25" name="Neck position"/>
+   <Range max="115" min="85" name="Leg length" random_group="0"/>
+   <Range max="110" min="90" name="Shoulders" random_group="1"/>
+   <Range max="145" min="70" name="Arm bulk"/>
+   <Range max="120" min="80" name="Hands" random_group="0"/>
+   <Range max="120" min="80" name="Feet"/>
+   <ColourRange name="Skin Tone" mid="10">
+    <Colour r="255" g="225" b="190" />
+    <Colour r="255" g="255" b="255" />
+    <Colour r="225" g="170" b="170" />
+    <Colour r="185" g="120" b="120" />
+    <Colour r="140" g="80" b="82" />
+    <Colour r="100" g="55" b="58" />
+    <Colour r="62" g="38" b="40" />
+    <Colour r="28" g="24" b="26" />
+   </ColourRange>
+  </Category>
+ </Config>
+ <Config gender="Female">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head size"/>
+   <Range max="110" min="90" name="Head shape"/>
+   <Range max="150" min="50" name="Neck"/>
+   <Range max="200" min="50" mid="100" name="Neck width"/>
+   <Range max="115" min="85" name="Neck length"/>
+  </Category>
+  <Category name="Body">
+   <Range max="120" min="80" name="Height"/>
+   <Range max="120" min="80" name="Frame"/>
+   <Range max="70" min="0" name="Posture"/>
+   <Range max="90" min="45" name="Shoulder set"/>
+   <Range max="80" min="25" name="Neck position"/>
+   <Range max="120" min="80" mid="100" name="Leg length"/>
+   <Range max="110" min="90" name="Shoulders"/>
+   <Range max="145" min="70" mid="100" name="Arm bulk"/>
+   <Range max="120" min="80" name="Hands"/>
+   <Range max="120" min="80" name="Feet"/>
+   <ColourRange name="Skin Tone" mid="10">
+    <Colour r="255" g="225" b="190" />
+    <Colour r="255" g="255" b="255" />
+    <Colour r="225" g="170" b="170" />
+    <Colour r="185" g="120" b="120" />
+    <Colour r="140" g="80" b="82" />
+    <Colour r="100" g="55" b="58" />
+    <Colour r="62" g="38" b="40" />
+    <Colour r="28" g="24" b="26" />
+   </ColourRange>
+  </Category>
+ </Config>
+</Editor>

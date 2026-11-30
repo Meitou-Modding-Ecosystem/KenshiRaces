@@ -58,6 +58,7 @@ the low-poly). In Blender (or Blender as Python, `pip install bpy`):
 | Wing membranes under the arms | `wings` |
 | Separate ears, horns or folded wings | `attach=<part>.glb` with a spec in `tools/RaceImport/parts/` |
 | A mechanical body (open ribs, springs, joints) | `rigid` |
+| Red skin that should take the editor's Skin Tone, reds to black, plates kept | `redtone` |
 
 ## 4. Run the import
 
@@ -117,6 +118,7 @@ Check each body before committing:
    | `headless` | `kenshiraces_editor_faces.xml` | Those plus the human face sliders, Chest and the bust sliders |
    | `headless skintone` | `kenshiraces_editor_tinted.xml` | Those plus Skin Tone |
    | `rigid platetone` | `kenshiraces_editor_plates.xml` | Bone sliders plus Skin Tone over the light plates, white by default |
+   | `redtone` | `kenshiraces_editor_reds.xml` | Bone sliders plus Skin Tone over the red skin, its own red by default, down to black |
 
    With `hair` the body's `RaceBody` takes `Hair = new(<ATTACHMENT id>, <COLOR_DATA id>, <logged tint>)` ([hairstyles](kenshi-races.md#hairstyles)).
 

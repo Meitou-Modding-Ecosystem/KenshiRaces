@@ -49,6 +49,12 @@ public static class RaceRecords
     internal const string PlateEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_plates.xml";
 
     /// <summary>
+    /// The character editor's limits for bodies whose red skin takes the skin tone (<see cref="RaceBody.RedTone"/>): <see cref="EditorLimits"/> with
+    /// a Skin Tone slider from an orange red through the skin's own red (the default) and darker reds to black.
+    /// </summary>
+    internal const string RedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_reds.xml";
+
+    /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
     /// </summary>
     internal static readonly string[] KitLists = ["backpack", "clothing", "inventory", "shopping", "weapons"];
@@ -124,6 +130,7 @@ public static class RaceRecords
         {
             { SkinTone: true } => TintedEditorLimits,
             { PlateTone: true } => PlateEditorLimits,
+            { RedTone: true } => RedEditorLimits,
             _ => subrace.HumanHead ? FaceEditorLimits : EditorLimits,
         };
 

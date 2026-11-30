@@ -88,6 +88,7 @@ static class IntroducerData
         [Races.CatladyCharacter] = "cat lady",
         [Races.OwlkindMaleCharacter] = "Owlkind man",
         [Races.OwlkindFemaleCharacter] = "Owlkind woman",
+        [Races.ShekdomCharacter] = "Shekdom",
     };
 
     /// <summary>
@@ -343,6 +344,7 @@ static class IntroducerData
         [Races.SkeletonGroup] =
             "The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?",
         [Races.OwlkindGroup] = "An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons.",
+        [Races.ShekGroup] = "Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. Which one?",
     };
 
     /// <summary>
@@ -358,6 +360,7 @@ static class IntroducerData
         [Races.WolfkinGroup] = "The wolf people.",
         [Races.SkeletonGroup] = "The machines.",
         [Races.OwlkindGroup] = "The owl people.",
+        [Races.ShekGroup] = "The red Shek with antlers.",
     };
 
     /// <summary>
@@ -385,6 +388,7 @@ static class IntroducerData
         [Races.CatladyCharacter] = "A cat lady.",
         [Races.OwlkindMaleCharacter] = "An Owlkind man.",
         [Races.OwlkindFemaleCharacter] = "An Owlkind woman.",
+        [Races.ShekdomCharacter] = "A Shekdom.",
     };
 
     /// <summary>

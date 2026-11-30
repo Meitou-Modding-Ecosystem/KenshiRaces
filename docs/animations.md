@@ -1,7 +1,7 @@
 # Animations
 
 Kenshi Animations (`kenshi.animations`, folder `KenshiAnimations`, its own mod in this repo: [packages](kenshi-races.md#packages)) is an
-animation library: every clip of the races' source models (Meshy's animation library, 193 clips), retargeted onto the game's male and female
+animation library: every clip of the races' source models (Meshy's animation library, 194 clips), retargeted onto the game's male and female
 skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as the fitted races. Kenshi Races
 depends on it; other mods play the clips through its API (namespace `KenshiAnimations`,
 [depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)) without depending on Kenshi Races.
@@ -13,8 +13,8 @@ depends on it; other mods play the clips through its API (namespace `KenshiAnima
 - ANIMATION_FILE `40-KenshiRaces.mod` (`AnimationRecords.File`; the ids keep the file name of the mod that first shipped them) names both. The data phase links it into the `animation files` of every race
   whose `male mesh` is under `data/character/meshes/` (except the Hive Queen's, which has its own skeleton) or is a fitted body
   (`/items/races/`), and `RaceRecords.FillRace` links it into new subraces, a dependent's too.
-- A disabled COMBAT_TECHNIQUE per clip (`100-` to `199-` and `400-` to `492-KenshiRaces.mod`: the first models' clips in name order, then
-  the spidercrab's, the ghostcrab's, the Batfolk's, the Wolfkin's, then the tieflings', the beepbot's and the Owlkind's, then the chibot's, then the cat lady's; `200-` to `399-`
+- A disabled COMBAT_TECHNIQUE per clip (`100-` to `199-` and `400-` to `493-KenshiRaces.mod`: the first models' clips in name order, then
+  the spidercrab's, the ghostcrab's, the Batfolk's, the Wolfkin's, then the tieflings', the beepbot's and the Owlkind's, then the chibot's, then the cat lady's, then the Shekdom's; `200-` to `399-`
   are the introducer's and its arrival squads'), `anim name` = the clip: disabled, so no fight picks it;
   a mod plays it as a mod combat move (engine docs/modding.md, "Combat moves").
 
@@ -35,7 +35,7 @@ Husbandry for its clips.
    the Mixamo roles the Motion Lab reads (a Mixamo rig such as `wolfman-rigged` already has them). A later model overwrites a clip an earlier one gave; the male Leoma's goes last.
    Source models: male Leoma ("Leonid Bare" and "Leonid" glbs), `leonidfemale`, `corvidmale`, `corvidfemale`, crabman, crabqueen and
    `spidercrab`, `ghostcrab`, `batman-rigged`, `batgirl-rigged`, `wolfman-rigged`, `wolfwoman-rigged`, then `tiefling-female`,
-   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged` and `catlady-rigged` (clips they share with an earlier model, such as Running and Walking,
+   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged` and `shekdom-rigged` (clips they share with an earlier model, such as Running and Walking,
    are not taken).
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
@@ -44,7 +44,7 @@ Husbandry for its clips.
 
 Every clip plays in place: where a source clip travelled (the Travel column, metres), the root's ground travel is taken out as a straight
 line, sway and bob kept. All face the game's forward: the root's yaw matches the bind pose's -90°, as the game's own idles do (**Verified**,
-`idle_stand_normal` in `male_skeleton.skeleton`). A new clip also needs its line in `RaceAnimations`, with the next free technique id (493 on), and its row here. New clips can be added
+`idle_stand_normal` in `male_skeleton.skeleton`). A new clip also needs its line in `RaceAnimations`, with the next free technique id (494 on), and its row here. New clips can be added
 without redoing the rest: retarget only them, export them, and append the export's animation chunks (what follows its copy of the game
 skeleton's bones) to the end of each library file.
 
@@ -245,3 +245,4 @@ skeleton's bones) to the end of each library file.
 | `kr_floorscrubbing` | `FloorScrubbing` | `490-` | Floorscrubbing | 4.97 |  |
 | `kr_get_on_knees_and_crawl` | `GetOnKneesAndCrawl` | `491-` | Get_On_Knees_and_Crawl | 4.97 | 1.32 |
 | `kr_scrubbing` | `Scrubbing` | `492-` | Scrubbing | 4.97 |  |
+| `kr_mounted_crossbow` | `MountedCrossbow` | `493-` | Mounted_Crossbow | 3.97 |  |
