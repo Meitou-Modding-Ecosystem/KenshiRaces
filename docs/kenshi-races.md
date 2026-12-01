@@ -39,7 +39,8 @@ the game's group, fists and Marlo's arrival squads) and its bodies' files in its
 
 A character whose CHARACTER or race the data lacks (its pack not enabled, or below Kenshi Races) is made from the game's Exile with its saved
 states, or left out, and the next save keeps it so (MeitouClient docs/formats/save.md "Missing character records"). Kenshi Races warns before
-that save, in the log and in a window over the game with an OK button (`LoadCheck/`):
+that save, in the log and in a window over the game with an OK button (`LoadCheck/`); a warning taller than 400 pixels fills the screen's
+height less 40 pixels at each end and scrolls its lines, so OK stays on screen:
 
 - at start, when no race pack is loaded;
 - after each loaded save whose platoon files (read off the tick thread from the save folder, which still names the records it was made with)
