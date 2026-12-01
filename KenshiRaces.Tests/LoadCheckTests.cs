@@ -1,6 +1,8 @@
 using KenshiRaces.LoadCheck;
 using Meitou.Data.Fcs;
 using Meitou.Data.Save;
+using Meitou.Data.Ui;
+using Meitou.Game.Ui;
 
 namespace KenshiRaces.Tests;
 
@@ -69,6 +71,63 @@ public sealed class LoadCheckTests
         Assert.All(rows.Skip(1), r => Assert.StartsWith("  ", r));
         Assert.Equal(text.Split(' '), rows.SelectMany(r => r.Split(' ', StringSplitOptions.RemoveEmptyEntries)));
     }
+
+    [Fact]
+    public void A_short_warning_is_as_tall_as_its_lines_and_does_not_scroll()
+    {
+        var warning = new LoadWarning();
+        warning.Show(["One line.", "Another line."]);
+
+        var window = warning.Build();
+        var screen = new UiRect(0, 0, 1280, 720);
+        var box = window.Placement.Resolve(screen);
+        var lines = Child(window, "lines");
+
+        Assert.Equal(140, box.Y);
+        Assert.Equal(2 * 22, lines.Placement.Resolve(box).Height);
+        Assert.Equal(2, lines.Children.Count);
+    }
+
+    [Theory]
+    [InlineData(540)]
+    [InlineData(720)]
+    [InlineData(1080)]
+    public void A_long_warning_scrolls_its_lines_and_keeps_OK_on_screen(float height)
+    {
+        var warning = new LoadWarning();
+        warning.Show([.. Enumerable.Range(0, 80).Select(i => $"- KenshiRacesPack{i}: Ruka")]);
+
+        var window = warning.Build();
+        var screen = new UiRect(0, 0, 1280, height);
+        var box = window.Placement.Resolve(screen);
+        var lines = Child(window, "lines");
+        var view = lines.Placement.Resolve(box);
+        var ok = Child(window, "ok").Placement.Resolve(box);
+
+        Assert.Equal(UiNodeKind.ScrollView, lines.Kind);
+        Assert.Equal(80, lines.Children.Count);
+        Assert.True(box.Y >= 0 && box.Y + box.Height <= height, $"window {box}");
+        Assert.True(ok.Y >= view.Y + view.Height && ok.Y + ok.Height <= box.Y + box.Height, $"OK {ok} below lines {view} in {box}");
+    }
+
+    [Fact]
+    public void The_tallest_warning_placed_by_its_lines_fits_a_short_screen()
+    {
+        var warning = new LoadWarning();
+        warning.Show([.. Enumerable.Range(0, 13).Select(i => $"Line {i}.")]);
+
+        var window = warning.Build();
+        var box = window.Placement.Resolve(new UiRect(0, 0, 960, 540));
+
+        Assert.Equal(140, box.Y);
+        Assert.True(box.Y + box.Height <= 540, $"window {box}");
+        Assert.Equal(13 * 22, Child(window, "lines").Placement.Resolve(box).Height);
+    }
+
+    /// <summary>
+    /// <paramref name="node"/>'s child <paramref name="id"/>.
+    /// </summary>
+    static UiNode Child(UiNode node, string id) => Assert.Single(node.Children, c => c.Id == id);
 
     /// <summary>
     /// A save folder with one platoon file holding <paramref name="characters"/> (name, CHARACTER id, race of the saved look).
