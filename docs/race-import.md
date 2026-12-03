@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> KenshiRaces/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [palms] [rigid] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -26,13 +26,20 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `hairback`: `nohair`, also clearing what the hair left over the back ([Headless](#headless)).
 - `skintone`: the skin takes the editor's skin tone with the human head ([Skin tone](#skin-tone)); writes `<stem>_mask.dds`.
 - `relief=<0-1>`: `skintone`, keeping only that share of the skin's muscle definition ([Relief](#relief)).
+- `armfill`: arms thinner from side to side than the human's are widened ([Arm fill](#arm-fill)).
 - `palms`: turn the hands palm to thigh ([Hands](#hands)); not for claws or pincers.
 - `rigid`: keep the model's own shape and weights ([Rigid](#rigid)); for mechanical bodies.
+- `conform`: with `rigid`, still slim the body and pull it under the human skin, keeping the model's weights ([Rigid](#rigid)).
+- `hips`: with `rigid`, the thigh weights end at the hip ([Hips](#hips)).
+- `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
+- `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
+- `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
+  `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
   vertex count, scale, bounds, how many vertices fall in hideable parts, the wing membrane's vertices and the face poses.
-- Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `*/items/races/*.mesh` and `*.dds` through.
+- Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `KenshiRaces*/items/races/*.mesh` and `*.dds` through; `<pack>` is the race's pack folder ([packages](kenshi-races.md#packages)).
 - A dependent mod runs it from a KenshiRaces clone with its own output folder (`<Mod>/items/races`) and stem.
 
 ## Re-import every race
@@ -89,6 +96,15 @@ turn around it; a fitted vertex beyond that extent plus 0.15 units (1.5 cm of cl
 bone weights. The correction fades out between 1.5 and 2.5 times the limit (beyond: an appendage such as a claw, left alone), is zero for a
 vertex outside the bone's slices (a tail hanging below the pelvis), and is smoothed over the surface (12 rounds of neighbour averaging, uv
 seams welded) so neighbouring vertices move alike. **Observed** (male Leoma): 39% of vertices move, by 1.3 cm on average and 9.5 cm at most.
+
+## Arm fill
+
+With `armfill` (`ArmFill`, after the bust lift, before slimming) each upper arm and forearm is measured per sixth of the bone: the side-to-side
+(X) spread of the vertices it carries most, against the human's. Where the arm is narrower, its vertices move away from the slice's middle up
+to the human's spread (at most twice), and the middle moves onto the human's (fully from a widening of 1.25), so the skin conform, which pulls
+what pokes out of the human arm back, keeps the width; blended by each vertex's weight on the bone, linear between slice centres. Wing
+membranes stay. **Observed** (Batfolk man): the arms sat 0.5 to 0.6 units wide against the human's 0.9 to 1.1, their inner side flat
+against the flank, and read as squashed from side to side in game; both Batfolk are imported with it.
 
 ## Skin conform
 
@@ -263,8 +279,8 @@ A double-sided material's triangles are doubled facing back (the game culls back
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
 `horns` (the tieflings' ram horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°)
-and `batwings` (folded, from the shoulder blades to mid thigh, `Spine2` down to `Pelvis`, yawed 45° so the outer edges fold back behind
-the arms, 0.3 behind the back).
+and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
+they hang flat over the back, 0.05 behind it: further out they read as a gap in game).
 
 ## Skin tone
 
@@ -298,6 +314,50 @@ a spring spine): the human weights gave the ribs clavicle and upper-arm weights,
 the rib cage into a sheet; with `rigid` ribs and joints stay solid. The editor's Chest and Neck sliders do nothing on such a body (Meshy
 leaves `Spine2` and `Neck` without vertices, [Human weights](#human-weights)), and clothing fits only as far as the body sits inside the
 human's.
+
+With `rigid conform` the body is still slimmed and [skin-conformed](#skin-conform), its own weights kept, with two changes for a shell that
+does not bend with the human's skin as the clothing does: each pulled vertex ends 0.1 units under the human skin instead of 0.05 outside it
+(a vertex less deep moves in too), and the torso pull also counts the neck's and clavicles' weights, so only the upper arms and forearms make a
+vertex an arm's. **Observed** (chibot, a robot with a protruding chest plate and back plates; torso vertices more than 0.15 units outside the
+human skin, front / back): 84 / 130 → 2 / 61, the chest at most 0.92 → 0.54 out; the plate poked through a Dustcoat in game.
+
+## Hips
+
+With `rigid hips` (`HipWeights`) each vertex's thigh weight is capped by its height over the hip joints: kept whole up to 0.5 units under them,
+none from 0.75 over them, linear between; the cut goes to the pelvis. A tail or wing membrane is left alone. **Observed** (human bodies, front of
+the belly): the man's thigh weights end 0.05 over the joints and the woman's 0.55. **Observed** (Shekdom, Meshy rig): the thighs carried the belly
+up to 3 units over the joints (half their weight 1.5 over), so `kr_mounted_crossbow`'s deep crouch dragged the belly down after them and pinched
+the waist; with `hips` it keeps its depth.
+
+## Plate tone
+
+With `platetone` (`PlateTone`) the tool writes `<stem>_mask.dds` (1024², BC1) from the base colour without repainting it: a texel's score is its
+luma less 0.6 times its saturation beyond 0.25, white at 0.46 and up, black at 0.32 and down, smoothstepped between, so light plain plates take
+the editor's skin tone and dark joints, rust and lights keep their colour. **Observed** (chibot texture): plate texels median saturation 0.27,
+rust 0.48; 22% of the mask at least half white. The race takes the mask and `kenshiraces_editor_plates.xml`
+([kenshi-races.md](kenshi-races.md#character-editor)).
+
+## Red tone
+
+With `redtone` (`RedTone`) the tool writes `<stem>_mask.dds` the same way over red skin: a texel's weight is how red its hue is (full within
+15° of red, none beyond 25°) times how saturated it is (none at 0.3 and down, full at 0.45 and up), each smoothstepped, so the skin, face
+included, takes the editor's skin tone and tan plates, cloth and dark texels keep their colour. **Observed** (Shekdom texture): skin texels at
+0 to 15° with median saturation 0.79, plates and shorts at 25 to 35°; 34% of the mask at least half white. The race takes the mask and
+`kenshiraces_editor_reds.xml` ([kenshi-races.md](kenshi-races.md#character-editor)).
+
+## Hair
+
+The game's hair colour sliders (`Hair Colour` hue, `Hair Saturation`, `Hair Brightness`) tint only a hairstyle ATTACHMENT, never the body (engine
+`CharacterContent.HairMaterial`). With `hair` (`HairSplit`) the model's triangles carried at least half by its head joint that stand more than
+0.5 head heights (head joint to the model's top) sideways of the head joint seed the hair, which grows along welded vertices into head
+triangles more than 0.35 sideways and 0.12 behind the head joint. The body keeps the rest, its openings fanned closed; the hair is its own mesh
+on the same skeleton with the model's weights. **Observed** (chibot): the skull reaches 0.43 head heights sideways, the looped braids 1.07; 459
+of 4,500 triangles split off, the head closed again (no open edges).
+
+The game draws a hairstyle as one texture channel times the hair colour, cut out by another (`hair diffuse channel`, `hair alpha channel`). So
+`<stem>_hair.dds` (1024², BC1) holds each base colour texel's brightness along the hair's tint (its projection onto it, at most 1) in every
+colour channel with an opaque alpha, and the log gives the tint (`0xRRGGBB`: the hair's mean base colour, scaled to a brightest channel of
+1). That tint as the race's hair colour gives back the model's look ([kenshi-races.md](kenshi-races.md#hairstyles)).
 
 ## Textures
 

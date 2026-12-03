@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.shekdom",
+  "version": "0.21.1",
+  "apiVersion": 3,
+  "gameVersion": ">=0.25.1",
+  "assemblies": [
+    "KenshiRacesShekdom.dll"
+  ],
+  "entry": "KenshiRacesShekdom.ShekdomPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.21.0 <0.22.0"
+    }
+  ]
+}

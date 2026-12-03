@@ -5,7 +5,7 @@
 .DESCRIPTION
     Normally not needed: a push to release tags and publishes by itself (release.yml). Use this only when that run failed
     before creating the tag, and only when the repo owner asks.
-    Reads the slug and mod folder from .github/workflows/release.yml and the version from that folder's meitou.json on
+    Reads the slug and mod folder from packages.json when the repo has one, else from .github/workflows/release.yml, and the version from that folder's meitou.json on
     the remote release branch, refuses a tag that already exists, prints the git commands, then runs them.
 
     The same steps by hand (RivalryCore 0.6.7 as the example):
@@ -56,6 +56,11 @@ if ($folderMatch.Success -and $slugMatch.Success) {
 }
 foreach ($m in [regex]::Matches($text, '(?m)^\s*([a-z0-9-]+)\)\s*echo\s+"folder=([A-Za-z0-9_.-]+)"')) {
     $mods += [pscustomobject]@{ Slug = $m.Groups[1].Value; Folder = $m.Groups[2].Value }
+}
+# A repo releasing several packages from one matrix lists them in packages.json ({ folder, slug } each).
+$packages = Join-Path $root 'packages.json'
+if (Test-Path $packages) {
+    $mods = @(Get-Content $packages -Raw | ConvertFrom-Json | ForEach-Object { [pscustomobject]@{ Slug = $_.slug; Folder = $_.folder } })
 }
 if ($mods.Count -eq 0) { throw "Couldn't find a slug and mod folder in $workflow." }
 

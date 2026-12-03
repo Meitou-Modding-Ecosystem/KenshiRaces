@@ -1,13 +1,14 @@
-# Releases the mod: every push to release reads the version from its meitou.json and, unless the tag <slug>-v<version> exists,
-# creates that tag at the release head and publishes <MOD_FOLDER>-<version>.zip (with its SHA-256) holding the folder to drop into
-# Kenshi/mods/, all in one run. A hand-pushed tag (tools/Tag-Release.ps1) does the same as a fallback. Packaging: GutenStructure
+# Releases the packages packages.json lists (Kenshi Animations, Kenshi Races, each race pack): every push to release reads each package's
+# version from its meitou.json and, unless the tag <slug>-v<version> exists, creates that tag at the release head and publishes
+# <folder>-<version>.zip (with its SHA-256) holding the folder to drop into Kenshi/mods/, all in one run. A package whose version did not move
+# releases nothing. A hand-pushed tag (tools/Tag-Release.ps1) releases only its own package, as a fallback. Packaging: GutenStructure
 # package-meitou-mod.yml (pinned).
 name: Release
 
 on:
   push:
     branches: [release]
-    tags: ["kenshi-races-v*"]
+    tags: ["kenshi-animations-v*", "kenshi-races-v*", "kenshi-races-*-v*"]
 
 permissions:
   contents: read
@@ -18,15 +19,39 @@ jobs:
       contents: read
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
 
+  # Every package on a push to release; on a tag push only the package whose <slug>-v the tag starts with.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            list=$(jq -c --arg tag "$GITHUB_REF_NAME" '[.[] | select($tag | test("^" + .slug + "-v[0-9]"))]' packages.json)
+          else
+            list=$(jq -c . packages.json)
+          fi
+          [ "$list" != "[]" ] || { echo "no package releases from $GITHUB_REF_NAME" >&2; exit 1; }
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
   release:
-    needs: release-gate
+    needs: [release-gate, packages]
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.packages.outputs.list) }}
     permissions:
       contents: write
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
     with:
-      mod-folder: KenshiRaces
-      slug: kenshi-races
+      mod-folder: ${{ matrix.package.folder }}
+      slug: ${{ matrix.package.slug }}
       channel: release
-      test-project: .
-      # true for a code mod without data: the zip gets an empty KenshiRaces.mod. false when <Mod>.Data generates one.
+      test-project: ${{ matrix.package.tests }}
+      # Code mods without data: each zip gets an empty <folder>.mod.
       empty-data-mod: true

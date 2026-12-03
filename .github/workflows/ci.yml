@@ -73,10 +73,25 @@ jobs:
         \ failed, was cancelled, or was skipped')\nPYCODE\n"
   upstream-compatibility:
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/upstream-compatibility.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      with:
+        persist-credentials: false
+    - id: list
+      run: echo "list=$(jq -c . packages.json)" >> "$GITHUB_OUTPUT"
   package-validation:
+    needs: packages
+    strategy:
+      matrix:
+        package: ${{ fromJSON(needs.packages.outputs.list) }}
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-validation.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
     with:
-      mod-folder: KenshiRaces
+      mod-folder: ${{ matrix.package.folder }}
       empty-data-mod: true
   release-readiness:
     name: Release readiness

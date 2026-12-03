@@ -51,6 +51,7 @@ bite:
 | `framework-update.yml` | moves `meitou.lock.json` (and `engine`, rsp and floors) to new framework releases, PR into `beta` | a red PR is a regression report: fix it in that PR |
 | `beta.yml` (a framework: `<slug>-beta.yml`) | on each merge into `beta`, publishes prerelease `<slug>-<version>-beta.<commit>` and rolling `<slug>-beta`, so every engine move has a mod build to play | nothing; point testers at the newest beta |
 | `release.yml` | on each merge into `release`, tags it `<slug>-v<version>` from `meitou.json` and publishes `<Mod>-<version>.zip` via GutenStructure (skips an existing tag) | bump the version to release; `tools\Tag-Release.ps1` only as a fallback when asked |
+| `promotion-description.yml` | on each PR into `main` or `release`, rewrites its description from its commit messages (GutenStructure docs/promotion-description.md) | write notes below the end marker; never a required check |
 
 The template has every workflow; a repo may not have them all yet (`.github/workflows/`).
 
@@ -68,9 +69,14 @@ A `needs-release` label means the merged change only reaches players after promo
 
 ## This repo
 
-- Kenshi Races (`kenshi.races`, folder `KenshiRaces/`, slug `kenshi-races`), a framework: races fitted onto the human skeleton, records added in
-  the data phase (`KenshiRaces.mod` ships empty). No frameworks: `engine` follows the newest upstream tag (`engine-update.yml`). Docs `docs/kenshi-races.md`, `docs/race-import.md`, `docs/animations.md`.
-- Its API (`Races`, `RaceRecords`, `RaceBody`/`Subrace`/`RaceTraits`/`RaceGroup`, `RaceAnimations`, `AnimationRecords`) is the dependent contract: a
+- Kenshi Races, released as separate packages listed in `packages.json` (docs/kenshi-races.md "Packages"): Kenshi Animations
+  (`kenshi.animations`, `KenshiAnimations/`), the framework (`kenshi.races`, `KenshiRaces/`, Kenshi Animations optional: it names the library by id only) and one race pack per race
+  of the editor and per subrace of a game race, the Skeleton or the Shek (`kenshi.races.<race>`, `KenshiRaces<Race>/`, each depends on the framework; the catalogue `Races`
+  and `Races.Packs` stay in the framework). Records are added
+  in the data phase (every `.mod` ships empty). A new package goes into `packages.json`, `KenshiRaces.slnx`, the tests' project references and
+  `ManifestTests`. Bump each changed package's own version; a dependent package's range follows its dependency's minor. No frameworks: `engine`
+  follows the newest upstream tag (`engine-update.yml`). Docs `docs/kenshi-races.md`, `docs/race-import.md`, `docs/animations.md`.
+- Its API (`Races`, `RaceRecords`, `RacePack`, `RaceBody`/`Subrace`/`RaceTraits`/`RaceGroup`, `RaceAnimations`, `AnimationRecords`) is the dependent contract: a
   change updates `docs/depending-on-kenshi-races.md` and `.claude/skills/kenshi-races-dependent`, and bumps the minor version.
-- `tools/RaceImport` and `tools/AnimationExport` need the game install, so their output (`KenshiRaces/items/races/`, `items/animations/`) is
-  committed; rerun them when a body, the fit or a clip changes.
+- `tools/RaceImport` and `tools/AnimationExport` need the game install, so their output is
+  committed (`<pack>/items/races/`, `KenshiAnimations/items/animations/`); rerun them when a body, the fit or a clip changes.

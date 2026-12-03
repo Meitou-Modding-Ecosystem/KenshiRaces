@@ -5,8 +5,10 @@ namespace KenshiRaces.Introductions;
 
 /// <summary>
 /// The introducer's records (docs/kenshi-races.md "Getting the races"): his CHARACTER, a Drifter Greenlander in Armoured Rags and an Ashland Hat,
-/// his SQUAD_TEMPLATE, his conversation (records 200 to 299 of the mod's ids), and one SQUAD_TEMPLATE per race character for the friend who
-/// arrives (300 + the character's number). The kit and faction name the game's records by id; a linked record the game lacks is left out.
+/// his SQUAD_TEMPLATE and his conversation (records 200 to 299 of the mod's ids), which offers a race and a character only while a pack holding
+/// it is loaded;
+/// each pack adds one SQUAD_TEMPLATE per race character for the friend who arrives (300 + the character's number, <see cref="RacePack"/>). The
+/// kit and faction name the game's records by id; a linked record the game lacks is left out.
 /// </summary>
 static class IntroducerData
 {
@@ -29,9 +31,16 @@ static class IntroducerData
 
     /// <summary>
     /// The dialogue codes the mod handles (README "Numbers"): condition 5000 holds when no introduction is on its way (value 1) or one is (value 0);
-    /// effect 5000 orders the introduction of the race character whose record number is the value.
+    /// effect 5000 orders the introduction of the race character whose record number is the value; condition 5001 holds when a subrace of the
+    /// race of <see cref="Races.Groups"/> at its DIALOG_ACTION's <c>tag</c> is loaded (value 1), or none is (value 0); condition 5002 the same for
+    /// the RACE whose record number is the <c>tag</c>. A subrace is loaded when its pack is installed.
     /// </summary>
-    public const int NoneOnTheWay = 5000, Introduce = 5000;
+    public const int NoneOnTheWay = 5000, Introduce = 5000, GroupLoaded = 5001, RaceLoaded = 5002;
+
+    /// <summary>
+    /// The RACE id of a record number of the mod.
+    /// </summary>
+    public static string RaceOf(int number) => Id(number);
 
     /// <summary>
     /// The SQUAD_TEMPLATE of the friend who arrives as a race character: that character alone.
@@ -41,7 +50,12 @@ static class IntroducerData
     /// <summary>
     /// The record number of a race character (the number before the file name in its id).
     /// </summary>
-    public static int Number(RaceCharacter character) => int.Parse(character.Id[..character.Id.IndexOf('-')]);
+    public static int Number(RaceCharacter character) => Number(character.Id);
+
+    /// <summary>
+    /// The record number of one of the mod's ids (the number before the file name).
+    /// </summary>
+    static int Number(string id) => int.Parse(id[..id.IndexOf('-')]);
 
     /// <summary>
     /// The race character of a record number; null for none of this mod's.
@@ -71,8 +85,11 @@ static class IntroducerData
         [Races.BeepbotCharacter] = "beepbot",
         [Races.KatlonCharacter] = "Kat-Lon",
         [Races.ChibotCharacter] = "chibot",
+        [Races.CatladyCharacter] = "cat lady",
         [Races.OwlkindMaleCharacter] = "Owlkind man",
         [Races.OwlkindFemaleCharacter] = "Owlkind woman",
+        [Races.ShekdomMaleCharacter] = "Shekdom man",
+        [Races.ShekdomFemaleCharacter] = "Shekdom woman",
     };
 
     /// <summary>
@@ -95,10 +112,9 @@ static class IntroducerData
     #region Records
 
     /// <summary>
-    /// Every record, in id order: his character, squad and conversation, then the friends' squads.
+    /// Every record of the core, in id order: his character, squad and conversation.
     /// </summary>
-    public static IEnumerable<FcsRecord> Build(GameDatabase game) =>
-        [CharacterRecord(game), SquadRecord(game, Squad, Name, Character), .. Conversation(), .. ArrivalSquads(game)];
+    public static IEnumerable<FcsRecord> Build(GameDatabase game) => [CharacterRecord(game), SquadRecord(game, Squad, Name, Character), .. Conversation()];
 
     /// <summary>
     /// The introducer: a Drifter (<see cref="RaceRecords.FillCharacter"/>'s model) of the Greenlander race, a man, in Armoured Rags and an Ashland
@@ -141,10 +157,10 @@ static class IntroducerData
     }
 
     /// <summary>
-    /// One squad per race character, named for it.
+    /// One squad per character of a race group, named for it: what the group's pack adds (<see cref="RacePack"/>).
     /// </summary>
-    static IEnumerable<FcsRecord> ArrivalSquads(GameDatabase game) =>
-        Races.All.SelectMany(s => s.Characters).Select(c => SquadRecord(game, ArrivalSquad(c), "Marlo's friend: " + c.Name, c.Id));
+    public static IEnumerable<FcsRecord> ArrivalSquads(GameDatabase game, RaceGroup group) =>
+        group.Subraces.SelectMany(s => s.Characters).Select(c => SquadRecord(game, ArrivalSquad(c), "Marlo's friend: " + c.Name, c.Id));
 
     /// <summary>
     /// Links to those of the game's records that exist, each with the values given.
@@ -165,6 +181,12 @@ static class IntroducerData
     /// The DIALOG_ACTIONs: DA 8 take money, the mod's introduce effect, and the conditions DC 2 player money and the mod's none-on-the-way.
     /// </summary>
     const int PayAction = 203, IntroduceAction = 204, FreeCondition = 205, MoneyCondition = 206;
+
+    /// <summary>
+    /// The first of the group-loaded condition DIALOG_ACTIONs (<see cref="GroupLoaded"/>), one per race in <see cref="Races.Groups"/> order, and
+    /// of the race-loaded ones (<see cref="RaceLoaded"/>), one per subrace in <see cref="Races.All"/> order.
+    /// </summary>
+    const int FirstLoadedCondition = 230, FirstRaceCondition = 240;
 
     /// <summary>
     /// The game's DIALOG_ACTION numbers used: DA 8 TAKE_MONEY, DC 2 PLAYERMONEY (compare by 0: at least the value, 1: below it).
@@ -220,8 +242,41 @@ static class IntroducerData
         pay.Ints["action name"] = TakeMoney;
         var introduce = New(Id(IntroduceAction), FcsRecordType.DialogAction, "DIALOG_ACTION");
         introduce.Ints["action name"] = Introduce;
-        return [pay, introduce, Condition(FreeCondition, NoneOnTheWay), Condition(MoneyCondition, PlayerMoney)];
+        return [pay, introduce, Condition(FreeCondition, NoneOnTheWay), Condition(MoneyCondition, PlayerMoney), .. LoadedConditions(),
+            .. RaceConditions()];
     }
+
+    /// <summary>
+    /// Per race group, the condition that a subrace of it is loaded: <see cref="GroupLoaded"/> with the group's index as the tag.
+    /// </summary>
+    static IEnumerable<FcsRecord> LoadedConditions()
+    {
+        foreach (var (index, _) in Races.Groups.Index())
+        {
+            var record = Condition(FirstLoadedCondition + index, GroupLoaded);
+            record.Ints["tag"] = index;
+            yield return record;
+        }
+    }
+
+    /// <summary>
+    /// Per subrace, the condition that it is loaded: <see cref="RaceLoaded"/> with its RACE number as the tag.
+    /// </summary>
+    static IEnumerable<FcsRecord> RaceConditions()
+    {
+        foreach (var (index, subrace) in Races.All.Index())
+        {
+            var record = Condition(FirstRaceCondition + index, RaceLoaded);
+            record.Ints["tag"] = Number(subrace.RaceId);
+            yield return record;
+        }
+    }
+
+    /// <summary>
+    /// Whether a subrace of the race at an index of <see cref="Races.Groups"/> is in the data.
+    /// </summary>
+    public static bool AnyLoaded(GameDatabase data, int group) =>
+        group >= 0 && group < Races.Groups.Count && Races.Groups[group].Subraces.Any(s => data.Find(s.RaceId) is not null);
 
     /// <summary>
     /// A condition DIALOG_ACTION (compare by 0, who 0).
@@ -290,6 +345,7 @@ static class IntroducerData
         [Races.SkeletonGroup] =
             "The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?",
         [Races.OwlkindGroup] = "An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons.",
+        [Races.ShekGroup] = "Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. A man or a woman?",
     };
 
     /// <summary>
@@ -305,6 +361,7 @@ static class IntroducerData
         [Races.WolfkinGroup] = "The wolf people.",
         [Races.SkeletonGroup] = "The machines.",
         [Races.OwlkindGroup] = "The owl people.",
+        [Races.ShekGroup] = "The red Shek with antlers.",
     };
 
     /// <summary>
@@ -329,13 +386,16 @@ static class IntroducerData
         [Races.BeepbotCharacter] = "A beepbot.",
         [Races.KatlonCharacter] = "A Kat-Lon.",
         [Races.ChibotCharacter] = "A chibot.",
+        [Races.CatladyCharacter] = "A cat lady.",
         [Races.OwlkindMaleCharacter] = "An Owlkind man.",
         [Races.OwlkindFemaleCharacter] = "An Owlkind woman.",
+        [Races.ShekdomMaleCharacter] = "A Shekdom man.",
+        [Races.ShekdomFemaleCharacter] = "A Shekdom woman.",
     };
 
     /// <summary>
-    /// Per race group: the player's pick, his answer, and the player's pick of each of its characters, shown only with the price in hand, which
-    /// pays him and orders the introduction.
+    /// Per race group: the player's pick, shown only while a subrace of it is loaded, his answer, and the player's pick of each of its
+    /// characters, shown only while its subrace is loaded and with the price in hand, which pays him and orders the introduction.
     /// </summary>
     static IEnumerable<FcsRecord> Groups()
     {
@@ -344,20 +404,26 @@ static class IntroducerData
             int pick = FirstGroupLine + 2 * index;
             var characters = group.Subraces.SelectMany(s => s.Characters).ToList();
             int[] picks = [.. characters.Select(c => FirstCharacterLine + Number(c)), Decline];
-            yield return Line(pick, Player, [pick + 1], Picks.GetValueOrDefault(group.Id, group.Name + "."));
+            yield return Line(pick, Player, [pick + 1], Picks.GetValueOrDefault(group.Id, group.Name + "."),
+                conditions: [(FirstLoadedCondition + index, 1)]);
             yield return Line(pick + 1, Him, picks, Sayings.GetValueOrDefault(group.Id, "Them? I know a few. Which one?"));
-            foreach (var character in characters) yield return CharacterPick(character);
+            foreach (var subrace in group.Subraces)
+            {
+                foreach (var character in subrace.Characters) yield return CharacterPick(character, subrace);
+            }
         }
     }
 
     /// <summary>
-    /// The player's pick of a race character: with at least the price (DC 2) and none on the way, it pays him (DA 8) and orders the introduction.
+    /// The player's pick of a race character: with its subrace loaded, at least the price (DC 2) and none on the way, it pays him (DA 8) and
+    /// orders the introduction.
     /// </summary>
-    static FcsRecord CharacterPick(RaceCharacter character)
+    static FcsRecord CharacterPick(RaceCharacter character, Subrace subrace)
     {
         int number = Number(character);
+        int loaded = FirstRaceCondition + Races.All.ToList().IndexOf(subrace);
         var line = Line(FirstCharacterLine + number, Player, [Deal], Characters.GetValueOrDefault(character.Id, character.Name + "."),
-            conditions: [(MoneyCondition, Price), (FreeCondition, 1)]);
+            conditions: [(MoneyCondition, Price), (FreeCondition, 1), (loaded, 1)]);
         line.References["effects"] = [new FcsReference(Id(PayAction), Price, 0, 0), new FcsReference(Id(IntroduceAction), number, 0, 0)];
         return line;
     }

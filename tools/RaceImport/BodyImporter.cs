@@ -31,10 +31,11 @@ public static class BodyImporter
         var fit = new BodyFit(body, kenshi, options.Neck, options.Palms);
         var (fitted, normals, weights) = fit.Repose();
         if (options.Wings) new WingSpread(fit, kenshi).Apply(body, membrane, fitted, normals, weights);
-        var (lifted, lift) = BustLift.Apply(fitted, weights, kenshi, bustHuman);
+        var (bustLifted, lift) = BustLift.Apply(fitted, weights, kenshi, bustHuman);
+        var (lifted, fill) = options.ArmFill ? ArmFill.Apply(bustLifted, weights, kenshi, human, membrane) : (bustLifted, 1f);
         var wingWeights = Kept(weights, membrane);
         var (positions, conformed, copied, tail) = options.Rigid
-            ? (lifted, 0, 0, new bool[lifted.Length])
+            ? RigidConformed(lifted, body.Indices, weights, membrane, kenshi, human, options)
             : Conformed(lifted, body.Indices, weights, membrane, kenshi, human, options.Slim);
         Restore(weights, wingWeights);
         var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], body.Indices, weights);
@@ -45,22 +46,52 @@ public static class BodyImporter
                 options.HairBack ? ModelSkin(body, hair) : null);
         var parts = options.Attach.Select(Attachment.Load).ToArray();
         (mesh, source) = Attachments.Apply(mesh, source, parts, kenshi);
+        Directory.CreateDirectory(outFolder);
+        var (hairMesh, hairTint) = options.Hair ? WriteHair(ref mesh, ref source, body, outFolder, stem, rig) : (null, Vector3.Zero);
         mesh = mesh with { Tangents = Tangents(mesh.Positions, mesh.Normals, mesh.Uvs, mesh.Indices) };
         sleeved = [.. source.Select(v => v >= 0 && sleeved[v])];
 
-        Directory.CreateDirectory(outFolder);
         SkinnedMeshWriter.Write(Path.Combine(outFolder, stem + ".mesh"), mesh, stem, rig.Skeleton);
         var painted = options.SkinTone && classes is not null ? SkinTone.Repainted(body, classes, TextureSide, options.Relief) : body;
         bool normalMap = BodyTextures.Write(painted, parts, outFolder, stem, TextureSide);
         int toned = options.SkinTone && classes is not null ? WriteMask(outFolder, stem, mesh, source, body, classes) : 0;
+        float plates = options.PlateTone ? PlateTone.WriteMask(outFolder, stem, BaseColour(body))
+            : options.RedTone ? RedTone.WriteMask(outFolder, stem, BaseColour(body))
+            : 0;
         bool[] attached = [.. source.Select(v => v == -1)];
         int hideable = WritePartMap(kenshiFolder, rig, Path.Combine(outFolder, stem + "_parts.png"), mesh, human, sleeved, parts.Length > 0 ? attached : null);
 
         var min = mesh.Positions.Aggregate(Vector3.Min);
         var max = mesh.Positions.Aggregate(Vector3.Max);
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
-            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
-            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands";
+            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
+            $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates or red skin, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
+            (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}");
+    }
+
+    /// <summary>
+    /// The model's encoded base colour image; throws without one.
+    /// </summary>
+    static byte[] BaseColour(SourceBody body) => body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture");
+
+    /// <summary>
+    /// Splits the model's hair off <paramref name="mesh"/> (<see cref="HairSplit"/>) and writes it as <c>&lt;stem&gt;_hair.mesh</c> with its
+    /// texture; returns the hair and its tint. <paramref name="mesh"/> and <paramref name="source"/> become the body's without it.
+    /// </summary>
+    static (SkinnedMesh Hair, Vector3 Tint) WriteHair(ref SkinnedMesh mesh, ref int[] source, SourceBody body, string outFolder, string stem,
+        HumanRig rig)
+    {
+        var image = Rgba.Decode(body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture"));
+        var (split, hair, kept) = HairSplit.Split(mesh, source, body.Indices, HairSplit.Select(body));
+        mesh = split;
+        source = kept;
+        if (hair.Indices.Length == 0) throw new InvalidDataException("the model has no hair standing out of its head");
+
+        var tint = HairTexture.Tint(image, hair.Uvs);
+        HairTexture.Write(outFolder, stem, image, tint);
+        hair = hair with { Tangents = Tangents(hair.Positions, hair.Normals, hair.Uvs, hair.Indices) };
+        SkinnedMeshWriter.Write(Path.Combine(outFolder, stem + "_hair.mesh"), hair, stem + "_hair", rig.Skeleton);
+        return (hair, tint);
     }
 
     /// <summary>
@@ -76,6 +107,23 @@ public static class BodyImporter
         var (positions, conformed) = new SkinConform(kenshi, human).Apply(slimmed, weights, indices, slim, spared);
         int copied = HumanWeights.Apply(positions, indices, weights, tail, kenshi, human);
         return (positions, conformed, copied, tail);
+    }
+
+    /// <summary>
+    /// A rigid body (docs/race-import.md "Rigid"): as fitted, or with <c>conform</c> slimmed and pulled onto the human skin with the model's own
+    /// weights kept (no tail move, no human weights), so a shell that stands out of the human body goes back under the clothing; with <c>hips</c>
+    /// its thigh weights end at the hip (<see cref="HipWeights"/>).
+    /// </summary>
+    static (Vector3[] Positions, int Conformed, int Copied, bool[] Tail) RigidConformed(Vector3[] lifted, int[] indices,
+        Dictionary<ushort, float>[] weights, bool[] membrane, KenshiSkeleton kenshi, HumanBody human, ImportOptions options)
+    {
+        var none = new bool[lifted.Length];
+        if (options.Hips) HipWeights.Apply(lifted, weights, kenshi, membrane);
+        if (!options.Conform) return (lifted, 0, 0, none);
+
+        var slimmed = new BodyConform(kenshi, human).Apply(lifted, weights, indices, options.Slim, membrane);
+        var (positions, conformed) = new SkinConform(kenshi, human, SkinPull.All | SkinPull.Shell, SkinConform.RigidInset).Apply(slimmed, weights, indices, options.Slim, membrane);
+        return (positions, conformed, 0, none);
     }
 
     /// <summary>

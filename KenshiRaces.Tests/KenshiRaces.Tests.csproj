@@ -17,11 +17,25 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Using Include="KenshiAnimations" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" />
+    <ProjectReference Include="../KenshiAnimations/KenshiAnimations.csproj" />
     <ProjectReference Include="../KenshiRaces/KenshiRaces.csproj" />
+    <ProjectReference Include="../KenshiRacesLeoma/KenshiRacesLeoma.csproj" />
+    <ProjectReference Include="../KenshiRacesCrevan/KenshiRacesCrevan.csproj" />
+    <ProjectReference Include="../KenshiRacesCrabfolk/KenshiRacesCrabfolk.csproj" />
+    <ProjectReference Include="../KenshiRacesTiefling/KenshiRacesTiefling.csproj" />
+    <ProjectReference Include="../KenshiRacesBatfolk/KenshiRacesBatfolk.csproj" />
+    <ProjectReference Include="../KenshiRacesWolfkin/KenshiRacesWolfkin.csproj" />
+    <ProjectReference Include="../KenshiRacesBeepbot/KenshiRacesBeepbot.csproj" />
+    <ProjectReference Include="../KenshiRacesKatlon/KenshiRacesKatlon.csproj" />
+    <ProjectReference Include="../KenshiRacesChibot/KenshiRacesChibot.csproj" />
+    <ProjectReference Include="../KenshiRacesCatlady/KenshiRacesCatlady.csproj" />
+    <ProjectReference Include="../KenshiRacesOwlkind/KenshiRacesOwlkind.csproj" />
+    <ProjectReference Include="../KenshiRacesShekdom/KenshiRacesShekdom.csproj" />
     <ProjectReference Include="../tools/RaceImport/RaceImport.csproj" />
   </ItemGroup>
 

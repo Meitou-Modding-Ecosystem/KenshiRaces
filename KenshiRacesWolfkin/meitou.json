@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.wolfkin",
+  "version": "0.21.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.25.1",
+  "assemblies": [
+    "KenshiRacesWolfkin.dll"
+  ],
+  "entry": "KenshiRacesWolfkin.WolfkinPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.21.0 <0.22.0"
+    }
+  ]
+}

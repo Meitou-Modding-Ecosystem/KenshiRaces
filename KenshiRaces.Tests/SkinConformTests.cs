@@ -71,15 +71,46 @@ public sealed class SkinConformTests
         Assert.Equal(at, Conformed(at, "Bip01 Pelvis", SkinPull.Arms));
     }
 
+    [Theory]
+    [InlineData(1.5f)]
+    [InlineData(0.95f)]
+    public void A_rigid_inset_leaves_the_torso_under_the_skin_from_outside_or_just_inside(float z)
+    {
+        var moved = Conformed(new Vector3(0, 12, z), "Bip01 Spine1", SkinPull.All, SkinConform.RigidInset);
+
+        Assert.Equal(1 + SkinConform.RigidInset, moved.Z, 3);
+    }
+
+    [Fact]
+    public void A_vertex_already_under_the_inset_stays()
+    {
+        var at = new Vector3(0, 12, 0.5f);
+
+        Assert.Equal(at, Conformed(at, "Bip01 Spine1", SkinPull.All, SkinConform.RigidInset));
+    }
+
+    [Theory]
+    [InlineData(SkinPull.All | SkinPull.Shell, true)]
+    [InlineData(SkinPull.Torso, false)]
+    public void A_shell_counts_the_clavicles_and_neck_with_the_torso(SkinPull pulls, bool pulled)
+    {
+        var at = new Vector3(0.5f, 14, 1.5f);
+
+        var moved = Conformed(at, "Bip01 L Clavicle", pulls);
+
+        Assert.Equal(pulled, moved.Z < 1.1f);
+    }
+
     /// <summary>
-    /// The position of one vertex at <paramref name="at"/> carried wholly by <paramref name="bone"/> after the conform of <paramref name="pulls"/>.
+    /// The position of one vertex at <paramref name="at"/> carried wholly by <paramref name="bone"/> after the conform of <paramref name="pulls"/>
+    /// to <paramref name="margin"/> outside the skin.
     /// </summary>
-    static Vector3 Conformed(Vector3 at, string bone, SkinPull pulls = SkinPull.All)
+    static Vector3 Conformed(Vector3 at, string bone, SkinPull pulls = SkinPull.All, float margin = SkinConform.Margin)
     {
         var kenshi = KenshiSkeleton.Read(Skeleton());
         var weights = new[] { new Dictionary<ushort, float> { [kenshi.Handle(bone)] = 1 } };
 
-        var (positions, _) = new SkinConform(kenshi, Human(kenshi), pulls).Apply([at], weights, [], 1, [false]);
+        var (positions, _) = new SkinConform(kenshi, Human(kenshi), pulls, margin).Apply([at], weights, [], 1, [false]);
 
         return positions[0];
     }
