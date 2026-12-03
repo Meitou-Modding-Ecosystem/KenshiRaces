@@ -2,7 +2,7 @@
   "id": "kenshi.races.batfolk",
   "version": "0.21.0",
   "apiVersion": 3,
-  "gameVersion": ">=0.25.1",
+  "gameVersion": ">=0.26.2",
   "assemblies": [
     "KenshiRacesBatfolk.dll"
   ],
