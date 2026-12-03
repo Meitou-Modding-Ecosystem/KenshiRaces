@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/build-dotnet.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/build-dotnet.yml@3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
   play:
     name: Play deploy
     runs-on: ubuntu-latest
@@ -72,7 +72,7 @@ jobs:
         if not required or any(results[key]['result'] != 'success' for key in required):\n    raise SystemExit('A prerequisite\
         \ failed, was cancelled, or was skipped')\nPYCODE\n"
   upstream-compatibility:
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/upstream-compatibility.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/upstream-compatibility.yml@3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
   packages:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -89,7 +89,7 @@ jobs:
     strategy:
       matrix:
         package: ${{ fromJSON(needs.packages.outputs.list) }}
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-validation.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-validation.yml@3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
     with:
       mod-folder: ${{ matrix.package.folder }}
       empty-data-mod: true
