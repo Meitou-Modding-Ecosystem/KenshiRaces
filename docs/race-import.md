@@ -395,7 +395,7 @@ A tail rigged under the hips rides the pelvis alone ([Human weights](#human-weig
 poke through coats and skirts at the flanks. With `tailtrim` (`TailTrim`), after the conform, every triangle with a tail vertex more than 0.5
 units from the middle line, above 2.9 under the pelvis joint (about the bottom of the seat) and within 0.6 of a body vertex is dropped; the
 tail behind the spine and below the seat stays. The log gives the triangles trimmed. **Observed** (vulpanfemale): 101 triangles, the tufts
-on her flanks only.
+on her flanks only; cheroponfemale: 208, the tufts that stood out of the Dustcoat at her hips.
 
 ## Tails
 
