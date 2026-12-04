@@ -168,6 +168,23 @@ public sealed class BodyFileTests
     }
 
     [Fact]
+    public void The_cheropon_woman_keeps_none_of_her_models_own_tail_at_the_seat()
+    {
+        const string stem = "kenshiraces_cheroponfemale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+        var bones = sub.BoneAssignments.Where(a => a.Weight > 0.01f).GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
+        var indices = sub.Indices.Indices;
+
+        // Imported notail (docs/race-import.md "Tail trim"): no triangle riding the pelvis alone (Bip01 Pelvis is handle 1) near the body; the
+        // wings' lower ends, which also ride it, hang more than 3 behind.
+        int seat = Enumerable.Range(0, indices.Length / 3)
+            .Count(t => Enumerable.Range(0, 3).All(k => bones[indices[3 * t + k]] is [1] && positions[indices[3 * t + k]].Z > -2.5f));
+        Assert.Equal(0, seat);
+    }
+
+    [Fact]
     public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
     {
         const string stem = "kenshiraces_vulpanfemale";

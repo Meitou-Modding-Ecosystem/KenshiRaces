@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [notail] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -395,7 +395,12 @@ A tail rigged under the hips rides the pelvis alone ([Human weights](#human-weig
 poke through coats and skirts at the flanks. With `tailtrim` (`TailTrim`), after the conform, every triangle with a tail vertex more than 0.5
 units from the middle line, above 2.9 under the pelvis joint (about the bottom of the seat) and within 0.6 of a body vertex is dropped; the
 tail behind the spine and below the seat stays. The log gives the triangles trimmed. **Observed** (vulpanfemale): 101 triangles, the tufts
-on her flanks only; cheroponfemale: 208, the tufts that stood out of the Dustcoat at her hips.
+on her flanks only.
+
+The flank fur is found before the skin conform, which spares the vertices near a tail: so the hips under the dropped tufts are pulled onto the
+skin too. With `notail` every triangle touching the model's own tail is dropped, for a body that wears a separate wagging tail ([tails](kenshi-races.md#tails))
+and whose own is only fur at the seat. **Observed** (cheroponfemale): `tailtrim` dropped 208 triangles but left tufts behind her seat and
+the spared hips standing out of the Dustcoat; `notail` drops 375, and only the hands hang outside the coat.
 
 ## Tails
 
