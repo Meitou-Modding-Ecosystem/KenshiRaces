@@ -358,7 +358,7 @@ Races wearing the human head use `kenshiraces_editor_faces.xml`: the same plus t
 100), Chest, and for women Breast size, height and spacing. Their torsos are pulled onto the human's skin and carry its weights, which the
 chest and bust sliders were made for; whether they stay clean in game is not yet checked.
 
-The Vulpan and the Cheropon use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
+The Leoma, the Crevan, the Vulpan and the Cheropon use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
 the women's busts ride the female rig's Boob bones (`RaceBody.BustSlider`, internal). Whether it stays clean in game is not yet checked.
 
 Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones

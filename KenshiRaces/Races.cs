@@ -189,14 +189,14 @@ public static class Races
     /// <summary>
     /// Lion people with manes and tails.
     /// </summary>
-    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body(LeomaFolder, "leomamale", true), Body(LeomaFolder, "leomafemale", true),
+    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body(LeomaFolder, "leomamale", true), Body(LeomaFolder, "leomafemale", true) with { BustSlider = true },
         [new("leomamale", LeomaMaleCharacter, false), new("leomafemale", LeomaFemaleCharacter, true)], LeomaTraits);
 
     /// <summary>
     /// Feathered crow people.
     /// </summary>
     public static readonly Subrace Crevan = new("crevan", CrevanRace, Body(CrevanFolder, "crevanmale", true),
-        Body(CrevanFolder, "crevanfemale", true),
+        Body(CrevanFolder, "crevanfemale", true) with { BustSlider = true },
         [new("crevanmale", CrevanMaleCharacter, false), new("crevanfemale", CrevanFemaleCharacter, true)], CrevanTraits);
 
     /// <summary>
