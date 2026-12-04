@@ -23,7 +23,7 @@ other mods add their own races and subraces with. GPL-3.0-or-later.
 - Agent rules for the engine pin, versions, CI and releases: [CLAUDE.md](CLAUDE.md) (same as `AGENTS.md`); step-by-step procedures:
   `.claude/skills/meitou-engine-release`.
 - Checking a built mod against the newest Meitou release (CI does it on every PR): [docs/refcheck.md](docs/refcheck.md).
-- Publishing every package to the Steam Workshop in one run (`toolsPublish-Workshop.ps1`), first time and after releases: [docs/steam-workshop.md](docs/steam-workshop.md).
+- Publishing every package to the Steam Workshop in one run (`tools/Publish-Workshop.ps1`), first time and after releases: [docs/steam-workshop.md](docs/steam-workshop.md).
 - Turning `.glb` models (Meshy, Hi3D, Blender) into buildable structures, no FCS needed: [docs/structures.md](docs/structures.md);
   getting a generated model's polycount, size and textures right first: [docs/model-prep.md](docs/model-prep.md).
 
