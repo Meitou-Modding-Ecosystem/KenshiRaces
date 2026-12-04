@@ -310,7 +310,7 @@ public static class Races
     /// </summary>
     public static readonly Subrace Cheropon = new("cheropon", CheroponRace,
         Body(CheroponFolder, "cheroponmale", true) with { Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.098f), FromPelvis) },
-        Body(CheroponFolder, "cheroponfemale", true) with { Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.120f), FromPelvis) },
+        Body(CheroponFolder, "cheroponfemale", true) with { BustSlider = true, Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.120f), FromPelvis) },
         [new("cheroponmale", CheroponMaleCharacter, false), new("cheroponfemale", CheroponFemaleCharacter, true)], CheroponTraits);
 
     /// <summary>
