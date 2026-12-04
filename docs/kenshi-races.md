@@ -198,6 +198,16 @@ with `<stem>_hair.mesh` and `<stem>_hair.dds` and no head texture, and a COLOR_D
 saturation and brightness sliders. A worn hat hides it like any hair. The chibot's braids are `54-` in tan `0xFFC191` (`55-`); her hair
 colour slider runs round the colour wheel (the game's hue), black at brightness 0.
 
+## Holy Nation
+
+The Holy Nation attacks every race on sight as it does Skeletons (`HolyNationHatred`). The game's kill on sight is the DIALOGUE
+`19066-Dialogue.mod` "Holy Nation spots skeleton" in its paladins', guards' and priests' packages: target not in combat, not an ally, not caged
+or a slave, in talking range; its robot line (DC 79 HAS_ROBOT_LIMBS) attacks (DA 6, `43403-Dialogue.mod`) and goes on to the battle cry
+(`19068-Dialogue.mod`). Each pack adds its subraces to the `target race` list of DIALOGUE_LINE `63-` under that root (the first loaded pack adds
+the line), which shouts, attacks and battle-cries the same way; `target race` also picks such a member out of the target's squad. Skeleton
+subraces are robots (`is robot`) and fall to the game's own line. The line's `score bonus` 3 puts it (7 with the race bonus) over the root's
+insult line for Shek and hivers (6), which a Shekdom also matches through the Shek group (engine docs/game/dialogue.md, "Score").
+
 ## Recruiting
 
 DIALOGUE `1-KenshiRaces.mod`: the character says "You look like you could use another pair of hands.", the player answers "Join us." and
@@ -224,6 +234,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   `leoma female`) and `join` (default: into the selected character's squad, else the first player squad) or `hostile` (alone, as a Dust
   Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target. A joining character puts on a Standard (quality 40)
   Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept).
+  A character whose pack is not loaded has no record, so the row names the pack to enable instead of spawning.
 - The pending introduction is saved in the mod's save data (system `introductions`).
 
 ## Testing in game

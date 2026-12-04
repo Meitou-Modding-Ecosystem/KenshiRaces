@@ -1,4 +1,5 @@
 using System.Numerics;
+using Meitou.Data;
 using Meitou.Modding;
 using Meitou.Simulation;
 
@@ -29,14 +30,25 @@ static class SpawnRaceRow
         + string.Join(", ", Races.All.SelectMany(s => s.Characters).Select(c => c.Name)) + ".";
 
     /// <summary>
-    /// Runs the row: queues the spawn, or says what it needs.
+    /// Runs the row: queues the spawn, or says what it needs: a race, or its pack loaded (without it the character's record is not in
+    /// <paramref name="data"/>, and the spawn could only fail).
     /// </summary>
-    public static string Run(DebugCommandContext d)
+    public static string Run(DebugCommandContext d, GameDatabase data)
     {
         if (Parse(d.Field) is not var (character, hostile)) return Usage;
+        if (data.Find(character.Id) is null) return NotLoaded(character);
 
         d.Enqueue(new SpawnRaceCommand(IntroducerData.Number(character), hostile, d.Target, d.Selected) { Tick = d.Tick });
         return $"Spawning a {IntroducerData.Label(character)}{(hostile ? " (hostile)" : "")} at the camera target.";
+    }
+
+    /// <summary>
+    /// What the row says for a race character whose pack is not loaded.
+    /// </summary>
+    internal static string NotLoaded(RaceCharacter character)
+    {
+        string folder = Races.All.First(s => s.Characters.Contains(character)).Male!.Folder;
+        return $"The {IntroducerData.Label(character)}'s pack ({folder}) is not loaded: enable it in the mod list, below Kenshi Races.";
     }
 
     /// <summary>
