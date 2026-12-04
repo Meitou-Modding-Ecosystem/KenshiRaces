@@ -31,7 +31,7 @@ public sealed class RaceRecordsTests
         Assert.False(race.Bools["single gender"]);
         Assert.True(race.Bools["no shirts"]);
         Assert.True(race.Bools["playable"]);
-        Assert.Equal(RaceRecords.EditorLimits, race.Filenames["editor limits"]);
+        Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
         Assert.Empty(race.References["hairs"]);
         Assert.Empty(race.References["hair colors"]);
         Assert.Contains(race.References["animation files"], f => f.TargetStringId == AnimationRecords.File);
@@ -264,9 +264,9 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void The_Vulpan_and_the_Cheropon_offer_the_breast_size_slider()
+    public void The_Leoma_Crevan_Vulpan_and_Cheropon_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Vulpan, Races.Cheropon];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.Cheropon];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
