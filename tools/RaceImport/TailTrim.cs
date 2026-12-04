@@ -29,7 +29,14 @@ public static class TailTrim
     /// <paramref name="indices"/> without the triangles of the tail's (<paramref name="tail"/>) fur on the flanks, given the fitted
     /// <paramref name="positions"/> and the pelvis joint; and how many triangles were dropped.
     /// </summary>
-    public static (int[] Indices, int Dropped) Apply(Vector3[] positions, int[] indices, bool[] tail, Vector3 pelvis)
+    public static (int[] Indices, int Dropped) Apply(Vector3[] positions, int[] indices, bool[] tail, Vector3 pelvis) =>
+        Drop(indices, Flank(positions, tail, pelvis));
+
+    /// <summary>
+    /// The tail's (<paramref name="tail"/>) vertices on the flanks, given the <paramref name="positions"/> and the pelvis joint. The import finds
+    /// them before the skin conform, which then no longer spares the hips round them (docs/race-import.md "Tail trim").
+    /// </summary>
+    public static bool[] Flank(Vector3[] positions, bool[] tail, Vector3 pelvis)
     {
         var body = positions.Where((_, v) => !tail[v]).ToArray();
         var flank = new bool[positions.Length];
@@ -41,6 +48,14 @@ public static class TailTrim
             flank[v] = body.Any(b => Vector3.DistanceSquared(b, p) < Reach * Reach);
         }
 
+        return flank;
+    }
+
+    /// <summary>
+    /// <paramref name="indices"/> without the triangles touching a <paramref name="flank"/> vertex, and how many were dropped.
+    /// </summary>
+    public static (int[] Indices, int Dropped) Drop(int[] indices, bool[] flank)
+    {
         var kept = new List<int>(indices.Length);
         for (int i = 0; i < indices.Length; i += 3)
         {

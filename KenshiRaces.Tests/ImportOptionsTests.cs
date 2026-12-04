@@ -98,6 +98,12 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Notail_is_a_flag()
+    {
+        Assert.Equal(new ImportOptions(HumanRig.Female, NoTail: true), ImportOptions.Parse(["female", "notail"]));
+    }
+
+    [Fact]
     public void Headpitch_reads_degrees_and_is_clamped()
     {
         Assert.Equal(new ImportOptions(HumanRig.Male, HeadPitch: 8), ImportOptions.Parse(["headpitch=8"]));
