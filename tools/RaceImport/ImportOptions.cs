@@ -29,9 +29,14 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
     public string? Colour { get; init; }
 
     /// <summary>
+    /// The half width (game units) beyond which a tail's root is cut where clothing sits (<see cref="TailTrim"/>), null for no trim.
+    /// </summary>
+    public float? TailTrim { get; init; }
+
+    /// <summary>
     /// The options from the command line's optional arguments, in any order: <c>male</c> / <c>female</c>, a slimming strength,
     /// <c>bust=male|female</c>, <c>neck=&lt;share&gt;</c>, <c>wings</c>, <c>headless</c>, <c>ears</c> (headless with the model's ears) and
-    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>hair</c> (the model's hair split off as a hairstyle), <c>colour=&lt;high.glb&gt;</c> (the high-poly twin's colour baked on) and <c>attach=&lt;part.glb&gt;</c>
+    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>hair</c> (the model's hair split off as a hairstyle), <c>colour=&lt;high.glb&gt;</c> (the high-poly twin's colour baked on), <c>tailtrim=&lt;half width&gt;</c> (the tail root's flank fluff cut) and <c>attach=&lt;part.glb&gt;</c>
     /// (repeatable); null for anything else.
     /// </summary>
     public static ImportOptions? Parse(IEnumerable<string> arguments)
@@ -75,6 +80,8 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
             return HumanRig.Named(argument[5..]) is { } bust ? options with { Bust = bust } : null;
         if (argument.StartsWith("relief=", StringComparison.Ordinal))
             return Number(argument[7..]) is { } relief ? options with { SkinTone = true, Relief = Math.Clamp(relief, 0, 1) } : null;
+        if (argument.StartsWith("tailtrim=", StringComparison.Ordinal))
+            return Number(argument[9..]) is { } half ? options with { TailTrim = MathF.Max(half, 0) } : null;
         if (argument.StartsWith("neck=", StringComparison.Ordinal))
             return Number(argument[5..]) is { } neck ? options with { Neck = Math.Clamp(neck, 0.2f, 1.5f) } : null;
 

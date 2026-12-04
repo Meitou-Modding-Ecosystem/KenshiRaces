@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [colour=<high.glb>] [tailtrim=<half width>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -37,6 +37,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `colour=<high.glb>`: bake the base colour and metallic-roughness of the model's unrigged high-poly twin onto it ([Colour bake](#colour-bake));
   for Meshy's rigged low poly, which carries only a normal map.
+- `tailtrim=<half width>`: cut the tail's fluff beside the flanks, off the centre line by more than the half width ([Tail trim](#tail-trim)).
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
@@ -290,6 +291,14 @@ half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the t
 and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
 they hang flat over the back, 0.05 behind it: further out they read as a gap in game).
 
+
+## Tail trim
+
+`tailtrim=<half width>` (`TailTrim`) drops, after the human weights, every triangle touching a tail vertex (moved to the pelvis or on a
+[pelvis chain](#human-weights)) further than the half width from the centre line and within 2.4 units of the human body: fluff beside the
+flanks, where clothing hangs. The pelvis-carried tail stays put while clothing follows the thighs, so that fluff showed against the clothes.
+**Observed** (vulpanfemale, `tailtrim=1.1`): 243 triangles, the spikes beside the hips and hands; at 0.6 within 0.8 units the root opened
+a hole between the back and the tail. The log gives the count.
 ## Skin tone
 
 The body shader multiplies the colour texture by the editor's `Skin Tone` colour where the race's `body mask` (red) and the HEAD's `mask map`

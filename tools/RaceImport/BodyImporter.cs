@@ -38,7 +38,8 @@ public static class BodyImporter
             ? RigidConformed(lifted, body.Indices, weights, membrane, kenshi, human, options)
             : Conformed(lifted, body.Indices, weights, membrane, fit.PelvisChain(), kenshi, human, options.Slim);
         Restore(weights, wingWeights);
-        var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], body.Indices, weights);
+        var (indices, trimmed) = options.TailTrim is { } half ? TailTrim.Apply(positions, body.Indices, tail, human, half) : (body.Indices, 0);
+        var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], indices, weights);
         var hair = options.NoHair ? classes : null;
         var (mesh, source) = Headed(unheaded, options, kenshiFolder, human, kenshi, hair);
         int patched = 0, strays = 0;
@@ -64,7 +65,7 @@ public static class BodyImporter
         var min = mesh.Positions.Aggregate(Vector3.Min);
         var max = mesh.Positions.Aggregate(Vector3.Max);
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
-            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
+            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices ({trimmed} root triangles trimmed), normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
             $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates or red skin, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
             (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}") +
             (bakeGap < 0 ? "" : $", colour baked from the high poly (median gap {bakeGap * 1000:0.0} mm)");

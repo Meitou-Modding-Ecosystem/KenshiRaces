@@ -58,6 +58,12 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal bool RedTone { get; init; }
 
     /// <summary>
+    /// Whether the editor offers the Breast size slider for the body (its bust carries the game's <c>L Boob</c> and <c>R Boob</c> weights, which
+    /// the race import gives female bodies): the subrace gets <see cref="RaceRecords.BustEditorLimits"/>.
+    /// </summary>
+    internal bool Bust { get; init; }
+
+    /// <summary>
     /// The body's own hair as a hairstyle (imported <c>hair</c>, docs/race-import.md "Hair"), null for none: the race lists it as its only
     /// hairstyle, so the editor's hair sliders tint it, and its colour is the race's hair colour.
     /// </summary>

@@ -263,6 +263,16 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void The_Vulpan_woman_gets_the_breast_size_slider()
+    {
+        var race = new FcsRecord { StringId = Races.VulpanRace, RecordType = FcsRecordType.Race, Name = "vulpan" };
+
+        RaceRecords.FillRace(race, Game(), Races.Vulpan);
+
+        Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
+    }
+
+    [Fact]
     public void The_Vulpan_wear_only_head_gear_that_leaves_the_ears_free()
     {
         var race = new FcsRecord { StringId = Races.VulpanRace, RecordType = FcsRecordType.Race, Name = "vulpan" };

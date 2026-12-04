@@ -60,6 +60,12 @@ public static class RaceRecords
     internal const string RedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_reds.xml";
 
     /// <summary>
+    /// The character editor's limits for fitted bodies whose bust takes the Breast size slider (<see cref="RaceBody.Bust"/>): <see cref="EditorLimits"/>
+    /// with that slider for women.
+    /// </summary>
+    internal const string BustEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_bust.xml";
+
+    /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
     /// </summary>
     internal static readonly string[] KitLists = ["backpack", "clothing", "inventory", "shopping", "weapons"];
@@ -147,6 +153,7 @@ public static class RaceRecords
             { SkinTone: true } => TintedEditorLimits,
             { PlateTone: true } => PlateEditorLimits,
             { RedTone: true } => RedEditorLimits,
+            _ when subrace.Female?.Bust == true => BustEditorLimits,
             _ => subrace.HumanHead ? FaceEditorLimits : EditorLimits,
         };
 

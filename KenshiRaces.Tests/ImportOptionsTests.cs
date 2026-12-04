@@ -102,4 +102,12 @@ public sealed class ImportOptionsTests
     {
         Assert.Null(ImportOptions.Parse([option]));
     }
+
+    [Fact]
+    public void Tailtrim_takes_a_half_width()
+    {
+        Assert.Equal(1.1f, ImportOptions.Parse(["female", "tailtrim=1.1"])?.TailTrim);
+        Assert.Null(ImportOptions.Parse(["female"])?.TailTrim);
+        Assert.Null(ImportOptions.Parse(["tailtrim=wide"]));
+    }
 }

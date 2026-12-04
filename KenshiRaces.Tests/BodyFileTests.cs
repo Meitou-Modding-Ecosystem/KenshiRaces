@@ -143,6 +143,27 @@ public sealed class BodyFileTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
+    public void The_bust_editor_limits_add_breast_size_for_women_only_with_the_modelled_bust_by_default(bool female)
+    {
+        var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_bust.xml"), female, 0.2f);
+
+        Assert.NotNull(plain);
+        Assert.NotNull(limits);
+        var added = limits.Ranges.Where(r => !plain.Ranges.Any(p => p.Name == r.Name)).ToList();
+        if (!female)
+        {
+            Assert.Empty(added);
+            return;
+        }
+
+        var bust = Assert.Single(added);
+        Assert.Equal(("Breast size", 100), (bust.Name, bust.Mid));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
     public void The_red_editor_limits_add_a_skin_tone_from_the_skins_own_red_by_default_through_darker_reds_to_black(bool female)
     {
         var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
