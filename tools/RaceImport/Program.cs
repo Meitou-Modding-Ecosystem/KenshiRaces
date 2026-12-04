@@ -24,7 +24,7 @@ static int Body(string[] args)
 {
     if (args.Length < 4 || ImportOptions.Parse(args.Skip(4)) is not { } options)
     {
-        Console.Error.WriteLine("Usage: RaceImport <model.glb> <Kenshi folder> <output folder> <stem> [male|female] [slim 0-1] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [palms] [rigid] [conform] [platetone] [redtone] [hips] [hair] [colour=<high.glb>] [attach=<part.glb>]...");
+        Console.Error.WriteLine("Usage: RaceImport <model.glb> <Kenshi folder> <output folder> <stem> [male|female] [slim 0-1] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [palms] [rigid] [conform] [platetone] [redtone] [hips] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>]...");
         Console.Error.WriteLine("       RaceImport tail <tail.glb> <output folder> <stem> [length=<units>] [steps=<n>] [bend=<degrees>]");
         Console.Error.WriteLine("       RaceImport tailfit <body.mesh> <Kenshi folder> male|female [lift=<units>] [inset=<units>]");
         return 2;

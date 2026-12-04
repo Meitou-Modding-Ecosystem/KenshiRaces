@@ -109,7 +109,8 @@ deep, so clothing covers them less closely than a slimmed body. Their Meshy thig
 their thigh weights end at the hip ([hips](race-import.md#hips)). Their red
 skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)). vulpanmale from `vulpanmale-rigged.glb` (Meshy's
 rigged low poly, 1,934 vertices, `Bip001` rig with a tail chain under the pelvis, a normal map only) `male palms colour=vulpanmale.glb` and
-vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms colour=vulpanfemale.glb`: the colour comes from each
+vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms tailtrim colour=vulpanfemale.glb` (the tail's fur
+on her flanks, which poked through coats, trimmed: [tail trim](race-import.md#tail-trim)): the colour comes from each
 one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
 rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. cheroponmale from
 `cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms colour=cheroponmale.glb attach=batwings.glb`
@@ -190,6 +191,9 @@ Ranges are the human ones (`data/editor/editor_data_human.xml`).
 Races wearing the human head use `kenshiraces_editor_faces.xml`: the same plus the face sliders of the human head's poses (each pose -100 to
 100), Chest, and for women Breast size, height and spacing. Their torsos are pulled onto the human's skin and carry its weights, which the
 chest and bust sliders were made for; whether they stay clean in game is not yet checked.
+
+The Vulpan use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as the woman's bust
+rides the female rig's Boob bones (`RaceBody.BustSlider`, internal). Whether it stays clean in game is not yet checked.
 
 Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
