@@ -64,6 +64,27 @@ public sealed class AttachmentsTests
     }
 
     [Fact]
+    public void The_cheropon_wings_are_the_bat_wings_raised_and_tipped_forward_about_their_front_top_corner()
+    {
+        var bat = AttachmentSpec.For("batwings.glb");
+        var cheropon = AttachmentSpec.Named("cheroponwings", "batwings.glb");
+
+        Assert.Equal(bat.Height, cheropon.Height);
+        Assert.Equal(bat.Bones, cheropon.Bones);
+        Assert.Equal(bat.Pitch - 20, cheropon.Pitch);
+        Assert.Equal([0.1f, 0.88f, 1f], cheropon.Anchor);
+        Assert.True(cheropon.At[1] > bat.At[1] + 1);
+    }
+
+    [Fact]
+    public void A_spec_named_after_an_at_sign_is_looked_up_by_that_name()
+    {
+        var error = Assert.Throws<FileNotFoundException>(() => Attachment.Load(Path.Combine("some", "folder", "batwings.glb@nosuchspec")));
+
+        Assert.EndsWith("nosuchspec.json", error.FileName);
+    }
+
+    [Fact]
     public void A_back_part_sits_its_gap_behind_the_body()
     {
         var kenshi = Skeleton();

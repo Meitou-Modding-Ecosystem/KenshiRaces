@@ -135,6 +135,22 @@ public sealed class BodyFileTests
         Assert.Equal(expected.Order(), limits.Ranges.Select(r => r.Name).Order());
     }
 
+    [Theory]
+    [InlineData("kenshiraces_cheroponmale")]
+    [InlineData("kenshiraces_cheroponfemale")]
+    public void A_ruff_above_the_humans_chest_part_is_not_hidden_by_coats(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var positions = data.ReadPositions()!;
+        var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+
+        // The human's chest part (red) ends 15.65 up at the front middle (docs/race-import.md "Part map"); the throat above it stays shown.
+        var throat = Enumerable.Range(0, positions.Length).Where(v => MathF.Abs(positions[v].X) < 0.6f && positions[v].Z > 0 && positions[v].Y > 15.8f);
+        Assert.All(throat, v => Assert.Equal(0, map.Pixels[Texel(map, uvs[2 * v], uvs[2 * v + 1]) + 3]));
+    }
+
     [Fact]
     public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
     {
@@ -268,6 +284,12 @@ public sealed class BodyFileTests
 
         Assert.False(File.Exists(Path.Combine(BodyFolder(stem), $"{tail.Stem}_{tail.Steps}.mesh")));
     }
+
+    /// <summary>
+    /// The byte offset of the part map texel the game samples for a uv (the truncated uv, clamped).
+    /// </summary>
+    static int Texel(StructureImport.Rgba map, float u, float v) =>
+        (Math.Clamp((int)(map.Height * v), 0, map.Height - 1) * map.Width + Math.Clamp((int)(map.Width * u), 0, map.Width - 1)) * 4;
 
     /// <summary>
     /// Every body of the mod's subraces with whether it is a female one.

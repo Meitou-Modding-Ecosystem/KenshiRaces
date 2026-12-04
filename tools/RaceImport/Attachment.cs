@@ -67,9 +67,14 @@ public sealed record AttachmentSpec
     /// <summary>
     /// The spec of a part's model: <c>parts/&lt;its file's stem&gt;.json</c> beside the tool. Throws when there is none.
     /// </summary>
-    public static AttachmentSpec For(string model)
+    public static AttachmentSpec For(string model) => Named(Path.GetFileNameWithoutExtension(model), model);
+
+    /// <summary>
+    /// The spec <c>parts/&lt;<paramref name="name"/>&gt;.json</c> beside the tool, for <paramref name="model"/>. Throws when there is none.
+    /// </summary>
+    public static AttachmentSpec Named(string name, string model)
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "parts", Path.GetFileNameWithoutExtension(model) + ".json");
+        string path = Path.Combine(AppContext.BaseDirectory, "parts", name + ".json");
         if (!File.Exists(path)) throw new FileNotFoundException($"no part spec {path} for {model}", path);
 
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip };
@@ -130,10 +135,18 @@ public sealed class Attachment
     public byte[]? NormalImage { get; init; }
 
     /// <summary>
-    /// Every triangle primitive of <paramref name="path"/>'s mesh nodes, with the spec <see cref="AttachmentSpec.For"/> finds. Throws when the
-    /// model has no triangles or no base colour texture.
+    /// Every triangle primitive of the mesh nodes of the model <paramref name="argument"/> names, with the spec <see cref="AttachmentSpec.For"/>
+    /// finds, or with <c>&lt;model.glb&gt;@&lt;spec&gt;</c> the spec <c>parts/&lt;spec&gt;.json</c> (the same part placed another way on another
+    /// race). Throws when the model has no triangles or no base colour texture.
     /// </summary>
-    public static Attachment Load(string path) => Load(path, AttachmentSpec.For(path));
+    public static Attachment Load(string argument)
+    {
+        int at = argument.LastIndexOf('@');
+        if (at <= argument.LastIndexOfAny(['\\', '/'])) return Load(argument, AttachmentSpec.For(argument));
+
+        string model = argument[..at];
+        return Load(model, AttachmentSpec.Named(argument[(at + 1)..], model));
+    }
 
     /// <summary>
     /// Every triangle primitive of <paramref name="path"/>'s mesh nodes, placed by <paramref name="spec"/>.

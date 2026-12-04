@@ -26,6 +26,16 @@ public static class PartMap
     const float Grow = 0.8f;
 
     /// <summary>
+    /// How far either side of a fitted vertex the human vertices of its part lie that set how high the part reaches there (game units).
+    /// </summary>
+    const float Column = 0.5f;
+
+    /// <summary>
+    /// How far above the human part's top in its column a fitted vertex may still take the part.
+    /// </summary>
+    const float Above = 0.1f;
+
+    /// <summary>
     /// The colours the game reads as parts; any other texel is no part.
     /// </summary>
     static readonly HashSet<uint> PartColours = [0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0xFF00FF, 0x00FFFF, 0xFF8000, 0x8000FF, 0x008080];
@@ -57,6 +67,7 @@ public static class PartMap
             int nearest = Nearest(positions[v], byBone.GetValueOrDefault(bones[v]) ?? all, human.Positions);
             uint? part = membrane[v] ? Membrane : parts[nearest];
             if (part is not { } colour) continue;
+            if (!membrane[v] && AboveTop(positions[v], colour, parts, human.Positions)) continue;
 
             Set(map, uvs[v], colour);
             marked++;
@@ -91,6 +102,20 @@ public static class PartMap
         }
 
         return grown;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="point"/> lies more than <see cref="Above"/> above every human vertex of part <paramref name="colour"/> within
+    /// <see cref="Column"/> of it across: a ruff or throat carried by the chest's bone, standing above where the human's chest part ends, stays
+    /// shown, so an open collar does not show a hole (docs/race-import.md "Part map"). False where no human vertex of the part is in the column.
+    /// </summary>
+    static bool AboveTop(Vector3 point, uint colour, uint?[] parts, Vector3[] human)
+    {
+        float top = float.MinValue;
+        for (int i = 0; i < human.Length; i++)
+            if (parts[i] == colour && MathF.Abs(human[i].X - point.X) < Column) top = MathF.Max(top, human[i].Y);
+
+        return top > float.MinValue && point.Y > top + Above;
     }
 
     /// <summary>
