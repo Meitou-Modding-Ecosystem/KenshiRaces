@@ -20,7 +20,7 @@ public static class BodyImporter
     public static string Import(string model, string kenshiFolder, string outFolder, string stem, ImportOptions options)
     {
         var rig = options.Rig;
-        var body = SourceBody.Load(model);
+        var (body, bakeGap) = options.Colour is { } high ? ColourBake.Apply(SourceBody.Load(model), high) : (SourceBody.Load(model), -1f);
         var classes = options.NoHair || options.SkinTone
             ? TextureClasses.Classify(body.BaseColourImage ?? throw new InvalidDataException("the model has no base colour texture"), body.Positions, body.Uvs, body.Indices)
             : null;
@@ -36,7 +36,7 @@ public static class BodyImporter
         var wingWeights = Kept(weights, membrane);
         var (positions, conformed, copied, tail) = options.Rigid
             ? RigidConformed(lifted, body.Indices, weights, membrane, kenshi, human, options)
-            : Conformed(lifted, body.Indices, weights, membrane, kenshi, human, options.Slim);
+            : Conformed(lifted, body.Indices, weights, membrane, fit.PelvisChain(), kenshi, human, options.Slim);
         Restore(weights, wingWeights);
         var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], body.Indices, weights);
         var hair = options.NoHair ? classes : null;
@@ -66,7 +66,8 @@ public static class BodyImporter
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
             $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
             $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates or red skin, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
-            (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}");
+            (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}") +
+            (bakeGap < 0 ? "" : $", colour baked from the high poly (median gap {bakeGap * 1000:0.0} mm)");
     }
 
     /// <summary>
@@ -96,16 +97,19 @@ public static class BodyImporter
 
     /// <summary>
     /// The lifted body slimmed and pulled onto the human skin with the human's torso weights (docs/race-import.md "Slimming", "Skin conform",
-    /// "Human weights"): the positions, how many vertices the conform moved, how many took human weights, and the tail's vertices.
+    /// "Human weights"): the positions, how many vertices the conform moved, how many took human weights, and the tail's vertices. A
+    /// <paramref name="pelvisChain"/> tail stays on the pelvis alone.
     /// </summary>
     static (Vector3[] Positions, int Conformed, int Copied, bool[] Tail) Conformed(Vector3[] lifted, int[] indices,
-        Dictionary<ushort, float>[] weights, bool[] membrane, KenshiSkeleton kenshi, HumanBody human, float slim)
+        Dictionary<ushort, float>[] weights, bool[] membrane, bool[] pelvisChain, KenshiSkeleton kenshi, HumanBody human, float slim)
     {
-        var tail = HumanWeights.MoveTails(lifted, indices, weights, kenshi, human);
+        var moved = HumanWeights.MoveTails(lifted, indices, weights, kenshi, human);
+        bool[] tail = [.. moved.Zip(pelvisChain, (m, c) => m || c)];
         bool[] spared = [.. tail.Zip(membrane, (t, m) => t || m)];
         var slimmed = new BodyConform(kenshi, human).Apply(lifted, weights, indices, slim, spared);
         var (positions, conformed) = new SkinConform(kenshi, human).Apply(slimmed, weights, indices, slim, spared);
         int copied = HumanWeights.Apply(positions, indices, weights, tail, kenshi, human);
+        HumanWeights.Pin(weights, pelvisChain, kenshi);
         return (positions, conformed, copied, tail);
     }
 

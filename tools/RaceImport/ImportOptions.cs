@@ -24,9 +24,14 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
     public IReadOnlyList<string> Attach { get; init; } = Array.Empty<string>();
 
     /// <summary>
+    /// The high-poly twin (.glb path) whose colour is baked onto the model (<see cref="ColourBake"/>), null for none.
+    /// </summary>
+    public string? Colour { get; init; }
+
+    /// <summary>
     /// The options from the command line's optional arguments, in any order: <c>male</c> / <c>female</c>, a slimming strength,
     /// <c>bust=male|female</c>, <c>neck=&lt;share&gt;</c>, <c>wings</c>, <c>headless</c>, <c>ears</c> (headless with the model's ears) and
-    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>hair</c> (the model's hair split off as a hairstyle) and <c>attach=&lt;part.glb&gt;</c>
+    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>hair</c> (the model's hair split off as a hairstyle), <c>colour=&lt;high.glb&gt;</c> (the high-poly twin's colour baked on) and <c>attach=&lt;part.glb&gt;</c>
     /// (repeatable); null for anything else.
     /// </summary>
     public static ImportOptions? Parse(IEnumerable<string> arguments)
@@ -63,6 +68,7 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
         if (argument == "armfill") return options with { ArmFill = true };
         if (argument == "skintone") return options with { SkinTone = true };
         if (argument == "ears") return options with { Headless = true, Ears = true };
+        if (argument.StartsWith("colour=", StringComparison.Ordinal) && argument.Length > 7) return options with { Colour = argument[7..] };
         if (argument.StartsWith("attach=", StringComparison.Ordinal) && argument.Length > 7)
             return options with { Attach = [.. options.Attach, argument[7..]] };
         if (argument.StartsWith("bust=", StringComparison.Ordinal))
