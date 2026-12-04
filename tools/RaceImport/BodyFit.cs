@@ -321,6 +321,18 @@ public sealed class BodyFit
     }
 
     /// <summary>
+    /// The vertices mostly carried by extra joints that follow the pelvis (a tail chain rigged under the hips, like the Vulpan's): the game's
+    /// skeleton has no tail bones, so they ride <c>Bip01 Pelvis</c> alone.
+    /// </summary>
+    public bool[] PelvisChain()
+    {
+        var joints = Enumerable.Range(0, _body.JointNames.Length)
+            .Where(j => NearestFitted(Fits, j) == "Pelvis" && !(Short(_body.JointNames[j]) is { } bone && Fits.ContainsKey(bone)))
+            .ToHashSet();
+        return [.. _body.Influences.Select(i => i.Where(p => joints.Contains(p.Joint)).Sum(p => p.Weight) > 0.5f)];
+    }
+
+    /// <summary>
     /// The fitted bone a model joint follows: its own, or its nearest fitted ancestor's; null for none.
     /// </summary>
     string? FollowedBone(IReadOnlyDictionary<string, BoneFit> fits, int joint) =>

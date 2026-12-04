@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -35,6 +35,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
+- `colour=<high.glb>`: bake the base colour and metallic-roughness of the model's unrigged high-poly twin onto it ([Colour bake](#colour-bake));
+  for Meshy's rigged low poly, which carries only a normal map.
 - `attach=<part.glb>`: merge a static part (ears, wings, horns) into the body, placed by `tools/RaceImport/parts/<part>.json`
   ([Attachments](#attachments)); repeat for more parts, at most 4.
 - Writes `<stem>.mesh`, `<stem>_d.dds`, `<stem>_n.dds` (only when the model has a normal map) and `<stem>_parts.png`; the log line gives the
@@ -63,7 +65,7 @@ When a change to the tool alters fitted bodies, re-import every body it affects 
   `Forearm`, `Hand`, `Thigh`, `Calf`, `Foot`, `Toe0`, and `mixamorig:HeadTop_End` above the head, or the same joints by their Mixamo names
   (`mixamorig:Hips`, `Spine`, `LeftArm`, `LeftForeArm`, `LeftUpLeg`, ...), which the import renames to the Biped's (`SourceBody`). Extra joints (fingers, tails, helpers)
   follow their nearest Biped ancestor; one without, which no vertex uses (a stray root bone), follows the pelvis. **Verified** on Leoma, Crevan, Crabman and the Crab Queen (Meshy exports).
-- A base colour texture; a metallic-roughness and a normal texture are used when present.
+- A base colour texture (or `colour=` with a high poly that has one); a metallic-roughness and a normal texture are used when present.
 - Any rest pose: T-pose and A-pose both fit (the game's bind pose has the arms down).
 
 ## How the fit works
@@ -163,6 +165,11 @@ welded:
    or calf's. **Observed** (Crab Queen, arms hanging by her hips): taking the nearest human weights of any bone gave the arms pelvis and
    thigh weights and the hips forearm weights, so walking stretched webs between arms, hips and legs.
 3. The changed vertices and two rings around them are smoothed: four rounds, each halfway to the neighbours' mean.
+
+A tail rigged as its own chain under the pelvis (extra joints whose nearest Biped ancestor is `Pelvis`) is a tail too: each vertex carried over
+half by those joints is spared slimming and the skin conform like a moved tail, and goes back to `Bip01 Pelvis` alone after smoothing.
+**Observed** (vulpanmale, chain `Bone_014`, `013`, `012` under `Bip001 Pelvis`): without it 72 tail vertices took up to 6% thigh weight from the
+human weights' smoothing, so the tail would bend with the legs.
 
 The bones (`L Boob` 28, `R Boob` 29) and the female rig's other handles differ from the male's (`R Clavicle` 23 against 25; the male has
 `Bip01 Jaw`), so meshes are always written against their own rig's handles.
@@ -358,6 +365,16 @@ The game draws a hairstyle as one texture channel times the hair colour, cut out
 `<stem>_hair.dds` (1024², BC1) holds each base colour texel's brightness along the hair's tint (its projection onto it, at most 1) in every
 colour channel with an opaque alpha, and the log gives the tint (`0xRRGGBB`: the hair's mean base colour, scaled to a brightest channel of
 1). That tint as the race's hair colour gives back the model's look ([kenshi-races.md](kenshi-races.md#hairstyles)).
+
+## Colour bake
+
+Meshy's rigged low poly carries only a normal map baked from its original; the original (unrigged, hundreds of thousands of triangles) has the
+base colour and metallic-roughness. With `colour=<high.glb>` the import bakes them onto the low poly before the fit: every triangle mesh of the
+high poly, placed by its nodes and moved so its bounds' centre meets the low poly's; each 2048² texel the low poly's uvs cover (each uv triangle
+reaching 2% past its edges, so seams take colour on both sides) takes the high-poly vertex nearest its surface point, less 0.01 units per unit of
+cosine its normal agrees with the texel's, and that vertex's uv's pixel; uncovered texels take their nearest covered neighbour's. The low poly's
+own normal map is kept. The log gives the median gap to the chosen vertices. **Observed** (vulpanmale, 548k-triangle twin): same frame and shape
+after the centring, median gap 2.9 mm.
 
 ## Textures
 
