@@ -37,6 +37,7 @@
     <ProjectReference Include="../KenshiRacesOwlkind/KenshiRacesOwlkind.csproj" />
     <ProjectReference Include="../KenshiRacesShekdom/KenshiRacesShekdom.csproj" />
     <ProjectReference Include="../KenshiRacesVulpan/KenshiRacesVulpan.csproj" />
+    <ProjectReference Include="../KenshiRacesCheropon/KenshiRacesCheropon.csproj" />
     <ProjectReference Include="../tools/RaceImport/RaceImport.csproj" />
   </ItemGroup>
 

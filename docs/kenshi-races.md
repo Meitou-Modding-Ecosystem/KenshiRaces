@@ -31,6 +31,7 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
 | Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
 | Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
+| Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -75,9 +76,10 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
+| Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom and the Vulpan). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan and the Cheropon). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
 hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
@@ -109,7 +111,21 @@ skin, face included, takes the editor's skin tone ([red tone](race-import.md#red
 rigged low poly, 1,934 vertices, `Bip001` rig with a tail chain under the pelvis, a normal map only) `male palms colour=vulpanmale.glb` and
 vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms colour=vulpanfemale.glb`: the colour comes from each
 one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
-rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones.
+rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. cheroponmale from
+`cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms colour=cheroponmale.glb attach=batwings.glb`
+and cheroponfemale from `cheroponfemale-rigged.glb` `female palms colour=cheroponfemale.glb attach=batwings.glb`. The Cheropon, barefoot
+fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
+
+## Tails
+
+A tail baked by the race import ([tails](race-import.md#tails)) hangs from the base of the spine and wags: `RaceBody.Tail` (a `RaceTail`: the
+poses' stem, their count, and the offset and turn in `Bip01 Pelvis`'s frame that `tailfit` logs) on each body, and the pack calls
+`RaceTails.Add(c, <its subraces>)` from `Initialize`. Each tick every living character of such a subrace wears its tail as an engine bone mesh
+(MeitouClient docs/modding.md "Bone meshes") on the pelvis: the base swings 10 degrees either way about the body's forward axis at 0.8 swings a
+second, and the pose swapped in bends the rest a quarter swing behind, so the tip lags; each character's wag is offset by its slot, so a squad
+doesn't wag in step. A dead or unconscious character's tail hangs still in the middle pose. It is display only and nothing is saved. The
+Cheropon's tail is `spade tail.glb` (13 joints, a chain of 12 from its base) baked with the defaults (`kenshiraces_cheropontail_0..8.mesh`).
+The pelvis carries no tail bones, so the tail rides the hips' turn and sway but not the spine's bend; armour does not hide it.
 
 ## Records
 
@@ -224,7 +240,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   whenever he stands idle away from it.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
   race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
-  actions `230-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
+  actions `270-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
   number is the `tag` is in the data; actions `240-` on, one per subrace); each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
   orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
   the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told

@@ -5,14 +5,14 @@ namespace RaceImport;
 
 /// <summary>
 /// The bind pose of one of the game's human skeletons (<see cref="HumanRig.Skeleton"/>, 3ds Max Biped bone names <c>Bip01 ...</c>): each bone's
-/// handle and rest position, in file units (0.1 m, Y up), by name.
+/// handle, rest position and rest rotation, in file units (0.1 m, Y up), by name.
 /// </summary>
 public sealed class KenshiSkeleton
 {
     /// <summary>
-    /// Bone name to handle and rest position.
+    /// Bone name to handle, rest position and rest rotation (the skeleton's space).
     /// </summary>
-    readonly Dictionary<string, (ushort Handle, Vector3 Position)> _bones;
+    readonly Dictionary<string, (ushort Handle, Vector3 Position, Quaternion Rotation)> _bones;
 
     /// <summary>
     /// Bone handle to name.
@@ -22,7 +22,7 @@ public sealed class KenshiSkeleton
     /// <summary>
     /// A skeleton of the given bones.
     /// </summary>
-    KenshiSkeleton(Dictionary<string, (ushort Handle, Vector3 Position)> bones)
+    KenshiSkeleton(Dictionary<string, (ushort Handle, Vector3 Position, Quaternion Rotation)> bones)
     {
         _bones = bones;
         _names = bones.ToDictionary(p => p.Value.Handle, p => p.Key);
@@ -49,6 +49,11 @@ public sealed class KenshiSkeleton
     public Vector3 Position(string name) => _bones[name].Position;
 
     /// <summary>
+    /// The bone's rest rotation in the skeleton's space (its frame's turn from the skeleton's axes). Throws when there is no such bone.
+    /// </summary>
+    public Quaternion Rotation(string name) => _bones[name].Rotation;
+
+    /// <summary>
     /// The skeleton of <paramref name="rig"/> in the game in <paramref name="kenshiFolder"/> (<see cref="GameFile"/>).
     /// </summary>
     public static KenshiSkeleton Load(string kenshiFolder, HumanRig rig) =>
@@ -68,16 +73,25 @@ public sealed class KenshiSkeleton
     }
 
     /// <summary>
-    /// The rest positions of a read skeleton: each bone's local transform (scale, rotation, translation) under its parent's.
+    /// The rest poses of a read skeleton: each bone's local transform (scale, rotation, translation) under its parent's.
     /// </summary>
     public static KenshiSkeleton Read(OgreSkeleton skeleton)
     {
         var byHandle = skeleton.Bones.ToDictionary(b => b.Handle);
         var worlds = new Dictionary<ushort, Matrix4x4>();
-        var bones = new Dictionary<string, (ushort, Vector3)>();
-        foreach (var bone in skeleton.Bones) bones[bone.Name] = (bone.Handle, World(bone, byHandle, worlds).Translation);
+        var bones = new Dictionary<string, (ushort, Vector3, Quaternion)>();
+        foreach (var bone in skeleton.Bones) bones[bone.Name] = Rest(bone.Handle, World(bone, byHandle, worlds));
 
         return new KenshiSkeleton(bones);
+    }
+
+    /// <summary>
+    /// A bone's handle with the place and turn of its rest transform.
+    /// </summary>
+    static (ushort, Vector3, Quaternion) Rest(ushort handle, Matrix4x4 world)
+    {
+        Matrix4x4.Decompose(world, out _, out var rotation, out var position);
+        return (handle, position, Quaternion.Normalize(rotation));
     }
 
     /// <summary>

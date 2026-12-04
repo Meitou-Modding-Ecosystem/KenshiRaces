@@ -43,6 +43,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
   vertex count, scale, bounds, how many vertices fall in hideable parts, the wing membrane's vertices and the face poses.
 - Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `KenshiRaces*/items/races/*.mesh` and `*.dds` through; `<pack>` is the race's pack folder ([packages](kenshi-races.md#packages)).
 - A dependent mod runs it from a KenshiRaces clone with its own output folder (`<Mod>/items/races`) and stem.
+- `tail` and `tailfit` bake a wagging tail and place it on a body ([Tails](#tails)).
 
 ## Re-import every race
 
@@ -375,6 +376,27 @@ reaching 2% past its edges, so seams take colour on both sides) takes the high-p
 cosine its normal agrees with the texel's, and that vertex's uv's pixel; uncovered texels take their nearest covered neighbour's. The low poly's
 own normal map is kept. The log gives the median gap to the chosen vertices. **Observed** (vulpanmale, 548k-triangle twin): same frame and shape
 after the centring, median gap 2.9 mm.
+
+## Tails
+
+A tail the game's skeleton has no bones for, wagged by a code mod ([kenshi-races.md](kenshi-races.md#tails)). Two commands:
+
+```powershell
+dotnet run --project tools/RaceImport -c Release -- tail <tail.glb> <pack>/items/races <stem> [length=<units>] [steps=<n>] [bend=<degrees>]
+dotnet run --project tools/RaceImport -c Release -- tailfit <body.mesh> <Kenshi folder> male|female [lift=<units>] [inset=<units>]
+```
+
+- `tail` (`TailBake`): the model is a rigged `.glb` whose root joint is the tail's base and whose longest chain of joints runs down it to the
+  tip (joints off the chain ride their nearest ancestor on it). It writes `steps` (default 9) static meshes `<stem>_0.mesh` to
+  `<stem>_<steps - 1>.mesh` and the base colour as `<stem>_d.dds` (BC1, square). Pose 0 curls fully to one side, the last fully to the other:
+  every chain joint after the root turns an equal share of `bend` (default 30 degrees) about the forward axis through it. Each mesh's origin
+  is the root joint, scaled so the tail hangs `length` (default 6.5) units below it, in the model's axes (Y up, +Z forward, which the body
+  keeps). The log gives the vertices, the chain's length and the scale.
+- `tailfit` (`TailFit`): where the tail hangs on a fitted body. The base is on the middle of the back (vertices within 0.35 of the middle line
+  and 0.25 of the height), `lift` (default 0.6) above `Bip01 Pelvis`, sunk `inset` (default 0.2) under the back's surface so the root's cap is
+  buried. It logs the base and the offset and rotation in the bone's frame to copy into the race's `RaceTail`.
+- The Cheropon: `tail "spade tail.glb" KenshiRacesCheropon/items/races kenshiraces_cheropontail`, then `tailfit` on each body
+  (male offset `(0.600, 0.045, 1.098)`, female `(0.600, 0.045, 1.120)`, both rotation `(-0.70711, -0.70711, 0, 0)`).
 
 ## Textures
 

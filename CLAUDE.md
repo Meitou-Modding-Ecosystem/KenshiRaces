@@ -76,7 +76,7 @@ A `needs-release` label means the merged change only reaches players after promo
   in the data phase (every `.mod` ships empty). A new package goes into `packages.json`, `KenshiRaces.slnx`, the tests' project references and
   `ManifestTests`. Bump each changed package's own version; a dependent package's range follows its dependency's minor. No frameworks: `engine`
   follows the newest upstream tag (`engine-update.yml`). Docs `docs/kenshi-races.md`, `docs/race-import.md`, `docs/animations.md`.
-- Its API (`Races`, `RaceRecords`, `RacePack`, `RaceBody`/`Subrace`/`RaceTraits`/`RaceGroup`, `RaceAnimations`, `AnimationRecords`) is the dependent contract: a
+- Its API (`Races`, `RaceRecords`, `RacePack`, `RaceBody`/`RaceTail`/`RaceTails`/`Subrace`/`RaceTraits`/`RaceGroup`, `RaceAnimations`, `AnimationRecords`) is the dependent contract: a
   change updates `docs/depending-on-kenshi-races.md` and `.claude/skills/kenshi-races-dependent`, and bumps the minor version.
 - `tools/RaceImport` and `tools/AnimationExport` need the game install, so their output is
   committed (`<pack>/items/races/`, `KenshiAnimations/items/animations/`); rerun them when a body, the fit or a clip changes.
