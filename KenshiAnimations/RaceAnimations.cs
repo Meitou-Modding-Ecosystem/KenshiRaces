@@ -9,7 +9,8 @@ namespace KenshiAnimations;
 /// spidercrab's 13, <c>172-</c> to <c>187-</c> for the ghostcrab's 16, <c>188-</c> to <c>199-</c> and <c>400-</c> to <c>411-</c> for the
 /// Batfolk's 24, <c>412-</c> to <c>434-</c> for the Wolfkin's 23 (moved off <c>200-</c> to <c>234-</c>, the introducer's records), <c>435-</c>
 /// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, <c>490-</c> to
-/// <c>492-</c> in name order for the cat lady's 3, <c>493-</c> for the Shekdom's 1, each new clip taking the next free id.
+/// <c>492-</c> in name order for the cat lady's 3, <c>493-</c> for the Shekdom's 1, <c>494-</c> to <c>504-</c>
+/// in name order for the Vulpan man's 11, <c>505-</c> to <c>516-</c> for the Vulpan woman's 12, each new clip taking the next free id.
 /// </summary>
 public static class RaceAnimations
 {
@@ -985,6 +986,121 @@ public static class RaceAnimations
     public static readonly RaceAnimation MountedCrossbow = new("kr_mounted_crossbow", "Mounted_Crossbow", 3.967f, Technique(493));
 
     /// <summary>
+    /// Meshy's <c>Sit_Cheer_with_Left_Hand</c>, 2.67 s.
+    /// </summary>
+    public static readonly RaceAnimation SitCheerWithLeftHand = new("kr_sit_cheer_with_left_hand", "Sit_Cheer_with_Left_Hand", 2.667f, Technique(494));
+
+    /// <summary>
+    /// Meshy's <c>Sit_Cross_Legged</c>, 9.53 s.
+    /// </summary>
+    public static readonly RaceAnimation SitCrossLegged = new("kr_sit_cross_legged", "Sit_Cross_Legged", 9.533f, Technique(495));
+
+    /// <summary>
+    /// Meshy's <c>Sit_Finger_Wag_No</c>, 3.97 s.
+    /// </summary>
+    public static readonly RaceAnimation SitFingerWagNo = new("kr_sit_finger_wag_no", "Sit_Finger_Wag_No", 3.967f, Technique(496));
+
+    /// <summary>
+    /// Meshy's <c>Sit_Lie_Bed</c>, 7.60 s.
+    /// </summary>
+    public static readonly RaceAnimation SitLieBed = new("kr_sit_lie_bed", "Sit_Lie_Bed", 7.6f, Technique(497));
+
+    /// <summary>
+    /// Meshy's <c>Sit_Thumbs_Up_Right</c>, 3.80 s.
+    /// </summary>
+    public static readonly RaceAnimation SitThumbsUpRight = new("kr_sit_thumbs_up_right", "Sit_Thumbs_Up_Right", 3.8f, Technique(498));
+
+    /// <summary>
+    /// Meshy's <c>Sit_to_Stand_Transition_F</c>, 4.67 s.
+    /// </summary>
+    public static readonly RaceAnimation SitToStandTransitionF = new("kr_sit_to_stand_transition_f", "Sit_to_Stand_Transition_F", 4.667f, Technique(499));
+
+    /// <summary>
+    /// Meshy's <c>Sit_to_Stand_Transition_M</c>, 6.17 s.
+    /// </summary>
+    public static readonly RaceAnimation SitToStandTransitionM = new("kr_sit_to_stand_transition_m", "Sit_to_Stand_Transition_M", 6.167f, Technique(500));
+
+    /// <summary>
+    /// Meshy's <c>Sit_to_standTransition_Female_2</c>, 2.27 s.
+    /// </summary>
+    public static readonly RaceAnimation SitToStandTransitionFemale2 = new("kr_sit_to_standtransition_female_2", "Sit_to_standTransition_Female_2", 2.267f, Technique(501));
+
+    /// <summary>
+    /// Meshy's <c>Sitting_Answering_Questions</c>, 9.67 s.
+    /// </summary>
+    public static readonly RaceAnimation SittingAnsweringQuestions = new("kr_sitting_answering_questions", "Sitting_Answering_Questions", 9.667f, Technique(502));
+
+    /// <summary>
+    /// Meshy's <c>Sitting_Clap</c>, 3.30 s.
+    /// </summary>
+    public static readonly RaceAnimation SittingClap = new("kr_sitting_clap", "Sitting_Clap", 3.3f, Technique(503));
+
+    /// <summary>
+    /// Meshy's <c>situps</c>, 2.27 s.
+    /// </summary>
+    public static readonly RaceAnimation Situps = new("kr_situps", "situps", 2.267f, Technique(504));
+
+    /// <summary>
+    /// Meshy's <c>Angry_To_Tantrum_Sit</c>, 8.50 s.
+    /// </summary>
+    public static readonly RaceAnimation AngryToTantrumSit = new("kr_angry_to_tantrum_sit", "Angry_To_Tantrum_Sit", 8.5f, Technique(505));
+
+    /// <summary>
+    /// Meshy's <c>Car___Steering</c>, 2.97 s.
+    /// </summary>
+    public static readonly RaceAnimation CarSteering = new("kr_car_steering", "Car___Steering", 2.967f, Technique(506));
+
+    /// <summary>
+    /// Meshy's <c>Car___Steering_Left</c>, 2.97 s.
+    /// </summary>
+    public static readonly RaceAnimation CarSteeringLeft = new("kr_car_steering_left", "Car___Steering_Left", 2.967f, Technique(507));
+
+    /// <summary>
+    /// Meshy's <c>Car___Steering_Right</c>, 2.97 s.
+    /// </summary>
+    public static readonly RaceAnimation CarSteeringRight = new("kr_car_steering_right", "Car___Steering_Right", 2.967f, Technique(508));
+
+    /// <summary>
+    /// Meshy's <c>Chair_Sit_Idle_M</c>, 10.67 s.
+    /// </summary>
+    public static readonly RaceAnimation ChairSitIdleM = new("kr_chair_sit_idle_m", "Chair_Sit_Idle_M", 10.667f, Technique(509));
+
+    /// <summary>
+    /// Meshy's <c>Look_Back_and_Sit</c>, 2.27 s.
+    /// </summary>
+    public static readonly RaceAnimation LookBackAndSit = new("kr_look_back_and_sit", "Look_Back_and_Sit", 2.267f, Technique(510));
+
+    /// <summary>
+    /// Meshy's <c>Run_to_Walk_Transition</c>, 2.27 s.
+    /// </summary>
+    public static readonly RaceAnimation RunToWalkTransition = new("kr_run_to_walk_transition", "Run_to_Walk_Transition", 2.267f, Technique(511));
+
+    /// <summary>
+    /// Meshy's <c>Run_to_Walk_Transition_inplace</c>, 2.27 s.
+    /// </summary>
+    public static readonly RaceAnimation RunToWalkTransitionInplace = new("kr_run_to_walk_transition_inplace", "Run_to_Walk_Transition_inplace", 2.267f, Technique(512));
+
+    /// <summary>
+    /// Meshy's <c>Sit_Hands_on_Head_Lean_Back</c>, 4.80 s.
+    /// </summary>
+    public static readonly RaceAnimation SitHandsOnHeadLeanBack = new("kr_sit_hands_on_head_lean_back", "Sit_Hands_on_Head_Lean_Back", 4.8f, Technique(513));
+
+    /// <summary>
+    /// Meshy's <c>Stand_Clap_and_Sit_Down</c>, 4.17 s.
+    /// </summary>
+    public static readonly RaceAnimation StandClapAndSitDown = new("kr_stand_clap_and_sit_down", "Stand_Clap_and_Sit_Down", 4.167f, Technique(514));
+
+    /// <summary>
+    /// Meshy's <c>Stand_Dodge</c>, 1.37 s.
+    /// </summary>
+    public static readonly RaceAnimation StandDodge = new("kr_stand_dodge", "Stand_Dodge", 1.367f, Technique(515));
+
+    /// <summary>
+    /// Meshy's <c>Walk_to_Sit</c>, 8.30 s.
+    /// </summary>
+    public static readonly RaceAnimation WalkToSit = new("kr_walk_to_sit", "Walk_to_Sit", 8.3f, Technique(516));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1014,7 +1130,11 @@ public static class RaceAnimations
         FemaleRunForwardPickUpRight, FemaleStandPickFruitBasket, FemaleThrowingStanceCharge, FemaleThrowingStanceChargeInplace, FemaleWalkPickPutInPocket, RIP, SailorScout, StandUp1,
         Stirring, SwordJudgment, SwordParry, SwordParryBackward, SwordParryBackward1, SwordParryBackward2, SwordParryBackward3, SwordParryBackward4,
         SwordParryBackward5, SwordAndShieldAlertTurnLeft, SwordAndShieldAlertTurnRight, TalkWithRightHandOpen, TightropeWalkInplace,
-        HusbandryTraining, HusbandryTrainingAdvanced, FloorScrubbing, GetOnKneesAndCrawl, Scrubbing, MountedCrossbow
+        HusbandryTraining, HusbandryTrainingAdvanced, FloorScrubbing, GetOnKneesAndCrawl, Scrubbing, MountedCrossbow,
+        SitCheerWithLeftHand, SitCrossLegged, SitFingerWagNo, SitLieBed, SitThumbsUpRight, SitToStandTransitionF, SitToStandTransitionM,
+        SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
+        CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
+        StandClapAndSitDown, StandDodge, WalkToSit
     ];
 
     /// <summary>

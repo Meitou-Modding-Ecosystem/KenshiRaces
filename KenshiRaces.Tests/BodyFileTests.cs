@@ -198,6 +198,27 @@ public sealed class BodyFileTests
     }
 
     /// <summary>
+    /// The Vulpan's tail, rigged as its own chain under the pelvis, rides <c>Bip01 Pelvis</c> alone (docs/race-import.md "Human weights"): the
+    /// human weights' smoothing gave its root vertices thigh weight, so it would have bent with the legs.
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_vulpanmale")]
+    [InlineData("kenshiraces_vulpanfemale")]
+    public void The_vulpans_tail_rides_the_pelvis_alone(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+
+        // The tail stands out behind the body (depth below -3; the back is at about -1.5). Bip01 Pelvis is handle 1 on both rigs.
+        var tail = Enumerable.Range(0, positions.Length).Where(v => positions[v].Z < -3).ToHashSet();
+        var others = sub.BoneAssignments.Where(a => tail.Contains((int)a.VertexIndex) && a.BoneIndex != 1 && a.Weight > 0.001f);
+
+        Assert.True(tail.Count > 50, $"{tail.Count} tail vertices");
+        Assert.Empty(others);
+    }
+
+    /// <summary>
     /// Every body of the mod's subraces with whether it is a female one.
     /// </summary>
     static IEnumerable<(RaceBody Body, bool Female)> Bodies() =>
