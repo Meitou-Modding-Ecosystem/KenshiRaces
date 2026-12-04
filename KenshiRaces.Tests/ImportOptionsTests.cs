@@ -97,7 +97,15 @@ public sealed class ImportOptionsTests
         Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true), options);
     }
 
+    [Fact]
+    public void Headpitch_reads_degrees_and_is_clamped()
+    {
+        Assert.Equal(new ImportOptions(HumanRig.Male, HeadPitch: 8), ImportOptions.Parse(["headpitch=8"]));
+        Assert.Equal(new ImportOptions(HumanRig.Male, HeadPitch: -45), ImportOptions.Parse(["headpitch=-90"]));
+    }
+
     [Theory]
+    [InlineData("headpitch=down")]
     [InlineData("bust=crab")]
     [InlineData("attach=")]
     [InlineData("neck=short")]

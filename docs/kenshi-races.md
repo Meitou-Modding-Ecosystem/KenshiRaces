@@ -113,8 +113,8 @@ vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `fema
 on her flanks, which poked through coats, trimmed: [tail trim](race-import.md#tail-trim)): the colour comes from each
 one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
 rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. cheroponmale from
-`cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
-and cheroponfemale from `cheroponfemale-rigged.glb` `female palms colour=cheroponfemale.glb attach=batwings.glb@cheroponwings`. The Cheropon, barefoot
+`cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms headpitch=8 colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
+and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 colour=cheroponfemale.glb attach=batwings.glb@cheroponwings`. The Cheropon, barefoot
 fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
 
 ## Tails

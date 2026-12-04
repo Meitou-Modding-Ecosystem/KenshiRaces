@@ -2,7 +2,7 @@ using RaceImport;
 
 // Fits a Biped .glb body onto one of the game's human skeletons (docs/race-import.md). Arguments: the model, the game folder (its
 // skeleton, human body and part map are read), the output folder, the files' stem (e.g. kenshiraces_leomamale), then optionally the rig
-// (male or female, default male), the slimming strength (0 to 1, default 1), bust=male|female, neck=<share> and the flags and parts of
+// (male or female, default male), the slimming strength (0 to 1, default 1), bust=male|female, neck=<share>, headpitch=<degrees> and the flags and parts of
 // docs/race-import.md "Run it". "tail" bakes a rigged tail's wag poses and "tailfit" places one on a fitted body (docs/race-import.md "Tails").
 try
 {
@@ -24,7 +24,7 @@ static int Body(string[] args)
 {
     if (args.Length < 4 || ImportOptions.Parse(args.Skip(4)) is not { } options)
     {
-        Console.Error.WriteLine("Usage: RaceImport <model.glb> <Kenshi folder> <output folder> <stem> [male|female] [slim 0-1] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [palms] [rigid] [conform] [platetone] [redtone] [hips] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>[@<spec>]]...");
+        Console.Error.WriteLine("Usage: RaceImport <model.glb> <Kenshi folder> <output folder> <stem> [male|female] [slim 0-1] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [palms] [rigid] [conform] [platetone] [redtone] [hips] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>[@<spec>]]...");
         Console.Error.WriteLine("       RaceImport tail <tail.glb> <output folder> <stem> [length=<units>] [steps=<n>] [bend=<degrees>]");
         Console.Error.WriteLine("       RaceImport tailfit <body.mesh> <Kenshi folder> male|female [lift=<units>] [inset=<units>]");
         return 2;
