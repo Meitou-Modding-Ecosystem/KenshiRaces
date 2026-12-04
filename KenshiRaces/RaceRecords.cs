@@ -318,13 +318,15 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// No heads (a race listing none draws none), hair or random faces (<c>morph num</c>: a fitted head has no face poses).
+    /// No heads (a race listing none draws none), hair, hair colours (a race listing hair colours gets the editor's hair sliders; the Skeleton
+    /// and the Hive list none) or random faces (<c>morph num</c>: a fitted head has no face poses).
     /// </summary>
     static void DropHead(FcsRecord race)
     {
         race.References["heads male"] = [];
         race.References["heads female"] = [];
         race.References["hairs"] = [];
+        race.References["hair colors"] = [];
         race.Ints["morph num"] = 0;
     }
 
