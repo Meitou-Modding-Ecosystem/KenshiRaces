@@ -98,9 +98,9 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
-    public void Notail_is_a_flag()
+    public void Pulltail_is_a_flag()
     {
-        Assert.Equal(new ImportOptions(HumanRig.Female, NoTail: true), ImportOptions.Parse(["female", "notail"]));
+        Assert.Equal(new ImportOptions(HumanRig.Female, PullTail: true), ImportOptions.Parse(["female", "pulltail"]));
     }
 
     [Fact]

@@ -168,7 +168,7 @@ public sealed class BodyFileTests
     }
 
     [Fact]
-    public void The_cheropon_woman_keeps_none_of_her_models_own_tail_at_the_seat()
+    public void The_cheropon_womans_own_tail_lies_on_her_seat_and_leaves_no_hole()
     {
         const string stem = "kenshiraces_cheroponfemale";
         var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
@@ -177,11 +177,25 @@ public sealed class BodyFileTests
         var bones = sub.BoneAssignments.Where(a => a.Weight > 0.01f).GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
         var indices = sub.Indices.Indices;
 
-        // Imported notail (docs/race-import.md "Tail trim"): no triangle riding the pelvis alone (Bip01 Pelvis is handle 1) near the body; the
-        // wings' lower ends, which also ride it, hang more than 3 behind.
-        int seat = Enumerable.Range(0, indices.Length / 3)
-            .Count(t => Enumerable.Range(0, 3).All(k => bones[indices[3 * t + k]] is [1] && positions[indices[3 * t + k]].Z > -2.5f));
-        Assert.Equal(0, seat);
+        // Imported pulltail (docs/race-import.md "Tail trim"): her tail rides the pelvis alone (handle 1); its tufts stood 1.8 to 2 behind her
+        // seat and now lie within 1.7. The wings' lower ends, which also ride it, hang more than 3 behind.
+        var tufts = indices.Where(v => bones[v] is [1] && positions[v].Z > -3).Select(v => positions[v].Z).ToList();
+        Assert.NotEmpty(tufts);
+        Assert.All(tufts, z => Assert.True(z > -1.7f, $"a tail vertex {-z:0.00} behind"));
+
+        // Nothing dropped: every edge (vertices welded by position) is shared by two triangles.
+        var weld = new Dictionary<Vector3, int>();
+        int[] welded = [.. positions.Select(p => weld.TryGetValue(p, out int w) ? w : weld[p] = weld.Count)];
+        var edges = new Dictionary<(int, int), int>();
+        for (int t = 0; t < indices.Length; t += 3)
+            for (int k = 0; k < 3; k++)
+            {
+                int a = welded[indices[t + k]], b = welded[indices[t + (k + 1) % 3]];
+                var edge = (Math.Min(a, b), Math.Max(a, b));
+                edges[edge] = edges.GetValueOrDefault(edge) + 1;
+            }
+
+        Assert.DoesNotContain(edges.Values, n => n == 1);
     }
 
     [Fact]
