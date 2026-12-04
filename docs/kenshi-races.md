@@ -164,6 +164,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
 | vulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
 | tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
+| cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
@@ -178,6 +179,171 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 - Crabfolk shell: every blow landing on them (melee, bolt, execution) is x0.8 before armour and toughness (a hit filter, engine docs/modding.md
   "Hits before they land"; RACE field `kenshi races damage taken`). The game's RACE has no damage resistance: skeletons only take less from
   weapons whose `robot damage mult` is below 1 (**Verified**, base data: 40 of 54 WEAPONs 1, `FISTS` and 5 more 0.6, 6 above 1).
+
+## Workshop descriptions
+
+Each package's Steam Workshop title and description, which `tools/Publish-Workshop.ps1` uploads ([publishing](steam-workshop.md)): one
+`### <title> (`<folder>`)` section per package of `packages.json`, its text the description. Paragraphs, `- ` lists and `**bold**` become
+Steam's BBCode; don't use double quotes (they become single ones). The bonuses restate [traits](#traits) for players: change both together.
+
+### Kenshi Animations (`KenshiAnimations`)
+
+An animation library of 217 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
+Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
+
+On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
+
+**Requires** MeitouClient. Put it above Kenshi Races and every other animation mod (Husbandry...) in the mod list.
+
+### Kenshi Races (`KenshiRaces`)
+
+The framework behind the Kenshi Races packs. It adds no race by itself; subscribe to the race packs you want.
+
+- **Marlo the Far-Walker**, in the bar of Black Scratch, has friends from beyond the edge of the map. For 10,000 cats he introduces you to one of any race you have installed, and they come to your outpost to join you.
+- F10 **Kenshi Races: spawn race** spawns any installed race's character, as a recruit or hostile.
+- Gear limits for races that can't wear everything (horns, ears, pincers, paws).
+
+**Requires** MeitouClient. Kenshi Animations is optional and adds its clips to every race.
+
+**Load order:** Kenshi Animations (optional), Kenshi Races, then the race packs.
+
+### Kenshi Races: Leoma (`KenshiRacesLeoma`)
+
+Lion people from the grasslands past the southern deserts. Proud as a Shek and twice as hairy, they fight with sabres and work like oxen.
+Don't stare at the mane.
+
+Men and women, playable in the character editor.
+
+- **Better at:** strength, sabres, athletics, weapon smithing, labouring (+20%)
+- **Worse at:** armour smithing, farming, polearms, heavy weapons, robotics (-20%)
+- **Tougher:** chest, stomach, arms and legs take 20% more damage before failing
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Crevan (`KenshiRacesCrevan`)
+
+Crow people. Clever, light-fingered, and they never forget a face. They see everything and own little, and what they own was probably
+yours. Count your cats after.
+
+Men and women, playable in the character editor.
+
+- **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
+- **Worse at:** melee weapons, farming, labouring (-20%)
+- **Frail:** a hard head (140) but lighter arms and legs (90)
+- **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`)
+
+Crab people from the shallows past the end of the world: the crabman, the crab queen, the spider crab and the ghost crab. Shells like plate
+armour, claws like hammers, and no idea what to do with a sword.
+
+- **Better at:** martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering (+20%)
+- **Worse at:** dodge, turrets, crossbows, precision shooting, stealth, thieving, field medic, smithing (-20%)
+- **Shell:** every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
+- **Claws:** their fists cut harder than a skeleton's
+- **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Tiefling (`KenshiRacesTiefling`)
+
+Horned people with skin from human tones to red, purple and blue-grey. Nobody knows where they come from, and they don't say. Don't ask
+about the horns.
+
+Men and women with human faces, hair and face sliders, and a skin tone slider for the whole body. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Batfolk (`KenshiRacesBatfolk`)
+
+Faces like yours, wings like nothing you've seen. The Batfolk sleep all day and see in the dark. Their arm membranes open as they raise
+their arms, and folded wings hang on their backs.
+
+Men and women with human faces, hair and face sliders. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Wolfkin (`KenshiRacesWolfkin`)
+
+They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs.
+
+Men and women with human faces, hair and face sliders, and wolf ears. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Beepbot (`KenshiRacesBeepbot`)
+
+A skeletal robot of ribs, springs and joints. Scrap that walks and talks, more or less.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Katlon (`KenshiRacesKatlon`)
+
+A skeletal robot with a broad, swept-back helmet head, built for something nobody remembers.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Chibot (`KenshiRacesChibot`)
+
+A slim skeletal robot with a woman's figure and looped braids. Her plates take any shade from white to a skeleton's grey, and her braids
+take your hair colour.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Catlady (`KenshiRacesCatlady`)
+
+A skeletal robot with cat ears in a long rag dress. Whoever built her had a sense of humour.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Owlkind (`KenshiRacesOwlkind`)
+
+Owl people. She'll see you long before you see her, and she hunts at night. Mind the talons.
+
+Men and women with feathered, beaked heads and taloned hands and feet. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Shekdom (`KenshiRacesShekdom`)
+
+Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them.
+
+Men and women, a subrace of the game's Shek with the Shek's strength, skills and gear. Their red skin takes the skin tone slider from orange
+red to black.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Vulpan (`KenshiRacesVulpan`)
+
+Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
+
+Men and women with their own heads and tails.
+
+- **Better at:** stealth, lockpicking, thieving, assassination (+20%)
+- **Worse at:** labouring, farming, weapon, armour and crossbow smithing (-20%)
+- **Gear:** barefoot (paws); of head gear only bandanas, hachiganes, goggles, face plates and the skeleton mask, which leave the ears free
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Cheropon (`KenshiRacesCheropon`)
+
+Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that never stops twitching. They hear a coin drop across town.
+
+Men and women with their own heads, folded bat wings and a tail that wags. A Greenlander's skills.
+
+- **Gear:** barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
 ## Character editor
 

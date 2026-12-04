@@ -93,6 +93,22 @@ public sealed class ManifestTests
         Assert.Equal(packages.Count, packages.Select(p => p.GetProperty("slug").GetString()).Distinct().Count());
     }
 
+    [Fact]
+    public void Every_package_has_a_Workshop_description_without_double_quotes()
+    {
+        // tools/Publish-Workshop.ps1 takes each item's title and description from these sections (docs/steam-workshop.md).
+        string text = File.ReadAllText(RepoFile("docs/kenshi-races.md")).Replace("\r\n", "\n");
+        int start = text.IndexOf("\n## Workshop descriptions\n", StringComparison.Ordinal);
+        Assert.True(start >= 0, "docs/kenshi-races.md has no '## Workshop descriptions' section.");
+
+        int end = text.IndexOf("\n## ", start + 1, StringComparison.Ordinal);
+        string section = end < 0 ? text[start..] : text[start..end];
+        var headings = System.Text.RegularExpressions.Regex.Matches(section, @"^### (.+) \(`([A-Za-z]+)`\)$", System.Text.RegularExpressions.RegexOptions.Multiline);
+
+        Assert.Equal(All.Select(p => p.Folder), headings.Select(h => h.Groups[2].Value));
+        Assert.DoesNotContain('"', section);
+    }
+
     /// <summary>
     /// The folder of the package of a manifest id.
     /// </summary>
