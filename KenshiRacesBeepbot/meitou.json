@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.beepbot",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "apiVersion": 3,
   "gameVersion": ">=0.26.2",
   "assemblies": [
@@ -10,7 +10,7 @@
   "dependencies": [
     {
       "id": "kenshi.races",
-      "version": ">=0.22.0 <0.23.0"
+      "version": ">=0.23.0 <0.24.0"
     }
   ]
 }

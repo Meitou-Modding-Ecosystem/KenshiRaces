@@ -3,8 +3,8 @@ using Meitou.Data.Gameplay.Bodies;
 namespace KenshiRaces;
 
 /// <summary>
-/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): eight races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin, Owlkind and Vulpan, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): nine races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
+/// Wolfkin, Owlkind, Vulpan and Cheropon, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
 /// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
@@ -23,7 +23,7 @@ public static class Races
         TieflingFolder = "KenshiRacesTiefling", BatfolkFolder = "KenshiRacesBatfolk", WolfkinFolder = "KenshiRacesWolfkin",
         BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
         CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind", ShekdomFolder = "KenshiRacesShekdom",
-        VulpanFolder = "KenshiRacesVulpan";
+        VulpanFolder = "KenshiRacesVulpan", CheroponFolder = "KenshiRacesCheropon";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -37,7 +37,7 @@ public static class Races
         CrevanRace = "18-" + FileName, SpidercrabRace = "22-" + FileName, GhostcrabRace = "24-" + FileName, TieflingRace = "26-" + FileName,
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
-        ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName;
+        ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, CheroponRace = "64-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -51,7 +51,8 @@ public static class Races
         OwlkindFemaleCharacter = "44-" + FileName, OwlkindMaleCharacter = "46-" + FileName, KatlonCharacter = "48-" + FileName,
         ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName,
         ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName, VulpanMaleCharacter = "61-" + FileName,
-        VulpanFemaleCharacter = "62-" + FileName;
+        VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
+        CheroponFemaleCharacter = "67-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -63,7 +64,7 @@ public static class Races
     /// </summary>
     public const string LeomaGroup = "30-" + FileName, CrevanGroup = "31-" + FileName, CrabfolkGroup = "32-" + FileName, TieflingGroup = "33-" + FileName,
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName,
-        VulpanGroup = "60-" + FileName;
+        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName;
 
     /// <summary>
     /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
@@ -163,6 +164,27 @@ public static class Races
             "Ashlander Stormgoggles", "Armoured Face Plates", "Skeleton Mask",
         ],
     };
+
+    /// <summary>
+    /// Bat-eared fox-bats: a Greenlander's aptitudes, barefoot (clawed feet), and of head gear only what leaves their tall ears free, as the
+    /// Vulpan.
+    /// </summary>
+    public static readonly RaceTraits CheroponTraits = new([], [])
+    {
+        NoShoes = true,
+        HatsOnly = VulpanTraits.HatsOnly,
+    };
+
+    /// <summary>
+    /// The Cheropon's spaded tail (docs/race-import.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9
+    /// poses, 30 degrees of bend), placed on each body by <c>tailfit</c> with its defaults.
+    /// </summary>
+    const string CheroponTail = "kenshiraces_cheropontail";
+
+    /// <summary>
+    /// The turn from <c>Bip01 Pelvis</c>'s frame to the body's axes, the same on both rigs (<c>tailfit</c>'s rotation).
+    /// </summary>
+    static readonly System.Numerics.Quaternion FromPelvis = new(-0.70711f, -0.70711f, 0f, 0f);
 
     /// <summary>
     /// Lion people with manes and tails.
@@ -282,6 +304,15 @@ public static class Races
         [new("vulpanmale", VulpanMaleCharacter, false), new("vulpanfemale", VulpanFemaleCharacter, true)], VulpanTraits);
 
     /// <summary>
+    /// Fox-bats: their own big-eared heads, the Batfolk's folded wings on their backs and a spaded tail wagging from the base of the spine
+    /// (<see cref="RaceTails"/>), imported <c>palms colour=&lt;high poly&gt; attach=batwings.glb</c> (<see cref="CheroponTraits"/>).
+    /// </summary>
+    public static readonly Subrace Cheropon = new("cheropon", CheroponRace,
+        Body(CheroponFolder, "cheroponmale", true) with { Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.098f), FromPelvis) },
+        Body(CheroponFolder, "cheroponfemale", true) with { Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.120f), FromPelvis) },
+        [new("cheroponmale", CheroponMaleCharacter, false), new("cheroponfemale", CheroponFemaleCharacter, true)], CheroponTraits);
+
+    /// <summary>
     /// The character editor's races.
     /// </summary>
     public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan]),
@@ -291,6 +322,7 @@ public static class Races
         SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
         OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]),
         VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan]),
+        CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
@@ -306,13 +338,14 @@ public static class Races
     /// subrace of a game race on its own.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
-        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces];
+        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces,
+        CheroponRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
-        SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces];
+        SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces, CheroponRaces];
 
     /// <summary>
     /// Every subrace of the mod.

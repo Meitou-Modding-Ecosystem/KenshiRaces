@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.cheropon",
+  "version": "0.23.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.26.2",
+  "assemblies": [
+    "KenshiRacesCheropon.dll"
+  ],
+  "entry": "KenshiRacesCheropon.CheroponPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.23.0 <0.24.0"
+    }
+  ]
+}

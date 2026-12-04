@@ -64,6 +64,12 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal RaceHair? Hair { get; init; }
 
     /// <summary>
+    /// The tail hung on the body's pelvis and wagged (docs/kenshi-races.md "Tails", <see cref="RaceTails"/>), null for none (a tail modelled into
+    /// the body rides the pelvis without wagging).
+    /// </summary>
+    public RaceTail? Tail { get; init; }
+
+    /// <summary>
     /// The hairstyle's mesh path.
     /// </summary>
     internal string HairMesh => File("_hair.mesh");
@@ -79,6 +85,30 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
 /// race import logs) that give its look as modelled.
 /// </summary>
 internal sealed record RaceHair(string Id, string ColourId, int Colour);
+
+/// <summary>
+/// A tail baked by the race import's <c>tail</c> command (docs/race-import.md "Tails") and placed on one body by its <c>tailfit</c>: the poses
+/// <c>&lt;Stem&gt;_0.mesh</c> to <c>&lt;Stem&gt;_&lt;Steps - 1&gt;.mesh</c>, from bent fully to one side to fully to the other, coloured by
+/// <c>&lt;Stem&gt;_d.dds</c>, found by bare name in the pack's <c>items/races</c>; hung on <c>Bip01 Pelvis</c> at <paramref name="Offset"/> turned
+/// by <paramref name="Rotation"/>, both in the bone's frame (the values <c>tailfit</c> logs).
+/// </summary>
+/// <param name="Stem">The poses' common name, e.g. <c>kenshiraces_cheropontail</c>; unique across mods.</param>
+/// <param name="Steps">How many poses were baked (the import's <c>steps</c>).</param>
+/// <param name="Offset">The tail's base from the pelvis joint, in the bone's frame and game units.</param>
+/// <param name="Rotation">The turn from the bone's frame to the body's axes, in which the poses are modelled.</param>
+public sealed record RaceTail(string Stem, int Steps, System.Numerics.Vector3 Offset, System.Numerics.Quaternion Rotation)
+{
+    /// <summary>
+    /// The bone the tail hangs on.
+    /// </summary>
+    public const string Bone = "Bip01 Pelvis";
+
+    /// <summary>
+    /// The bone mesh name of pose <paramref name="step"/>: its mesh, then the colour texture after the debris renderer's texture mark (engine
+    /// <c>DebrisPiece.TextureMark</c>), since no record gives the loose mesh a material.
+    /// </summary>
+    public string Mesh(int step) => $"{Stem}_{step}.mesh?{Stem}_d.dds";
+}
 
 /// <summary>
 /// A CHARACTER of a subrace: what the console's <c>spawn</c> and squads use.

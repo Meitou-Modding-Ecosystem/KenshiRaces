@@ -217,6 +217,10 @@ public sealed class RaceRecordsTests
         Assert.Equal("60-KenshiRaces.mod", Races.VulpanGroup);
         Assert.Equal("61-KenshiRaces.mod", Races.VulpanMaleCharacter);
         Assert.Equal("62-KenshiRaces.mod", Races.VulpanFemaleCharacter);
+        Assert.Equal("64-KenshiRaces.mod", Races.CheroponRace);
+        Assert.Equal("65-KenshiRaces.mod", Races.CheroponGroup);
+        Assert.Equal("66-KenshiRaces.mod", Races.CheroponMaleCharacter);
+        Assert.Equal("67-KenshiRaces.mod", Races.CheroponFemaleCharacter);
     }
 
     [Fact]
@@ -272,6 +276,34 @@ public sealed class RaceRecordsTests
         var refused = RaceRules.RefusedBy(db.Find(Races.VulpanRace)!, [.. db.OfType(FcsRecordType.Armour)], []);
 
         Assert.Equal(closed.Order(), db.OfType(FcsRecordType.Armour).Where(a => refused.Contains(a.StringId)).Select(a => a.Name).Order());
+    }
+
+    [Fact]
+    public void The_Cheropon_are_a_race_of_the_editor_from_their_own_pack_with_wings_and_tails()
+    {
+        Assert.Equal([Races.Cheropon], Races.CheroponRaces.Subraces);
+        Assert.False(Races.CheroponRaces.Existing);
+        Assert.Contains(Races.CheroponRaces, Races.Packs);
+        Assert.Contains(Races.CheroponRaces, Races.Groups);
+        Assert.False(Races.Cheropon.SingleGender);
+        Assert.Equal(Races.CheroponFolder, Races.Cheropon.Male!.Folder);
+        Assert.Equal(Races.CheroponFolder, Races.Cheropon.Female!.Folder);
+        Assert.Equal("kenshiraces_cheropontail", Races.Cheropon.Male.Tail!.Stem);
+        Assert.Equal("kenshiraces_cheropontail", Races.Cheropon.Female.Tail!.Stem);
+    }
+
+    [Fact]
+    public void The_Cheropon_go_barefoot_and_keep_their_ears_free()
+    {
+        var race = new FcsRecord { StringId = Races.CheroponRace, RecordType = FcsRecordType.Race, Name = "cheropon" };
+
+        RaceRecords.FillRace(race, Game(), Races.Cheropon);
+
+        Assert.True(race.Bools["no shoes"]);
+        Assert.False(race.Bools["single gender"]);
+        Assert.Equal(Races.VulpanTraits.HatsOnly, Races.CheroponTraits.HatsOnly);
+        foreach (string gender in new[] { "male", "female" })
+            Assert.Equal(@".\mods\KenshiRacesCheropon\items\races\kenshiraces_cheropon" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
     }
 
     [Fact]

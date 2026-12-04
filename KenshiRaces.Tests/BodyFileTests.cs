@@ -218,6 +218,28 @@ public sealed class BodyFileTests
         Assert.Empty(others);
     }
 
+    public static TheoryData<string> TailStems => [.. Bodies().Select(b => b.Body).Where(b => b.Tail is not null).Select(b => b.Stem)];
+
+    [Theory]
+    [MemberData(nameof(TailStems))]
+    public void A_wagging_tails_poses_are_committed_unskinned_and_hang_from_their_origin(string stem)
+    {
+        var body = Bodies().Single(b => b.Body.Stem == stem).Body;
+        var tail = body.Tail!;
+
+        Assert.True(File.Exists(Path.Combine(BodyFolder(stem), tail.Stem + "_d.dds")));
+        for (int step = 0; step < tail.Steps; step++)
+        {
+            var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), $"{tail.Stem}_{step}.mesh")));
+            var positions = mesh.SubMeshes.SelectMany(s => s.VertexData!.ReadPositions() ?? []).ToList();
+            Assert.True(string.IsNullOrEmpty(mesh.SkeletonName));
+            Assert.InRange(positions.Max(p => p.Y), -0.5f, 0.5f);
+            Assert.True(positions.Min(p => p.Y) < -5, "the tail hangs below its base");
+        }
+
+        Assert.False(File.Exists(Path.Combine(BodyFolder(stem), $"{tail.Stem}_{tail.Steps}.mesh")));
+    }
+
     /// <summary>
     /// Every body of the mod's subraces with whether it is a female one.
     /// </summary>
