@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.cheropon",
-  "version": "0.23.4",
+  "version": "0.23.5",
   "apiVersion": 3,
   "gameVersion": ">=0.26.3",
   "assemblies": [
