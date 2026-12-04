@@ -30,6 +30,10 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Tailtrim_is_a_flag() =>
+        Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true, TailTrim: true), ImportOptions.Parse(["female", "palms", "tailtrim"]));
+
+    [Fact]
     public void Wings_and_headless_are_flags()
     {
         var options = ImportOptions.Parse(["female", "headless", "wings"]);

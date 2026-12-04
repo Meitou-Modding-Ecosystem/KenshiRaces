@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -33,6 +33,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `hips`: with `rigid`, the thigh weights end at the hip ([Hips](#hips)).
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
 - `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
+- `tailtrim`: drop the fur of a tail riding the pelvis that hugs the flanks beside the hips ([Tail trim](#tail-trim)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `colour=<high.glb>`: bake the base colour and metallic-roughness of the model's unrigged high-poly twin onto it ([Colour bake](#colour-bake));
@@ -376,6 +377,14 @@ reaching 2% past its edges, so seams take colour on both sides) takes the high-p
 cosine its normal agrees with the texel's, and that vertex's uv's pixel; uncovered texels take their nearest covered neighbour's. The low poly's
 own normal map is kept. The log gives the median gap to the chosen vertices. **Observed** (vulpanmale, 548k-triangle twin): same frame and shape
 after the centring, median gap 2.9 mm.
+
+## Tail trim
+
+A tail rigged under the hips rides the pelvis alone ([Human weights](#human-weights)), and fur tufts at its root that wrap around the hips
+poke through coats and skirts at the flanks. With `tailtrim` (`TailTrim`), after the conform, every triangle with a tail vertex more than 0.5
+units from the middle line, above 2.9 under the pelvis joint (about the bottom of the seat) and within 0.6 of a body vertex is dropped; the
+tail behind the spine and below the seat stays. The log gives the triangles trimmed. **Observed** (vulpanfemale): 101 triangles, the tufts
+on her flanks only.
 
 ## Tails
 

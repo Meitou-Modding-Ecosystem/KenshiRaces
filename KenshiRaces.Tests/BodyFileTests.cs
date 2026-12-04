@@ -124,6 +124,35 @@ public sealed class BodyFileTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
+    public void The_bust_editor_limits_add_breast_size_for_women_only(bool female)
+    {
+        var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_bust.xml"), female, 0.2f);
+
+        Assert.NotNull(plain);
+        Assert.NotNull(limits);
+        string[] expected = female ? [.. plain.Ranges.Select(r => r.Name), "Breast size"] : [.. plain.Ranges.Select(r => r.Name)];
+        Assert.Equal(expected.Order(), limits.Ranges.Select(r => r.Name).Order());
+    }
+
+    [Fact]
+    public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
+    {
+        const string stem = "kenshiraces_vulpanfemale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+        var bones = sub.BoneAssignments.GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
+        bool[] tail = [.. positions.Select((_, v) => bones[(uint)v] is [1])];
+
+        // Bip01 Pelvis is handle 1; the same test the import's tailtrim makes (docs/race-import.md "Tail trim").
+        var (_, dropped) = TailTrim.Apply(positions, [.. sub.Indices.Indices.Select(i => (int)i)], tail, new Vector3(0, 9.93f, 0));
+        Assert.Equal(0, dropped);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
     public void The_plate_editor_limits_add_a_skin_tone_from_white_by_default_darkening_to_the_skeletons_grey(bool female)
     {
         var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);

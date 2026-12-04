@@ -60,6 +60,12 @@ public static class RaceRecords
     internal const string RedEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_reds.xml";
 
     /// <summary>
+    /// The character editor's limits for subraces whose female body's bust rides the female rig's Boob bones (<see cref="RaceBody.BustSlider"/>):
+    /// <see cref="EditorLimits"/> with Breast size for women.
+    /// </summary>
+    internal const string BustEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_bust.xml";
+
+    /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
     /// </summary>
     internal static readonly string[] KitLists = ["backpack", "clothing", "inventory", "shopping", "weapons"];
@@ -139,7 +145,8 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// The editor limits a subrace's RACE uses: tinted with a skin tone, with faces with the human head, else the fitted bodies'.
+    /// The editor limits a subrace's RACE uses: tinted with a skin tone, with faces with the human head, with Breast size for a female body
+    /// whose bust takes the slider, else the fitted bodies'.
     /// </summary>
     static string EditorLimitsOf(Subrace subrace) =>
         (subrace.Male ?? subrace.Female) switch
@@ -147,7 +154,8 @@ public static class RaceRecords
             { SkinTone: true } => TintedEditorLimits,
             { PlateTone: true } => PlateEditorLimits,
             { RedTone: true } => RedEditorLimits,
-            _ => subrace.HumanHead ? FaceEditorLimits : EditorLimits,
+            _ when subrace.HumanHead => FaceEditorLimits,
+            _ => subrace.Female is { BustSlider: true } ? BustEditorLimits : EditorLimits,
         };
 
     /// <summary>

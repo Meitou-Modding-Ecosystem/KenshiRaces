@@ -64,6 +64,12 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal RaceHair? Hair { get; init; }
 
     /// <summary>
+    /// Whether the editor's Breast size slider is offered for this female body (<see cref="RaceRecords.BustEditorLimits"/>): its bust rides the
+    /// female rig's Boob bones cleanly (docs/kenshi-races.md "Character editor").
+    /// </summary>
+    internal bool BustSlider { get; init; }
+
+    /// <summary>
     /// The tail hung on the body's pelvis and wagged (docs/kenshi-races.md "Tails", <see cref="RaceTails"/>), null for none (a tail modelled into
     /// the body rides the pelvis without wagging).
     /// </summary>

@@ -300,7 +300,8 @@ public static class Races
     /// Fox people: their own furred, pointed-eared heads, imported <c>palms colour=&lt;high poly&gt;</c> (Meshy's rigged low poly takes its colour
     /// from the high poly), the tail riding the pelvis (<see cref="VulpanTraits"/>).
     /// </summary>
-    public static readonly Subrace Vulpan = new("vulpan", VulpanRace, Body(VulpanFolder, "vulpanmale", true), Body(VulpanFolder, "vulpanfemale", true),
+    public static readonly Subrace Vulpan = new("vulpan", VulpanRace, Body(VulpanFolder, "vulpanmale", true),
+        Body(VulpanFolder, "vulpanfemale", true) with { BustSlider = true },
         [new("vulpanmale", VulpanMaleCharacter, false), new("vulpanfemale", VulpanFemaleCharacter, true)], VulpanTraits);
 
     /// <summary>
