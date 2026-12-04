@@ -29,7 +29,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
     public void Initialize(ModContext c)
     {
         c.AddDebugCommand("Kenshi Races: races", _ => Describe(c));
-        c.AddDebugCommand(SpawnRaceRow.Label, SpawnRaceRow.Run, hasField: true);
+        c.AddDebugCommand(SpawnRaceRow.Label, d => SpawnRaceRow.Run(d, c.Data), hasField: true);
         var editor = new EditorQueue();
         c.AddFrame(_ => editor.Open(c.Interface));
         RaceRules.Register(c);

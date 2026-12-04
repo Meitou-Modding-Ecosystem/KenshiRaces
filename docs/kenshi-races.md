@@ -1,8 +1,8 @@
 # Kenshi Races
 
-Seven new races for the character editor, each with subraces, four new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
+Eight new races for the character editor, each with subraces, four new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
 chibot and the cat lady) and one of the game's Shek (the Shekdom), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
-skeletons plays the [animation library](animations.md) of 194 clips, a mod of its own. Mods use the races and clips, add subraces or add
+skeletons plays the [animation library](animations.md) of 217 clips, a mod of its own. Mods use the races and clips, add subraces or add
 their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
 
 ## Packages
@@ -30,6 +30,7 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Catlady (`KenshiRacesCatlady`) | `kenshi.races.catlady` | `kenshi.races` | cat lady (Skeleton subrace) |
 | Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
 | Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
+| Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -73,9 +74,10 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | | catlady `52-` | single | catlady `53-` |
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
+| Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady and the Shekdom). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom and the Vulpan). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
 hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
@@ -103,7 +105,11 @@ keep the model's weights and build. **Observed** (pose renders): with `conform` 
 2.1 to 2.4) and read as a pinched waist in `kr_mounted_crossbow`'s crouch, and the neck as a thin stalk under the head; without it the belly is 3.0 / 2.7
 deep, so clothing covers them less closely than a slimmed body. Their Meshy thighs carried the belly too, which pinched it in the crouch, so
 their thigh weights end at the hip ([hips](race-import.md#hips)). Their red
-skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)).
+skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)). vulpanmale from `vulpanmale-rigged.glb` (Meshy's
+rigged low poly, 1,934 vertices, `Bip001` rig with a tail chain under the pelvis, a normal map only) `male palms colour=vulpanmale.glb` and
+vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms colour=vulpanfemale.glb`: the colour comes from each
+one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
+rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones.
 
 ## Records
 
@@ -139,6 +145,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
+| vulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
 | tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
@@ -191,6 +198,16 @@ with `<stem>_hair.mesh` and `<stem>_hair.dds` and no head texture, and a COLOR_D
 saturation and brightness sliders. A worn hat hides it like any hair. The chibot's braids are `54-` in tan `0xFFC191` (`55-`); her hair
 colour slider runs round the colour wheel (the game's hue), black at brightness 0.
 
+## Holy Nation
+
+The Holy Nation attacks every race on sight as it does Skeletons (`HolyNationHatred`). The game's kill on sight is the DIALOGUE
+`19066-Dialogue.mod` "Holy Nation spots skeleton" in its paladins', guards' and priests' packages: target not in combat, not an ally, not caged
+or a slave, in talking range; its robot line (DC 79 HAS_ROBOT_LIMBS) attacks (DA 6, `43403-Dialogue.mod`) and goes on to the battle cry
+(`19068-Dialogue.mod`). Each pack adds its subraces to the `target race` list of DIALOGUE_LINE `63-` under that root (the first loaded pack adds
+the line), which shouts, attacks and battle-cries the same way; `target race` also picks such a member out of the target's squad. Skeleton
+subraces are robots (`is robot`) and fall to the game's own line. The line's `score bonus` 3 puts it (7 with the race bonus) over the root's
+insult line for Shek and hivers (6), which a Shekdom also matches through the Shek group (engine docs/game/dialogue.md, "Score").
+
 ## Recruiting
 
 DIALOGUE `1-KenshiRaces.mod`: the character says "You look like you could use another pair of hands.", the player answers "Join us." and
@@ -217,6 +234,8 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   `leoma female`) and `join` (default: into the selected character's squad, else the first player squad) or `hostile` (alone, as a Dust
   Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target. A joining character puts on a Standard (quality 40)
   Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept).
+  A character whose pack is not loaded has no record, so the row names the pack to enable instead of spawning; its help (an empty or
+  unknown field) lists only the loaded races.
 - The pending introduction is saved in the mod's save data (system `introductions`).
 
 ## Testing in game

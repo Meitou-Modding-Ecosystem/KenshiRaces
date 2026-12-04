@@ -1,5 +1,6 @@
 using Meitou.Data;
 using Meitou.Data.Fcs;
+using Meitou.Data.Gameplay.Bodies;
 
 namespace KenshiRaces.Tests;
 
@@ -212,6 +213,65 @@ public sealed class RaceRecordsTests
         Assert.Equal("56-KenshiRaces.mod", Races.ShekdomRace);
         Assert.Equal("57-KenshiRaces.mod", Races.ShekdomMaleCharacter);
         Assert.Equal("58-KenshiRaces.mod", Races.ShekdomFemaleCharacter);
+        Assert.Equal("59-KenshiRaces.mod", Races.VulpanRace);
+        Assert.Equal("60-KenshiRaces.mod", Races.VulpanGroup);
+        Assert.Equal("61-KenshiRaces.mod", Races.VulpanMaleCharacter);
+        Assert.Equal("62-KenshiRaces.mod", Races.VulpanFemaleCharacter);
+    }
+
+    [Fact]
+    public void The_Vulpan_are_a_race_of_the_editor_from_their_own_pack()
+    {
+        Assert.Equal([Races.Vulpan], Races.VulpanRaces.Subraces);
+        Assert.False(Races.VulpanRaces.Existing);
+        Assert.Contains(Races.VulpanRaces, Races.Packs);
+        Assert.Contains(Races.VulpanRaces, Races.Groups);
+        Assert.Equal(Races.VulpanFolder, Races.Vulpan.Male!.Folder);
+        Assert.False(Races.Vulpan.SingleGender);
+        Assert.Equal(Races.VulpanFolder, Races.Vulpan.Female!.Folder);
+    }
+
+    [Fact]
+    public void The_Vulpan_are_quick_at_thievery_slow_at_labour_and_smithing_and_barefoot()
+    {
+        var race = new FcsRecord { StringId = Races.VulpanRace, RecordType = FcsRecordType.Race, Name = "vulpan" };
+
+        RaceRecords.FillRace(race, Game(), Races.Vulpan);
+
+        int[] thievery = [.. new[] { StatsEnumerated.Stealth, StatsEnumerated.Lockpicking, StatsEnumerated.Thieving, StatsEnumerated.Assassination }
+            .Select(s => (int)s)];
+        int[] labour =
+        [
+            .. new[]
+                {
+                    StatsEnumerated.Labouring, StatsEnumerated.Farming, StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour,
+                    StatsEnumerated.SmithingBow,
+                }
+                .Select(s => (int)s),
+        ];
+        Assert.Equal(thievery, race.Ints.Where(p => p.Key.StartsWith("stats good")).Select(p => p.Value));
+        Assert.Equal(labour, race.Ints.Where(p => p.Key.StartsWith("stats bad")).Select(p => p.Value));
+        Assert.True(race.Bools["no shoes"]);
+        Assert.False(race.Bools["no hats"]);
+        Assert.False(race.Bools["single gender"]);
+        foreach (string gender in new[] { "male", "female" })
+            Assert.Equal(@".\mods\KenshiRacesVulpan\items\races\kenshiraces_vulpan" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
+    }
+
+    [Fact]
+    public void The_Vulpan_wear_only_head_gear_that_leaves_the_ears_free()
+    {
+        var race = new FcsRecord { StringId = Races.VulpanRace, RecordType = FcsRecordType.Race, Name = "vulpan" };
+        RaceRecords.FillRace(race, Game(), Races.Vulpan);
+        string[] free = ["Bandana", "Black Bandana", "Hachigane", "Paladin's Heavy Hachigane", "Square Goggles", "Ashlander Stormgoggles",
+            "Armoured Face Plates", "Skeleton Mask"];
+        string[] closed = ["Masked Helmet", "Ninja Zukin", "Straw Hat", "Ashland Hat", "Turban", "Mask 1"];
+        var hats = free.Concat(closed).Select((name, i) => Armour($"h{i}-test.mod", name, 3));
+        var db = Load([race, .. hats]);
+
+        var refused = RaceRules.RefusedBy(db.Find(Races.VulpanRace)!, [.. db.OfType(FcsRecordType.Armour)], []);
+
+        Assert.Equal(closed.Order(), db.OfType(FcsRecordType.Armour).Where(a => refused.Contains(a.StringId)).Select(a => a.Name).Order());
     }
 
     [Fact]

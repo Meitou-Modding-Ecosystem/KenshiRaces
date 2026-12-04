@@ -148,6 +148,16 @@ public static class HumanWeights
     }
 
     /// <summary>
+    /// Puts each <paramref name="pinned"/> vertex back on <c>Bip01 Pelvis</c> alone, after smoothing blended its neighbours' weights in.
+    /// </summary>
+    public static void Pin(Dictionary<ushort, float>[] weights, bool[] pinned, KenshiSkeleton kenshi)
+    {
+        ushort pelvis = kenshi.Handle("Bip01 Pelvis");
+        for (int v = 0; v < weights.Length; v++)
+            if (pinned[v]) weights[v] = new Dictionary<ushort, float> { [pelvis] = 1 };
+    }
+
+    /// <summary>
     /// Each point's distance to the nearest human vertex.
     /// </summary>
     static float[] Gaps(Vector3[] points, HumanBody human)
