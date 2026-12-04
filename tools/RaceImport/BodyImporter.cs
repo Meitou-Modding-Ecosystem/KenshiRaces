@@ -28,7 +28,7 @@ public static class BodyImporter
         var kenshi = KenshiSkeleton.Load(kenshiFolder, rig);
         var human = HumanBody.Load(kenshiFolder, rig);
         var bustHuman = options.Bust is { } bust && bust != rig ? HumanBody.Load(kenshiFolder, bust) : human;
-        var fit = new BodyFit(body, kenshi, options.Neck, options.Palms);
+        var fit = new BodyFit(body, kenshi, options.Neck, options.Palms, options.HeadPitch);
         var (fitted, normals, weights) = fit.Repose();
         if (options.Wings) new WingSpread(fit, kenshi).Apply(body, membrane, fitted, normals, weights);
         var (bustLifted, lift) = BustLift.Apply(fitted, weights, kenshi, bustHuman);
@@ -199,7 +199,7 @@ public static class BodyImporter
     {
         var humanMap = Rgba.Decode(File.ReadAllBytes(KenshiSkeleton.GameFile(kenshiFolder, rig.Mask)));
         var heaviest = mesh.Weights.Select(w => w.MaxBy(p => p.Value).Key).ToArray();
-        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, attached is not null);
+        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, attached is not null, rig.CollarV);
     }
 
     /// <summary>

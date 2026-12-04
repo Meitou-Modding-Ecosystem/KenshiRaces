@@ -152,6 +152,22 @@ public sealed class BodyFileTests
     }
 
     [Fact]
+    public void The_cheropon_mans_upper_chest_in_a_coats_open_collar_is_not_hidden()
+    {
+        const string stem = "kenshiraces_cheroponmale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var positions = data.ReadPositions()!;
+        var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+
+        // The Dustcoat's lapels cross about 1 below the human's chest part top (15.65): the front middle above 14.9 shows in the V.
+        var v = Enumerable.Range(0, positions.Length).Where(v => MathF.Abs(positions[v].X) < 0.1f && positions[v].Z > 0 && positions[v].Y > 14.9f).ToList();
+        Assert.NotEmpty(v);
+        Assert.All(v, i => Assert.Equal(0, map.Pixels[Texel(map, uvs[2 * i], uvs[2 * i + 1]) + 3]));
+    }
+
+    [Fact]
     public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
     {
         const string stem = "kenshiraces_vulpanfemale";

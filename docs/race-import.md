@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -19,6 +19,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `bust=female`: raise the bust to the female human's height on a male fit (a single-gender woman such as the Crab Queen); default the rig's
   own human ([Bust](#bust)).
 - `neck=<share>`: the neck's length as a share of the fitted one, default 1 (the Crabman uses 0.7).
+- `headpitch=<degrees>`: the head tipped forward (nose down) about its fitted joint at the top of the neck, -45 to 45, default 0; for a head
+  whose rest pose holds the face high (the Cheropon use 8).
 - `wings`: the arms carry wing membranes ([Wings](#wings)).
 - `headless`: replace the model's head with the human head, its face poses and the Greenlander's heads and hair ([Headless](#headless)).
 - `ears`: `headless`, keeping the model's ears on the human head ([Ears](#ears)).
@@ -185,7 +187,10 @@ other texels transparent). Each human part is first grown by 0.8 units (a vertex
 carried by the same bone within that distance), since a bulkier body clips over a wider band. A fitted vertex more than 0.1 above every
 human vertex of its part within 0.5 across takes none: a ruff or throat carried by the chest's bone stays shown, where coats open at the
 collar (**Observed**, Cheropon in a Dustcoat: the hidden throat left a hole in the collar's V; the human's chest part ends 15.65 up at the
-front middle, theirs reached 16.28). Growing across bones gave the hanging
+front middle, theirs reached 16.28). On the male rig the front inside a coat's open V stays shown too: from 1 below that top at the
+middle, the V 0.6 wide either side at the top (`HumanRig.CollarV`), as the Dustcoat's lapels cross about 1 below it and the hidden chest
+showed the coat's dark lining in the V (**Observed**, Cheropon man). The female rig has none: her coats close at her chest part's top, and
+the V let the Cheropon woman's fur through the female Dustcoat's bodice. Growing across bones gave the hanging
 forearms and hands the hip band, which jackets hide (**Observed**, Owlkind woman: holes at the elbows under a jacket).
 
 **Observed** (`MaleMask_Default.png`, 256², sampled at `human_male.mesh` uvs as the game samples them): 642 of 15,504 vertices have a part:
