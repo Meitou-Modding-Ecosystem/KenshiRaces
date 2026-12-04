@@ -2,8 +2,8 @@
 
 Kenshi Animations (`kenshi.animations`, folder `KenshiAnimations`, its own mod in this repo: [packages](kenshi-races.md#packages)) is an
 animation library: every clip of the races' source models (Meshy's animation library, 217 clips), retargeted onto the game's male and female
-skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as the fitted races. Kenshi Races
-depends on it; other mods play the clips through its API (namespace `KenshiAnimations`,
+skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as every Kenshi Races race (the
+Cheropon included). Kenshi Races uses it when it is installed (it is optional); other mods play the clips through its API (namespace `KenshiAnimations`,
 [depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)) without depending on Kenshi Races.
 
 ## Files and records
@@ -35,8 +35,8 @@ Husbandry for its clips.
    the Mixamo roles the Motion Lab reads (a Mixamo rig such as `wolfman-rigged` already has them). A later model overwrites a clip an earlier one gave; the male Leoma's goes last.
    Source models: male Leoma ("Leonid Bare" and "Leonid" glbs), `leonidfemale`, `corvidmale`, `corvidfemale`, crabman, crabqueen and
    `spidercrab`, `ghostcrab`, `batman-rigged`, `batgirl-rigged`, `wolfman-rigged`, `wolfwoman-rigged`, then `tiefling-female`,
-   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged` and `vulpanfemale-rigged` (clips they share with an earlier model, such as Running and Walking,
-   are not taken).
+   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged`, `vulpanfemale-rigged`, `cheroponmale-rigged` and `cheroponfemale-rigged` (clips they share with an earlier
+   model, such as Running and Walking, are not taken; the Cheropon models add none: their Running, Walking and All_Night_Dance are already in).
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
 3. `python tools/AnimationExport/export.py <out>/human_<gender>_rigged.glb <gender>_skeleton.skeleton
