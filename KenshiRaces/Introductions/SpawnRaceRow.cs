@@ -24,10 +24,15 @@ static class SpawnRaceRow
     public const string Label = "Kenshi Races: spawn race (name [male|female] [join|hostile])";
 
     /// <summary>
-    /// What the row asks for when its field names no race.
+    /// What the row asks for when its field names no race: the race characters whose pack is loaded (in <paramref name="data"/>), or that none is.
     /// </summary>
-    static string Usage => "Type a race, e.g. 'crabman', 'leoma female' or 'tiefling hostile'. Races: "
-        + string.Join(", ", Races.All.SelectMany(s => s.Characters).Select(c => c.Name)) + ".";
+    internal static string Usage(GameDatabase data)
+    {
+        var loaded = Races.All.SelectMany(s => s.Characters).Where(c => data.Find(c.Id) is not null).Select(c => c.Name).ToList();
+        if (loaded.Count == 0) return "No race pack is loaded: enable one (e.g. Kenshi Races: Leoma) in the mod list, below Kenshi Races.";
+
+        return "Type a race, e.g. '" + loaded[0] + "' or '" + loaded[0] + " hostile'. Loaded races: " + string.Join(", ", loaded) + ".";
+    }
 
     /// <summary>
     /// Runs the row: queues the spawn, or says what it needs: a race, or its pack loaded (without it the character's record is not in
@@ -35,7 +40,7 @@ static class SpawnRaceRow
     /// </summary>
     public static string Run(DebugCommandContext d, GameDatabase data)
     {
-        if (Parse(d.Field) is not var (character, hostile)) return Usage;
+        if (Parse(d.Field) is not var (character, hostile)) return Usage(data);
         if (data.Find(character.Id) is null) return NotLoaded(character);
 
         d.Enqueue(new SpawnRaceCommand(IntroducerData.Number(character), hostile, d.Target, d.Selected) { Tick = d.Tick });

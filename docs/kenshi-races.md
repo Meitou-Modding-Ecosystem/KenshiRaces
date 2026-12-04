@@ -234,7 +234,8 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   `leoma female`) and `join` (default: into the selected character's squad, else the first player squad) or `hostile` (alone, as a Dust
   Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target. A joining character puts on a Standard (quality 40)
   Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept).
-  A character whose pack is not loaded has no record, so the row names the pack to enable instead of spawning.
+  A character whose pack is not loaded has no record, so the row names the pack to enable instead of spawning; its help (an empty or
+  unknown field) lists only the loaded races.
 - The pending introduction is saved in the mod's save data (system `introductions`).
 
 ## Testing in game

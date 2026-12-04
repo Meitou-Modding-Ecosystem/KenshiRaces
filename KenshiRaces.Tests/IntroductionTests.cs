@@ -153,6 +153,19 @@ public sealed class IntroductionTests
 
     #region Game
 
+    [Fact]
+    public void The_spawn_rows_help_lists_only_the_races_whose_pack_is_loaded()
+    {
+        var vulpan = Races.Vulpan.Characters[0];
+        var loaded = Game(new FcsRecord { StringId = vulpan.Id, RecordType = FcsRecordType.Character, Name = vulpan.Name });
+
+        string usage = SpawnRaceRow.Usage(loaded);
+
+        Assert.Contains("vulpanmale", usage);
+        Assert.DoesNotContain("leomamale", usage);
+        Assert.StartsWith("No race pack", SpawnRaceRow.Usage(Game()));
+    }
+
     /// <summary>
     /// The introducer's records by id.
     /// </summary>
@@ -161,7 +174,7 @@ public sealed class IntroductionTests
     /// <summary>
     /// A data file with what the records copy and name: the Drifter, the Greenlander, the Drifters, Armoured Rags and an Ashland Hat.
     /// </summary>
-    static GameDatabase Game()
+    static GameDatabase Game(params FcsRecord[] extra)
     {
         var drifter = new FcsRecord { StringId = RaceRecords.Drifter, RecordType = FcsRecordType.Character, Name = RaceRecords.DrifterName };
         drifter.Ints["female chance"] = 50;
@@ -174,6 +187,7 @@ public sealed class IntroductionTests
             new() { StringId = IntroducerData.ArmouredRags, RecordType = FcsRecordType.Armour, Name = "Armoured Rags" },
             new() { StringId = IntroducerData.AshlandHat, RecordType = FcsRecordType.Armour, Name = "Ashland Hat" },
             new() { StringId = "9-test.mod", RecordType = FcsRecordType.Weapon, Name = "Sword" },
+            .. extra,
         ];
 
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
