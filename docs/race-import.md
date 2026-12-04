@@ -182,7 +182,10 @@ The race's `part map male`/`female` PNG marks which body part each vertex belong
 (engine docs/characters.md "Hidden body parts"). The tool gives each fitted vertex the part of the nearest human body vertex carried by
 the same bone, read from the rig's part map at that vertex's uv, and writes it at the fitted vertex's own uv (1024 × 1024,
 other texels transparent). Each human part is first grown by 0.8 units (a vertex without a part takes that of the nearest marked vertex
-carried by the same bone within that distance), since a bulkier body clips over a wider band. Growing across bones gave the hanging
+carried by the same bone within that distance), since a bulkier body clips over a wider band. A fitted vertex more than 0.1 above every
+human vertex of its part within 0.5 across takes none: a ruff or throat carried by the chest's bone stays shown, where coats open at the
+collar (**Observed**, Cheropon in a Dustcoat: the hidden throat left a hole in the collar's V; the human's chest part ends 15.65 up at the
+front middle, theirs reached 16.28). Growing across bones gave the hanging
 forearms and hands the hip band, which jackets hide (**Observed**, Owlkind woman: holes at the elbows under a jacket).
 
 **Observed** (`MaleMask_Default.png`, 256², sampled at `human_male.mesh` uvs as the game samples them): 642 of 15,504 vertices have a part:
@@ -270,7 +273,8 @@ model's hair bring some of it along; hats clip them. A separate ears model is an
 ## Attachments
 
 `attach=<part.glb>` merges a static (unskinned) model into the fitted body after the head graft (`Attachment`, `Attachments`). Its spec is
-`tools/RaceImport/parts/<the file's stem>.json`:
+`tools/RaceImport/parts/<the file's stem>.json`, or with `attach=<part.glb>@<spec>` `parts/<spec>.json` (the same model placed
+another way on another race):
 
 | Field | Meaning |
 | --- | --- |
@@ -289,7 +293,9 @@ twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
 `horns` (the tieflings' ram horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°)
 and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
-they hang flat over the back, 0.05 behind it: further out they read as a gap in game).
+they hang flat over the back, 0.05 behind it: further out they read as a gap in game). `cheroponwings` places `batwings.glb` on the
+Cheropon: anchored at each wing's front top corner (0.88 up, the front), which sits 3.02 above `Spine2` (about the shoulder tops, 1.1
+higher than the Batfolk's), tipped 10° forward (the Batfolk's turned 20° about that corner: the tops forward, the tips back).
 
 ## Skin tone
 
