@@ -54,7 +54,8 @@ public static class Races
         ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName,
         ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName, VulpanMaleCharacter = "61-" + FileName,
         VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
-        CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName;
+        CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
+        LeviathanFemaleCharacter = "71-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -339,12 +340,12 @@ public static class Races
         [new("cheroponmale", CheroponMaleCharacter, false), new("cheroponfemale", CheroponFemaleCharacter, true)], CheroponTraits);
 
     /// <summary>
-    /// Shark people: their own shark heads and dorsal fins on a heavily muscled man's body, imported <c>palms bulky colour=&lt;high poly&gt;</c> so
-    /// his bulk is pulled under the clothing (<see cref="LeviathanTraits"/>). The man alone so far, so single gender; his lean body
-    /// <c>kenshiraces_leviathanmale2</c> ships beside him.
+    /// Shark people: their own shark heads and dorsal fins, the man heavily muscled, imported <c>palms bulky colour=&lt;high poly&gt;</c> so their
+    /// bulk is pulled under the clothing (<see cref="LeviathanTraits"/>); his lean body <c>kenshiraces_leviathanmale2</c> ships beside him.
     /// </summary>
-    public static readonly Subrace Leviathan = new("leviathan", LeviathanRace, Body(LeviathanFolder, "leviathanmale", true), null,
-        [new("leviathanmale", LeviathanMaleCharacter, false)], LeviathanTraits);
+    public static readonly Subrace Leviathan = new("leviathan", LeviathanRace, Body(LeviathanFolder, "leviathanmale", true),
+        Body(LeviathanFolder, "leviathanfemale", true) with { BustSlider = true },
+        [new("leviathanmale", LeviathanMaleCharacter, false), new("leviathanfemale", LeviathanFemaleCharacter, true)], LeviathanTraits);
 
     /// <summary>
     /// The character editor's races.

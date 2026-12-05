@@ -78,7 +78,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
-| Leviathan `69-` | leviathan `68-` | single (male) | leviathanmale `70-` |
+| Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
 files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon and the Leviathan). Male bodies are fitted to `male_skeleton`,
@@ -122,8 +122,9 @@ tieflingmale and tieflingfemale are the game's `human_male.mesh` and `human_fema
 (`ramhorns.glb` is `ram horns 1.glb`; `horns.glb` the old tiefling horns).
 leviathanmale from `leviathanmale-rigged.glb` (Meshy's rigged low poly, 3,408 vertices, `Bip001` rig, a normal map only) `male palms bulky
 colour=leviathanmale.glb`; his lean body `kenshiraces_leviathanmale2` from `leviathanmale2-rigged.glb` (2,703 vertices) with the same options,
-committed in the pack but worn by no race yet. The Leviathan, shark-headed men with a dorsal fin, keep their own heads; their heavy muscle is
-pulled under the clothing ([bulky](race-import.md#bulky)). The man alone so far, so the subrace is single gender.
+committed in the pack but worn by no race yet; leviathanfemale from `leviathanfemale-rigged.glb` (2,400 vertices) `female palms bulky
+colour=leviathanfemale.glb`. The Leviathan, shark-headed people with a dorsal fin, keep their own heads; their bulk is pulled under the
+clothing ([bulky](race-import.md#bulky)).
 
 ## Tails
 
@@ -372,11 +373,11 @@ Men and women with their own heads, folded bat wings and a tail that wags. A Gre
 
 ### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
 
-Shark people. Shark from the neck up, dorsal fin and all, and built like a wall below it. They say their kind swim the deep water past the
+Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. They say their kind swim the deep water past the
 Fog Islands.
 
-Men with their own shark heads and a heavily muscled build that still fits under every coat, shirt and pair of trousers. A Greenlander's
-skills.
+Men and women with their own shark heads, the men heavily muscled, and a build that still fits under every coat, shirt and pair of
+trousers. A Greenlander's skills.
 
 - **Gear:** no hats; no hat fits round a shark's head
 
@@ -395,7 +396,7 @@ Races wearing the human head use `kenshiraces_editor_faces.xml`: the same plus t
 100), Chest, and for women Breast size, height and spacing. Their torsos are pulled onto the human's skin and carry its weights, which the
 chest and bust sliders were made for; whether they stay clean in game is not yet checked.
 
-The Leoma, the Crevan, the Vulpan and the Cheropon use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
+The Leoma, the Crevan, the Vulpan, the Cheropon and the Leviathan use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
 the women's busts ride the female rig's Boob bones (`RaceBody.BustSlider`, internal). Whether it stays clean in game is not yet checked.
 
 Skin-toned races (`RaceBody.SkinTone`; none of Kenshi Races' own now) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
