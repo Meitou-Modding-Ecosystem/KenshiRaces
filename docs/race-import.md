@@ -149,7 +149,8 @@ With `bulky` (`SkinPull.Bulky`) the skin conform pulls three more things, for a 
 
 **Observed** (leviathanmale, share of a region's vertices over 0.15 units outside the human skin, without → with): thighs 18 → 3%, calves
 33 → 4%, feet 32 → 9%, shoulders 60 → 51% (over 0.3 units: 45 → 30%), chest 34 → 28%. His thick muscled legs stand within 0.6 of the middle
-line down to the ankles (the human's inner leg is 0.6 to 0.7 out), so the crotch rule left his inner legs alone. What stays out is his shark
+line down to the ankles (the human's inner leg is 0.6 to 0.7 out), so the crotch rule left his inner legs alone. leviathanfemale
+(against the female human): thighs 22 → 5%, calves 14 → 1%, feet 16 → 5%, shoulders 43 → 31%. What stays out is his shark
 head, which rides the head bone, and the hands.
 
 ## Bust
