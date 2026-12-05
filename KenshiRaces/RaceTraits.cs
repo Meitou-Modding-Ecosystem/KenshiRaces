@@ -82,6 +82,11 @@ public sealed record RaceModel(string Id, string Name)
     /// labouring, farming and dodge; its voices and gear.
     /// </summary>
     public static readonly RaceModel Shek = new("5276-chareditor.mod", "Shek");
+
+    /// <summary>
+    /// The Scorchlander: strength 0.9, vision 1.25, the sun-darkened skin tones of its own editor limits (<c>editor_data_sundemon.xml</c>).
+    /// </summary>
+    public static readonly RaceModel Scorchlander = new("18019-gamedata.base", "Scorchlander");
 }
 
 /// <summary>

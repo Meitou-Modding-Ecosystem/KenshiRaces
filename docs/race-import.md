@@ -48,6 +48,27 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `KenshiRaces*/items/races/*.mesh` and `*.dds` through; `<pack>` is the race's pack folder ([packages](kenshi-races.md#packages)).
 - A dependent mod runs it from a KenshiRaces clone with its own output folder (`<Mod>/items/races`) and stem.
 - `tail` and `tailfit` bake a wagging tail and place it on a body ([Tails](#tails)).
+- `human` keeps the game's own human body and only adds parts ([Human body](#human-body)).
+
+## Human body
+
+A race that keeps a human body (the tieflings: Scorchlanders with horns) is not fitted: `human` (`HumanImport`, `GameBody`) writes the game's
+own body of the rig with parts merged in.
+
+```powershell
+dotnet run --project tools/RaceImport -c Release -- human <Kenshi folder> <pack>/items/races <stem> [male|female] [attach=<part.glb>[@<spec>]]...
+```
+
+- The mesh is `human_male.mesh` or `human_female.mesh` unchanged: every vertex, weight and face pose, the head included (its uvs below 0
+  take the HEAD record's texture, so the editor's heads and skin tones work as on a human).
+- Parts are placed as [attachments](#attachments) are; a part with an `option` gets its fold pose.
+- Textures are the game's body textures (`<rig>_body_diffuse`, `_normal`, `_normal_skinny`, `_normal_muscular`, `_mask_HI`) widened by a
+  strip for the parts (`AtlasLayout.Strip`): 2560 × 2048, the game's 2048² at the left at its own size (the body's uvs scaled by 0.8 across),
+  each part in a 512² tile of the right column, top to bottom in `attach` order (at most 4). The normal maps' tiles take the part's normal map
+  or a flat one; the mask's are black (no skin tone on the parts). Writes `<stem>.mesh`, `_d`, `_n`, `_n_skinny`, `_n_strong` (BC3),
+  `_mask` (BC1) and `_parts.png` (the game's part map widened the same way, the strip no part). About 31 MB a body.
+- The tieflings: `human <Kenshi> KenshiRacesTiefling/items/races kenshiraces_tiefling<male|female> <male|female> attach=ramhorns.glb attach=horns.glb`,
+  then their tail ([Tails](#tails)).
 
 ## Re-import every race
 
@@ -308,13 +329,15 @@ another way on another race):
 | `at` | The anchor's place from `relativeTo`: outward, up, forward |
 | `roll`, `pitch`, `yaw` | Degrees about the anchor, in that order: top outward, top back, outer edge back |
 | `behind` | Each piece moved front to back until its nearest point is this far behind the body vertices `bones` carry (overrides `at`'s Z) |
+| `option` | The option the part is one choice of (e.g. `horns`): the mesh gets a pose `<option>_<n>_off` (n counting that option's parts from 1 in `attach` order) folding the part onto its bone's joint; the race shows one choice (kenshi-races.md [options](kenshi-races.md#options)). Such a part rides one bone |
 
 A double-sided material's triangles are doubled facing back (the game culls back faces). The part's vertices are no body part in the
 [part map](#part-map) (clothing never hides them) and have no source vertex (-1, like the head's). The body texture becomes an atlas
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
-`horns` (the tieflings' ram horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°)
-and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
+`horns` (the tieflings' short horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°;
+option `horns`), `ramhorns` (`ram horns 1.glb`, the tieflings' ram horns: 1.5 tall, each spiral yawed 60° into the side of the head and
+pitched 32° so it curls round the ear, rooted 0.25 out and 0.3 below the head's top; option `horns`) and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
 they hang flat over the back, 0.05 behind it: further out they read as a gap in game). `cheroponwings` places `batwings.glb` on the
 Cheropon: anchored at each wing's front top corner (0.88 up, the front), which sits 3.02 above `Spine2` (about the shoulder tops, 1.1
 higher than the Batfolk's), tipped 10° forward (the Batfolk's turned 20° about that corner: the tops forward, the tips back).
@@ -441,9 +464,12 @@ dotnet run --project tools/RaceImport -c Release -- tailfit <body.mesh> <Kenshi 
   buried. It logs the base and the offset and rotation in the bone's frame to copy into the race's `RaceTail`.
 - The Cheropon: `tail "spade tail.glb" KenshiRacesCheropon/items/races kenshiraces_cheropontail`, then `tailfit` on each body
   (male offset `(0.600, 0.045, 1.098)`, female `(0.600, 0.045, 1.120)`, both rotation `(-0.70711, -0.70711, 0, 0)`).
+- The tieflings: the same model into `KenshiRacesTiefling/items/races kenshiraces_tieflingtail`, then `tailfit` on each human body (male
+  offset `(0.600, 0.045, 0.994)`, female `(0.600, 0.045, 0.861)`, the same rotation).
 
 ## Textures
 
 - `_d`: base colour, alpha = gloss = (255 - roughness) / 2 (roughness 200 without a map); 2048², BC3 with mips; with
-  [attachments](#attachments) 4096 × 2048, the parts in the right half.
+  [attachments](#attachments) 4096 × 2048, the parts in the right half; a [human body](#human-body)'s 2560 × 2048, the parts in a strip at
+  the right.
 - `_n`: the game's character layout, X in alpha and Y in green, Y flipped from glTF's +Y up; red and blue 0.

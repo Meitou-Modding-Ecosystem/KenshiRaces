@@ -123,7 +123,7 @@ public static class RaceRecords
         race.Bools["single gender"] = subrace.SingleGender;
         race.Bools["no shirts"] = true;
         race.Bools["playable"] = true;
-        race.Filenames["editor limits"] = EditorLimitsOf(subrace);
+        if (EditorLimitsOf(subrace) is { } limits) race.Filenames["editor limits"] = limits;
         SetBody(race, "male", subrace.Body(female: false));
         SetBody(race, "female", subrace.Body(female: true));
 
@@ -145,12 +145,13 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// The editor limits a subrace's RACE uses: tinted with a skin tone, with faces with the human head, with Breast size for a female body
-    /// whose bust takes the slider, else the fitted bodies'.
+    /// The editor limits a subrace's RACE uses: its model's for the game's own human body (null: kept), tinted with a skin tone, with faces with
+    /// the human head, with Breast size for a female body whose bust takes the slider, else the fitted bodies'.
     /// </summary>
-    static string EditorLimitsOf(Subrace subrace) =>
+    static string? EditorLimitsOf(Subrace subrace) =>
         (subrace.Male ?? subrace.Female) switch
         {
+            { GameBody: true } => null,
             { SkinTone: true } => TintedEditorLimits,
             { PlateTone: true } => PlateEditorLimits,
             { RedTone: true } => RedEditorLimits,
@@ -251,16 +252,16 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// One gender's body files: the mesh, colour texture, normal map, part map and skin-tone mask (the human body mask without one); the strength
-    /// normal maps cleared.
+    /// One gender's body files: the mesh, colour texture, normal map, part map and skin-tone mask (the human body mask without one); the build
+    /// normal maps the game's human body's (<see cref="RaceBody.GameBody"/>), else cleared.
     /// </summary>
     static void SetBody(FcsRecord race, string gender, RaceBody body)
     {
         race.Filenames[$"{gender} mesh"] = body.Mesh;
         race.Filenames[$"body texture {gender}"] = body.Texture;
         race.Filenames[$"nm {gender}"] = body.Normals;
-        race.Filenames[$"nm {gender} skinny"] = "";
-        race.Filenames[$"nm {gender} strong"] = "";
+        race.Filenames[$"nm {gender} skinny"] = body.SkinnyNormals;
+        race.Filenames[$"nm {gender} strong"] = body.StrongNormals;
         race.Filenames[$"body mask {gender}"] = body.Mask;
         race.Filenames[$"part map {gender}"] = body.PartMap;
     }

@@ -91,7 +91,10 @@ public sealed class BodyFileTests
         Assert.DoesNotContain(limits.Ranges, r => torso.Contains(r.Name));
     }
 
-    public static TheoryData<string> HeadedStems => [.. Bodies().Where(b => b.Body.HumanHead).Select(b => b.Body.Stem)];
+    /// <summary>
+    /// Bodies wearing the grafted human head; the game's own bodies (<see cref="RaceBody.GameBody"/>) keep its face poses as shipped.
+    /// </summary>
+    public static TheoryData<string> HeadedStems => [.. Bodies().Where(b => b.Body.HumanHead && !b.Body.GameBody).Select(b => b.Body.Stem)];
 
     [Theory]
     [MemberData(nameof(HeadedStems))]
@@ -104,6 +107,27 @@ public sealed class BodyFileTests
         Assert.Contains(mesh.Poses, p => p.Name == "big_eyes");
         Assert.All(mesh.Poses, p => Assert.Equal(1, p.Target));
         Assert.All(mesh.Poses.SelectMany(p => p.Vertices), v => Assert.True(uv[v.Index * 2 + 1] < 0, "a face pose moves only the head"));
+    }
+
+    public static TheoryData<string> OptionStems => [.. Bodies().Where(b => b.Body.Options.Count > 0).Select(b => b.Body.Stem)];
+
+    [Theory]
+    [MemberData(nameof(OptionStems))]
+    public void Each_part_of_an_option_folds_away_by_its_own_pose_moving_only_vertices_off_the_body(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var uv = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+
+        foreach (var option in Bodies().Single(b => b.Body.Stem == stem).Body.Options)
+        {
+            var folds = Enumerable.Range(1, option.Choices.Count - 1)
+                .Select(choice => Assert.Single(mesh.Poses, p => p.Name == option.OffPose(choice)))
+                .ToArray();
+            Assert.All(folds, p => Assert.NotEmpty(p.Vertices));
+            Assert.All(folds.SelectMany(p => p.Vertices), v => Assert.True(uv[v.Index * 2] >= 0.799f, "a fold moves only a part's vertices"));
+            Assert.Equal(folds.Sum(p => p.Vertices.Count), folds.SelectMany(p => p.Vertices).Select(v => v.Index).Distinct().Count());
+        }
     }
 
     [Theory]

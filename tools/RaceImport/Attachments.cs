@@ -12,51 +12,83 @@ public static class Attachments
     #region Merge
 
     /// <summary>
-    /// Most parts one body takes (the right half of the atlas, two by two).
+    /// Most parts one fitted body takes (<see cref="AtlasLayout.Wide"/>: the right half of the atlas, two by two).
     /// </summary>
     public const int MaxParts = 4;
 
     /// <summary>
-    /// <paramref name="mesh"/> with <paramref name="parts"/> appended and its own uvs moved into the atlas's left half (the grafted head's,
-    /// below 0, stay), and each vertex's source vertex (<paramref name="source"/>, then -1 for the parts'). Unchanged without parts.
+    /// <paramref name="mesh"/> with <paramref name="parts"/> appended and its own uvs moved into the atlas's body share (the grafted head's,
+    /// below 0, stay), and each vertex's source vertex (<paramref name="source"/>, then -1 for the parts'); laid out by
+    /// <paramref name="layout"/> (<see cref="AtlasLayout.Wide"/> when null). The parts of one <see cref="AttachmentSpec.Option"/> are
+    /// alternatives, each with a pose that folds it away (<see cref="OptionPoses"/>). Unchanged without parts.
     /// </summary>
-    public static (SkinnedMesh Mesh, int[] Source) Apply(SkinnedMesh mesh, int[] source, IReadOnlyList<Attachment> parts, KenshiSkeleton kenshi)
+    public static (SkinnedMesh Mesh, int[] Source) Apply(SkinnedMesh mesh, int[] source, IReadOnlyList<Attachment> parts, KenshiSkeleton kenshi,
+        AtlasLayout? layout = null)
     {
+        layout ??= AtlasLayout.Wide;
         if (parts.Count == 0) return (mesh, source);
-        if (parts.Count > MaxParts) throw new InvalidDataException($"at most {MaxParts} parts fit a body's texture, not {parts.Count}");
+        if (parts.Count > layout.MaxParts) throw new InvalidDataException($"at most {layout.MaxParts} parts fit a body's texture, not {parts.Count}");
 
         var positions = new List<Vector3>(mesh.Positions);
         var normals = new List<Vector3>(mesh.Normals);
-        var uvs = new List<Vector2>(mesh.Uvs.Select(BodyUv));
+        var uvs = new List<Vector2>(mesh.Uvs.Select(layout.BodyUv));
         var indices = new List<int>(mesh.Indices);
         var weights = new List<Dictionary<ushort, float>>(mesh.Weights);
+        var ranges = new (int First, int Count)[parts.Count];
         for (int k = 0; k < parts.Count; k++)
         {
             var (placed, turned) = Place(parts[k], mesh, kenshi);
             int first = positions.Count;
-            AddVertices(parts[k], k, placed, turned, kenshi, positions, normals, uvs, weights);
+            AddVertices(parts[k], uv => layout.PartUv(uv, k), placed, turned, kenshi, positions, normals, uvs, weights);
             AddTriangles(parts[k], first, indices);
+            ranges[k] = (first, positions.Count - first);
         }
 
         var merged = mesh with { Positions = [.. positions], Normals = [.. normals], Uvs = [.. uvs], Indices = [.. indices], Weights = [.. weights] };
+        merged = merged with { Poses = [.. mesh.Poses, .. OptionPoses(merged, parts, ranges, kenshi)] };
         return (merged, [.. source, .. Enumerable.Repeat(-1, positions.Count - source.Length)]);
     }
 
     /// <summary>
-    /// A body uv in the atlas: the left half (the grafted head's, below 0, unchanged).
+    /// A body uv in the fitted body's atlas (<see cref="AtlasLayout.Wide"/>).
     /// </summary>
-    public static Vector2 BodyUv(Vector2 uv) => uv.Y < 0 ? uv : new Vector2(Math.Clamp(uv.X, 0, 1) * 0.5f, uv.Y);
+    public static Vector2 BodyUv(Vector2 uv) => AtlasLayout.Wide.BodyUv(uv);
 
     /// <summary>
-    /// A part's uv in the atlas: its tile (<paramref name="tile"/>, row by row) of the right half.
+    /// A part's uv in the fitted body's atlas (<see cref="AtlasLayout.Wide"/>).
     /// </summary>
-    public static Vector2 PartUv(Vector2 uv, int tile) =>
-        new(0.5f + (tile % 2 + Math.Clamp(uv.X, 0, 1)) * 0.25f, (tile / 2 + Math.Clamp(uv.Y, 0, 1)) * 0.5f);
+    public static Vector2 PartUv(Vector2 uv, int tile) => AtlasLayout.Wide.PartUv(uv, tile);
+
+    /// <summary>
+    /// The name of the pose that folds away the <paramref name="choice"/>th part (from 1, in attach order) of option <paramref name="option"/>,
+    /// e.g. <c>horns_1_off</c>: the race shows a choice by leaving its pose at 0 and setting the others' to 1 (docs/race-import.md "Options").
+    /// </summary>
+    public static string OffPose(string option, int choice) => $"{option}_{choice}_off";
+
+    /// <summary>
+    /// For each part of an option, the pose that folds every vertex of it onto its first bone's joint (a point, so its triangles vanish, and on
+    /// the one bone, so they stay a point when posed).
+    /// </summary>
+    static IEnumerable<MeshPose> OptionPoses(SkinnedMesh mesh, IReadOnlyList<Attachment> parts, (int First, int Count)[] ranges,
+        KenshiSkeleton kenshi)
+    {
+        var seen = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (int k = 0; k < parts.Count; k++)
+        {
+            if (parts[k].Spec.Option is not { } option) continue;
+            if (parts[k].Spec.Bones.Length != 1) throw new InvalidDataException($"an option's part rides one bone, not {parts[k].Spec.Bones.Length}");
+
+            int choice = seen[option] = seen.GetValueOrDefault(option) + 1;
+            var fold = kenshi.Position(parts[k].Spec.Bones[0]);
+            var (first, count) = ranges[k];
+            yield return new MeshPose(OffPose(option, choice), [.. Enumerable.Range(first, count).Select(v => (v, fold - mesh.Positions[v]))]);
+        }
+    }
 
     /// <summary>
     /// Appends a part's placed vertices (twice, the copy facing back, for a double-sided part).
     /// </summary>
-    static void AddVertices(Attachment part, int tile, Vector3[] placed, Vector3[] turned, KenshiSkeleton kenshi, List<Vector3> positions,
+    static void AddVertices(Attachment part, Func<Vector2, Vector2> tileUv, Vector3[] placed, Vector3[] turned, KenshiSkeleton kenshi, List<Vector3> positions,
         List<Vector3> normals, List<Vector2> uvs, List<Dictionary<ushort, float>> weights)
     {
         float[] facings = part.DoubleSided ? [1, -1] : [1];
@@ -66,7 +98,7 @@ public static class Attachments
             {
                 positions.Add(placed[v]);
                 normals.Add(turned[v] * facing);
-                uvs.Add(PartUv(part.Uvs[v], tile));
+                uvs.Add(tileUv(part.Uvs[v]));
                 weights.Add(Weights(part.Spec.Bones, placed[v].Y, kenshi));
             }
         }
