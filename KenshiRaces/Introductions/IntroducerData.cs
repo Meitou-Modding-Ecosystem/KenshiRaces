@@ -92,6 +92,8 @@ static class IntroducerData
         [Races.ShekdomFemaleCharacter] = "Shekdom woman",
         [Races.VulpanMaleCharacter] = "Vulpan man",
         [Races.VulpanFemaleCharacter] = "Vulpan woman",
+        [Races.DuskVulpanMaleCharacter] = "Dusk Vulpan man",
+        [Races.DuskVulpanFemaleCharacter] = "Dusk Vulpan woman",
         [Races.CheroponMaleCharacter] = "Cheropon man",
         [Races.CheroponFemaleCharacter] = "Cheropon woman",
         [Races.LeviathanMaleCharacter] = "Leviathan man",
@@ -353,7 +355,7 @@ static class IntroducerData
             "The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?",
         [Races.OwlkindGroup] = "An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons.",
         [Races.ShekGroup] = "Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. A man or a woman?",
-        [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. A man or a woman?",
+        [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. Red or dusk, man or woman?",
         [Races.CheroponGroup] =
             "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
         [Races.LeviathanGroup] =
@@ -408,6 +410,8 @@ static class IntroducerData
         [Races.ShekdomFemaleCharacter] = "A Shekdom woman.",
         [Races.VulpanMaleCharacter] = "A Vulpan man.",
         [Races.VulpanFemaleCharacter] = "A Vulpan woman.",
+        [Races.DuskVulpanMaleCharacter] = "A dusk Vulpan man, black with blue fur.",
+        [Races.DuskVulpanFemaleCharacter] = "A dusk Vulpan woman, black with a blue ruff.",
         [Races.CheroponMaleCharacter] = "A Cheropon man.",
         [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
         [Races.LeviathanMaleCharacter] = "A Leviathan man.",

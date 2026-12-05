@@ -136,6 +136,7 @@ public sealed class IntroductionTests
     [InlineData("shekdomfemale", Races.ShekdomFemaleCharacter, false)]
     [InlineData("vulpan hostile", Races.VulpanMaleCharacter, true)]
     [InlineData("vulpanfemale", Races.VulpanFemaleCharacter, false)]
+    [InlineData("duskvulpanfemale", Races.DuskVulpanFemaleCharacter, false)]
     [InlineData("cheropon hostile", Races.CheroponMaleCharacter, true)]
     [InlineData("cheroponfemale", Races.CheroponFemaleCharacter, false)]
     [InlineData("leviathan hostile", Races.LeviathanMaleCharacter, true)]
