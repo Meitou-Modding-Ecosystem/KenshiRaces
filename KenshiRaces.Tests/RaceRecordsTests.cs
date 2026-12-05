@@ -223,6 +223,9 @@ public sealed class RaceRecordsTests
         Assert.Equal("60-KenshiRaces.mod", Races.VulpanGroup);
         Assert.Equal("61-KenshiRaces.mod", Races.VulpanMaleCharacter);
         Assert.Equal("62-KenshiRaces.mod", Races.VulpanFemaleCharacter);
+        Assert.Equal("72-KenshiRaces.mod", Races.DuskVulpanRace);
+        Assert.Equal("73-KenshiRaces.mod", Races.DuskVulpanMaleCharacter);
+        Assert.Equal("74-KenshiRaces.mod", Races.DuskVulpanFemaleCharacter);
         Assert.Equal("64-KenshiRaces.mod", Races.CheroponRace);
         Assert.Equal("65-KenshiRaces.mod", Races.CheroponGroup);
         Assert.Equal("66-KenshiRaces.mod", Races.CheroponMaleCharacter);
@@ -236,7 +239,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Vulpan_are_a_race_of_the_editor_from_their_own_pack()
     {
-        Assert.Equal([Races.Vulpan], Races.VulpanRaces.Subraces);
+        Assert.Equal([Races.Vulpan, Races.DuskVulpan], Races.VulpanRaces.Subraces);
         Assert.False(Races.VulpanRaces.Existing);
         Assert.Contains(Races.VulpanRaces, Races.Packs);
         Assert.Contains(Races.VulpanRaces, Races.Groups);
@@ -275,7 +278,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.Cheropon, Races.Leviathan];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
