@@ -77,7 +77,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
-| | duskvulpan `72-` | male, female | duskvulpanmale `73-` (wears vulpanmale's body), duskvulpanfemale `74-` |
+| | duskvulpan `72-` | male, female | duskvulpanmale `73-`, duskvulpanfemale `74-` |
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 
@@ -116,9 +116,9 @@ vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `fema
 on her flanks, which poked through coats, trimmed: [tail trim](race-import.md#tail-trim)): the colour comes from each
 one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
 rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. The dusk Vulpan are
-the same people in black fur with a blue ruff and tail tip: duskvulpanfemale is vulpanfemale's mesh (its material renamed), normal map and
-part map unchanged, with the colour baked from `vulpanfemale2.glb` (the same model recoloured) by the same import; the man wears
-vulpanmale's body, as a single-gender subrace's characters would all be male. cheroponmale from
+the same people in black fur with blue (the man's head, shoulders, chest and tail; the woman's ruff and tail tip): duskvulpanmale and
+duskvulpanfemale are vulpanmale's and vulpanfemale's meshes (their material renamed), normal maps and part maps unchanged, with the colour
+baked from `vulpanmale2.glb` and `vulpanfemale2.glb` (the same models recoloured) by the same imports. cheroponmale from
 `cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms headpitch=8 colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
 and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 pulltail colour=cheroponfemale.glb attach=batwings.glb@cheroponwings` (her model's own tail, fur tufts round her hips and seat that poked through the Dustcoat, pulled onto her skin: [tail trim](race-import.md#tail-trim)). The Cheropon, barefoot
 fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
@@ -357,7 +357,7 @@ red to black.
 
 Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
 
-Men and women with their own heads and tails, red or dusk (black with a blue ruff).
+Men and women with their own heads and tails, red or dusk (black and blue).
 
 - **Better at:** stealth, lockpicking, thieving, assassination (+20%)
 - **Worse at:** labouring, farming, weapon, armour and crossbow smithing (-20%)

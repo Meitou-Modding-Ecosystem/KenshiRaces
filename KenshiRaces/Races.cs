@@ -331,10 +331,10 @@ public static class Races
         [new("vulpanmale", VulpanMaleCharacter, false), new("vulpanfemale", VulpanFemaleCharacter, true)], VulpanTraits);
 
     /// <summary>
-    /// Dusk Vulpan: the Vulpan in black fur with a blue ruff and tail tip. The woman is the Vulpan woman's mesh, normal map and part map unchanged,
-    /// with the colour baked from <c>vulpanfemale2.glb</c>; the man wears the Vulpan man's body (a single-gender race's characters would be male).
+    /// Dusk Vulpan: the Vulpan in black fur with blue: each body is the Vulpan's mesh, normal map and part map unchanged, with the colour baked
+    /// from <c>vulpanmale2.glb</c> and <c>vulpanfemale2.glb</c> (the same models recoloured).
     /// </summary>
-    public static readonly Subrace DuskVulpan = new("duskvulpan", DuskVulpanRace, Vulpan.Male,
+    public static readonly Subrace DuskVulpan = new("duskvulpan", DuskVulpanRace, Body(VulpanFolder, "duskvulpanmale", true),
         Body(VulpanFolder, "duskvulpanfemale", true) with { BustSlider = true },
         [new("duskvulpanmale", DuskVulpanMaleCharacter, false), new("duskvulpanfemale", DuskVulpanFemaleCharacter, true)], VulpanTraits);
 

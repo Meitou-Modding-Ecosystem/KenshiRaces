@@ -366,8 +366,7 @@ public sealed class BodyFileTests
     /// Every body of the mod's subraces with whether it is a female one.
     /// </summary>
     static IEnumerable<(RaceBody Body, bool Female)> Bodies() =>
-        Races.All.SelectMany(s => new[] { (s.Male, false), (s.Female, true) }).Where(b => b.Item1 is not null).Select(b => (b.Item1!, b.Item2))
-            .DistinctBy(b => b.Item1);
+        Races.All.SelectMany(s => new[] { (s.Male, false), (s.Female, true) }).Where(b => b.Item1 is not null).Select(b => (b.Item1!, b.Item2));
 
     /// <summary>
     /// The items/races of the pack holding a body's files.

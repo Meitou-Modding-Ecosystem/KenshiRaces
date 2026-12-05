@@ -410,7 +410,7 @@ static class IntroducerData
         [Races.ShekdomFemaleCharacter] = "A Shekdom woman.",
         [Races.VulpanMaleCharacter] = "A Vulpan man.",
         [Races.VulpanFemaleCharacter] = "A Vulpan woman.",
-        [Races.DuskVulpanMaleCharacter] = "A dusk Vulpan man.",
+        [Races.DuskVulpanMaleCharacter] = "A dusk Vulpan man, black with blue fur.",
         [Races.DuskVulpanFemaleCharacter] = "A dusk Vulpan woman, black with a blue ruff.",
         [Races.CheroponMaleCharacter] = "A Cheropon man.",
         [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
