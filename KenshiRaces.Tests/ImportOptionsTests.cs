@@ -30,6 +30,10 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Bulky_is_a_flag() =>
+        Assert.Equal(new ImportOptions(HumanRig.Male, Palms: true, Bulky: true), ImportOptions.Parse(["male", "palms", "bulky"]));
+
+    [Fact]
     public void Tailtrim_is_a_flag() =>
         Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true, TailTrim: true), ImportOptions.Parse(["female", "palms", "tailtrim"]));
 

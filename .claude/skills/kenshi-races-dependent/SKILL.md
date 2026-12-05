@@ -1,6 +1,6 @@
 ---
 name: kenshi-races-dependent
-description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin, Owlkind, Vulpan or Cheropon races, the Skeleton subraces beepbot, Kat-Lon, chibot and cat lady, the Shek subrace Shekdom, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
+description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin, Owlkind, Vulpan, Cheropon or Leviathan races, the Skeleton subraces beepbot, Kat-Lon, chibot and cat lady, the Shek subrace Shekdom, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
 ---
 
 # Build on Kenshi Races
@@ -21,13 +21,13 @@ copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and
 
 ## Steps
 
-1. **Manifest**: `"dependencies": [{ "id": "kenshi.races", "version": ">=0.23.0 <0.24.0" }]` plus each race pack you use
+1. **Manifest**: `"dependencies": [{ "id": "kenshi.races", "version": ">=0.24.0 <0.25.0" }]` plus each race pack you use
    (`kenshi.races.crabfolk`...), or only `kenshi.animations` to play clips (match each package's current `meitou.json` minor), `gameVersion`
    floor at least the packages'.
 2. **Project**: add a `meitou.lock.json` entry per package from its release notes (`kenshi-races-v<version>`, `kenshi-animations-v<version>`,
    `kenshi-races-<race>-v<version>`), with the packages below them (a pack's `kenshi.races`; `kenshi.animations` only when you play clips), and move `engine/` to their
    engine commit.
-3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`, `CheroponRace`) in your CHARACTER's `race` list; set
+3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`, `CheroponRace`, `LeviathanRace`) in your CHARACTER's `race` list; set
    `female chance` for leoma, crevan, tiefling, batfolk, wolfkin, owlkind, shekdom, vulpan and cheropon, which have both genders.
 4. **New subrace**: per body `dotnet run --project <KenshiRaces>/tools/RaceImport -c Release -- <model.glb> <Kenshi> <Mod>/items/races <stem>
    [male|female] [slim] [bust=female] [neck=<share>] [wings] [headless] [ears] [palms] [rigid] [attach=<part.glb>]`; check the log line (scale near 10 to 13 for a human-sized model, hideable vertices
