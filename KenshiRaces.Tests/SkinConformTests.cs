@@ -5,8 +5,8 @@ using RaceImport;
 namespace KenshiRaces.Tests;
 
 /// <summary>
-/// The skin conform (docs/race-import.md "Skin conform") on a synthetic human of boxes: a torso, a pelvis, arms hanging beside the torso and
-/// hands. Each test vertex stands alone, so smoothing leaves its pull as it is.
+/// The skin conform (docs/race-import.md "Skin conform") on a synthetic human of boxes: a torso, a pelvis, arms hanging beside the torso,
+/// hands and legs. Each test vertex stands alone, so smoothing leaves its pull as it is.
 /// </summary>
 public sealed class SkinConformTests
 {
@@ -101,6 +101,40 @@ public sealed class SkinConformTests
         Assert.Equal(pulled, moved.Z < 1.1f);
     }
 
+    [Theory]
+    [InlineData(SkinPull.All | SkinPull.Bulky, true)]
+    [InlineData(SkinPull.All, false)]
+    public void A_bulky_inner_leg_below_the_groin_is_pulled_onto_its_own_leg(SkinPull pulls, bool pulled)
+    {
+        var at = new Vector3(0.1f, 6, 0);
+
+        var moved = Conformed(at, "Bip01 L Thigh", pulls);
+
+        if (pulled) Assert.InRange(moved.X, 0.4f, 0.5f);
+        else Assert.Equal(at, moved);
+    }
+
+    [Fact]
+    public void A_bulky_body_still_leaves_what_hangs_behind_the_crotch()
+    {
+        var at = new Vector3(0.2f, 9, -1.5f);
+
+        Assert.Equal(at, Conformed(at, "Bip01 Pelvis", SkinPull.All | SkinPull.Bulky));
+    }
+
+    [Theory]
+    [InlineData(SkinPull.All | SkinPull.Bulky, true)]
+    [InlineData(SkinPull.All, false)]
+    public void A_bulky_trapezius_on_the_clavicle_is_pulled_onto_the_whole_skin(SkinPull pulls, bool pulled)
+    {
+        var at = new Vector3(0.5f, 15.5f, 0);
+
+        var moved = Conformed(at, "Bip01 L Clavicle", pulls);
+
+        if (pulled) Assert.InRange(moved.Y, 15.0f, 15.1f);
+        else Assert.Equal(at, moved);
+    }
+
     /// <summary>
     /// The position of one vertex at <paramref name="at"/> carried wholly by <paramref name="bone"/> after the conform of <paramref name="pulls"/>
     /// to <paramref name="margin"/> outside the skin.
@@ -148,7 +182,7 @@ public sealed class SkinConformTests
     }
 
     /// <summary>
-    /// The synthetic human: boxes for the torso, the pelvis, each arm and each hand, each carried by one bone.
+    /// The synthetic human: boxes for the torso, the pelvis, each arm, each hand, each thigh and each calf, each carried by one bone.
     /// </summary>
     static HumanBody Human(KenshiSkeleton kenshi)
     {
@@ -160,6 +194,10 @@ public sealed class SkinConformTests
             (new(-3, 8, -0.5f), new(-2, 14.5f, 0.5f), "Bip01 R UpperArm"),
             (new(2, 6.5f, -0.5f), new(3, 8, 0.5f), "Bip01 L Hand"),
             (new(-3, 6.5f, -0.5f), new(-2, 8, 0.5f), "Bip01 R Hand"),
+            (new(0.5f, 5, -0.5f), new(1.5f, 8.5f, 0.5f), "Bip01 L Thigh"),
+            (new(0.5f, 1, -0.5f), new(1.5f, 5, 0.5f), "Bip01 L Calf"),
+            (new(-1.5f, 5, -0.5f), new(-0.5f, 8.5f, 0.5f), "Bip01 R Thigh"),
+            (new(-1.5f, 1, -0.5f), new(-0.5f, 5, 0.5f), "Bip01 R Calf"),
         ];
         var positions = new List<Vector3>();
         var indices = new List<int>();
