@@ -222,10 +222,11 @@ public sealed class BodyFileTests
         Assert.DoesNotContain(edges.Values, n => n == 1);
     }
 
-    [Fact]
-    public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
+    [Theory]
+    [InlineData("kenshiraces_vulpanfemale")]
+    [InlineData("kenshiraces_bluevulpanfemale")]
+    public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks(string stem)
     {
-        const string stem = "kenshiraces_vulpanfemale";
         var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
         var sub = Assert.Single(mesh.SubMeshes);
         var positions = sub.VertexData!.ReadPositions()!;
@@ -320,6 +321,8 @@ public sealed class BodyFileTests
     [Theory]
     [InlineData("kenshiraces_vulpanmale")]
     [InlineData("kenshiraces_vulpanfemale")]
+    [InlineData("kenshiraces_bluevulpanmale")]
+    [InlineData("kenshiraces_bluevulpanfemale")]
     public void The_vulpans_tail_rides_the_pelvis_alone(string stem)
     {
         var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));

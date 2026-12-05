@@ -30,7 +30,7 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Catlady (`KenshiRacesCatlady`) | `kenshi.races.catlady` | `kenshi.races` | cat lady (Skeleton subrace) |
 | Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
 | Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
-| Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
+| Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan, blue Vulpan |
 | Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
 | Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
 
@@ -77,6 +77,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
+| | bluevulpan `72-` | male, female | bluevulpanmale `73-`, bluevulpanfemale `74-` |
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 
@@ -113,7 +114,10 @@ skin, face included, takes the editor's skin tone ([red tone](race-import.md#red
 rigged low poly, 1,934 vertices, `Bip001` rig with a tail chain under the pelvis, a normal map only) `male palms colour=vulpanmale.glb` and
 vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms tailtrim colour=vulpanfemale.glb` (the tail's fur
 on her flanks, which poked through coats, trimmed: [tail trim](race-import.md#tail-trim)): the colour comes from each
-one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
+one's high-poly twin ([colour bake](race-import.md#colour-bake)). bluevulpanmale and bluevulpanfemale are the same imports with
+the blue and black fur of the retextured twins `vulpanmale2.glb` and `vulpanfemale2.glb` as `colour=`: their meshes, normal maps and part
+maps match the Vulpan's (**Verified**: the import reproduces the committed Vulpan files byte for byte, and the blue bodies differ from them only
+in the mesh's name). The Vulpan, barefoot fox people, keep their own heads; their tail
 rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. cheroponmale from
 `cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms headpitch=8 colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
 and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 pulltail colour=cheroponfemale.glb attach=batwings.glb@cheroponwings` (her model's own tail, fur tufts round her hips and seat that poked through the Dustcoat, pulled onto her skin: [tail trim](race-import.md#tail-trim)). The Cheropon, barefoot
@@ -353,7 +357,7 @@ red to black.
 
 Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
 
-Men and women with their own heads and tails.
+Men and women with their own heads and tails, in red fur or in blue and black.
 
 - **Better at:** stealth, lockpicking, thieving, assassination (+20%)
 - **Worse at:** labouring, farming, weapon, armour and crossbow smithing (-20%)

@@ -231,18 +231,35 @@ public sealed class RaceRecordsTests
         Assert.Equal("69-KenshiRaces.mod", Races.LeviathanGroup);
         Assert.Equal("70-KenshiRaces.mod", Races.LeviathanMaleCharacter);
         Assert.Equal("71-KenshiRaces.mod", Races.LeviathanFemaleCharacter);
+        Assert.Equal("72-KenshiRaces.mod", Races.BlueVulpanRace);
+        Assert.Equal("73-KenshiRaces.mod", Races.BlueVulpanMaleCharacter);
+        Assert.Equal("74-KenshiRaces.mod", Races.BlueVulpanFemaleCharacter);
     }
 
     [Fact]
     public void The_Vulpan_are_a_race_of_the_editor_from_their_own_pack()
     {
-        Assert.Equal([Races.Vulpan], Races.VulpanRaces.Subraces);
+        Assert.Equal([Races.Vulpan, Races.BlueVulpan], Races.VulpanRaces.Subraces);
         Assert.False(Races.VulpanRaces.Existing);
         Assert.Contains(Races.VulpanRaces, Races.Packs);
         Assert.Contains(Races.VulpanRaces, Races.Groups);
         Assert.Equal(Races.VulpanFolder, Races.Vulpan.Male!.Folder);
         Assert.False(Races.Vulpan.SingleGender);
         Assert.Equal(Races.VulpanFolder, Races.Vulpan.Female!.Folder);
+    }
+
+    [Fact]
+    public void The_blue_Vulpan_are_the_Vulpan_in_blue_fur_from_the_same_pack()
+    {
+        var race = new FcsRecord { StringId = Races.BlueVulpanRace, RecordType = FcsRecordType.Race, Name = "bluevulpan" };
+
+        RaceRecords.FillRace(race, Game(), Races.BlueVulpan);
+
+        Assert.Same(Races.VulpanTraits, Races.BlueVulpan.Traits);
+        Assert.False(race.Bools["single gender"]);
+        Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
+        foreach (string gender in new[] { "male", "female" })
+            Assert.Equal(@".\mods\KenshiRacesVulpan\items\races\kenshiraces_bluevulpan" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
     }
 
     [Fact]
@@ -275,7 +292,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.Cheropon, Races.Leviathan];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.BlueVulpan, Races.Cheropon, Races.Leviathan];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };

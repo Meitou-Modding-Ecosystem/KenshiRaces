@@ -27,7 +27,7 @@ copies its records or files. Read `docs/depending-on-kenshi-races.md` first, and
 2. **Project**: add a `meitou.lock.json` entry per package from its release notes (`kenshi-races-v<version>`, `kenshi-animations-v<version>`,
    `kenshi-races-<race>-v<version>`), with the packages below them (a pack's `kenshi.races`; `kenshi.animations` only when you play clips), and move `engine/` to their
    engine commit.
-3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`, `CheroponRace`, `LeviathanRace`) in your CHARACTER's `race` list; set
+3. **Use a race**: link a subrace RACE (`Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`, `CheroponRace`, `LeviathanRace`, `BlueVulpanRace`) in your CHARACTER's `race` list; set
    `female chance` for leoma, crevan, tiefling, batfolk, wolfkin, owlkind, shekdom, vulpan, cheropon and leviathan, which have both genders.
 4. **New subrace**: per body `dotnet run --project <KenshiRaces>/tools/RaceImport -c Release -- <model.glb> <Kenshi> <Mod>/items/races <stem>
    [male|female] [slim] [bust=female] [neck=<share>] [wings] [headless] [ears] [palms] [rigid] [attach=<part.glb>]`; check the log line (scale near 10 to 13 for a human-sized model, hideable vertices

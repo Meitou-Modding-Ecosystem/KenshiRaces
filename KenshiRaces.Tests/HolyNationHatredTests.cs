@@ -25,7 +25,7 @@ public sealed class HolyNationHatredTests
     [Fact]
     public void The_line_attacks_its_targets_and_goes_on_to_the_battle_cry()
     {
-        var line = HolyNationHatred.NewLine(HolyNationHatred.Targets(Races.VulpanRaces.Subraces));
+        var line = HolyNationHatred.NewLine(HolyNationHatred.Targets([Races.Vulpan]));
 
         Assert.Equal(FcsRecordType.DialogueLine, line.RecordType);
         Assert.Equal(Races.VulpanRace, Assert.Single(line.References["target race"]).TargetStringId);

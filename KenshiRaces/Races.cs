@@ -39,7 +39,7 @@ public static class Races
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
         ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, CheroponRace = "64-" + FileName,
-        LeviathanRace = "68-" + FileName;
+        LeviathanRace = "68-" + FileName, BlueVulpanRace = "72-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -55,7 +55,8 @@ public static class Races
         ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName, VulpanMaleCharacter = "61-" + FileName,
         VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
         CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
-        LeviathanFemaleCharacter = "71-" + FileName;
+        LeviathanFemaleCharacter = "71-" + FileName, BlueVulpanMaleCharacter = "73-" + FileName,
+        BlueVulpanFemaleCharacter = "74-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -331,6 +332,14 @@ public static class Races
         [new("vulpanmale", VulpanMaleCharacter, false), new("vulpanfemale", VulpanFemaleCharacter, true)], VulpanTraits);
 
     /// <summary>
+    /// Blue Vulpan: the Vulpan's meshes, rig and options with blue and black fur, baked from the retextured high polys <c>vulpanmale2.glb</c>
+    /// and <c>vulpanfemale2.glb</c> (<see cref="VulpanTraits"/>).
+    /// </summary>
+    public static readonly Subrace BlueVulpan = new("bluevulpan", BlueVulpanRace, Body(VulpanFolder, "bluevulpanmale", true),
+        Body(VulpanFolder, "bluevulpanfemale", true) with { BustSlider = true },
+        [new("bluevulpanmale", BlueVulpanMaleCharacter, false), new("bluevulpanfemale", BlueVulpanFemaleCharacter, true)], VulpanTraits);
+
+    /// <summary>
     /// Fox-bats: their own big-eared heads, the Batfolk's folded wings on their backs and a spaded tail wagging from the base of the spine
     /// (<see cref="RaceTails"/>), imported <c>palms colour=&lt;high poly&gt; attach=batwings.glb</c> (<see cref="CheroponTraits"/>).
     /// </summary>
@@ -356,7 +365,7 @@ public static class Races
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
         SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
         OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]),
-        VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan]),
+        VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan, BlueVulpan]),
         CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
         LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
