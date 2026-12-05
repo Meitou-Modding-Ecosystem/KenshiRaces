@@ -32,6 +32,7 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
 | Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
 | Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
+| Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -77,9 +78,10 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
+| Leviathan `69-` | leviathan `68-` | single (male) | leviathanmale `70-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan and the Cheropon). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon and the Leviathan). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
 face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
@@ -118,6 +120,10 @@ and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 pu
 fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
 tieflingmale and tieflingfemale are the game's `human_male.mesh` and `human_female.mesh` imported `human attach=ramhorns.glb attach=horns.glb`
 (`ramhorns.glb` is `ram horns 1.glb`; `horns.glb` the old tiefling horns).
+leviathanmale from `leviathanmale-rigged.glb` (Meshy's rigged low poly, 3,408 vertices, `Bip001` rig, a normal map only) `male palms bulky
+colour=leviathanmale.glb`; his lean body `kenshiraces_leviathanmale2` from `leviathanmale2-rigged.glb` (2,703 vertices) with the same options,
+committed in the pack but worn by no race yet. The Leviathan, shark-headed men with a dorsal fin, keep their own heads; their heavy muscle is
+pulled under the clothing ([bulky](race-import.md#bulky)). The man alone so far, so the subrace is single gender.
 
 ## Tails
 
@@ -183,6 +189,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | tiefling (Scorchlander model) | (the Scorchlander's; `strength` 0.9, vision 1.25) | (the Scorchlander's) | the Scorchlander's | the Scorchlander's |
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
+| leviathan | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
@@ -360,6 +367,18 @@ Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that n
 Men and women with their own heads, folded bat wings and a tail that wags. A Greenlander's skills.
 
 - **Gear:** barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
+
+Shark people. Shark from the neck up, dorsal fin and all, and built like a wall below it. They say their kind swim the deep water past the
+Fog Islands.
+
+Men with their own shark heads and a heavily muscled build that still fits under every coat, shirt and pair of trousers. A Greenlander's
+skills.
+
+- **Gear:** no hats; no hat fits round a shark's head
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 

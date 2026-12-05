@@ -94,6 +94,7 @@ static class IntroducerData
         [Races.VulpanFemaleCharacter] = "Vulpan woman",
         [Races.CheroponMaleCharacter] = "Cheropon man",
         [Races.CheroponFemaleCharacter] = "Cheropon woman",
+        [Races.LeviathanMaleCharacter] = "Leviathan man",
     };
 
     /// <summary>
@@ -354,6 +355,8 @@ static class IntroducerData
         [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. A man or a woman?",
         [Races.CheroponGroup] =
             "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
+        [Races.LeviathanGroup] =
+            "A Leviathan. Shark from the neck up and built like a wall below it. They say his kind swim the deep water past the Fog Islands. Shake his hand and count your fingers after.",
     };
 
     /// <summary>
@@ -372,6 +375,7 @@ static class IntroducerData
         [Races.ShekGroup] = "The red Shek with antlers.",
         [Races.VulpanGroup] = "The fox people.",
         [Races.CheroponGroup] = "The fox-bats.",
+        [Races.LeviathanGroup] = "The shark man.",
     };
 
     /// <summary>
@@ -405,6 +409,7 @@ static class IntroducerData
         [Races.VulpanFemaleCharacter] = "A Vulpan woman.",
         [Races.CheroponMaleCharacter] = "A Cheropon man.",
         [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
+        [Races.LeviathanMaleCharacter] = "A Leviathan man.",
     };
 
     /// <summary>

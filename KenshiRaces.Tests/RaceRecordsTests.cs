@@ -227,6 +227,9 @@ public sealed class RaceRecordsTests
         Assert.Equal("65-KenshiRaces.mod", Races.CheroponGroup);
         Assert.Equal("66-KenshiRaces.mod", Races.CheroponMaleCharacter);
         Assert.Equal("67-KenshiRaces.mod", Races.CheroponFemaleCharacter);
+        Assert.Equal("68-KenshiRaces.mod", Races.LeviathanRace);
+        Assert.Equal("69-KenshiRaces.mod", Races.LeviathanGroup);
+        Assert.Equal("70-KenshiRaces.mod", Races.LeviathanMaleCharacter);
     }
 
     [Fact]
@@ -325,6 +328,30 @@ public sealed class RaceRecordsTests
         Assert.Equal(Races.VulpanTraits.HatsOnly, Races.CheroponTraits.HatsOnly);
         foreach (string gender in new[] { "male", "female" })
             Assert.Equal(@".\mods\KenshiRacesCheropon\items\races\kenshiraces_cheropon" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
+    }
+
+    [Fact]
+    public void The_Leviathan_are_a_race_of_the_editor_from_their_own_pack_the_man_alone_so_far()
+    {
+        Assert.Equal([Races.Leviathan], Races.LeviathanRaces.Subraces);
+        Assert.False(Races.LeviathanRaces.Existing);
+        Assert.Contains(Races.LeviathanRaces, Races.Packs);
+        Assert.Contains(Races.LeviathanRaces, Races.Groups);
+        Assert.True(Races.Leviathan.SingleGender);
+        Assert.Null(Races.Leviathan.Female);
+        Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Male!.Folder);
+    }
+
+    [Fact]
+    public void The_Leviathan_wear_no_hats_round_their_shark_heads()
+    {
+        var race = new FcsRecord { StringId = Races.LeviathanRace, RecordType = FcsRecordType.Race, Name = "leviathan" };
+
+        RaceRecords.FillRace(race, Game(), Races.Leviathan);
+
+        Assert.True(race.Bools["no hats"]);
+        Assert.True(race.Bools["single gender"]);
+        Assert.Equal(@".\mods\KenshiRacesLeviathan\items\races\kenshiraces_leviathanmale.mesh", race.Filenames["male mesh"]);
     }
 
     [Fact]

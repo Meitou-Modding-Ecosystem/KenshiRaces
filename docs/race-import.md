@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [pulltail] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [pulltail] [bulky] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -36,6 +36,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
 - `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
 - `tailtrim`: drop the fur of a tail riding the pelvis that hugs the flanks beside the hips ([Tail trim](#tail-trim)).
+- `bulky`: a heavily muscled body: the skin conform also pulls inner legs below the groin and trapezii ([Bulky](#bulky)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `colour=<high.glb>`: bake the base colour and metallic-roughness of the model's unrigged high-poly twin onto it ([Colour bake](#colour-bake));
@@ -155,6 +156,22 @@ rounds, uv seams welded) and the next taking up what smoothing undid.
 woman upper arms and shoulders 59 → 1%, forearms 46 → 1%, groin front 88 → 7%; Wolfkin man upper arms 49 → 3%; Crevan man upper arms
 87 → 22%; Owlkind man upper arms 53 → 9%, groin front 86 → 5%. The torso pull alone (before → after): Leoma male legs 45 → 13%, feet 30 → 0%; Crevan
 male hips 25 → 2%; Crab Queen hips 19 → 1%. What stays outside is tails, the manes and neck plumage, the hands and the claws.
+
+## Bulky
+
+With `bulky` (`SkinPull.Bulky`) the skin conform pulls three more things, for a body far heavier than the human:
+
+- Below the groin (over 2 units below the pelvis joint, where the human's legs part) a vertex within 0.6 of the middle line is an inner leg:
+  pulled onto the skin of the leg carrying it more (that thigh's, calf's, foot's and toe's human vertices) by its weight on that leg. Above,
+  the crotch rule stays.
+- A vertex carried more by an arm than the torso and at least half of that by the clavicle (a trapezius rising to the neck) is pulled onto the
+  whole skin by its torso and arm weight: the arm's skin has no neck, so it stayed out of reach.
+- The neck's weight counts with the torso's.
+
+**Observed** (leviathanmale, share of a region's vertices over 0.15 units outside the human skin, without → with): thighs 18 → 3%, calves
+33 → 4%, feet 32 → 9%, shoulders 60 → 51% (over 0.3 units: 45 → 30%), chest 34 → 28%. His thick muscled legs stand within 0.6 of the middle
+line down to the ankles (the human's inner leg is 0.6 to 0.7 out), so the crotch rule left his inner legs alone. What stays out is his shark
+head, which rides the head bone, and the hands.
 
 ## Bust
 
