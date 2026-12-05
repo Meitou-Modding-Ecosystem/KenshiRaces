@@ -39,8 +39,8 @@ Kenshi Animations' entry has `"id": "kenshi.animations"`, `"tag": "kenshi-animat
 "apiVersion": 2,
 "gameVersion": ">=0.23.0",
 "dependencies": [
-  { "id": "kenshi.races", "version": ">=0.23.0 <0.24.0" },
-  { "id": "kenshi.races.crabfolk", "version": ">=0.23.0 <0.24.0" }
+  { "id": "kenshi.races", "version": ">=0.24.0 <0.25.0" },
+  { "id": "kenshi.races.crabfolk", "version": ">=0.24.0 <0.25.0" }
 ]
 ```
 
@@ -112,8 +112,9 @@ public void EditData(ModDataContext c)
 - Traits: `new Subrace(..., Traits: new RaceTraits(good, bad) { Model, Health = ..., NoHats, NoShoes, HatsOnly, NoFootwear, NoWeapons, Fists,
   DamageTaken })` sets aptitudes (x1.2 / x0.8), part hit points, gear limits, fists and the share of each blow that lands
   ([kenshi-races.md](kenshi-races.md#traits)); a hermit crab can reuse `Races.CrabfolkTraits`. Without traits a subrace keeps the Greenlander's. `Model = RaceModel.Skeleton`
-  copies the Skeleton's RACE instead (robot health, repairs, no hunger), as `Races.BeepbotTraits` does; empty `good` and `bad` keep the
-  model's aptitudes.
+  copies the Skeleton's RACE instead (robot health, repairs, no hunger), as `Races.BeepbotTraits` does; `RaceModel.Scorchlander` (0.24.0)
+  the Scorchlander's (its strength, vision and editor limits), as `Races.TieflingTraits` does; empty `good` and `bad` keep the model's
+  aptitudes.
 - A wagging tail: bake it with the race import's `tail` and place it with `tailfit` ([race-import.md](race-import.md#tails)), give each body
   `with { Tail = new RaceTail("mymod_tail", 9, offset, rotation) }` (the values `tailfit` logs), and call `RaceTails.Add(c, [HermitCrab])`
   from your entry's `Initialize` ([kenshi-races.md](kenshi-races.md#tails)). Needs `kenshi.races` 0.23.0.

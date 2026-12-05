@@ -182,6 +182,23 @@ public static class Races
     const string CheroponTail = "kenshiraces_cheropontail";
 
     /// <summary>
+    /// A Scorchlander's mechanics and aptitudes (strength 0.9, keen sight).
+    /// </summary>
+    public static readonly RaceTraits TieflingTraits = new([], []) { Model = RaceModel.Scorchlander };
+
+    /// <summary>
+    /// The tieflings' spaded tail (docs/race-import.md "Tails"): <c>spade tail.glb</c> baked into their own pack with the import's defaults, as
+    /// the Cheropon's.
+    /// </summary>
+    const string TieflingTail = "kenshiraces_tieflingtail";
+
+    /// <summary>
+    /// The tieflings' horns (docs/kenshi-races.md "Options"): imported <c>attach=ramhorns.glb attach=horns.glb</c>, the curled ram horns
+    /// round the ears or the short swept ones.
+    /// </summary>
+    static readonly RaceOption Horns = new("horns", "Horns", ["None", "Ram horns", "Short horns"]);
+
+    /// <summary>
     /// The turn from <c>Bip01 Pelvis</c>'s frame to the body's axes, the same on both rigs (<c>tailfit</c>'s rotation).
     /// </summary>
     static readonly System.Numerics.Quaternion FromPelvis = new(-0.70711f, -0.70711f, 0f, 0f);
@@ -225,12 +242,13 @@ public static class Races
         [new("ghostcrab", GhostcrabCharacter, false)], CrabfolkTraits);
 
     /// <summary>
-    /// The tieflings: a human head and face (the Greenlander's heads, hair and face sliders) with ram horns, on horned-tailed bodies whose skin
-    /// takes the editor's skin tone with the head (<see cref="RaceBody.SkinTone"/>); a Greenlander's traits.
+    /// The tieflings: a Scorchlander's body, head and skin tones (the game's own human body, imported <c>human</c>) with a wagging spaded tail
+    /// (<see cref="RaceTails"/>) and a choice of horns (<see cref="RaceOptions"/>); a Scorchlander's traits.
     /// </summary>
-    public static readonly Subrace Tiefling = new("tiefling", TieflingRace, TonedBody(TieflingFolder, "tieflingmale", true),
-        TonedBody(TieflingFolder, "tieflingfemale", false),
-        [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)]);
+    public static readonly Subrace Tiefling = new("tiefling", TieflingRace,
+        GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns] },
+        GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns] },
+        [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)], TieflingTraits);
 
     /// <summary>
     /// Bat people: a human head and face (the Greenlander's heads, hair and face sliders) on a furred body with wing membranes along the arms,
@@ -369,7 +387,7 @@ public static class Races
     static RaceBody RedBody(string folder, string name) => Body(folder, name, true) with { RedTone = true };
 
     /// <summary>
-    /// One of the races' bodies wearing the human head whose skin takes the editor's skin tone (<see cref="RaceBody.SkinTone"/>).
+    /// The game's own human body with parts merged into it, wearing the human head (<see cref="RaceBody.GameBody"/>).
     /// </summary>
-    static RaceBody TonedBody(string folder, string name, bool normalMap) => HeadedBody(folder, name, normalMap) with { SkinTone = true };
+    static RaceBody GameBody(string folder, string name) => HeadedBody(folder, name, true) with { GameBody = true };
 }

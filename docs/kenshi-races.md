@@ -79,11 +79,11 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan and the Cheropon). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan and the Cheropon). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
-animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
-hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
-human's skin closes her upper back ([hair holes](race-import.md#headless)); ram horns ride the head (`attach=horns.glb`, [attachments](race-import.md#attachments)). The Batfolk wear the human head (imported `wings headless`, [race import](race-import.md#headless)): the
+animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
+face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
+([options](#options)), and a spaded tail that wags ([tails](#tails)). The Batfolk wear the human head (imported `wings headless`, [race import](race-import.md#headless)): the
 Greenlander's heads, hair and face sliders on their own bodies, their arm-wing membranes spanning arm and flank, opening as the arms rise. The Wolfkin wear it too; both races wear
 wolf ears on the skull, and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
 ([race import](race-import.md#rigid)): its ribs, springs and joints keep their shape and its own weights. The Kat-Lon, a skeletal robot with a broad
@@ -93,7 +93,7 @@ feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), th
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
 Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `spidercrab.glb`, `ghostcrab.glb` and
-`tiefling-female.glb` (female, `hairback skintone attach=horns.glb`) and `tieflingmale-rigged.glb` (male, `nohair palms relief=0.4 attach=horns.glb`: its palms faced forward, its muscles too defined), `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
+`batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
@@ -116,6 +116,8 @@ rides the pelvis alone ([human weights](race-import.md#human-weights)), as the g
 `cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms headpitch=8 colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
 and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 pulltail colour=cheroponfemale.glb attach=batwings.glb@cheroponwings` (her model's own tail, fur tufts round her hips and seat that poked through the Dustcoat, pulled onto her skin: [tail trim](race-import.md#tail-trim)). The Cheropon, barefoot
 fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
+tieflingmale and tieflingfemale are the game's `human_male.mesh` and `human_female.mesh` imported `human attach=ramhorns.glb attach=horns.glb`
+(`ramhorns.glb` is `ram horns 1.glb`; `horns.glb` the old tiefling horns).
 
 ## Tails
 
@@ -125,8 +127,20 @@ poses' stem, their count, and the offset and turn in `Bip01 Pelvis`'s frame that
 (MeitouClient docs/modding.md "Bone meshes") on the pelvis: the base swings 10 degrees either way about the body's forward axis at 0.8 swings a
 second, and the pose swapped in bends the rest a quarter swing behind, so the tip lags; each character's wag is offset by its slot, so a squad
 doesn't wag in step. A dead or unconscious character's tail hangs still in the middle pose. It is display only and nothing is saved. The
-Cheropon's tail is `spade tail.glb` (13 joints, a chain of 12 from its base) baked with the defaults (`kenshiraces_cheropontail_0..8.mesh`).
+Cheropon's tail is `spade tail.glb` (13 joints, a chain of 12 from its base) baked with the defaults (`kenshiraces_cheropontail_0..8.mesh`);
+the tieflings' is the same model baked again into their own pack (`kenshiraces_tieflingtail_0..8.mesh`), fitted to the human bodies.
 The pelvis carries no tail bones, so the tail rides the hips' turn and sway but not the spine's bend; armour does not hide it.
+
+## Options
+
+A body can carry several parts of which the player picks one: an option (`RaceBody.Options`, internal: a `RaceOption` of a key, a caption and
+its choices, the first `None`). The race import merges every part of an option into the mesh with a pose of its own, `<key>_<n>_off`, that
+folds that part onto its bone joint ([attachments](race-import.md#attachments)); the pack calls `RaceOptions.Add(c, <its subraces>)` from
+`Initialize`, which adds a list to the character editor's FACE tab (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
+on the look record, and sets the folds of every part not chosen (engine "Look extras"), so the editor shows a change at once. A generated
+character, and the editor's RANDOMISE of the FACE tab or of everything, takes one of the parts at random (never `None`); a unique character's
+body file keeps its own. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
+level-of-detail copies, so a far character's horns fold the same way.
 
 ## Records
 
@@ -134,13 +148,16 @@ Added in the data phase from the loaded game's own records (`RaceRecords`, each 
 needs no game:
 
 - RACE_GROUP: the race's name and its subraces' RACEs, in the editor's order.
-- RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices) with each gender's mesh, colour texture, normal map
+- RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices; or of `RaceTraits.Model`'s RACE: the Skeleton, the
+  Shek, the Scorchlander) with each gender's mesh, colour texture, normal map
   and part map (a single-gender subrace wears its one body for both); `single gender` unless it has both bodies; no heads, hair, hair colours (a race listing hair colours gets the editor's hair sliders; the Skeleton and the Hive list none) or random faces
   (`morph num` 0; a race listing no head draws none; the body has its own) unless its bodies wear the human head (`RaceBody.HumanHead`),
   which keep the Greenlander's; `no shirts` (shirts and pants paint the human body's uv layout); `body mask` the body's skin-tone mask
   (`RaceBody.SkinTone`, the plate and red tones' masks) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
   (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone, `kenshiraces_editor_plates.xml` and
-  `kenshiraces_editor_reds.xml` with the plate and red tones).
+  `kenshiraces_editor_reds.xml` with the plate and red tones). The game's own body (`RaceBody.GameBody`, internal: the tieflings) takes its
+  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` (the Scorchlander's
+  `editor_data_sundemon.xml`).
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
@@ -163,10 +180,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
 | vulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
-| tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
+| tiefling (Scorchlander model) | (the Scorchlander's; `strength` 0.9, vision 1.25) | (the Scorchlander's) | the Scorchlander's | the Scorchlander's |
+| batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -249,10 +267,10 @@ armour, claws like hammers, and no idea what to do with a sword.
 
 ### Kenshi Races: Tiefling (`KenshiRacesTiefling`)
 
-Horned people with skin from human tones to red, purple and blue-grey. Nobody knows where they come from, and they don't say. Don't ask
-about the horns.
+Horned, tailed people of the Scorchlands. Nobody knows where they come from, and they don't say. Don't ask about the horns.
 
-Men and women with human faces, hair and face sliders, and a skin tone slider for the whole body. A Greenlander's skills.
+Men and women with a Scorchlander's body, face and skills, a spaded tail that wags, and a choice of ram horns or short horns (or none) in
+the character editor.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
@@ -361,7 +379,7 @@ chest and bust sliders were made for; whether they stay clean in game is not yet
 The Leoma, the Crevan, the Vulpan and the Cheropon use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
 the women's busts ride the female rig's Boob bones (`RaceBody.BustSlider`, internal). Whether it stays clean in game is not yet checked.
 
-Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
+Skin-toned races (`RaceBody.SkinTone`; none of Kenshi Races' own now) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.

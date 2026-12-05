@@ -119,6 +119,32 @@ public sealed class AttachmentsTests
         Assert.All(mesh.Weights[3..], w => Assert.Equal(1, w[kenshi.Handle("Bip01 Head")]));
     }
 
+    [Fact]
+    public void The_parts_of_an_option_each_fold_onto_their_bone_by_a_pose_of_their_own()
+    {
+        var kenshi = Skeleton();
+        var spec = new AttachmentSpec { Bones = ["Bip01 Head"], Height = 1, Option = "horns" };
+        var (mesh, _) = Attachments.Apply(Body(kenshi), [0, 1, 2], [Pair(spec), Pair(spec), Pair(new AttachmentSpec { Bones = ["Bip01 Head"], Height = 1 })], kenshi);
+
+        Assert.Equal(["horns_1_off", "horns_2_off"], mesh.Poses.Select(p => p.Name));
+        var first = mesh.Poses[0];
+        Assert.Equal(Enumerable.Range(3, 6), first.Offsets.Select(o => o.Vertex));
+        Assert.All(first.Offsets, o => Assert.Equal(Joints[^1].At, mesh.Positions[o.Vertex] + o.Offset));
+        Assert.Equal(Enumerable.Range(9, 6), mesh.Poses[1].Offsets.Select(o => o.Vertex));
+    }
+
+    [Fact]
+    public void The_strip_layout_keeps_the_body_at_its_size_and_stacks_four_square_tiles_at_the_right()
+    {
+        var strip = AtlasLayout.Strip;
+
+        Assert.Equal(4, strip.MaxParts);
+        Assert.Equal(new Vector2(0.8f, 0.5f), strip.BodyUv(new(1, 0.5f)));
+        Assert.Equal(new Vector2(0.3f, -0.4f), strip.BodyUv(new(0.3f, -0.4f)));
+        Assert.Equal(new Vector2(0.9f, 0.625f), strip.PartUv(new(0.5f, 0.5f), 2));
+        Assert.Equal((2048, 1536, 512, 512), strip.TilePixels(3, 2048));
+    }
+
     /// <summary>
     /// A part of two mirrored triangles, one each side of X = 0, 1 high: bottom inner, bottom outer and top inner corners.
     /// </summary>

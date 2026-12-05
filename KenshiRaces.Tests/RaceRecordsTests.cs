@@ -53,16 +53,21 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void A_skin_toned_subrace_takes_its_bodies_masks_and_the_tinted_editor_limits()
+    public void A_Scorchlander_subrace_keeps_the_Scorchlanders_fields_heads_and_editor_limits_with_its_bodies_masks_and_normal_variants()
     {
         var race = new FcsRecord { StringId = Races.TieflingRace, RecordType = FcsRecordType.Race, Name = "tiefling" };
 
         RaceRecords.FillRace(race, Game(), Races.Tiefling);
 
-        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
-        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
-        Assert.Equal(RaceRecords.TintedEditorLimits, race.Filenames["editor limits"]);
-        Assert.Equal("1-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
+        const string folder = @".\mods\KenshiRacesTiefling\items\races\";
+        Assert.Equal(folder + "kenshiraces_tieflingmale.mesh", race.Filenames["male mesh"]);
+        Assert.Equal(folder + "kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
+        Assert.Equal(folder + "kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
+        Assert.Equal(folder + "kenshiraces_tieflingmale_n_skinny.dds", race.Filenames["nm male skinny"]);
+        Assert.Equal(folder + "kenshiraces_tieflingfemale_n_strong.dds", race.Filenames["nm female strong"]);
+        Assert.Equal("editor_data_sundemon.xml", race.Filenames["editor limits"]);
+        Assert.Equal(0.9f, race.Floats["strength"]);
+        Assert.Equal("6-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
         Assert.False(race.Bools["single gender"]);
     }
 
@@ -424,7 +429,7 @@ public sealed class RaceRecordsTests
     }
 
     /// <summary>
-    /// A database holding a Greenlander, a Skeleton and a Drifter (with a sword in its kit), from a data file written to a temporary folder.
+    /// A database holding a Greenlander, a Skeleton, a Shek, a Scorchlander and a Drifter (with a sword in its kit), from a data file written to a temporary folder.
     /// </summary>
     static GameDatabase Game(bool animations = true)
     {
@@ -464,6 +469,12 @@ public sealed class RaceRecordsTests
         shek.Ints["morph num"] = 4;
         shek.Filenames["body mask male"] = "bone_male_body_mask_HI.dds";
         shek.References["heads male"] = [new("5-heads.mod", 100, 0, 0)];
+        var scorchlander = new FcsRecord { StringId = RaceModel.Scorchlander.Id, RecordType = FcsRecordType.Race, Name = "Scorchlander" };
+        scorchlander.Floats["strength"] = 0.9f;
+        scorchlander.Floats["vision range mult"] = 1.25f;
+        scorchlander.Filenames["editor limits"] = "editor_data_sundemon.xml";
+        scorchlander.Ints["morph num"] = 5;
+        scorchlander.References["heads male"] = [new("6-heads.mod", 100, 0, 0)];
         var drifter = new FcsRecord { StringId = RaceRecords.Drifter, RecordType = FcsRecordType.Character, Name = "Drifter" };
         drifter.Ints["strength"] = 7;
         drifter.Ints["female chance"] = 50;
@@ -473,7 +484,7 @@ public sealed class RaceRecordsTests
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
         var library = new FcsRecord { StringId = AnimationRecords.File, RecordType = FcsRecordType.AnimationFile, Name = "Kenshi Animations" };
         FcsRecord[] optional = animations ? [library] : [];
-        return Load([greenlander, skeleton, shek, drifter, sword, .. parts, .. optional]);
+        return Load([greenlander, skeleton, shek, scorchlander, drifter, sword, .. parts, .. optional]);
     }
 
     /// <summary>

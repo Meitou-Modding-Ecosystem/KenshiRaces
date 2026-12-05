@@ -65,6 +65,12 @@ public sealed record AttachmentSpec
     public float? Behind { get; init; }
 
     /// <summary>
+    /// The option the part is one choice of (e.g. <c>horns</c>), null for a part always shown: the parts of one option are alternatives, each
+    /// folded away by a pose of its own (<see cref="Attachments.OffPose"/>) that the race sets for the choices not taken. Such a part rides one bone.
+    /// </summary>
+    public string? Option { get; init; }
+
+    /// <summary>
     /// The spec of a part's model: <c>parts/&lt;its file's stem&gt;.json</c> beside the tool. Throws when there is none.
     /// </summary>
     public static AttachmentSpec For(string model) => Named(Path.GetFileNameWithoutExtension(model), model);
