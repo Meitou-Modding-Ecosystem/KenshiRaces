@@ -147,10 +147,11 @@ The pelvis carries no tail bones, so the tail rides the hips' turn and sway but 
 A body can carry several parts of which the player picks one: an option (`RaceBody.Options`, internal: a `RaceOption` of a key, a caption and
 its choices, the first `None`). The race import merges every part of an option into the mesh with a pose of its own, `<key>_<n>_off`, that
 folds that part onto its bone joint ([attachments](race-import.md#attachments)); the pack calls `RaceOptions.Add(c, <its subraces>)` from
-`Initialize`, which adds a list to the character editor's FACE tab (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
+`Initialize`, which adds a list to the character editor's HAIR tab, below the hair colour (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
 on the look record, and sets the folds of every part not chosen (engine "Look extras"), so the editor shows a change at once. A generated
-character, and the editor's RANDOMISE of the FACE tab or of everything, takes one of the parts at random (never `None`); a unique character's
-body file keeps its own. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
+character, and the editor's RANDOMISE of the HAIR tab or of everything, takes one of the parts at random (never `None`); a unique character's
+body file keeps its own. Mod rows come after the game's own, and on the FACE tab a Scorchlander's 23 face sliders put the list out of view
+(**Observed**, 2026-12-06), so options go on HAIR, which has five rows. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
 level-of-detail copies, so a far character's horns fold the same way.
 
 ## Records
