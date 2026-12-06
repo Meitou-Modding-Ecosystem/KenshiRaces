@@ -169,8 +169,8 @@ needs no game:
   (`RaceBody.SkinTone`, the plate and red tones' masks) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
   (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone, `kenshiraces_editor_plates.xml` and
   `kenshiraces_editor_reds.xml` with the plate and red tones). The game's own body (`RaceBody.GameBody`, internal: the tieflings) takes its
-  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` (the Scorchlander's
-  `editor_data_sundemon.xml`).
+  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` unless the body names its
+  own (the tieflings' `kenshiraces_editor_tiefling.xml`).
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
@@ -443,6 +443,11 @@ Skin-toned races (`RaceBody.SkinTone`; none of Kenshi Races' own now) use `kensh
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.
+
+The tieflings use `kenshiraces_editor_tiefling.xml`: the Scorchlander's sliders and ranges (the game's `editor_data_sundemon.xml`) with a Skin
+Tone slider of 11 colours from red through crimson, magenta, purple (the middle, so the editor's default), violet, indigo, blue and deep blue to
+near black (`RaceBody.EditorLimits`, internal). Their body is the game's human body, so a colour multiplies its bare skin (about 204, 143, 112)
+the same way and head and body take it together.
 
 The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a Skin Tone slider over her light plates only
 ([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128
