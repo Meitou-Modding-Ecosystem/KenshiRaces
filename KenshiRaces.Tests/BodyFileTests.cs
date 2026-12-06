@@ -91,7 +91,10 @@ public sealed class BodyFileTests
         Assert.DoesNotContain(limits.Ranges, r => torso.Contains(r.Name));
     }
 
-    public static TheoryData<string> HeadedStems => [.. Bodies().Where(b => b.Body.HumanHead).Select(b => b.Body.Stem)];
+    /// <summary>
+    /// Bodies wearing the grafted human head; the game's own bodies (<see cref="RaceBody.GameBody"/>) keep its face poses as shipped.
+    /// </summary>
+    public static TheoryData<string> HeadedStems => [.. Bodies().Where(b => b.Body.HumanHead && !b.Body.GameBody).Select(b => b.Body.Stem)];
 
     [Theory]
     [MemberData(nameof(HeadedStems))]
@@ -104,6 +107,27 @@ public sealed class BodyFileTests
         Assert.Contains(mesh.Poses, p => p.Name == "big_eyes");
         Assert.All(mesh.Poses, p => Assert.Equal(1, p.Target));
         Assert.All(mesh.Poses.SelectMany(p => p.Vertices), v => Assert.True(uv[v.Index * 2 + 1] < 0, "a face pose moves only the head"));
+    }
+
+    public static TheoryData<string> OptionStems => [.. Bodies().Where(b => b.Body.Options.Count > 0).Select(b => b.Body.Stem)];
+
+    [Theory]
+    [MemberData(nameof(OptionStems))]
+    public void Each_part_of_an_option_folds_away_by_its_own_pose_moving_only_vertices_off_the_body(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var uv = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+
+        foreach (var option in Bodies().Single(b => b.Body.Stem == stem).Body.Options)
+        {
+            var folds = Enumerable.Range(1, option.Choices.Count - 1)
+                .Select(choice => Assert.Single(mesh.Poses, p => p.Name == option.OffPose(choice)))
+                .ToArray();
+            Assert.All(folds, p => Assert.NotEmpty(p.Vertices));
+            Assert.All(folds.SelectMany(p => p.Vertices), v => Assert.True(uv[v.Index * 2] >= 0.799f, "a fold moves only a part's vertices"));
+            Assert.Equal(folds.Sum(p => p.Vertices.Count), folds.SelectMany(p => p.Vertices).Select(v => v.Index).Distinct().Count());
+        }
     }
 
     [Theory]
@@ -119,6 +143,98 @@ public sealed class BodyFileTests
         Assert.Equal(female, limits.Ranges.Any(r => r.Name == "Breast size"));
         string[] torso = ["Stomach", "Waist", "Hips", "Legs bulk", "Legs shape"];
         Assert.DoesNotContain(limits.Ranges, r => torso.Contains(r.Name));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_bust_editor_limits_add_breast_size_for_women_only(bool female)
+    {
+        var plain = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor.xml"), female, 0.2f);
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_bust.xml"), female, 0.2f);
+
+        Assert.NotNull(plain);
+        Assert.NotNull(limits);
+        string[] expected = female ? [.. plain.Ranges.Select(r => r.Name), "Breast size"] : [.. plain.Ranges.Select(r => r.Name)];
+        Assert.Equal(expected.Order(), limits.Ranges.Select(r => r.Name).Order());
+    }
+
+    [Theory]
+    [InlineData("kenshiraces_cheroponmale")]
+    [InlineData("kenshiraces_cheroponfemale")]
+    public void A_ruff_above_the_humans_chest_part_is_not_hidden_by_coats(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var positions = data.ReadPositions()!;
+        var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+
+        // The human's chest part (red) ends 15.65 up at the front middle (docs/race-import.md "Part map"); the throat above it stays shown.
+        var throat = Enumerable.Range(0, positions.Length).Where(v => MathF.Abs(positions[v].X) < 0.6f && positions[v].Z > 0 && positions[v].Y > 15.8f);
+        Assert.All(throat, v => Assert.Equal(0, map.Pixels[Texel(map, uvs[2 * v], uvs[2 * v + 1]) + 3]));
+    }
+
+    [Fact]
+    public void The_cheropon_mans_upper_chest_in_a_coats_open_collar_is_not_hidden()
+    {
+        const string stem = "kenshiraces_cheroponmale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var data = Assert.Single(mesh.SubMeshes).VertexData!;
+        var positions = data.ReadPositions()!;
+        var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+
+        // The Dustcoat's lapels cross about 1 below the human's chest part top (15.65): the front middle above 14.9 shows in the V.
+        var v = Enumerable.Range(0, positions.Length).Where(v => MathF.Abs(positions[v].X) < 0.1f && positions[v].Z > 0 && positions[v].Y > 14.9f).ToList();
+        Assert.NotEmpty(v);
+        Assert.All(v, i => Assert.Equal(0, map.Pixels[Texel(map, uvs[2 * i], uvs[2 * i + 1]) + 3]));
+    }
+
+    [Fact]
+    public void The_cheropon_womans_own_tail_lies_on_her_seat_and_leaves_no_hole()
+    {
+        const string stem = "kenshiraces_cheroponfemale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+        var bones = sub.BoneAssignments.Where(a => a.Weight > 0.01f).GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
+        var indices = sub.Indices.Indices;
+
+        // Imported pulltail (docs/race-import.md "Tail trim"): her tail rides the pelvis alone (handle 1); its tufts stood 1.8 to 2 behind her
+        // seat and now lie within 1.7. The wings' lower ends, which also ride it, hang more than 3 behind.
+        var tufts = indices.Where(v => bones[v] is [1] && positions[v].Z > -3).Select(v => positions[v].Z).ToList();
+        Assert.NotEmpty(tufts);
+        Assert.All(tufts, z => Assert.True(z > -1.7f, $"a tail vertex {-z:0.00} behind"));
+
+        // Nothing dropped: every edge (vertices welded by position) is shared by two triangles.
+        var weld = new Dictionary<Vector3, int>();
+        int[] welded = [.. positions.Select(p => weld.TryGetValue(p, out int w) ? w : weld[p] = weld.Count)];
+        var edges = new Dictionary<(int, int), int>();
+        for (int t = 0; t < indices.Length; t += 3)
+            for (int k = 0; k < 3; k++)
+            {
+                int a = welded[indices[t + k]], b = welded[indices[t + (k + 1) % 3]];
+                var edge = (Math.Min(a, b), Math.Max(a, b));
+                edges[edge] = edges.GetValueOrDefault(edge) + 1;
+            }
+
+        Assert.DoesNotContain(edges.Values, n => n == 1);
+    }
+
+    [Fact]
+    public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
+    {
+        const string stem = "kenshiraces_vulpanfemale";
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var positions = sub.VertexData!.ReadPositions()!;
+        var bones = sub.BoneAssignments.GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
+        bool[] tail = [.. positions.Select((_, v) => bones[(uint)v] is [1])];
+
+        // Bip01 Pelvis is handle 1; the same test the import's tailtrim makes (docs/race-import.md "Tail trim").
+        var (_, dropped) = TailTrim.Apply(positions, [.. sub.Indices.Indices.Select(i => (int)i)], tail, new Vector3(0, 9.93f, 0));
+        Assert.Equal(0, dropped);
     }
 
     [Theory]
@@ -217,6 +333,34 @@ public sealed class BodyFileTests
         Assert.True(tail.Count > 50, $"{tail.Count} tail vertices");
         Assert.Empty(others);
     }
+
+    public static TheoryData<string> TailStems => [.. Bodies().Select(b => b.Body).Where(b => b.Tail is not null).Select(b => b.Stem)];
+
+    [Theory]
+    [MemberData(nameof(TailStems))]
+    public void A_wagging_tails_poses_are_committed_unskinned_and_hang_from_their_origin(string stem)
+    {
+        var body = Bodies().Single(b => b.Body.Stem == stem).Body;
+        var tail = body.Tail!;
+
+        Assert.True(File.Exists(Path.Combine(BodyFolder(stem), tail.Stem + "_d.dds")));
+        for (int step = 0; step < tail.Steps; step++)
+        {
+            var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), $"{tail.Stem}_{step}.mesh")));
+            var positions = mesh.SubMeshes.SelectMany(s => s.VertexData!.ReadPositions() ?? []).ToList();
+            Assert.True(string.IsNullOrEmpty(mesh.SkeletonName));
+            Assert.InRange(positions.Max(p => p.Y), -0.5f, 0.5f);
+            Assert.True(positions.Min(p => p.Y) < -5, "the tail hangs below its base");
+        }
+
+        Assert.False(File.Exists(Path.Combine(BodyFolder(stem), $"{tail.Stem}_{tail.Steps}.mesh")));
+    }
+
+    /// <summary>
+    /// The byte offset of the part map texel the game samples for a uv (the truncated uv, clamped).
+    /// </summary>
+    static int Texel(StructureImport.Rgba map, float u, float v) =>
+        (Math.Clamp((int)(map.Height * v), 0, map.Height - 1) * map.Width + Math.Clamp((int)(map.Width * u), 0, map.Width - 1)) * 4;
 
     /// <summary>
     /// Every body of the mod's subraces with whether it is a female one.

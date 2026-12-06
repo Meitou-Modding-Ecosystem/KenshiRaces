@@ -15,7 +15,7 @@ namespace RaceImport;
 public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust = null, float Neck = 1, bool Wings = false, bool Headless = false,
     bool Ears = false, bool Palms = false, bool Rigid = false, bool NoHair = false, bool SkinTone = false,
     bool HairBack = false, float Relief = 1, bool ArmFill = false, bool Conform = false, bool PlateTone = false, bool Hair = false, bool RedTone = false,
-    bool Hips = false)
+    bool Hips = false, bool TailTrim = false, float HeadPitch = 0, bool PullTail = false, bool Bulky = false)
 {
     /// <summary>
     /// The part models (.glb paths) attached, in order; each has its spec in <c>parts/&lt;stem&gt;.json</c>. Empty is the one shared empty array,
@@ -30,8 +30,8 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
 
     /// <summary>
     /// The options from the command line's optional arguments, in any order: <c>male</c> / <c>female</c>, a slimming strength,
-    /// <c>bust=male|female</c>, <c>neck=&lt;share&gt;</c>, <c>wings</c>, <c>headless</c>, <c>ears</c> (headless with the model's ears) and
-    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>hair</c> (the model's hair split off as a hairstyle), <c>colour=&lt;high.glb&gt;</c> (the high-poly twin's colour baked on) and <c>attach=&lt;part.glb&gt;</c>
+    /// <c>bust=male|female</c>, <c>neck=&lt;share&gt;</c>, <c>headpitch=&lt;degrees&gt;</c> (the head tipped forward about the top of the neck, -45 to 45), <c>wings</c>, <c>headless</c>, <c>ears</c> (headless with the model's ears) and
+    /// <c>palms</c>, <c>rigid</c>, <c>nohair</c> (headless without the model's hair), <c>hairback</c> (nohair, clearing the back), <c>skintone</c>, <c>relief=&lt;0-1&gt;</c> (implies skintone), <c>armfill</c>, <c>conform</c> (with rigid: slimming and the skin conform still run, the model's weights kept), <c>platetone</c> (the skin tone tints the bright plates), <c>redtone</c> (the skin tone tints the red skin), <c>hips</c> (with rigid: the thigh weights end at the hip), <c>tailtrim</c> (the tail's fur on the flanks dropped, <see cref="RaceImport.TailTrim"/>), <c>pulltail</c> (the model's own tail pulled onto the skin like the body, for a body given a separate wagging tail), <c>bulky</c> (inner legs and trapezii pulled onto the skin too, <see cref="SkinPull.Bulky"/>), <c>hair</c> (the model's hair split off as a hairstyle), <c>colour=&lt;high.glb&gt;</c> (the high-poly twin's colour baked on) and <c>attach=&lt;part.glb&gt;</c>
     /// (repeatable); null for anything else.
     /// </summary>
     public static ImportOptions? Parse(IEnumerable<string> arguments)
@@ -62,6 +62,9 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
         if (argument == "platetone") return options with { PlateTone = true };
         if (argument == "redtone") return options with { RedTone = true };
         if (argument == "hips") return options with { Hips = true };
+        if (argument == "tailtrim") return options with { TailTrim = true };
+        if (argument == "pulltail") return options with { PullTail = true };
+        if (argument == "bulky") return options with { Bulky = true };
         if (argument == "hair") return options with { Hair = true };
         if (argument == "nohair") return options with { Headless = true, NoHair = true };
         if (argument == "hairback") return options with { Headless = true, NoHair = true, HairBack = true };
@@ -75,6 +78,8 @@ public sealed record ImportOptions(HumanRig Rig, float Slim = 1, HumanRig? Bust 
             return HumanRig.Named(argument[5..]) is { } bust ? options with { Bust = bust } : null;
         if (argument.StartsWith("relief=", StringComparison.Ordinal))
             return Number(argument[7..]) is { } relief ? options with { SkinTone = true, Relief = Math.Clamp(relief, 0, 1) } : null;
+        if (argument.StartsWith("headpitch=", StringComparison.Ordinal))
+            return Number(argument[10..]) is { } pitch ? options with { HeadPitch = Math.Clamp(pitch, -45, 45) } : null;
         if (argument.StartsWith("neck=", StringComparison.Ordinal))
             return Number(argument[5..]) is { } neck ? options with { Neck = Math.Clamp(neck, 0.2f, 1.5f) } : null;
 

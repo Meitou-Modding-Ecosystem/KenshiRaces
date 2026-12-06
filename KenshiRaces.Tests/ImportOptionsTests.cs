@@ -30,6 +30,14 @@ public sealed class ImportOptionsTests
     }
 
     [Fact]
+    public void Bulky_is_a_flag() =>
+        Assert.Equal(new ImportOptions(HumanRig.Male, Palms: true, Bulky: true), ImportOptions.Parse(["male", "palms", "bulky"]));
+
+    [Fact]
+    public void Tailtrim_is_a_flag() =>
+        Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true, TailTrim: true), ImportOptions.Parse(["female", "palms", "tailtrim"]));
+
+    [Fact]
     public void Wings_and_headless_are_flags()
     {
         var options = ImportOptions.Parse(["female", "headless", "wings"]);
@@ -93,7 +101,21 @@ public sealed class ImportOptionsTests
         Assert.Equal(new ImportOptions(HumanRig.Female, Palms: true), options);
     }
 
+    [Fact]
+    public void Pulltail_is_a_flag()
+    {
+        Assert.Equal(new ImportOptions(HumanRig.Female, PullTail: true), ImportOptions.Parse(["female", "pulltail"]));
+    }
+
+    [Fact]
+    public void Headpitch_reads_degrees_and_is_clamped()
+    {
+        Assert.Equal(new ImportOptions(HumanRig.Male, HeadPitch: 8), ImportOptions.Parse(["headpitch=8"]));
+        Assert.Equal(new ImportOptions(HumanRig.Male, HeadPitch: -45), ImportOptions.Parse(["headpitch=-90"]));
+    }
+
     [Theory]
+    [InlineData("headpitch=down")]
     [InlineData("bust=crab")]
     [InlineData("attach=")]
     [InlineData("neck=short")]

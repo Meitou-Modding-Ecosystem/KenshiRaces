@@ -39,8 +39,8 @@ Kenshi Animations' entry has `"id": "kenshi.animations"`, `"tag": "kenshi-animat
 "apiVersion": 2,
 "gameVersion": ">=0.23.0",
 "dependencies": [
-  { "id": "kenshi.races", "version": ">=0.21.0 <0.22.0" },
-  { "id": "kenshi.races.crabfolk", "version": ">=0.21.0 <0.22.0" }
+  { "id": "kenshi.races", "version": ">=0.24.0 <0.25.0" },
+  { "id": "kenshi.races.crabfolk", "version": ">=0.24.0 <0.25.0" }
 ]
 ```
 
@@ -63,16 +63,16 @@ public void EditData(ModDataContext c)
 }
 ```
 
-- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`.
+- RACEs (subraces): `Races.LeomaRace`, `CrevanRace`, `CrabmanRace`, `CrabQueenRace`, `SpidercrabRace`, `GhostcrabRace`, `TieflingRace`, `BatfolkRace`, `WolfkinRace`, `BeepbotRace`, `KatlonRace`, `ChibotRace`, `CatladyRace`, `OwlkindRace`, `ShekdomRace`, `VulpanRace`, `DuskVulpanRace`, `CheroponRace`, `LeviathanRace`.
 - CHARACTERs (kitless, recruitable): `LeomaMaleCharacter`, `LeomaFemaleCharacter`, `CrevanMaleCharacter`, `CrevanFemaleCharacter`,
   `CrabmanCharacter`, `CrabQueenCharacter`, `SpidercrabCharacter`, `GhostcrabCharacter`, `TieflingMaleCharacter`, `TieflingFemaleCharacter`, `BatfolkMaleCharacter`, `BatfolkFemaleCharacter`,
-  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomMaleCharacter`, `ShekdomFemaleCharacter`, `VulpanMaleCharacter`, `VulpanFemaleCharacter`.
+  `WolfkinMaleCharacter`, `WolfkinFemaleCharacter`, `BeepbotCharacter`, `KatlonCharacter`, `ChibotCharacter`, `CatladyCharacter`, `OwlkindMaleCharacter`, `OwlkindFemaleCharacter`, `ShekdomMaleCharacter`, `ShekdomFemaleCharacter`, `VulpanMaleCharacter`, `VulpanFemaleCharacter`, `DuskVulpanMaleCharacter`, `DuskVulpanFemaleCharacter`, `CheroponMaleCharacter`, `CheroponFemaleCharacter`, `LeviathanMaleCharacter`, `LeviathanFemaleCharacter`.
 - The ids are constants of the framework, but the records exist only while the race's pack is loaded: `c.Data.Find(Races.LeomaRace)` is null
   without it.
-- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, `VulpanGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join, and `ShekGroup` (`42902-rebirth.mod`), which the Shekdom joins. `Races.Recruit` is the "Join us." talk.
+- RACE_GROUPs (the editor's races): `LeomaGroup`, `CrevanGroup`, `CrabfolkGroup`, `TieflingGroup`, `BatfolkGroup`, `WolfkinGroup`, `OwlkindGroup`, `VulpanGroup`, `CheroponGroup`, `LeviathanGroup`, and the game's own `SkeletonGroup` (`42903-rebirth.mod`), which the beepbot, the Kat-Lon, the chibot and the cat lady join, and `ShekGroup` (`42902-rebirth.mod`), which the Shekdom joins. `Races.Recruit` is the "Join us." talk.
 - `Races.LeomaFolder`, `CrevanFolder`, ... name each pack's folder; `RacePack.Add(c, group)` with an entry of `Races.Packs` is what a pack's data
   phase runs (each subrace of a game race has its own pack: `Races.BeepbotRaces`, `KatlonRaces`, `ChibotRaces`, `CatladyRaces`, `ShekRaces`).
-- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Catlady`, `Owlkind`, `Shekdom`, `Vulpan` (`Subrace`) and `Races.Groups` describe them. Table:
+- `Races.Leoma`, `Crevan`, `Crabman`, `CrabQueen`, `Spidercrab`, `Ghostcrab`, `Tiefling`, `Batfolk`, `Wolfkin`, `Beepbot`, `Katlon`, `Chibot`, `Catlady`, `Owlkind`, `Shekdom`, `Vulpan`, `DuskVulpan`, `Cheropon`, `Leviathan` (`Subrace`) and `Races.Groups` describe them. Table:
   [kenshi-races.md "Races"](kenshi-races.md#races).
 
 ## 4. Add a subrace or a race
@@ -112,8 +112,12 @@ public void EditData(ModDataContext c)
 - Traits: `new Subrace(..., Traits: new RaceTraits(good, bad) { Model, Health = ..., NoHats, NoShoes, HatsOnly, NoFootwear, NoWeapons, Fists,
   DamageTaken })` sets aptitudes (x1.2 / x0.8), part hit points, gear limits, fists and the share of each blow that lands
   ([kenshi-races.md](kenshi-races.md#traits)); a hermit crab can reuse `Races.CrabfolkTraits`. Without traits a subrace keeps the Greenlander's. `Model = RaceModel.Skeleton`
-  copies the Skeleton's RACE instead (robot health, repairs, no hunger), as `Races.BeepbotTraits` does; empty `good` and `bad` keep the
-  model's aptitudes.
+  copies the Skeleton's RACE instead (robot health, repairs, no hunger), as `Races.BeepbotTraits` does; `RaceModel.Scorchlander` (0.24.0)
+  the Scorchlander's (its strength, vision and editor limits), as `Races.TieflingTraits` does; empty `good` and `bad` keep the model's
+  aptitudes.
+- A wagging tail: bake it with the race import's `tail` and place it with `tailfit` ([race-import.md](race-import.md#tails)), give each body
+  `with { Tail = new RaceTail("mymod_tail", 9, offset, rotation) }` (the values `tailfit` logs), and call `RaceTails.Add(c, [HermitCrab])`
+  from your entry's `Initialize` ([kenshi-races.md](kenshi-races.md#tails)). Needs `kenshi.races` 0.23.0.
 
 ## 6. Play its animations
 

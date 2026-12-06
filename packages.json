@@ -13,5 +13,7 @@
   { "folder": "KenshiRacesCatlady", "slug": "kenshi-races-catlady", "tests": "" },
   { "folder": "KenshiRacesOwlkind", "slug": "kenshi-races-owlkind", "tests": "" },
   { "folder": "KenshiRacesShekdom", "slug": "kenshi-races-shekdom", "tests": "" },
-  { "folder": "KenshiRacesVulpan", "slug": "kenshi-races-vulpan", "tests": "" }
+  { "folder": "KenshiRacesVulpan", "slug": "kenshi-races-vulpan", "tests": "" },
+  { "folder": "KenshiRacesCheropon", "slug": "kenshi-races-cheropon", "tests": "" },
+  { "folder": "KenshiRacesLeviathan", "slug": "kenshi-races-leviathan", "tests": "" }
 ]

@@ -60,17 +60,26 @@ public static class BodyTextures
 
     /// <summary>
     /// A texture <paramref name="side"/> high and twice as wide: <paramref name="body"/> in the left half, each part's image in its tile of the
-    /// right half (<see cref="Attachments.PartUv"/>), <paramref name="fill"/> where an image is missing.
+    /// right half (<see cref="AtlasLayout.Wide"/>), <paramref name="fill"/> where an image is missing.
     /// </summary>
-    static Rgba Atlas(int side, byte[]? body, IEnumerable<byte[]?> parts, (byte, byte, byte, byte) fill)
+    static Rgba Atlas(int side, byte[]? body, IEnumerable<byte[]?> parts, (byte, byte, byte, byte) fill) =>
+        Atlas(AtlasLayout.Wide, side, body is null ? null : Rgba.Decode(body), parts.Select(p => p is null ? null : Rgba.Decode(p)), fill);
+
+    /// <summary>
+    /// A texture <paramref name="side"/> high laid out by <paramref name="layout"/>: <paramref name="body"/> resized into its share, each part's
+    /// image into its tile, <paramref name="fill"/> where an image is missing.
+    /// </summary>
+    public static Rgba Atlas(AtlasLayout layout, int side, Rgba? body, IEnumerable<Rgba?> parts, (byte, byte, byte, byte) fill)
     {
-        var atlas = new Rgba(2 * side, side, fill);
-        if (body is not null) Blit(atlas, Rgba.Decode(body).Resized(side, side), 0, 0);
+        int width = (int)MathF.Round(side * layout.WidthPerSide);
+        var atlas = new Rgba(width, side, fill);
+        if (body is not null) Blit(atlas, body.Resized((int)MathF.Round(width * layout.BodyShare), side), 0, 0);
 
         int tile = 0;
         foreach (var part in parts)
         {
-            if (part is not null) Blit(atlas, Rgba.Decode(part).Resized(side / 2, side / 2), side + tile % 2 * side / 2, tile / 2 * side / 2);
+            var (x, y, w, h) = layout.TilePixels(tile, side);
+            if (part is not null) Blit(atlas, part.Resized(w, h), x, y);
             tile++;
         }
 
@@ -89,7 +98,7 @@ public static class BodyTextures
     /// <summary>
     /// Base colour with gloss in alpha: half of (255 - roughness), roughness from the green channel.
     /// </summary>
-    static Rgba Diffuse(Rgba colour, Rgba? metalRough)
+    public static Rgba Diffuse(Rgba colour, Rgba? metalRough)
     {
         var result = new Rgba(colour.Width, colour.Height);
         for (int i = 0; i < colour.Pixels.Length; i += 4)
@@ -107,7 +116,7 @@ public static class BodyTextures
     /// <summary>
     /// The game's character normal layout: X in alpha, Y in green, flipped from glTF's +Y up; red and blue zero.
     /// </summary>
-    static Rgba Normal(Rgba normal)
+    public static Rgba Normal(Rgba normal)
     {
         var result = new Rgba(normal.Width, normal.Height);
         for (int i = 0; i < normal.Pixels.Length; i += 4)

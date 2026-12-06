@@ -33,6 +33,13 @@ public enum SkinPull
     /// collar ride them, and only the upper arms and forearms make a vertex an arm's.
     /// </summary>
     Shell = 8,
+
+    /// <summary>
+    /// A bulky body (docs/race-import.md "Bulky"): legs closer together than the human's are pulled onto their own leg's skin below the groin, and
+    /// a vertex carried mostly by a clavicle (a trapezius rising to the neck) onto the whole skin, as the arm's skin has no neck; the
+    /// neck's weight counts with the torso's.
+    /// </summary>
+    Bulky = 16,
 }
 
 /// <summary>
@@ -66,6 +73,21 @@ public sealed class SkinConform
     /// The bones of each side's human arm skin: the arm bones and the hand.
     /// </summary>
     static readonly string[][] ArmSkinBones = [[.. ArmBones[0], "Bip01 L Hand"], [.. ArmBones[1], "Bip01 R Hand"]];
+
+    /// <summary>
+    /// The leg bones of each side, whose human vertices are that leg's skin (<see cref="SkinPull.Bulky"/>).
+    /// </summary>
+    static readonly string[][] LegBones =
+    [
+        ["Bip01 L Thigh", "Bip01 L Calf", "Bip01 L Foot", "Bip01 L Toe0"],
+        ["Bip01 R Thigh", "Bip01 R Calf", "Bip01 R Foot", "Bip01 R Toe0"],
+    ];
+
+    /// <summary>
+    /// How far below the pelvis joint the gap between the legs keeps the groin rule (<see cref="Crotch"/>) with <see cref="SkinPull.Bulky"/>: the
+    /// human's legs part about 2 units below it; lower, a vertex near the middle line is an inner leg.
+    /// </summary>
+    const float GroinDepth = 2f;
 
     /// <summary>
     /// The bones of the human pelvis skin a groin vertex is pulled onto (<see cref="SkinPull.Groin"/>).
@@ -142,6 +164,16 @@ public sealed class SkinConform
     readonly HashSet<ushort>[] _arms;
 
     /// <summary>
+    /// Each side's leg bones' handles (<see cref="LegBones"/>).
+    /// </summary>
+    readonly HashSet<ushort>[] _legs;
+
+    /// <summary>
+    /// The clavicles' handles.
+    /// </summary>
+    readonly HashSet<ushort> _clavicles;
+
+    /// <summary>
     /// The skins searched: every human vertex, each side's arm vertices and the pelvis vertices (<see cref="Skin"/>).
     /// </summary>
     readonly int[][] _skins;
@@ -171,14 +203,18 @@ public sealed class SkinConform
 
         _pulls = pulls;
         bool shell = pulls.HasFlag(SkinPull.Shell);
-        _pulled = Handles(kenshi, shell ? [.. Bones, .. ShellBones] : Bones);
+        _pulled = Handles(kenshi, shell ? [.. Bones, .. ShellBones] : pulls.HasFlag(SkinPull.Bulky) ? [.. Bones, "Bip01 Neck"] : Bones);
         _arms = [.. ArmBones.Select(side => Handles(kenshi, shell ? side.Skip(1) : side))];
+        _legs = [.. LegBones.Select(side => Handles(kenshi, side))];
+        _clavicles = Handles(kenshi, ["Bip01 L Clavicle", "Bip01 R Clavicle"]);
         _skins =
         [
             [.. Enumerable.Range(0, _skin.Length)],
             SkinOf(human, Handles(kenshi, ArmSkinBones[0])),
             SkinOf(human, Handles(kenshi, ArmSkinBones[1])),
             SkinOf(human, Handles(kenshi, PelvisSkinBones)),
+            SkinOf(human, _legs[0]),
+            SkinOf(human, _legs[1]),
         ];
         _pelvis = kenshi.Position("Bip01 Pelvis");
     }
@@ -194,7 +230,7 @@ public sealed class SkinConform
     static int[] SkinOf(HumanBody human, HashSet<ushort> bones) => [.. Enumerable.Range(0, human.Positions.Length).Where(v => bones.Contains(human.Bones[v]))];
 
     /// <summary>
-    /// The skins of <see cref="_skins"/>: all, the left arm, the right arm, the pelvis.
+    /// The skins of <see cref="_skins"/>: all, the left arm, the right arm, the pelvis, the left leg, the right leg.
     /// </summary>
     enum Skin
     {
@@ -202,6 +238,8 @@ public sealed class SkinConform
         LeftArm,
         RightArm,
         Pelvis,
+        LeftLeg,
+        RightLeg,
     }
 
     /// <summary>
@@ -233,16 +271,34 @@ public sealed class SkinConform
     (Skin Skin, float Share) Target(Vector3 position, Dictionary<ushort, float> weights)
     {
         float torso = weights.Where(p => _pulled.Contains(p.Key)).Sum(p => p.Value);
+        bool bulky = _pulls.HasFlag(SkinPull.Bulky);
+        if (bulky && position.Y < _pelvis.Y - GroinDepth && MathF.Abs(position.X) < Crotch) return InnerLeg(weights);
         if (position.Y < _pelvis.Y && MathF.Abs(position.X) < Crotch)
             return _pulls.HasFlag(SkinPull.Groin) && position.Z > _pelvis.Z ? (Skin.Pelvis, torso) : (Skin.All, 0);
 
         float left = weights.Where(p => _arms[0].Contains(p.Key)).Sum(p => p.Value);
         float right = weights.Where(p => _arms[1].Contains(p.Key)).Sum(p => p.Value);
         float arm = MathF.Max(left, right);
+        if (bulky && arm > torso && Clavicle(weights) * 2 > arm) return (Skin.All, torso + arm);
         if (_pulls.HasFlag(SkinPull.Arms) && arm > torso) return (left >= right ? Skin.LeftArm : Skin.RightArm, arm);
 
         return (Skin.All, _pulls.HasFlag(SkinPull.Torso) ? torso : 0);
     }
+
+    /// <summary>
+    /// An inner leg's skin (<see cref="SkinPull.Bulky"/>): the leg carrying it more, by its weight on that leg.
+    /// </summary>
+    (Skin Skin, float Share) InnerLeg(Dictionary<ushort, float> weights)
+    {
+        float left = weights.Where(p => _legs[0].Contains(p.Key)).Sum(p => p.Value);
+        float right = weights.Where(p => _legs[1].Contains(p.Key)).Sum(p => p.Value);
+        return left >= right ? (Skin.LeftLeg, left) : (Skin.RightLeg, right);
+    }
+
+    /// <summary>
+    /// A vertex's weight on the clavicles.
+    /// </summary>
+    float Clavicle(Dictionary<ushort, float> weights) => weights.Where(p => _clavicles.Contains(p.Key)).Sum(p => p.Value);
 
     /// <summary>
     /// Each vertex's pull: towards the nearest point of its target skin by its distance outside it less the margin, faded by distance and scaled

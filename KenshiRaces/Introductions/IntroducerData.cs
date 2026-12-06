@@ -92,6 +92,12 @@ static class IntroducerData
         [Races.ShekdomFemaleCharacter] = "Shekdom woman",
         [Races.VulpanMaleCharacter] = "Vulpan man",
         [Races.VulpanFemaleCharacter] = "Vulpan woman",
+        [Races.DuskVulpanMaleCharacter] = "Dusk Vulpan man",
+        [Races.DuskVulpanFemaleCharacter] = "Dusk Vulpan woman",
+        [Races.CheroponMaleCharacter] = "Cheropon man",
+        [Races.CheroponFemaleCharacter] = "Cheropon woman",
+        [Races.LeviathanMaleCharacter] = "Leviathan man",
+        [Races.LeviathanFemaleCharacter] = "Leviathan woman",
     };
 
     /// <summary>
@@ -185,10 +191,11 @@ static class IntroducerData
     const int PayAction = 203, IntroduceAction = 204, FreeCondition = 205, MoneyCondition = 206;
 
     /// <summary>
-    /// The first of the group-loaded condition DIALOG_ACTIONs (<see cref="GroupLoaded"/>), one per race in <see cref="Races.Groups"/> order, and
-    /// of the race-loaded ones (<see cref="RaceLoaded"/>), one per subrace in <see cref="Races.All"/> order.
+    /// The first of the group-loaded condition DIALOG_ACTIONs (<see cref="GroupLoaded"/>), one per race in <see cref="Races.Groups"/> order (from
+    /// 270, room for 30), and of the race-loaded ones (<see cref="RaceLoaded"/>), one per subrace in <see cref="Races.All"/> order (from 240, room
+    /// for 30). The groups' started at 230 until an eleventh race reached 240; nothing saved refers to them.
     /// </summary>
-    const int FirstLoadedCondition = 230, FirstRaceCondition = 240;
+    const int FirstLoadedCondition = 270, FirstRaceCondition = 240;
 
     /// <summary>
     /// The game's DIALOG_ACTION numbers used: DA 8 TAKE_MONEY, DC 2 PLAYERMONEY (compare by 0: at least the value, 1: below it).
@@ -348,7 +355,11 @@ static class IntroducerData
             "The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?",
         [Races.OwlkindGroup] = "An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons.",
         [Races.ShekGroup] = "Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. A man or a woman?",
-        [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. A man or a woman?",
+        [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. Red or dusk, man or woman?",
+        [Races.CheroponGroup] =
+            "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
+        [Races.LeviathanGroup] =
+            "The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?",
     };
 
     /// <summary>
@@ -366,6 +377,8 @@ static class IntroducerData
         [Races.OwlkindGroup] = "The owl people.",
         [Races.ShekGroup] = "The red Shek with antlers.",
         [Races.VulpanGroup] = "The fox people.",
+        [Races.CheroponGroup] = "The fox-bats.",
+        [Races.LeviathanGroup] = "The shark people.",
     };
 
     /// <summary>
@@ -397,6 +410,12 @@ static class IntroducerData
         [Races.ShekdomFemaleCharacter] = "A Shekdom woman.",
         [Races.VulpanMaleCharacter] = "A Vulpan man.",
         [Races.VulpanFemaleCharacter] = "A Vulpan woman.",
+        [Races.DuskVulpanMaleCharacter] = "A dusk Vulpan man, black with blue fur.",
+        [Races.DuskVulpanFemaleCharacter] = "A dusk Vulpan woman, black with a blue ruff.",
+        [Races.CheroponMaleCharacter] = "A Cheropon man.",
+        [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
+        [Races.LeviathanMaleCharacter] = "A Leviathan man.",
+        [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
     };
 
     /// <summary>

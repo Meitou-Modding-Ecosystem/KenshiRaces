@@ -3,10 +3,10 @@
 [Français](translations/fr/README.md) · [Deutsch](translations/de/README.md) · [Español](translations/es/README.md) · [Italiano](translations/it/README.md) · [Português do Brasil](translations/pt-BR/README.md) · [Русский](translations/ru/README.md) · [日本語](translations/ja/README.md) · [한국어](translations/ko/README.md) · [简体中文](translations/zh-CN/README.md)
 
 New races for [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) on the game's human skeletons, playable in the character
-editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), the Shekdom (male and female, an antlered subrace of the game's Shek), the Vulpan (barefoot fox people, male and female), an animation library of 217 clips for every human-skeleton race (Kenshi Animations), and the framework
+editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), the Shekdom (male and female, an antlered subrace of the game's Shek), the Vulpan (barefoot fox people, male and female, red or dusk: black and blue), the Cheropon (barefoot fox-bats with folded wings and a wagging spaded tail, male and female), the Leviathan (shark people, the men heavily muscled, male and female), an animation library of 217 clips for every human-skeleton race (Kenshi Animations), and the framework
 other mods add their own races and subraces with. GPL-3.0-or-later.
 
-- **Mod order:** Kenshi Animations (optional: the extra clips), then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...: Shekdom, ...: Vulpan, ...; each subrace of a game race is its own pack)
+- **Mod order:** Kenshi Animations (optional: the extra clips), then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...: Shekdom, ...: Vulpan, ...: Cheropon, ...: Leviathan, ...; each subrace of a game race is its own pack)
   ([packages](docs/kenshi-races.md#packages)). Race packs go above other mods that link animations to races (Husbandry, ...), and a race mod
   that doesn't use Kenshi Races goes above Kenshi Animations: those mods link their clips in their data phase, which only sees the races of
   mods loaded before them ([docs/animations.md](docs/animations.md#mod-order)).
@@ -23,7 +23,7 @@ other mods add their own races and subraces with. GPL-3.0-or-later.
 - Agent rules for the engine pin, versions, CI and releases: [CLAUDE.md](CLAUDE.md) (same as `AGENTS.md`); step-by-step procedures:
   `.claude/skills/meitou-engine-release`.
 - Checking a built mod against the newest Meitou release (CI does it on every PR): [docs/refcheck.md](docs/refcheck.md).
-- Publishing the mod to the Steam Workshop for the first time, then on every release: [docs/steam-workshop.md](docs/steam-workshop.md).
+- Publishing every package to the Steam Workshop in one run (`tools/Publish-Workshop.ps1`), first time and after releases: [docs/steam-workshop.md](docs/steam-workshop.md).
 - Turning `.glb` models (Meshy, Hi3D, Blender) into buildable structures, no FCS needed: [docs/structures.md](docs/structures.md);
   getting a generated model's polycount, size and textures right first: [docs/model-prep.md](docs/model-prep.md).
 

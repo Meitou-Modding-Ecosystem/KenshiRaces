@@ -43,7 +43,30 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     /// <summary>
     /// The skin-tone body mask's path (white where the skin takes the editor's skin tone), empty without <see cref="SkinTone"/>.
     /// </summary>
-    public string Mask => SkinTone || PlateTone || RedTone ? File("_mask.dds") : "";
+    public string Mask => SkinTone || PlateTone || RedTone || GameBody ? File("_mask.dds") : "";
+
+    /// <summary>
+    /// Whether the body is the game's own human body with parts merged into it (imported with <c>human</c>, docs/race-import.md "Human body"):
+    /// it keeps the human's uv layout, face poses and weights, so the subrace keeps its model's editor limits (every body slider), and it has
+    /// the human's skinny and strong normal maps (<see cref="SkinnyNormals"/>, <see cref="StrongNormals"/>) and skin-tone mask.
+    /// </summary>
+    internal bool GameBody { get; init; }
+
+    /// <summary>
+    /// The normal map of a lean build's path, empty without <see cref="GameBody"/>.
+    /// </summary>
+    internal string SkinnyNormals => GameBody ? File("_n_skinny.dds") : "";
+
+    /// <summary>
+    /// The normal map of a strong build's path, empty without <see cref="GameBody"/>.
+    /// </summary>
+    internal string StrongNormals => GameBody ? File("_n_strong.dds") : "";
+
+    /// <summary>
+    /// The choices of parts the editor offers for this body (docs/kenshi-races.md "Options", <see cref="RaceOptions"/>), e.g. which horns; empty
+    /// for none.
+    /// </summary>
+    internal IReadOnlyList<RaceOption> Options { get; init; } = [];
 
     /// <summary>
     /// Whether the editor's skin tone tints the body's bright plates (imported <c>platetone</c>, docs/race-import.md "Plate tone"): the mask covers
@@ -64,6 +87,18 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal RaceHair? Hair { get; init; }
 
     /// <summary>
+    /// Whether the editor's Breast size slider is offered for this female body (<see cref="RaceRecords.BustEditorLimits"/>): its bust rides the
+    /// female rig's Boob bones cleanly (docs/kenshi-races.md "Character editor").
+    /// </summary>
+    internal bool BustSlider { get; init; }
+
+    /// <summary>
+    /// The tail hung on the body's pelvis and wagged (docs/kenshi-races.md "Tails", <see cref="RaceTails"/>), null for none (a tail modelled into
+    /// the body rides the pelvis without wagging).
+    /// </summary>
+    public RaceTail? Tail { get; init; }
+
+    /// <summary>
     /// The hairstyle's mesh path.
     /// </summary>
     internal string HairMesh => File("_hair.mesh");
@@ -75,10 +110,56 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
 }
 
 /// <summary>
+/// A choice of parts on a body (docs/kenshi-races.md "Options"): imported as the parts of one option (docs/race-import.md "Options"), each
+/// folded away by its pose <c>&lt;Key&gt;_&lt;n&gt;_off</c> (n from 1, in attach order), and offered in the character editor's FACE tab as a list.
+/// </summary>
+/// <param name="Key">The option's name, as the import's (e.g. <c>horns</c>); also the look record's key for the choice.</param>
+/// <param name="Caption">The editor row's caption.</param>
+/// <param name="Choices">The choices' names: first none of the parts, then each part in attach order.</param>
+/// <param name="Default">The choice a look without one shows.</param>
+internal sealed record RaceOption(string Key, string Caption, IReadOnlyList<string> Choices, int Default = 1)
+{
+    /// <summary>
+    /// The pose that folds away part <paramref name="choice"/> (from 1).
+    /// </summary>
+    public string OffPose(int choice) => $"{Key}_{choice}_off";
+
+    /// <summary>
+    /// The pose weights that show <paramref name="choice"/> (0: none): every other part's pose at 1, its own at 0.
+    /// </summary>
+    public IEnumerable<KeyValuePair<string, float>> Weights(int choice) =>
+        Enumerable.Range(1, Choices.Count - 1).Select(part => KeyValuePair.Create(OffPose(part), part == choice ? 0f : 1f));
+}
+
+/// <summary>
 /// A body's own hairstyle (<see cref="RaceBody.Hair"/>): its ATTACHMENT's id, and the COLOR_DATA's id and colour (<c>0xRRGGBB</c>, the tint the
 /// race import logs) that give its look as modelled.
 /// </summary>
 internal sealed record RaceHair(string Id, string ColourId, int Colour);
+
+/// <summary>
+/// A tail baked by the race import's <c>tail</c> command (docs/race-import.md "Tails") and placed on one body by its <c>tailfit</c>: the poses
+/// <c>&lt;Stem&gt;_0.mesh</c> to <c>&lt;Stem&gt;_&lt;Steps - 1&gt;.mesh</c>, from bent fully to one side to fully to the other, coloured by
+/// <c>&lt;Stem&gt;_d.dds</c>, found by bare name in the pack's <c>items/races</c>; hung on <c>Bip01 Pelvis</c> at <paramref name="Offset"/> turned
+/// by <paramref name="Rotation"/>, both in the bone's frame (the values <c>tailfit</c> logs).
+/// </summary>
+/// <param name="Stem">The poses' common name, e.g. <c>kenshiraces_cheropontail</c>; unique across mods.</param>
+/// <param name="Steps">How many poses were baked (the import's <c>steps</c>).</param>
+/// <param name="Offset">The tail's base from the pelvis joint, in the bone's frame and game units.</param>
+/// <param name="Rotation">The turn from the bone's frame to the body's axes, in which the poses are modelled.</param>
+public sealed record RaceTail(string Stem, int Steps, System.Numerics.Vector3 Offset, System.Numerics.Quaternion Rotation)
+{
+    /// <summary>
+    /// The bone the tail hangs on.
+    /// </summary>
+    public const string Bone = "Bip01 Pelvis";
+
+    /// <summary>
+    /// The bone mesh name of pose <paramref name="step"/>: its mesh, then the colour texture after the debris renderer's texture mark (engine
+    /// <c>DebrisPiece.TextureMark</c>), since no record gives the loose mesh a material.
+    /// </summary>
+    public string Mesh(int step) => $"{Stem}_{step}.mesh?{Stem}_d.dds";
+}
 
 /// <summary>
 /// A CHARACTER of a subrace: what the console's <c>spawn</c> and squads use.

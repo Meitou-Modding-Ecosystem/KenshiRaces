@@ -35,6 +35,8 @@ public sealed class ManifestTests
         new(Races.OwlkindFolder, typeof(KenshiRacesOwlkind.OwlkindPack), KenshiRacesOwlkind.OwlkindPack.Id, KenshiRacesMod.Id),
         new(Races.ShekdomFolder, typeof(KenshiRacesShekdom.ShekdomPack), KenshiRacesShekdom.ShekdomPack.Id, KenshiRacesMod.Id),
         new(Races.VulpanFolder, typeof(KenshiRacesVulpan.VulpanPack), KenshiRacesVulpan.VulpanPack.Id, KenshiRacesMod.Id),
+        new(Races.CheroponFolder, typeof(KenshiRacesCheropon.CheroponPack), KenshiRacesCheropon.CheroponPack.Id, KenshiRacesMod.Id),
+        new(Races.LeviathanFolder, typeof(KenshiRacesLeviathan.LeviathanPack), KenshiRacesLeviathan.LeviathanPack.Id, KenshiRacesMod.Id),
     ];
 
     public static TheoryData<string> Folders => [.. All.Select(p => p.Folder)];
@@ -90,6 +92,22 @@ public sealed class ManifestTests
         Assert.Equal(All.Select(p => p.Folder), packages.Select(p => p.GetProperty("folder").GetString()));
         Assert.All(packages, p => Assert.Matches("^kenshi-(animations|races(-[a-z]+)?)$", p.GetProperty("slug").GetString()));
         Assert.Equal(packages.Count, packages.Select(p => p.GetProperty("slug").GetString()).Distinct().Count());
+    }
+
+    [Fact]
+    public void Every_package_has_a_Workshop_description_without_double_quotes()
+    {
+        // tools/Publish-Workshop.ps1 takes each item's title and description from these sections (docs/steam-workshop.md).
+        string text = File.ReadAllText(RepoFile("docs/kenshi-races.md")).Replace("\r\n", "\n");
+        int start = text.IndexOf("\n## Workshop descriptions\n", StringComparison.Ordinal);
+        Assert.True(start >= 0, "docs/kenshi-races.md has no '## Workshop descriptions' section.");
+
+        int end = text.IndexOf("\n## ", start + 1, StringComparison.Ordinal);
+        string section = end < 0 ? text[start..] : text[start..end];
+        var headings = System.Text.RegularExpressions.Regex.Matches(section, @"^### (.+) \(`([A-Za-z]+)`\)$", System.Text.RegularExpressions.RegexOptions.Multiline);
+
+        Assert.Equal(All.Select(p => p.Folder), headings.Select(h => h.Groups[2].Value));
+        Assert.DoesNotContain('"', section);
     }
 
     /// <summary>
