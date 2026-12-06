@@ -7,7 +7,7 @@ namespace KenshiRaces;
 
 /// <summary>
 /// The choices of parts on a body (docs/kenshi-races.md "Options", <see cref="RaceOption"/>), e.g. a tiefling's horns: a list on the character
-/// editor's FACE tab for each option of the shown character's body (engine docs/modding.md "Character editor rows"), its choice kept on the look
+/// editor's HAIR tab for each option of the shown character's body (engine docs/modding.md "Character editor rows"), its choice kept on the look
 /// record, shown by the body's poses (engine "Look extras": every part not chosen folded away), and rolled for each generated character. A race
 /// pack calls <see cref="Add"/> from its <c>Initialize</c>.
 /// </summary>
@@ -37,10 +37,10 @@ public static class RaceOptions
         table.TryGetValue(race.StringId, out var subrace) ? subrace.Body(female).Options : [];
 
     /// <summary>
-    /// A list on the FACE tab for each option of the body.
+    /// A list on the HAIR tab for each option of the body: its five rows leave it in view, where the FACE tab's face sliders push it below the fold.
     /// </summary>
-    static IEnumerable<LookRow> Rows(Dictionary<string, Subrace> table, GameRecord race, bool female) =>
-        OptionsOf(table, race, female).Select(o => LookRow.Choice(EditorTab.Face, o.Key, o.Caption, o.Choices, o.Default));
+    internal static IEnumerable<LookRow> Rows(Dictionary<string, Subrace> table, GameRecord race, bool female) =>
+        OptionsOf(table, race, female).Select(o => LookRow.Choice(EditorTab.Hair, o.Key, o.Caption, o.Choices, o.Default));
 
     /// <summary>
     /// The pose weights that show each option's choice on the look (its default without one); null for a body without options.
@@ -62,13 +62,13 @@ public static class RaceOptions
         Extras(OptionsOf(table, race, female), o => ModLooks.Int(look, mod, o.Key, o.Default));
 
     /// <summary>
-    /// The roll: a generated character (not a unique one's own body file) and the editor's RANDOMISE of the FACE tab or of all take one of the
+    /// The roll: a generated character (not a unique one's own body file) and the editor's RANDOMISE of the HAIR tab or of all take one of the
     /// parts at random for each option (never none).
     /// </summary>
     static LookRoll Roll(Dictionary<string, Subrace> table) => context =>
     {
         if (context.FromBodyFile) return;
-        if (context.InEditor && context.Tab is { } tab && tab != EditorTab.Face) return;
+        if (context.InEditor && context.Tab is { } tab && tab != EditorTab.Hair) return;
 
         foreach (var option in OptionsOf(table, context.Race, context.Female))
             context.Set(option.Key, context.Random.Int(1, option.Choices.Count - 1));

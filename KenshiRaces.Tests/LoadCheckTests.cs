@@ -49,6 +49,22 @@ public sealed class LoadCheckTests
     }
 
     [Fact]
+    public void A_warning_with_only_other_mods_records_does_not_send_players_to_Kenshi_Races()
+    {
+        MissingRecord[] missing =
+        [
+            new("3-Bandit Variety.mod", ["Dust Bandit"]),
+            new("41-Subspecies.mod", ["Hyena"]),
+        ];
+
+        var lines = WarningText.ForSave(missing);
+
+        Assert.Equal(["- Bandit Variety.mod: Dust Bandit", "- Subspecies.mod: Hyena"], lines.Skip(1).Take(2));
+        Assert.Equal(WarningText.ClosingOtherMods, lines[^1]);
+        Assert.DoesNotContain("its packs", lines[^1], StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Every_subrace_record_is_owned_by_its_pack()
     {
         foreach (var subrace in Races.All)
