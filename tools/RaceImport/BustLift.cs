@@ -41,14 +41,14 @@ public static class BustLift
 
     /// <summary>
     /// The fade below the band is this many times the lift long, and at least <see cref="MinFade"/>, so the chest below stretches by at most
-    /// 1.75 (a narrow Gaussian stretched the bust into a cone: Matthew, 2026-11-23).
+    /// 1.75 (a narrow Gaussian stretched the bust into a cone: observed in game, 2026-11-23).
     /// </summary>
     const float FadePerLift = 2, MinFade = 1.5f;
 
     /// <summary>
     /// The fade above the band ends this far above the clavicles' joint (the neck's base), so the whole upper chest shares the squash evenly
     /// and the bust's top slopes gently down from the collar (a fade reaching into the neck, whose models' vertices ride the head, left a ledge
-    /// above the bust: Matthew, 2026-11-24). It is at least <see cref="MinTopPerLift"/> times the lift long, so it never folds.
+    /// above the bust: observed in game, 2026-11-24). It is at least <see cref="MinTopPerLift"/> times the lift long, so it never folds.
     /// </summary>
     const float TopOverClavicle = 0.4f, MinTopPerLift = 1.4f;
 

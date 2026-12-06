@@ -48,7 +48,8 @@ height less 40 pixels at each end and scrolls its lines, so OK stays on screen:
 - at start, when no race pack is loaded;
 - after each loaded save whose platoon files (read off the tick thread from the save folder, which still names the records it was made with)
   name a CHARACTER or a look's `race` the data lacks: one line per mod, a Kenshi Races record by its pack's folder and any other by its data
-  file, with up to six character names, and the advice not to save.
+  file, with up to six character names, and the advice not to save. Only a warning naming a Kenshi Races pack tells players to enable
+  Kenshi Races and its packs; one naming only other mods says none of them come from Kenshi Races.
 
 It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is loaded below it) only the
 loader's own refusal notice shows.
@@ -147,10 +148,11 @@ The pelvis carries no tail bones, so the tail rides the hips' turn and sway but 
 A body can carry several parts of which the player picks one: an option (`RaceBody.Options`, internal: a `RaceOption` of a key, a caption and
 its choices, the first `None`). The race import merges every part of an option into the mesh with a pose of its own, `<key>_<n>_off`, that
 folds that part onto its bone joint ([attachments](race-import.md#attachments)); the pack calls `RaceOptions.Add(c, <its subraces>)` from
-`Initialize`, which adds a list to the character editor's FACE tab (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
+`Initialize`, which adds a list to the character editor's HAIR tab, below the hair colour (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
 on the look record, and sets the folds of every part not chosen (engine "Look extras"), so the editor shows a change at once. A generated
-character, and the editor's RANDOMISE of the FACE tab or of everything, takes one of the parts at random (never `None`); a unique character's
-body file keeps its own. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
+character, and the editor's RANDOMISE of the HAIR tab or of everything, takes one of the parts at random (never `None`); a unique character's
+body file keeps its own. Mod rows come after the game's own, and on the FACE tab a Scorchlander's 23 face sliders put the list out of view
+(**Observed**, 2026-12-06), so options go on HAIR, which has five rows. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
 level-of-detail copies, so a far character's horns fold the same way.
 
 ## Records
@@ -167,8 +169,8 @@ needs no game:
   (`RaceBody.SkinTone`, the plate and red tones' masks) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
   (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone, `kenshiraces_editor_plates.xml` and
   `kenshiraces_editor_reds.xml` with the plate and red tones). The game's own body (`RaceBody.GameBody`, internal: the tieflings) takes its
-  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` (the Scorchlander's
-  `editor_data_sundemon.xml`).
+  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` unless the body names its
+  own (the tieflings' `kenshiraces_editor_tiefling.xml`).
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
@@ -225,6 +227,8 @@ On its own it changes nothing you can see: other mods play its clips. Kenshi Rac
 
 **Requires** MeitouClient. Put it above Kenshi Races and every other animation mod (Husbandry...) in the mod list.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races (`KenshiRaces`)
 
 The framework behind the Kenshi Races packs. It adds no race by itself; subscribe to the race packs you want.
@@ -236,6 +240,8 @@ The framework behind the Kenshi Races packs. It adds no race by itself; subscrib
 **Requires** MeitouClient. Kenshi Animations is optional and adds its clips to every race.
 
 **Load order:** Kenshi Animations (optional), Kenshi Races, then the race packs.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Leoma (`KenshiRacesLeoma`)
 
@@ -249,6 +255,8 @@ Men and women, playable in the character editor.
 - **Tougher:** chest, stomach, arms and legs take 20% more damage before failing
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Crevan (`KenshiRacesCrevan`)
 
@@ -264,6 +272,8 @@ Men and women, playable in the character editor.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`)
 
 Crab people from the shallows past the end of the world: the crabman, the crab queen, the spider crab and the ghost crab. Shells like plate
@@ -277,6 +287,8 @@ armour, claws like hammers, and no idea what to do with a sword.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Tiefling (`KenshiRacesTiefling`)
 
 Horned, tailed people of the Scorchlands. Nobody knows where they come from, and they don't say. Don't ask about the horns.
@@ -285,6 +297,8 @@ Men and women with a Scorchlander's body, face and skills, a spaded tail that wa
 the character editor.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Batfolk (`KenshiRacesBatfolk`)
 
@@ -295,6 +309,8 @@ Men and women with human faces, hair and face sliders. A Greenlander's skills.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Wolfkin (`KenshiRacesWolfkin`)
 
 They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs.
@@ -302,6 +318,8 @@ They hear you coming a mile off, and they run in packs. Loyal to the bone, once 
 Men and women with human faces, hair and face sliders, and wolf ears. A Greenlander's skills.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Beepbot (`KenshiRacesBeepbot`)
 
@@ -311,6 +329,8 @@ A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy wea
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Katlon (`KenshiRacesKatlon`)
 
 A skeletal robot with a broad, swept-back helmet head, built for something nobody remembers.
@@ -318,6 +338,8 @@ A skeletal robot with a broad, swept-back helmet head, built for something nobod
 A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Chibot (`KenshiRacesChibot`)
 
@@ -328,6 +350,8 @@ A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy wea
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Catlady (`KenshiRacesCatlady`)
 
 A skeletal robot with cat ears in a long rag dress. Whoever built her had a sense of humour.
@@ -335,6 +359,8 @@ A skeletal robot with cat ears in a long rag dress. Whoever built her had a sens
 A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Owlkind (`KenshiRacesOwlkind`)
 
@@ -344,6 +370,8 @@ Men and women with feathered, beaked heads and taloned hands and feet. A Greenla
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Shekdom (`KenshiRacesShekdom`)
 
 Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them.
@@ -352,6 +380,8 @@ Men and women, a subrace of the game's Shek with the Shek's strength, skills and
 red to black.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Vulpan (`KenshiRacesVulpan`)
 
@@ -365,6 +395,8 @@ Men and women with their own heads and tails, red or dusk (black and blue).
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ### Kenshi Races: Cheropon (`KenshiRacesCheropon`)
 
 Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that never stops twitching. They hear a coin drop across town.
@@ -374,6 +406,8 @@ Men and women with their own heads, folded bat wings and a tail that wags. A Gre
 - **Gear:** barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
 
@@ -386,6 +420,8 @@ trousers. A Greenlander's skills.
 - **Gear:** no hats; no hat fits round a shark's head
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ## Character editor
 
@@ -407,6 +443,11 @@ Skin-toned races (`RaceBody.SkinTone`; none of Kenshi Races' own now) use `kensh
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.
+
+The tieflings use `kenshiraces_editor_tiefling.xml`: the Scorchlander's sliders and ranges (the game's `editor_data_sundemon.xml`) with a Skin
+Tone slider of 11 colours from red through crimson, magenta, purple (the middle, so the editor's default), violet, indigo, blue and deep blue to
+near black (`RaceBody.EditorLimits`, internal). Their body is the game's human body, so a colour multiplies its bare skin (about 204, 143, 112)
+the same way and head and body take it together.
 
 The chibot uses `kenshiraces_editor_plates.xml`: `kenshiraces_editor.xml` with a Skin Tone slider over her light plates only
 ([plate tone](race-import.md#plate-tone)), from white (her own dusty tan, the default, `mid="0"`) through 214/208/204, 172/166/164, 132/128/128

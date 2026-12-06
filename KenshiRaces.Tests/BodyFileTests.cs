@@ -275,6 +275,26 @@ public sealed class BodyFileTests
         Assert.InRange(darker[^1], 0, 0.35f);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_tiefling_editor_limits_run_the_skin_tone_from_red_through_purple_and_blue_to_near_black(bool female)
+    {
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_tiefling.xml"), female, 0.2f);
+
+        Assert.NotNull(limits);
+        Assert.Contains(limits.Ranges, r => r.Name == "Stomach");
+        Assert.Equal(female, limits.Ranges.Any(r => r.Name == "Breast size"));
+        var tone = Assert.Single(limits.Colours, c => c.Name == "Skin Tone");
+        var bareSkin = new Vector3(204, 143, 112) / 255f;
+        var skin = tone.Colours.Select(c => c * bareSkin).ToList();
+        Assert.True(skin[0].X > 2 * skin[0].Y && skin[0].X > 2 * skin[0].Z, "starts red");
+        var middle = skin[tone.Mid / 10];
+        Assert.True(middle.X > 1.5f * middle.Y && middle.Z > 1.5f * middle.Y, "purple in the middle");
+        Assert.True(skin[^3].Z > 1.5f * skin[^3].X && skin[^3].Z > skin[^3].Y, "blue near the end");
+        Assert.InRange(skin[^1].X + skin[^1].Y + skin[^1].Z, 0, 0.3f);
+    }
+
     /// <summary>
     /// The Shekdom keep the model's own build (<c>rigid</c> without <c>conform</c>, docs/kenshi-races.md "Bodies"): pulled under the human skin
     /// their belly was about 2 units deep front to back, which read as a pinched waist in a deep crouch (<c>kr_mounted_crossbow</c>) and left the
@@ -311,6 +331,27 @@ public sealed class BodyFileTests
         var over = sub.BoneAssignments.Where(a => a.BoneIndex is 2 or 7 && a.Weight > 0.01f && positions[a.VertexIndex].Y > 9.96f + HipWeights.Above);
 
         Assert.Empty(over);
+    }
+
+    /// <summary>
+    /// The tieflings' ram horns (docs/race-import.md "Attachments", placed as the reference model) root in the top sides of the skull and curl out
+    /// and away: higher than the head's top, reaching half a unit past its sides, and nowhere down by the eyes (they hung to the cheeks before).
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_tieflingmale")]
+    [InlineData("kenshiraces_tieflingfemale")]
+    public void The_tieflings_ram_horns_curl_out_from_the_top_of_the_skull(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var positions = Assert.Single(mesh.SubMeshes).VertexData!.ReadPositions()!;
+        var horns = mesh.Poses.Single(p => p.Name == "horns_1_off").Vertices.Select(v => positions[v.Index]).ToArray();
+        var body = positions[..(int)mesh.Poses.Where(p => p.Name.StartsWith("horns_")).Min(p => p.Vertices.Min(v => v.Index))];
+        float top = body.Max(p => p.Y);
+        float side = body.Where(p => p.Y > top - 1.5f).Max(p => MathF.Abs(p.X));
+
+        Assert.True(horns.Max(p => p.Y) > top, $"horns top {horns.Max(p => p.Y)} under the head's {top}");
+        Assert.True(horns.Max(p => MathF.Abs(p.X)) > side + 0.5f, $"horns reach {horns.Max(p => MathF.Abs(p.X))}, the head {side}");
+        Assert.True(horns.Min(p => p.Y) > top - 1.3f, $"horns hang to {horns.Min(p => p.Y)}, the head's top {top}");
     }
 
     /// <summary>

@@ -1,3 +1,7 @@
+using Meitou.Data;
+using Meitou.Data.Characters;
+using Meitou.Data.Fcs;
+
 namespace KenshiRaces.Tests;
 
 /// <summary>
@@ -21,6 +25,23 @@ public sealed class RaceOptionsTests
     {
         Assert.All(RaceOptions.Extras([Horns], _ => 0)!.PoseWeights!.Values, w => Assert.Equal(1, w));
         Assert.Equal(0, RaceOptions.Extras([Horns], _ => 9)!.PoseWeights!["horns_2_off"]);
+    }
+
+    [Fact]
+    public void The_list_sits_on_the_hair_tab_where_the_face_sliders_cannot_push_it_out_of_view()
+    {
+        string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
+        var file = new FcsFile();
+        file.Records.Add(new FcsRecord { StringId = Races.TieflingRace, RecordType = FcsRecordType.Race, Name = "tiefling" });
+        FcsWriter.WriteFile(file, path);
+        var order = new LoadOrder();
+        order.Entries.Add(new LoadOrderEntry("test.mod", path));
+        var race = GameDatabase.Load(order).Find(Races.TieflingRace)!;
+        var table = new Dictionary<string, Subrace> { [Races.TieflingRace] = Races.Tiefling };
+
+        var row = Assert.Single(RaceOptions.Rows(table, race, female: true));
+
+        Assert.Equal((EditorTab.Hair, "horns", LookRowKind.Choice, 1), (row.Tab, row.Key, row.Kind, row.Default));
     }
 
     [Fact]
