@@ -69,7 +69,7 @@ public sealed class BodyConform
 
     /// <summary>
     /// Within this distance of a kept vertex (a tail's) the correction fades to nothing, so the body around a tail's root is not pulled in under
-    /// it (a notch: Matthew, male Leoma, 2026-11-23).
+    /// it (a notch on the male Leoma, observed in game, 2026-11-23).
     /// </summary>
     const float KeptReach = 1.5f;
 

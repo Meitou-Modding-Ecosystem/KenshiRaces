@@ -314,6 +314,27 @@ public sealed class BodyFileTests
     }
 
     /// <summary>
+    /// The tieflings' ram horns (docs/race-import.md "Attachments", placed as the reference model) root in the top sides of the skull and curl out
+    /// and away: higher than the head's top, reaching half a unit past its sides, and nowhere down by the eyes (they hung to the cheeks before).
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_tieflingmale")]
+    [InlineData("kenshiraces_tieflingfemale")]
+    public void The_tieflings_ram_horns_curl_out_from_the_top_of_the_skull(string stem)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var positions = Assert.Single(mesh.SubMeshes).VertexData!.ReadPositions()!;
+        var horns = mesh.Poses.Single(p => p.Name == "horns_1_off").Vertices.Select(v => positions[v.Index]).ToArray();
+        var body = positions[..(int)mesh.Poses.Where(p => p.Name.StartsWith("horns_")).Min(p => p.Vertices.Min(v => v.Index))];
+        float top = body.Max(p => p.Y);
+        float side = body.Where(p => p.Y > top - 1.5f).Max(p => MathF.Abs(p.X));
+
+        Assert.True(horns.Max(p => p.Y) > top, $"horns top {horns.Max(p => p.Y)} under the head's {top}");
+        Assert.True(horns.Max(p => MathF.Abs(p.X)) > side + 0.5f, $"horns reach {horns.Max(p => MathF.Abs(p.X))}, the head {side}");
+        Assert.True(horns.Min(p => p.Y) > top - 1.3f, $"horns hang to {horns.Min(p => p.Y)}, the head's top {top}");
+    }
+
+    /// <summary>
     /// The Vulpan's tail, rigged as its own chain under the pelvis, rides <c>Bip01 Pelvis</c> alone (docs/race-import.md "Human weights"): the
     /// human weights' smoothing gave its root vertices thigh weight, so it would have bent with the legs.
     /// </summary>
