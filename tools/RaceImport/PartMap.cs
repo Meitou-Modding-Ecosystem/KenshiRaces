@@ -26,6 +26,22 @@ public static class PartMap
     const float Grow = 0.8f;
 
     /// <summary>
+    /// How far either side of a fitted vertex the human vertices of its part lie that set how high the part reaches there (game units).
+    /// </summary>
+    const float Column = 0.5f;
+
+    /// <summary>
+    /// How far above the human part's top in its column a fitted vertex may still take the part.
+    /// </summary>
+    const float Above = 0.1f;
+
+    /// <summary>
+    /// How wide either side of the middle a coat's open V is at the human part's top (game units); it narrows to nothing at its depth
+    /// (<see cref="HumanRig.CollarV"/>, <see cref="AboveTop"/>).
+    /// </summary>
+    const float VHalfWidth = 0.6f;
+
+    /// <summary>
     /// The colours the game reads as parts; any other texel is no part.
     /// </summary>
     static readonly HashSet<uint> PartColours = [0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0xFF00FF, 0x00FFFF, 0xFF8000, 0x8000FF, 0x008080];
@@ -39,10 +55,11 @@ public static class PartMap
     /// <summary>
     /// Writes <paramref name="path"/> for a body of the given fitted positions, uvs and heaviest bones, with the vertices
     /// <paramref name="membrane"/> marks in <see cref="Membrane"/> and those <paramref name="unhidden"/> marks in none (attached parts); twice as
-    /// wide when <paramref name="wide"/> (a body texture with parts beside it, <see cref="Attachments"/>). Returns how many vertices got a part.
+    /// wide when <paramref name="wide"/> (a body texture with parts beside it, <see cref="Attachments"/>), the front left shown in a coat's open
+    /// collar <paramref name="collarV"/> deep (<see cref="HumanRig.CollarV"/>). Returns how many vertices got a part.
     /// </summary>
     public static int Write(string path, Vector3[] positions, Vector2[] uvs, ushort[] bones, HumanBody human, Rgba humanMap, bool[] membrane,
-        bool[]? unhidden = null, bool wide = false)
+        bool[]? unhidden = null, bool wide = false, float collarV = 0)
     {
         var map = new Rgba(wide ? 2 * Side : Side, Side);
         var parts = Grown(human, humanMap);
@@ -57,6 +74,7 @@ public static class PartMap
             int nearest = Nearest(positions[v], byBone.GetValueOrDefault(bones[v]) ?? all, human.Positions);
             uint? part = membrane[v] ? Membrane : parts[nearest];
             if (part is not { } colour) continue;
+            if (!membrane[v] && AboveTop(positions[v], colour, parts, human.Positions, collarV)) continue;
 
             Set(map, uvs[v], colour);
             marked++;
@@ -91,6 +109,26 @@ public static class PartMap
         }
 
         return grown;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="point"/> lies more than <see cref="Above"/> above every human vertex of part <paramref name="colour"/> within
+    /// <see cref="Column"/> of it across, or on the front inside the V a coat's open collar leaves <paramref name="collarV"/> deep below that
+    /// top (<see cref="VHalfWidth"/> wide at the top): a ruff, throat or upper chest carried by the chest's bone stays shown, so an open collar shows fur rather than the
+    /// coat's lining where the human's skin would be hidden (docs/race-import.md "Part map"). False where no human vertex of the part is in the
+    /// column.
+    /// </summary>
+    public static bool AboveTop(Vector3 point, uint colour, uint?[] parts, Vector3[] human, float collarV = 0)
+    {
+        float top = float.MinValue;
+        for (int i = 0; i < human.Length; i++)
+            if (parts[i] == colour && MathF.Abs(human[i].X - point.X) < Column) top = MathF.Max(top, human[i].Y);
+
+        if (top == float.MinValue) return false;
+
+        if (point.Y > top + Above) return true;
+
+        return collarV > 0 && point.Z > 0 && point.Y > top - collarV * (1 - MathF.Abs(point.X) / VHalfWidth);
     }
 
     /// <summary>

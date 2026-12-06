@@ -5,5 +5,6 @@
   "relativeTo": "HeadTop",
   "at": [0.42, -0.3, 0.25],
   "roll": 25,
-  "pitch": 10
+  "pitch": 10,
+  "option": "horns"
 }

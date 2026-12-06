@@ -3,8 +3,8 @@ using Meitou.Data.Gameplay.Bodies;
 namespace KenshiRaces;
 
 /// <summary>
-/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): eight races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin, Owlkind and Vulpan, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): ten races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
+/// Wolfkin, Owlkind, Vulpan, Cheropon and Leviathan, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
 /// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
@@ -23,7 +23,8 @@ public static class Races
         TieflingFolder = "KenshiRacesTiefling", BatfolkFolder = "KenshiRacesBatfolk", WolfkinFolder = "KenshiRacesWolfkin",
         BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
         CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind", ShekdomFolder = "KenshiRacesShekdom",
-        VulpanFolder = "KenshiRacesVulpan";
+        VulpanFolder = "KenshiRacesVulpan", CheroponFolder = "KenshiRacesCheropon",
+        LeviathanFolder = "KenshiRacesLeviathan";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -37,7 +38,8 @@ public static class Races
         CrevanRace = "18-" + FileName, SpidercrabRace = "22-" + FileName, GhostcrabRace = "24-" + FileName, TieflingRace = "26-" + FileName,
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
-        ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName;
+        ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, DuskVulpanRace = "72-" + FileName, CheroponRace = "64-" + FileName,
+        LeviathanRace = "68-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -51,7 +53,9 @@ public static class Races
         OwlkindFemaleCharacter = "44-" + FileName, OwlkindMaleCharacter = "46-" + FileName, KatlonCharacter = "48-" + FileName,
         ChibotCharacter = "51-" + FileName, CatladyCharacter = "53-" + FileName,
         ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName, VulpanMaleCharacter = "61-" + FileName,
-        VulpanFemaleCharacter = "62-" + FileName;
+        VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
+        CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
+        LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -63,7 +67,7 @@ public static class Races
     /// </summary>
     public const string LeomaGroup = "30-" + FileName, CrevanGroup = "31-" + FileName, CrabfolkGroup = "32-" + FileName, TieflingGroup = "33-" + FileName,
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName,
-        VulpanGroup = "60-" + FileName;
+        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName, LeviathanGroup = "69-" + FileName;
 
     /// <summary>
     /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
@@ -165,16 +169,59 @@ public static class Races
     };
 
     /// <summary>
+    /// Bat-eared fox-bats: a Greenlander's aptitudes, barefoot (clawed feet), and of head gear only what leaves their tall ears free, as the
+    /// Vulpan.
+    /// </summary>
+    public static readonly RaceTraits CheroponTraits = new([], [])
+    {
+        NoShoes = true,
+        HatsOnly = VulpanTraits.HatsOnly,
+    };
+
+    /// <summary>
+    /// Shark-headed people: a Greenlander's aptitudes; no hats, as no hat fits round a shark's head and dorsal fin.
+    /// </summary>
+    public static readonly RaceTraits LeviathanTraits = new([], []) { NoHats = true };
+
+    /// <summary>
+    /// The Cheropon's spaded tail (docs/race-import.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9
+    /// poses, 30 degrees of bend), placed on each body by <c>tailfit</c> with its defaults.
+    /// </summary>
+    const string CheroponTail = "kenshiraces_cheropontail";
+
+    /// <summary>
+    /// A Scorchlander's mechanics and aptitudes (strength 0.9, keen sight).
+    /// </summary>
+    public static readonly RaceTraits TieflingTraits = new([], []) { Model = RaceModel.Scorchlander };
+
+    /// <summary>
+    /// The tieflings' spaded tail (docs/race-import.md "Tails"): <c>spade tail.glb</c> baked into their own pack with the import's defaults, as
+    /// the Cheropon's.
+    /// </summary>
+    const string TieflingTail = "kenshiraces_tieflingtail";
+
+    /// <summary>
+    /// The tieflings' horns (docs/kenshi-races.md "Options"): imported <c>attach=ramhorns.glb attach=horns.glb</c>, the curled ram horns
+    /// round the ears or the short swept ones.
+    /// </summary>
+    static readonly RaceOption Horns = new("horns", "Horns", ["None", "Ram horns", "Short horns"]);
+
+    /// <summary>
+    /// The turn from <c>Bip01 Pelvis</c>'s frame to the body's axes, the same on both rigs (<c>tailfit</c>'s rotation).
+    /// </summary>
+    static readonly System.Numerics.Quaternion FromPelvis = new(-0.70711f, -0.70711f, 0f, 0f);
+
+    /// <summary>
     /// Lion people with manes and tails.
     /// </summary>
-    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body(LeomaFolder, "leomamale", true), Body(LeomaFolder, "leomafemale", true),
+    public static readonly Subrace Leoma = new("leoma", LeomaRace, Body(LeomaFolder, "leomamale", true), Body(LeomaFolder, "leomafemale", true) with { BustSlider = true },
         [new("leomamale", LeomaMaleCharacter, false), new("leomafemale", LeomaFemaleCharacter, true)], LeomaTraits);
 
     /// <summary>
     /// Feathered crow people.
     /// </summary>
     public static readonly Subrace Crevan = new("crevan", CrevanRace, Body(CrevanFolder, "crevanmale", true),
-        Body(CrevanFolder, "crevanfemale", true),
+        Body(CrevanFolder, "crevanfemale", true) with { BustSlider = true },
         [new("crevanmale", CrevanMaleCharacter, false), new("crevanfemale", CrevanFemaleCharacter, true)], CrevanTraits);
 
     /// <summary>
@@ -203,12 +250,13 @@ public static class Races
         [new("ghostcrab", GhostcrabCharacter, false)], CrabfolkTraits);
 
     /// <summary>
-    /// The tieflings: a human head and face (the Greenlander's heads, hair and face sliders) with ram horns, on horned-tailed bodies whose skin
-    /// takes the editor's skin tone with the head (<see cref="RaceBody.SkinTone"/>); a Greenlander's traits.
+    /// The tieflings: a Scorchlander's body, head and skin tones (the game's own human body, imported <c>human</c>) with a wagging spaded tail
+    /// (<see cref="RaceTails"/>) and a choice of horns (<see cref="RaceOptions"/>); a Scorchlander's traits.
     /// </summary>
-    public static readonly Subrace Tiefling = new("tiefling", TieflingRace, TonedBody(TieflingFolder, "tieflingmale", true),
-        TonedBody(TieflingFolder, "tieflingfemale", false),
-        [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)]);
+    public static readonly Subrace Tiefling = new("tiefling", TieflingRace,
+        GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns] },
+        GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns] },
+        [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)], TieflingTraits);
 
     /// <summary>
     /// Bat people: a human head and face (the Greenlander's heads, hair and face sliders) on a furred body with wing membranes along the arms,
@@ -278,8 +326,34 @@ public static class Races
     /// Fox people: their own furred, pointed-eared heads, imported <c>palms colour=&lt;high poly&gt;</c> (Meshy's rigged low poly takes its colour
     /// from the high poly), the tail riding the pelvis (<see cref="VulpanTraits"/>).
     /// </summary>
-    public static readonly Subrace Vulpan = new("vulpan", VulpanRace, Body(VulpanFolder, "vulpanmale", true), Body(VulpanFolder, "vulpanfemale", true),
+    public static readonly Subrace Vulpan = new("vulpan", VulpanRace, Body(VulpanFolder, "vulpanmale", true),
+        Body(VulpanFolder, "vulpanfemale", true) with { BustSlider = true },
         [new("vulpanmale", VulpanMaleCharacter, false), new("vulpanfemale", VulpanFemaleCharacter, true)], VulpanTraits);
+
+    /// <summary>
+    /// Dusk Vulpan: the Vulpan in black fur with blue: each body is the Vulpan's mesh, normal map and part map unchanged, with the colour baked
+    /// from <c>vulpanmale2.glb</c> and <c>vulpanfemale2.glb</c> (the same models recoloured).
+    /// </summary>
+    public static readonly Subrace DuskVulpan = new("duskvulpan", DuskVulpanRace, Body(VulpanFolder, "duskvulpanmale", true),
+        Body(VulpanFolder, "duskvulpanfemale", true) with { BustSlider = true },
+        [new("duskvulpanmale", DuskVulpanMaleCharacter, false), new("duskvulpanfemale", DuskVulpanFemaleCharacter, true)], VulpanTraits);
+
+    /// <summary>
+    /// Fox-bats: their own big-eared heads, the Batfolk's folded wings on their backs and a spaded tail wagging from the base of the spine
+    /// (<see cref="RaceTails"/>), imported <c>palms colour=&lt;high poly&gt; attach=batwings.glb</c> (<see cref="CheroponTraits"/>).
+    /// </summary>
+    public static readonly Subrace Cheropon = new("cheropon", CheroponRace,
+        Body(CheroponFolder, "cheroponmale", true) with { Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.098f), FromPelvis) },
+        Body(CheroponFolder, "cheroponfemale", true) with { BustSlider = true, Tail = new(CheroponTail, 9, new(0.600f, 0.045f, 1.120f), FromPelvis) },
+        [new("cheroponmale", CheroponMaleCharacter, false), new("cheroponfemale", CheroponFemaleCharacter, true)], CheroponTraits);
+
+    /// <summary>
+    /// Shark people: their own shark heads and dorsal fins, the man heavily muscled, imported <c>palms bulky colour=&lt;high poly&gt;</c> so their
+    /// bulk is pulled under the clothing (<see cref="LeviathanTraits"/>); his lean body <c>kenshiraces_leviathanmale2</c> ships beside him.
+    /// </summary>
+    public static readonly Subrace Leviathan = new("leviathan", LeviathanRace, Body(LeviathanFolder, "leviathanmale", true),
+        Body(LeviathanFolder, "leviathanfemale", true) with { BustSlider = true },
+        [new("leviathanmale", LeviathanMaleCharacter, false), new("leviathanfemale", LeviathanFemaleCharacter, true)], LeviathanTraits);
 
     /// <summary>
     /// The character editor's races.
@@ -290,7 +364,9 @@ public static class Races
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
         SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
         OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]),
-        VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan]),
+        VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan, DuskVulpan]),
+        CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
+        LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
@@ -306,13 +382,15 @@ public static class Races
     /// subrace of a game race on its own.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
-        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces];
+        BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces,
+        CheroponRaces, LeviathanRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
-        SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces];
+        SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces, CheroponRaces,
+        LeviathanRaces];
 
     /// <summary>
     /// Every subrace of the mod.
@@ -335,7 +413,7 @@ public static class Races
     static RaceBody RedBody(string folder, string name) => Body(folder, name, true) with { RedTone = true };
 
     /// <summary>
-    /// One of the races' bodies wearing the human head whose skin takes the editor's skin tone (<see cref="RaceBody.SkinTone"/>).
+    /// The game's own human body with parts merged into it, wearing the human head (<see cref="RaceBody.GameBody"/>).
     /// </summary>
-    static RaceBody TonedBody(string folder, string name, bool normalMap) => HeadedBody(folder, name, normalMap) with { SkinTone = true };
+    static RaceBody GameBody(string folder, string name) => HeadedBody(folder, name, true) with { GameBody = true };
 }

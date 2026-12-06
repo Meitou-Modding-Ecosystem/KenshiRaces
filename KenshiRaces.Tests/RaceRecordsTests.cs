@@ -31,8 +31,9 @@ public sealed class RaceRecordsTests
         Assert.False(race.Bools["single gender"]);
         Assert.True(race.Bools["no shirts"]);
         Assert.True(race.Bools["playable"]);
-        Assert.Equal(RaceRecords.EditorLimits, race.Filenames["editor limits"]);
+        Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
         Assert.Empty(race.References["hairs"]);
+        Assert.Empty(race.References["hair colors"]);
         Assert.Contains(race.References["animation files"], f => f.TargetStringId == AnimationRecords.File);
     }
 
@@ -52,16 +53,21 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void A_skin_toned_subrace_takes_its_bodies_masks_and_the_tinted_editor_limits()
+    public void A_Scorchlander_subrace_keeps_the_Scorchlanders_fields_heads_and_editor_limits_with_its_bodies_masks_and_normal_variants()
     {
         var race = new FcsRecord { StringId = Races.TieflingRace, RecordType = FcsRecordType.Race, Name = "tiefling" };
 
         RaceRecords.FillRace(race, Game(), Races.Tiefling);
 
-        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
-        Assert.Equal(@".\mods\KenshiRacesTiefling\items\races\kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
-        Assert.Equal(RaceRecords.TintedEditorLimits, race.Filenames["editor limits"]);
-        Assert.Equal("1-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
+        const string folder = @".\mods\KenshiRacesTiefling\items\races\";
+        Assert.Equal(folder + "kenshiraces_tieflingmale.mesh", race.Filenames["male mesh"]);
+        Assert.Equal(folder + "kenshiraces_tieflingmale_mask.dds", race.Filenames["body mask male"]);
+        Assert.Equal(folder + "kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
+        Assert.Equal(folder + "kenshiraces_tieflingmale_n_skinny.dds", race.Filenames["nm male skinny"]);
+        Assert.Equal(folder + "kenshiraces_tieflingfemale_n_strong.dds", race.Filenames["nm female strong"]);
+        Assert.Equal("editor_data_sundemon.xml", race.Filenames["editor limits"]);
+        Assert.Equal(0.9f, race.Floats["strength"]);
+        Assert.Equal("6-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
         Assert.False(race.Bools["single gender"]);
     }
 
@@ -217,12 +223,23 @@ public sealed class RaceRecordsTests
         Assert.Equal("60-KenshiRaces.mod", Races.VulpanGroup);
         Assert.Equal("61-KenshiRaces.mod", Races.VulpanMaleCharacter);
         Assert.Equal("62-KenshiRaces.mod", Races.VulpanFemaleCharacter);
+        Assert.Equal("72-KenshiRaces.mod", Races.DuskVulpanRace);
+        Assert.Equal("73-KenshiRaces.mod", Races.DuskVulpanMaleCharacter);
+        Assert.Equal("74-KenshiRaces.mod", Races.DuskVulpanFemaleCharacter);
+        Assert.Equal("64-KenshiRaces.mod", Races.CheroponRace);
+        Assert.Equal("65-KenshiRaces.mod", Races.CheroponGroup);
+        Assert.Equal("66-KenshiRaces.mod", Races.CheroponMaleCharacter);
+        Assert.Equal("67-KenshiRaces.mod", Races.CheroponFemaleCharacter);
+        Assert.Equal("68-KenshiRaces.mod", Races.LeviathanRace);
+        Assert.Equal("69-KenshiRaces.mod", Races.LeviathanGroup);
+        Assert.Equal("70-KenshiRaces.mod", Races.LeviathanMaleCharacter);
+        Assert.Equal("71-KenshiRaces.mod", Races.LeviathanFemaleCharacter);
     }
 
     [Fact]
     public void The_Vulpan_are_a_race_of_the_editor_from_their_own_pack()
     {
-        Assert.Equal([Races.Vulpan], Races.VulpanRaces.Subraces);
+        Assert.Equal([Races.Vulpan, Races.DuskVulpan], Races.VulpanRaces.Subraces);
         Assert.False(Races.VulpanRaces.Existing);
         Assert.Contains(Races.VulpanRaces, Races.Packs);
         Assert.Contains(Races.VulpanRaces, Races.Groups);
@@ -259,6 +276,21 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
+    {
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
+        foreach (var subrace in bust)
+        {
+            var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
+            RaceRecords.FillRace(race, Game(), subrace);
+
+            Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
+        }
+
+        Assert.DoesNotContain(Races.All.Where(s => !bust.Contains(s)), s => s.Female?.BustSlider == true);
+    }
+
+    [Fact]
     public void The_Vulpan_wear_only_head_gear_that_leaves_the_ears_free()
     {
         var race = new FcsRecord { StringId = Races.VulpanRace, RecordType = FcsRecordType.Race, Name = "vulpan" };
@@ -272,6 +304,60 @@ public sealed class RaceRecordsTests
         var refused = RaceRules.RefusedBy(db.Find(Races.VulpanRace)!, [.. db.OfType(FcsRecordType.Armour)], []);
 
         Assert.Equal(closed.Order(), db.OfType(FcsRecordType.Armour).Where(a => refused.Contains(a.StringId)).Select(a => a.Name).Order());
+    }
+
+    [Fact]
+    public void The_Cheropon_are_a_race_of_the_editor_from_their_own_pack_with_wings_and_tails()
+    {
+        Assert.Equal([Races.Cheropon], Races.CheroponRaces.Subraces);
+        Assert.False(Races.CheroponRaces.Existing);
+        Assert.Contains(Races.CheroponRaces, Races.Packs);
+        Assert.Contains(Races.CheroponRaces, Races.Groups);
+        Assert.False(Races.Cheropon.SingleGender);
+        Assert.Equal(Races.CheroponFolder, Races.Cheropon.Male!.Folder);
+        Assert.Equal(Races.CheroponFolder, Races.Cheropon.Female!.Folder);
+        Assert.Equal("kenshiraces_cheropontail", Races.Cheropon.Male.Tail!.Stem);
+        Assert.Equal("kenshiraces_cheropontail", Races.Cheropon.Female.Tail!.Stem);
+    }
+
+    [Fact]
+    public void The_Cheropon_go_barefoot_and_keep_their_ears_free()
+    {
+        var race = new FcsRecord { StringId = Races.CheroponRace, RecordType = FcsRecordType.Race, Name = "cheropon" };
+
+        RaceRecords.FillRace(race, Game(), Races.Cheropon);
+
+        Assert.True(race.Bools["no shoes"]);
+        Assert.False(race.Bools["single gender"]);
+        Assert.Equal(Races.VulpanTraits.HatsOnly, Races.CheroponTraits.HatsOnly);
+        foreach (string gender in new[] { "male", "female" })
+            Assert.Equal(@".\mods\KenshiRacesCheropon\items\races\kenshiraces_cheropon" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
+    }
+
+    [Fact]
+    public void The_Leviathan_are_a_race_of_the_editor_from_their_own_pack()
+    {
+        Assert.Equal([Races.Leviathan], Races.LeviathanRaces.Subraces);
+        Assert.False(Races.LeviathanRaces.Existing);
+        Assert.Contains(Races.LeviathanRaces, Races.Packs);
+        Assert.Contains(Races.LeviathanRaces, Races.Groups);
+        Assert.False(Races.Leviathan.SingleGender);
+        Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Male!.Folder);
+        Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Female!.Folder);
+        Assert.True(Races.Leviathan.Female.BustSlider);
+    }
+
+    [Fact]
+    public void The_Leviathan_wear_no_hats_round_their_shark_heads()
+    {
+        var race = new FcsRecord { StringId = Races.LeviathanRace, RecordType = FcsRecordType.Race, Name = "leviathan" };
+
+        RaceRecords.FillRace(race, Game(), Races.Leviathan);
+
+        Assert.True(race.Bools["no hats"]);
+        Assert.False(race.Bools["single gender"]);
+        foreach (string gender in new[] { "male", "female" })
+            Assert.Equal(@".\mods\KenshiRacesLeviathan\items\races\kenshiraces_leviathan" + gender + ".mesh", race.Filenames[$"{gender} mesh"]);
     }
 
     [Fact]
@@ -376,7 +462,7 @@ public sealed class RaceRecordsTests
     }
 
     /// <summary>
-    /// A database holding a Greenlander, a Skeleton and a Drifter (with a sword in its kit), from a data file written to a temporary folder.
+    /// A database holding a Greenlander, a Skeleton, a Shek, a Scorchlander and a Drifter (with a sword in its kit), from a data file written to a temporary folder.
     /// </summary>
     static GameDatabase Game(bool animations = true)
     {
@@ -416,6 +502,12 @@ public sealed class RaceRecordsTests
         shek.Ints["morph num"] = 4;
         shek.Filenames["body mask male"] = "bone_male_body_mask_HI.dds";
         shek.References["heads male"] = [new("5-heads.mod", 100, 0, 0)];
+        var scorchlander = new FcsRecord { StringId = RaceModel.Scorchlander.Id, RecordType = FcsRecordType.Race, Name = "Scorchlander" };
+        scorchlander.Floats["strength"] = 0.9f;
+        scorchlander.Floats["vision range mult"] = 1.25f;
+        scorchlander.Filenames["editor limits"] = "editor_data_sundemon.xml";
+        scorchlander.Ints["morph num"] = 5;
+        scorchlander.References["heads male"] = [new("6-heads.mod", 100, 0, 0)];
         var drifter = new FcsRecord { StringId = RaceRecords.Drifter, RecordType = FcsRecordType.Character, Name = "Drifter" };
         drifter.Ints["strength"] = 7;
         drifter.Ints["female chance"] = 50;
@@ -425,7 +517,7 @@ public sealed class RaceRecordsTests
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
         var library = new FcsRecord { StringId = AnimationRecords.File, RecordType = FcsRecordType.AnimationFile, Name = "Kenshi Animations" };
         FcsRecord[] optional = animations ? [library] : [];
-        return Load([greenlander, skeleton, shek, drifter, sword, .. parts, .. optional]);
+        return Load([greenlander, skeleton, shek, scorchlander, drifter, sword, .. parts, .. optional]);
     }
 
     /// <summary>

@@ -136,6 +136,11 @@ public sealed class IntroductionTests
     [InlineData("shekdomfemale", Races.ShekdomFemaleCharacter, false)]
     [InlineData("vulpan hostile", Races.VulpanMaleCharacter, true)]
     [InlineData("vulpanfemale", Races.VulpanFemaleCharacter, false)]
+    [InlineData("duskvulpanfemale", Races.DuskVulpanFemaleCharacter, false)]
+    [InlineData("cheropon hostile", Races.CheroponMaleCharacter, true)]
+    [InlineData("cheroponfemale", Races.CheroponFemaleCharacter, false)]
+    [InlineData("leviathan hostile", Races.LeviathanMaleCharacter, true)]
+    [InlineData("leviathanfemale", Races.LeviathanFemaleCharacter, false)]
     public void The_spawn_field_names_a_character_or_a_subrace_and_hostile_or_not(string field, string id, bool hostile)
     {
         var parsed = SpawnRaceRow.Parse(field);

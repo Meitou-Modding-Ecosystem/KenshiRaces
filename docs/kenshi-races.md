@@ -31,6 +31,8 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Owlkind (`KenshiRacesOwlkind`) | `kenshi.races.owlkind` | `kenshi.races` | Owlkind |
 | Kenshi Races: Shekdom (`KenshiRacesShekdom`) | `kenshi.races.shekdom` | `kenshi.races` | Shekdom (Shek subrace) |
 | Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
+| Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
+| Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -75,13 +77,16 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Owlkind `45-` | owlkind `43-` | male, female | owlkindmale `46-`, owlkindfemale `44-` |
 | Shek (the game's, `42902-rebirth.mod`) | shekdom `56-` | male, female | shekdommale `57-`, shekdomfemale `58-` |
 | Vulpan `60-` | vulpan `59-` | male, female | vulpanmale `61-`, vulpanfemale `62-` |
+| | duskvulpan `72-` | male, female | duskvulpanmale `73-`, duskvulpanfemale `74-` |
+| Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
+| Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tiefling man, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom and the Vulpan). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon and the Leviathan). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
-animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings wear the human head without their own
-hair and their skin takes the editor's skin tone with it (imported `nohair skintone`, [race import](race-import.md#skin-tone)); the woman's model has no skin under its long hair, so the
-human's skin closes her upper back ([hair holes](race-import.md#headless)); ram horns ride the head (`attach=horns.glb`, [attachments](race-import.md#attachments)). The Batfolk wear the human head (imported `wings headless`, [race import](race-import.md#headless)): the
+animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
+face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
+([options](#options)), and a spaded tail that wags ([tails](#tails)). The Batfolk wear the human head (imported `wings headless`, [race import](race-import.md#headless)): the
 Greenlander's heads, hair and face sliders on their own bodies, their arm-wing membranes spanning arm and flank, opening as the arms rise. The Wolfkin wear it too; both races wear
 wolf ears on the skull, and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
 ([race import](race-import.md#rigid)): its ribs, springs and joints keep their shape and its own weights. The Kat-Lon, a skeletal robot with a broad
@@ -91,7 +96,7 @@ feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), th
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
 Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `spidercrab.glb`, `ghostcrab.glb` and
-`tiefling-female.glb` (female, `hairback skintone attach=horns.glb`) and `tieflingmale-rigged.glb` (male, `nohair palms relief=0.4 attach=horns.glb`: its palms faced forward, its muscles too defined), `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
+`batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
@@ -107,9 +112,46 @@ deep, so clothing covers them less closely than a slimmed body. Their Meshy thig
 their thigh weights end at the hip ([hips](race-import.md#hips)). Their red
 skin, face included, takes the editor's skin tone ([red tone](race-import.md#red-tone)). vulpanmale from `vulpanmale-rigged.glb` (Meshy's
 rigged low poly, 1,934 vertices, `Bip001` rig with a tail chain under the pelvis, a normal map only) `male palms colour=vulpanmale.glb` and
-vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms colour=vulpanfemale.glb`: the colour comes from each
+vulpanfemale from `vulpanfemale-rigged.glb` (7,082 vertices, the same rig) `female palms tailtrim colour=vulpanfemale.glb` (the tail's fur
+on her flanks, which poked through coats, trimmed: [tail trim](race-import.md#tail-trim)): the colour comes from each
 one's high-poly twin ([colour bake](race-import.md#colour-bake)). The Vulpan, barefoot fox people, keep their own heads; their tail
-rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones.
+rides the pelvis alone ([human weights](race-import.md#human-weights)), as the game's skeleton has no tail bones. The dusk Vulpan are
+the same people in black fur with blue (the man's head, shoulders, chest and tail; the woman's ruff and tail tip): duskvulpanmale and
+duskvulpanfemale are vulpanmale's and vulpanfemale's meshes (their material renamed), normal maps and part maps unchanged, with the colour
+baked from `vulpanmale2.glb` and `vulpanfemale2.glb` (the same models recoloured) by the same imports. cheroponmale from
+`cheroponmale-rigged.glb` (Meshy's rigged low poly, `Bip001` rig, a normal map only) `male palms headpitch=8 colour=cheroponmale.glb attach=batwings.glb@cheroponwings`
+and cheroponfemale from `cheroponfemale-rigged.glb` `female palms headpitch=8 pulltail colour=cheroponfemale.glb attach=batwings.glb@cheroponwings` (her model's own tail, fur tufts round her hips and seat that poked through the Dustcoat, pulled onto her skin: [tail trim](race-import.md#tail-trim)). The Cheropon, barefoot
+fox-bats with tall ears, keep their own heads, wear the Batfolk's folded wings on their backs and a spaded tail that wags ([tails](#tails)).
+tieflingmale and tieflingfemale are the game's `human_male.mesh` and `human_female.mesh` imported `human attach=ramhorns.glb attach=horns.glb`
+(`ramhorns.glb` is `ram horns 1.glb`; `horns.glb` the old tiefling horns).
+leviathanmale from `leviathanmale-rigged.glb` (Meshy's rigged low poly, 3,408 vertices, `Bip001` rig, a normal map only) `male palms bulky
+colour=leviathanmale.glb`; his lean body `kenshiraces_leviathanmale2` from `leviathanmale2-rigged.glb` (2,703 vertices) with the same options,
+committed in the pack but worn by no race yet; leviathanfemale from `leviathanfemale-rigged.glb` (2,400 vertices) `female palms bulky
+colour=leviathanfemale.glb`. The Leviathan, shark-headed people with a dorsal fin, keep their own heads; their bulk is pulled under the
+clothing ([bulky](race-import.md#bulky)).
+
+## Tails
+
+A tail baked by the race import ([tails](race-import.md#tails)) hangs from the base of the spine and wags: `RaceBody.Tail` (a `RaceTail`: the
+poses' stem, their count, and the offset and turn in `Bip01 Pelvis`'s frame that `tailfit` logs) on each body, and the pack calls
+`RaceTails.Add(c, <its subraces>)` from `Initialize`. Each tick every living character of such a subrace wears its tail as an engine bone mesh
+(MeitouClient docs/modding.md "Bone meshes") on the pelvis: the base swings 10 degrees either way about the body's forward axis at 0.8 swings a
+second, and the pose swapped in bends the rest a quarter swing behind, so the tip lags; each character's wag is offset by its slot, so a squad
+doesn't wag in step. A dead or unconscious character's tail hangs still in the middle pose. It is display only and nothing is saved. The
+Cheropon's tail is `spade tail.glb` (13 joints, a chain of 12 from its base) baked with the defaults (`kenshiraces_cheropontail_0..8.mesh`);
+the tieflings' is the same model baked again into their own pack (`kenshiraces_tieflingtail_0..8.mesh`), fitted to the human bodies.
+The pelvis carries no tail bones, so the tail rides the hips' turn and sway but not the spine's bend; armour does not hide it.
+
+## Options
+
+A body can carry several parts of which the player picks one: an option (`RaceBody.Options`, internal: a `RaceOption` of a key, a caption and
+its choices, the first `None`). The race import merges every part of an option into the mesh with a pose of its own, `<key>_<n>_off`, that
+folds that part onto its bone joint ([attachments](race-import.md#attachments)); the pack calls `RaceOptions.Add(c, <its subraces>)` from
+`Initialize`, which adds a list to the character editor's FACE tab (MeitouClient docs/modding.md "Character editor rows"), keeps the choice
+on the look record, and sets the folds of every part not chosen (engine "Look extras"), so the editor shows a change at once. A generated
+character, and the editor's RANDOMISE of the FACE tab or of everything, takes one of the parts at random (never `None`); a unique character's
+body file keeps its own. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
+level-of-detail copies, so a far character's horns fold the same way.
 
 ## Records
 
@@ -117,13 +159,16 @@ Added in the data phase from the loaded game's own records (`RaceRecords`, each 
 needs no game:
 
 - RACE_GROUP: the race's name and its subraces' RACEs, in the editor's order.
-- RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices) with each gender's mesh, colour texture, normal map
-  and part map (a single-gender subrace wears its one body for both); `single gender` unless it has both bodies; no heads, hair or random faces
+- RACE (subrace): a copy of Greenlander (`17-gamedata.quack`: stats, animations, voices; or of `RaceTraits.Model`'s RACE: the Skeleton, the
+  Shek, the Scorchlander) with each gender's mesh, colour texture, normal map
+  and part map (a single-gender subrace wears its one body for both); `single gender` unless it has both bodies; no heads, hair, hair colours (a race listing hair colours gets the editor's hair sliders; the Skeleton and the Hive list none) or random faces
   (`morph num` 0; a race listing no head draws none; the body has its own) unless its bodies wear the human head (`RaceBody.HumanHead`),
   which keep the Greenlander's; `no shirts` (shirts and pants paint the human body's uv layout); `body mask` the body's skin-tone mask
   (`RaceBody.SkinTone`, the plate and red tones' masks) or cleared; strength normal maps cleared; `playable` with `editor limits` [`kenshiraces_editor.xml`](#character-editor)
   (`kenshiraces_editor_faces.xml` with the human head, `kenshiraces_editor_tinted.xml` with a skin tone, `kenshiraces_editor_plates.xml` and
-  `kenshiraces_editor_reds.xml` with the plate and red tones).
+  `kenshiraces_editor_reds.xml` with the plate and red tones). The game's own body (`RaceBody.GameBody`, internal: the tieflings) takes its
+  own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` (the Scorchlander's
+  `editor_data_sundemon.xml`).
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
@@ -145,10 +190,13 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
-| vulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
-| tiefling, batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
+| vulpan, duskvulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
+| tiefling (Scorchlander model) | (the Scorchlander's; `strength` 0.9, vision 1.25) | (the Scorchlander's) | the Scorchlander's | the Scorchlander's |
+| batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
+| cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
+| leviathan | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the tiefling, the Batfolk, the Wolfkin and the Owlkind have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -161,6 +209,183 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 - Crabfolk shell: every blow landing on them (melee, bolt, execution) is x0.8 before armour and toughness (a hit filter, engine docs/modding.md
   "Hits before they land"; RACE field `kenshi races damage taken`). The game's RACE has no damage resistance: skeletons only take less from
   weapons whose `robot damage mult` is below 1 (**Verified**, base data: 40 of 54 WEAPONs 1, `FISTS` and 5 more 0.6, 6 above 1).
+
+## Workshop descriptions
+
+Each package's Steam Workshop title and description, which `tools/Publish-Workshop.ps1` uploads ([publishing](steam-workshop.md)): one
+`### <title> (`<folder>`)` section per package of `packages.json`, its text the description. Paragraphs, `- ` lists and `**bold**` become
+Steam's BBCode; don't use double quotes (they become single ones). The bonuses restate [traits](#traits) for players: change both together.
+
+### Kenshi Animations (`KenshiAnimations`)
+
+An animation library of 217 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
+Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
+
+On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
+
+**Requires** MeitouClient. Put it above Kenshi Races and every other animation mod (Husbandry...) in the mod list.
+
+### Kenshi Races (`KenshiRaces`)
+
+The framework behind the Kenshi Races packs. It adds no race by itself; subscribe to the race packs you want.
+
+- **Marlo the Far-Walker**, in the bar of Black Scratch, has friends from beyond the edge of the map. For 10,000 cats he introduces you to one of any race you have installed, and they come to your outpost to join you.
+- F10 **Kenshi Races: spawn race** spawns any installed race's character, as a recruit or hostile.
+- Gear limits for races that can't wear everything (horns, ears, pincers, paws).
+
+**Requires** MeitouClient. Kenshi Animations is optional and adds its clips to every race.
+
+**Load order:** Kenshi Animations (optional), Kenshi Races, then the race packs.
+
+### Kenshi Races: Leoma (`KenshiRacesLeoma`)
+
+Lion people from the grasslands past the southern deserts. Proud as a Shek and twice as hairy, they fight with sabres and work like oxen.
+Don't stare at the mane.
+
+Men and women, playable in the character editor.
+
+- **Better at:** strength, sabres, athletics, weapon smithing, labouring (+20%)
+- **Worse at:** armour smithing, farming, polearms, heavy weapons, robotics (-20%)
+- **Tougher:** chest, stomach, arms and legs take 20% more damage before failing
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Crevan (`KenshiRacesCrevan`)
+
+Crow people. Clever, light-fingered, and they never forget a face. They see everything and own little, and what they own was probably
+yours. Count your cats after.
+
+Men and women, playable in the character editor.
+
+- **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
+- **Worse at:** melee weapons, farming, labouring (-20%)
+- **Frail:** a hard head (140) but lighter arms and legs (90)
+- **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`)
+
+Crab people from the shallows past the end of the world: the crabman, the crab queen, the spider crab and the ghost crab. Shells like plate
+armour, claws like hammers, and no idea what to do with a sword.
+
+- **Better at:** martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering (+20%)
+- **Worse at:** dodge, turrets, crossbows, precision shooting, stealth, thieving, field medic, smithing (-20%)
+- **Shell:** every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
+- **Claws:** their fists cut harder than a skeleton's
+- **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Tiefling (`KenshiRacesTiefling`)
+
+Horned, tailed people of the Scorchlands. Nobody knows where they come from, and they don't say. Don't ask about the horns.
+
+Men and women with a Scorchlander's body, face and skills, a spaded tail that wags, and a choice of ram horns or short horns (or none) in
+the character editor.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Batfolk (`KenshiRacesBatfolk`)
+
+Faces like yours, wings like nothing you've seen. The Batfolk sleep all day and see in the dark. Their arm membranes open as they raise
+their arms, and folded wings hang on their backs.
+
+Men and women with human faces, hair and face sliders. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Wolfkin (`KenshiRacesWolfkin`)
+
+They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs.
+
+Men and women with human faces, hair and face sliders, and wolf ears. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Beepbot (`KenshiRacesBeepbot`)
+
+A skeletal robot of ribs, springs and joints. Scrap that walks and talks, more or less.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Katlon (`KenshiRacesKatlon`)
+
+A skeletal robot with a broad, swept-back helmet head, built for something nobody remembers.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Chibot (`KenshiRacesChibot`)
+
+A slim skeletal robot with a woman's figure and looped braids. Her plates take any shade from white to a skeleton's grey, and her braids
+take your hair colour.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Catlady (`KenshiRacesCatlady`)
+
+A skeletal robot with cat ears in a long rag dress. Whoever built her had a sense of humour.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Owlkind (`KenshiRacesOwlkind`)
+
+Owl people. She'll see you long before you see her, and she hunts at night. Mind the talons.
+
+Men and women with feathered, beaked heads and taloned hands and feet. A Greenlander's skills.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Shekdom (`KenshiRacesShekdom`)
+
+Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them.
+
+Men and women, a subrace of the game's Shek with the Shek's strength, skills and gear. Their red skin takes the skin tone slider from orange
+red to black.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Vulpan (`KenshiRacesVulpan`)
+
+Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
+
+Men and women with their own heads and tails, red or dusk (black and blue).
+
+- **Better at:** stealth, lockpicking, thieving, assassination (+20%)
+- **Worse at:** labouring, farming, weapon, armour and crossbow smithing (-20%)
+- **Gear:** barefoot (paws); of head gear only bandanas, hachiganes, goggles, face plates and the skeleton mask, which leave the ears free
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Cheropon (`KenshiRacesCheropon`)
+
+Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that never stops twitching. They hear a coin drop across town.
+
+Men and women with their own heads, folded bat wings and a tail that wags. A Greenlander's skills.
+
+- **Gear:** barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
+
+Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. They say their kind swim the deep water past the
+Fog Islands.
+
+Men and women with their own shark heads, the men heavily muscled, and a build that still fits under every coat, shirt and pair of
+trousers. A Greenlander's skills.
+
+- **Gear:** no hats; no hat fits round a shark's head
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
 ## Character editor
 
@@ -175,7 +400,10 @@ Races wearing the human head use `kenshiraces_editor_faces.xml`: the same plus t
 100), Chest, and for women Breast size, height and spacing. Their torsos are pulled onto the human's skin and carry its weights, which the
 chest and bust sliders were made for; whether they stay clean in game is not yet checked.
 
-Skin-toned races (the tieflings) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
+The Leoma, the Crevan, the Vulpan, the Cheropon and the Leviathan use `kenshiraces_editor_bust.xml`: `kenshiraces_editor.xml` with Breast size for women (the human range), as
+the women's busts ride the female rig's Boob bones (`RaceBody.BustSlider`, internal). Whether it stays clean in game is not yet checked.
+
+Skin-toned races (`RaceBody.SkinTone`; none of Kenshi Races' own now) use `kenshiraces_editor_tinted.xml`: the faces file with a Skin Tone slider of 11 colours, the human tones
 (white, 251/219/219, 201/190/180, 137/119/102), then crimson, purple (the middle, so the editor's default), rose, plum, indigo, blue-grey and
 ash. A colour multiplies the Greenlander head's bare skin (204, 143, 112), which the body's skin is repainted to, so each is the wanted skin
 over that, at most 255 a channel (blue cannot rise above 112). Head and body take the same colour.
@@ -224,7 +452,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   whenever he stands idle away from it.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
   race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
-  actions `230-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
+  actions `270-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
   number is the `tag` is in the data; actions `240-` on, one per subrace); each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
   orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
   the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told

@@ -1,0 +1,10 @@
+{
+  "bones": ["Bip01 Head"],
+  "height": 1.5,
+  "anchor": [0.0, 1.0, 0.5],
+  "relativeTo": "HeadTop",
+  "at": [0.25, -0.3, -0.1],
+  "pitch": 32,
+  "yaw": 70,
+  "option": "horns"
+}

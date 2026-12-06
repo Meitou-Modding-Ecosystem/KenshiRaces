@@ -1,0 +1,10 @@
+{
+  "bones": ["Bip01 Spine2", "Bip01 Spine1", "Bip01 Spine", "Bip01 Pelvis"],
+  "height": 9,
+  "anchor": [0.1, 0.88, 1.0],
+  "relativeTo": "Bip01 Spine2",
+  "at": [0.45, 3.02, 0],
+  "pitch": -10,
+  "yaw": 15,
+  "behind": 0.05
+}

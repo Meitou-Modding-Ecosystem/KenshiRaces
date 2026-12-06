@@ -132,6 +132,11 @@ public sealed class BodyFit
     readonly bool _palms;
 
     /// <summary>
+    /// Degrees the head tips forward (nose down) about its fitted joint, the top of the neck (<see cref="PitchHead"/>); negative tips it back.
+    /// </summary>
+    readonly float _headPitch;
+
+    /// <summary>
     /// The model's scale to the game's units: the game's head height over the model's (head joint above its lowest vertex).
     /// </summary>
     public float Scale { get; }
@@ -153,15 +158,16 @@ public sealed class BodyFit
 
     /// <summary>
     /// Works out the fits of <paramref name="body"/> onto <paramref name="kenshi"/>, the neck <paramref name="neck"/> times its fitted length,
-    /// the hands turned palm to thigh with <paramref name="palms"/>.
+    /// the hands turned palm to thigh with <paramref name="palms"/>, the head tipped <paramref name="headPitch"/> degrees forward.
     /// Throws when the model lacks a Biped joint the fit needs.
     /// </summary>
-    public BodyFit(SourceBody body, KenshiSkeleton kenshi, float neck = 1, bool palms = false)
+    public BodyFit(SourceBody body, KenshiSkeleton kenshi, float neck = 1, bool palms = false, float headPitch = 0)
     {
         _body = body;
         _kenshi = kenshi;
         _neck = neck;
         _palms = palms;
+        _headPitch = headPitch;
         _source = body.JointNames.Select((n, i) => (Name: Short(n) ?? n, i)).GroupBy(p => p.Name).ToDictionary(g => g.Key, g => body.JointPositions[g.First().i]);
         Scale = HeadHeight(kenshi) / (Source("Head").Y - body.Positions.Min(p => p.Y));
         Fits = BuildFits();
@@ -175,6 +181,7 @@ public sealed class BodyFit
         var fits = LimbFits();
         var torso = AddTorso(fits);
         LowerHead(fits, torso);
+        PitchHead(fits);
         AddFeet(fits);
         if (_palms) TwistHands(fits);
         return fits;
@@ -252,6 +259,17 @@ public sealed class BodyFit
         var neck = Vector3.TransformNormal(Scale * Source("Neck"), torso.Rotation) + torso.Translation;
         var placed = Vector3.Lerp(carried, head.Target, HeadReach);
         fits["Head"] = head with { Target = neck + (placed - neck) * _neck };
+    }
+
+    /// <summary>
+    /// The head turned <see cref="_headPitch"/> degrees forward about its fitted joint, at the top of the neck behind the jaw: for a head whose
+    /// own rest pose holds the face higher than the game's (docs/race-import.md "How the fit works"). The neck between follows by its weights.
+    /// </summary>
+    void PitchHead(Dictionary<string, BoneFit> fits)
+    {
+        if (_headPitch == 0 || !fits.TryGetValue("Head", out var head)) return;
+
+        fits["Head"] = head with { Linear = head.Linear * Matrix4x4.CreateRotationX(_headPitch * MathF.PI / 180) };
     }
 
     /// <summary>

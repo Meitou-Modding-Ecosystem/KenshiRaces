@@ -7,15 +7,18 @@ namespace RaceImport;
 /// <param name="Skeleton">The skeleton file the fitted mesh links.</param>
 /// <param name="Body">The human body mesh bound to it.</param>
 /// <param name="Mask">The human body's part map.</param>
-public sealed record HumanRig(string Skeleton, string Body, string Mask)
+/// <param name="CollarV">How far below the top of the human's chest part, at the front middle, a coat's open collar reaches (game units): the
+/// fitted chest stays shown in that V (<see cref="PartMap"/>).</param>
+public sealed record HumanRig(string Skeleton, string Body, string Mask, float CollarV = 0)
 {
     /// <summary>
-    /// The male rig: every male human body links it.
+    /// The male rig: every male human body links it. The Dustcoat's lapels cross about 1 unit below his chest part's top.
     /// </summary>
-    public static readonly HumanRig Male = new("male_skeleton.skeleton", "human_male.mesh", "MaleMask_Default.png");
+    public static readonly HumanRig Male = new("male_skeleton.skeleton", "human_male.mesh", "MaleMask_Default.png", CollarV: 1.0f);
 
     /// <summary>
-    /// The female rig: shorter-shouldered, its chest higher and further forward than the male's.
+    /// The female rig: shorter-shouldered, its chest higher and further forward than the male's. Her coats close at the top of her chest
+    /// part (the bust), so no V.
     /// </summary>
     public static readonly HumanRig Female = new("female_skeleton.skeleton", "human_female.mesh", "FemaleMask_Default.png");
 

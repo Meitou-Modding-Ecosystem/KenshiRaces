@@ -28,17 +28,18 @@ public static class BodyImporter
         var kenshi = KenshiSkeleton.Load(kenshiFolder, rig);
         var human = HumanBody.Load(kenshiFolder, rig);
         var bustHuman = options.Bust is { } bust && bust != rig ? HumanBody.Load(kenshiFolder, bust) : human;
-        var fit = new BodyFit(body, kenshi, options.Neck, options.Palms);
+        var fit = new BodyFit(body, kenshi, options.Neck, options.Palms, options.HeadPitch);
         var (fitted, normals, weights) = fit.Repose();
         if (options.Wings) new WingSpread(fit, kenshi).Apply(body, membrane, fitted, normals, weights);
         var (bustLifted, lift) = BustLift.Apply(fitted, weights, kenshi, bustHuman);
         var (lifted, fill) = options.ArmFill ? ArmFill.Apply(bustLifted, weights, kenshi, human, membrane) : (bustLifted, 1f);
         var wingWeights = Kept(weights, membrane);
-        var (positions, conformed, copied, tail) = options.Rigid
-            ? RigidConformed(lifted, body.Indices, weights, membrane, kenshi, human, options)
-            : Conformed(lifted, body.Indices, weights, membrane, fit.PelvisChain(), kenshi, human, options.Slim);
+        var (positions, conformed, copied, tail, flank) = options.Rigid
+            ? RigidConformed(lifted, body.Indices, weights, membrane, kenshi, human, options) is var (p, c, w, t) ? (p, c, w, t, t) : default
+            : Conformed(lifted, body.Indices, weights, membrane, fit.PelvisChain(), kenshi, human, options.Slim, options.TailTrim, options.PullTail, options.Bulky);
         Restore(weights, wingWeights);
-        var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], body.Indices, weights);
+        var (indices, trimmed) = options.TailTrim && !options.PullTail ? TailTrim.Drop(body.Indices, flank) : (body.Indices, 0);
+        var unheaded = new SkinnedMesh(positions, normals, body.Uvs, [], indices, weights);
         var hair = options.NoHair ? classes : null;
         var (mesh, source) = Headed(unheaded, options, kenshiFolder, human, kenshi, hair);
         int patched = 0, strays = 0;
@@ -64,7 +65,7 @@ public static class BodyImporter
         var min = mesh.Positions.Aggregate(Vector3.Min);
         var max = mesh.Positions.Aggregate(Vector3.Max);
         return $"Race body {stem} ({rig.Skeleton}, neck x{options.Neck:0.00}): {mesh.Positions.Length} vertices, {mesh.Indices.Length / 3} triangles, scale {fit.Scale:0.00}, " +
-            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices, normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
+            $"bounds {min:0.0} to {max:0.0}, bust lifted {lift:0.00}, arms widened x{fill:0.00}, {conformed} vertices pulled onto the skin, human weights on {copied} and tail on the pelvis for {tail.Count(t => t)} vertices ({trimmed} flank triangles trimmed), normal map {(normalMap ? "yes" : "no")}, {hideable} vertices in hideable parts, {parts.Length} parts attached, " +
             $"{membrane.Count(m => m)} vertices of wing membrane, {patched} triangles patched under the hair ({strays} strays over them dropped), {mesh.Poses.Length} face poses, {toned} skin-toned triangles, {plates:P0} of the mask on plates or red skin, hands twisted {Twists(fit)}, {fit.WristJoints} wrist joints on the hands" +
             (hairMesh is null ? "" : $", hair {hairMesh.Indices.Length / 3} triangles tinted 0x{HairTexture.Rgb(hairTint):X6}") +
             (bakeGap < 0 ? "" : $", colour baked from the high poly (median gap {bakeGap * 1000:0.0} mm)");
@@ -97,20 +98,24 @@ public static class BodyImporter
 
     /// <summary>
     /// The lifted body slimmed and pulled onto the human skin with the human's torso weights (docs/race-import.md "Slimming", "Skin conform",
-    /// "Human weights"): the positions, how many vertices the conform moved, how many took human weights, and the tail's vertices. A
-    /// <paramref name="pelvisChain"/> tail stays on the pelvis alone.
+    /// "Human weights"): the positions, how many vertices the conform moved, how many took human weights, and the tail's vertices and, with
+    /// <paramref name="trim"/>, its fur on the flanks (with <paramref name="pull"/> the whole tail, which then stays and is pulled onto the skin like the body) (<see cref="TailTrim.Flank"/>, found first, so the conform pulls the hips under it). A
+    /// <paramref name="pelvisChain"/> tail stays on the pelvis alone; <paramref name="bulky"/> pulls inner legs and trapezii too (<see cref="SkinPull.Bulky"/>).
     /// </summary>
-    static (Vector3[] Positions, int Conformed, int Copied, bool[] Tail) Conformed(Vector3[] lifted, int[] indices,
-        Dictionary<ushort, float>[] weights, bool[] membrane, bool[] pelvisChain, KenshiSkeleton kenshi, HumanBody human, float slim)
+    static (Vector3[] Positions, int Conformed, int Copied, bool[] Tail, bool[] Flank) Conformed(Vector3[] lifted, int[] indices,
+        Dictionary<ushort, float>[] weights, bool[] membrane, bool[] pelvisChain, KenshiSkeleton kenshi, HumanBody human, float slim, bool trim = false, bool pull = false,
+        bool bulky = false)
     {
         var moved = HumanWeights.MoveTails(lifted, indices, weights, kenshi, human);
         bool[] tail = [.. moved.Zip(pelvisChain, (m, c) => m || c)];
-        bool[] spared = [.. tail.Zip(membrane, (t, m) => t || m)];
+        bool[] flank = pull ? tail : trim ? TailTrim.Flank(lifted, tail, kenshi.Position("Bip01 Pelvis")) : new bool[tail.Length];
+        bool[] spared = [.. tail.Select((t, v) => t && !flank[v] || membrane[v])];
         var slimmed = new BodyConform(kenshi, human).Apply(lifted, weights, indices, slim, spared);
-        var (positions, conformed) = new SkinConform(kenshi, human).Apply(slimmed, weights, indices, slim, spared);
+        var pulls = bulky ? SkinPull.All | SkinPull.Bulky : SkinPull.All;
+        var (positions, conformed) = new SkinConform(kenshi, human, pulls).Apply(slimmed, weights, indices, slim, spared);
         int copied = HumanWeights.Apply(positions, indices, weights, tail, kenshi, human);
         HumanWeights.Pin(weights, pelvisChain, kenshi);
-        return (positions, conformed, copied, tail);
+        return (positions, conformed, copied, tail, flank);
     }
 
     /// <summary>
@@ -198,7 +203,7 @@ public static class BodyImporter
     {
         var humanMap = Rgba.Decode(File.ReadAllBytes(KenshiSkeleton.GameFile(kenshiFolder, rig.Mask)));
         var heaviest = mesh.Weights.Select(w => w.MaxBy(p => p.Value).Key).ToArray();
-        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, attached is not null);
+        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, attached is not null, rig.CollarV);
     }
 
     /// <summary>

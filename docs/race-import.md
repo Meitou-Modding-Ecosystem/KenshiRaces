@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [pulltail] [bulky] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -19,6 +19,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `bust=female`: raise the bust to the female human's height on a male fit (a single-gender woman such as the Crab Queen); default the rig's
   own human ([Bust](#bust)).
 - `neck=<share>`: the neck's length as a share of the fitted one, default 1 (the Crabman uses 0.7).
+- `headpitch=<degrees>`: the head tipped forward (nose down) about its fitted joint at the top of the neck, -45 to 45, default 0; for a head
+  whose rest pose holds the face high (the Cheropon use 8).
 - `wings`: the arms carry wing membranes ([Wings](#wings)).
 - `headless`: replace the model's head with the human head, its face poses and the Greenlander's heads and hair ([Headless](#headless)).
 - `ears`: `headless`, keeping the model's ears on the human head ([Ears](#ears)).
@@ -33,6 +35,8 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `hips`: with `rigid`, the thigh weights end at the hip ([Hips](#hips)).
 - `platetone`: the editor's skin tone tints the body's light, plain plates ([Plate tone](#plate-tone)).
 - `redtone`: the editor's skin tone tints the body's red skin ([Red tone](#red-tone)).
+- `tailtrim`: drop the fur of a tail riding the pelvis that hugs the flanks beside the hips ([Tail trim](#tail-trim)).
+- `bulky`: a heavily muscled body: the skin conform also pulls inner legs below the groin and trapezii ([Bulky](#bulky)).
 - `hair`: the model's own hair (braids, buns) becomes a hairstyle of its own, which the editor's hair colour tints ([Hair](#hair)); writes
   `<stem>_hair.mesh` and `<stem>_hair.dds`.
 - `colour=<high.glb>`: bake the base colour and metallic-roughness of the model's unrigged high-poly twin onto it ([Colour bake](#colour-bake));
@@ -43,6 +47,28 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
   vertex count, scale, bounds, how many vertices fall in hideable parts, the wing membrane's vertices and the face poses.
 - Keep the `.glb` outside the repo (tens of MB); commit the four outputs. `.gitignore` lets `KenshiRaces*/items/races/*.mesh` and `*.dds` through; `<pack>` is the race's pack folder ([packages](kenshi-races.md#packages)).
 - A dependent mod runs it from a KenshiRaces clone with its own output folder (`<Mod>/items/races`) and stem.
+- `tail` and `tailfit` bake a wagging tail and place it on a body ([Tails](#tails)).
+- `human` keeps the game's own human body and only adds parts ([Human body](#human-body)).
+
+## Human body
+
+A race that keeps a human body (the tieflings: Scorchlanders with horns) is not fitted: `human` (`HumanImport`, `GameBody`) writes the game's
+own body of the rig with parts merged in.
+
+```powershell
+dotnet run --project tools/RaceImport -c Release -- human <Kenshi folder> <pack>/items/races <stem> [male|female] [attach=<part.glb>[@<spec>]]...
+```
+
+- The mesh is `human_male.mesh` or `human_female.mesh` unchanged: every vertex, weight and face pose, the head included (its uvs below 0
+  take the HEAD record's texture, so the editor's heads and skin tones work as on a human).
+- Parts are placed as [attachments](#attachments) are; a part with an `option` gets its fold pose.
+- Textures are the game's body textures (`<rig>_body_diffuse`, `_normal`, `_normal_skinny`, `_normal_muscular`, `_mask_HI`) widened by a
+  strip for the parts (`AtlasLayout.Strip`): 2560 × 2048, the game's 2048² at the left at its own size (the body's uvs scaled by 0.8 across),
+  each part in a 512² tile of the right column, top to bottom in `attach` order (at most 4). The normal maps' tiles take the part's normal map
+  or a flat one; the mask's are black (no skin tone on the parts). Writes `<stem>.mesh`, `_d`, `_n`, `_n_skinny`, `_n_strong` (BC3),
+  `_mask` (BC1) and `_parts.png` (the game's part map widened the same way, the strip no part). About 31 MB a body.
+- The tieflings: `human <Kenshi> KenshiRacesTiefling/items/races kenshiraces_tiefling<male|female> <male|female> attach=ramhorns.glb attach=horns.glb`,
+  then their tail ([Tails](#tails)).
 
 ## Re-import every race
 
@@ -131,6 +157,23 @@ woman upper arms and shoulders 59 → 1%, forearms 46 → 1%, groin front 88 →
 87 → 22%; Owlkind man upper arms 53 → 9%, groin front 86 → 5%. The torso pull alone (before → after): Leoma male legs 45 → 13%, feet 30 → 0%; Crevan
 male hips 25 → 2%; Crab Queen hips 19 → 1%. What stays outside is tails, the manes and neck plumage, the hands and the claws.
 
+## Bulky
+
+With `bulky` (`SkinPull.Bulky`) the skin conform pulls three more things, for a body far heavier than the human:
+
+- Below the groin (over 2 units below the pelvis joint, where the human's legs part) a vertex within 0.6 of the middle line is an inner leg:
+  pulled onto the skin of the leg carrying it more (that thigh's, calf's, foot's and toe's human vertices) by its weight on that leg. Above,
+  the crotch rule stays.
+- A vertex carried more by an arm than the torso and at least half of that by the clavicle (a trapezius rising to the neck) is pulled onto the
+  whole skin by its torso and arm weight: the arm's skin has no neck, so it stayed out of reach.
+- The neck's weight counts with the torso's.
+
+**Observed** (leviathanmale, share of a region's vertices over 0.15 units outside the human skin, without → with): thighs 18 → 3%, calves
+33 → 4%, feet 32 → 9%, shoulders 60 → 51% (over 0.3 units: 45 → 30%), chest 34 → 28%. His thick muscled legs stand within 0.6 of the middle
+line down to the ankles (the human's inner leg is 0.6 to 0.7 out), so the crotch rule left his inner legs alone. leviathanfemale
+(against the female human): thighs 22 → 5%, calves 14 → 1%, feet 16 → 5%, shoulders 43 → 31%. What stays out is his shark
+head, which rides the head bone, and the hands.
+
 ## Bust
 
 Every body's bust (a man's chest) is raised to its rig's human's, or the female human's with `bust=female` (**Observed**: the Leoma and
@@ -180,7 +223,13 @@ The race's `part map male`/`female` PNG marks which body part each vertex belong
 (engine docs/characters.md "Hidden body parts"). The tool gives each fitted vertex the part of the nearest human body vertex carried by
 the same bone, read from the rig's part map at that vertex's uv, and writes it at the fitted vertex's own uv (1024 × 1024,
 other texels transparent). Each human part is first grown by 0.8 units (a vertex without a part takes that of the nearest marked vertex
-carried by the same bone within that distance), since a bulkier body clips over a wider band. Growing across bones gave the hanging
+carried by the same bone within that distance), since a bulkier body clips over a wider band. A fitted vertex more than 0.1 above every
+human vertex of its part within 0.5 across takes none: a ruff or throat carried by the chest's bone stays shown, where coats open at the
+collar (**Observed**, Cheropon in a Dustcoat: the hidden throat left a hole in the collar's V; the human's chest part ends 15.65 up at the
+front middle, theirs reached 16.28). On the male rig the front inside a coat's open V stays shown too: from 1 below that top at the
+middle, the V 0.6 wide either side at the top (`HumanRig.CollarV`), as the Dustcoat's lapels cross about 1 below it and the hidden chest
+showed the coat's dark lining in the V (**Observed**, Cheropon man). The female rig has none: her coats close at her chest part's top, and
+the V let the Cheropon woman's fur through the female Dustcoat's bodice. Growing across bones gave the hanging
 forearms and hands the hip band, which jackets hide (**Observed**, Owlkind woman: holes at the elbows under a jacket).
 
 **Observed** (`MaleMask_Default.png`, 256², sampled at `human_male.mesh` uvs as the game samples them): 642 of 15,504 vertices have a part:
@@ -268,7 +317,8 @@ model's hair bring some of it along; hats clip them. A separate ears model is an
 ## Attachments
 
 `attach=<part.glb>` merges a static (unskinned) model into the fitted body after the head graft (`Attachment`, `Attachments`). Its spec is
-`tools/RaceImport/parts/<the file's stem>.json`:
+`tools/RaceImport/parts/<the file's stem>.json`, or with `attach=<part.glb>@<spec>` `parts/<spec>.json` (the same model placed
+another way on another race):
 
 | Field | Meaning |
 | --- | --- |
@@ -280,14 +330,18 @@ model's hair bring some of it along; hats clip them. A separate ears model is an
 | `at` | The anchor's place from `relativeTo`: outward, up, forward |
 | `roll`, `pitch`, `yaw` | Degrees about the anchor, in that order: top outward, top back, outer edge back |
 | `behind` | Each piece moved front to back until its nearest point is this far behind the body vertices `bones` carry (overrides `at`'s Z) |
+| `option` | The option the part is one choice of (e.g. `horns`): the mesh gets a pose `<option>_<n>_off` (n counting that option's parts from 1 in `attach` order) folding the part onto its bone's joint; the race shows one choice (kenshi-races.md [options](kenshi-races.md#options)). Such a part rides one bone |
 
 A double-sided material's triangles are doubled facing back (the game culls back faces). The part's vertices are no body part in the
 [part map](#part-map) (clothing never hides them) and have no source vertex (-1, like the head's). The body texture becomes an atlas
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
-`horns` (the tieflings' ram horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°)
-and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
-they hang flat over the back, 0.05 behind it: further out they read as a gap in game).
+`horns` (the tieflings' short horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°;
+option `horns`), `ramhorns` (`ram horns 1.glb`, the tieflings' ram horns: 1.5 tall, each spiral yawed 60° into the side of the head and
+pitched 32° so it curls round the ear, rooted 0.25 out and 0.3 below the head's top; option `horns`) and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
+they hang flat over the back, 0.05 behind it: further out they read as a gap in game). `cheroponwings` places `batwings.glb` on the
+Cheropon: anchored at each wing's front top corner (0.88 up, the front), which sits 3.02 above `Spine2` (about the shoulder tops, 1.1
+higher than the Batfolk's), tipped 10° forward (the Batfolk's turned 20° about that corner: the tops forward, the tips back).
 
 ## Skin tone
 
@@ -376,8 +430,47 @@ cosine its normal agrees with the texel's, and that vertex's uv's pixel; uncover
 own normal map is kept. The log gives the median gap to the chosen vertices. **Observed** (vulpanmale, 548k-triangle twin): same frame and shape
 after the centring, median gap 2.9 mm.
 
+## Tail trim
+
+A tail rigged under the hips rides the pelvis alone ([Human weights](#human-weights)), and fur tufts at its root that wrap around the hips
+poke through coats and skirts at the flanks. With `tailtrim` (`TailTrim`), after the conform, every triangle with a tail vertex more than 0.5
+units from the middle line, above 2.9 under the pelvis joint (about the bottom of the seat) and within 0.6 of a body vertex is dropped; the
+tail behind the spine and below the seat stays. The log gives the triangles trimmed. **Observed** (vulpanfemale): 101 triangles, the tufts
+on her flanks only.
+
+The flank fur is found before the skin conform, which spares the vertices near a tail: so the hips under the dropped tufts are pulled onto the
+skin too. Dropping leaves the body open where the fur covered it (the models have no skin under their tufts). With `pulltail` (instead of
+`tailtrim`) the model's own tail is not spared at all: it is pulled onto the skin like the body, so nothing is dropped. For a body that
+wears a separate wagging tail ([tails](kenshi-races.md#tails)) and whose own is only fur at the seat. **Observed** (cheroponfemale):
+`tailtrim` (208 triangles) and dropping the whole tail (375) both left holes in her flanks without a coat, and `tailtrim` left tufts
+behind her seat in the Dustcoat; with `pulltail` the body is closed (no open edge) and in the Dustcoat only the hands hang outside.
+
+## Tails
+
+A tail the game's skeleton has no bones for, wagged by a code mod ([kenshi-races.md](kenshi-races.md#tails)). Two commands:
+
+```powershell
+dotnet run --project tools/RaceImport -c Release -- tail <tail.glb> <pack>/items/races <stem> [length=<units>] [steps=<n>] [bend=<degrees>]
+dotnet run --project tools/RaceImport -c Release -- tailfit <body.mesh> <Kenshi folder> male|female [lift=<units>] [inset=<units>]
+```
+
+- `tail` (`TailBake`): the model is a rigged `.glb` whose root joint is the tail's base and whose longest chain of joints runs down it to the
+  tip (joints off the chain ride their nearest ancestor on it). It writes `steps` (default 9) static meshes `<stem>_0.mesh` to
+  `<stem>_<steps - 1>.mesh` and the base colour as `<stem>_d.dds` (BC1, square). Pose 0 curls fully to one side, the last fully to the other:
+  every chain joint after the root turns an equal share of `bend` (default 30 degrees) about the forward axis through it. Each mesh's origin
+  is the root joint, scaled so the tail hangs `length` (default 6.5) units below it, in the model's axes (Y up, +Z forward, which the body
+  keeps). The log gives the vertices, the chain's length and the scale.
+- `tailfit` (`TailFit`): where the tail hangs on a fitted body. The base is on the middle of the back (vertices within 0.35 of the middle line
+  and 0.25 of the height), `lift` (default 0.6) above `Bip01 Pelvis`, sunk `inset` (default 0.2) under the back's surface so the root's cap is
+  buried. It logs the base and the offset and rotation in the bone's frame to copy into the race's `RaceTail`.
+- The Cheropon: `tail "spade tail.glb" KenshiRacesCheropon/items/races kenshiraces_cheropontail`, then `tailfit` on each body
+  (male offset `(0.600, 0.045, 1.098)`, female `(0.600, 0.045, 1.120)`, both rotation `(-0.70711, -0.70711, 0, 0)`).
+- The tieflings: the same model into `KenshiRacesTiefling/items/races kenshiraces_tieflingtail`, then `tailfit` on each human body (male
+  offset `(0.600, 0.045, 0.994)`, female `(0.600, 0.045, 0.861)`, the same rotation).
+
 ## Textures
 
 - `_d`: base colour, alpha = gloss = (255 - roughness) / 2 (roughness 200 without a map); 2048², BC3 with mips; with
-  [attachments](#attachments) 4096 × 2048, the parts in the right half.
+  [attachments](#attachments) 4096 × 2048, the parts in the right half; a [human body](#human-body)'s 2560 × 2048, the parts in a strip at
+  the right.
 - `_n`: the game's character layout, X in alpha and Y in green, Y flipped from glTF's +Y up; red and blue 0.

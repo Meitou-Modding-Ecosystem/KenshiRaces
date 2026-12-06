@@ -64,6 +64,27 @@ public sealed class AttachmentsTests
     }
 
     [Fact]
+    public void The_cheropon_wings_are_the_bat_wings_raised_and_tipped_forward_about_their_front_top_corner()
+    {
+        var bat = AttachmentSpec.For("batwings.glb");
+        var cheropon = AttachmentSpec.Named("cheroponwings", "batwings.glb");
+
+        Assert.Equal(bat.Height, cheropon.Height);
+        Assert.Equal(bat.Bones, cheropon.Bones);
+        Assert.Equal(bat.Pitch - 20, cheropon.Pitch);
+        Assert.Equal([0.1f, 0.88f, 1f], cheropon.Anchor);
+        Assert.True(cheropon.At[1] > bat.At[1] + 1);
+    }
+
+    [Fact]
+    public void A_spec_named_after_an_at_sign_is_looked_up_by_that_name()
+    {
+        var error = Assert.Throws<FileNotFoundException>(() => Attachment.Load(Path.Combine("some", "folder", "batwings.glb@nosuchspec")));
+
+        Assert.EndsWith("nosuchspec.json", error.FileName);
+    }
+
+    [Fact]
     public void A_back_part_sits_its_gap_behind_the_body()
     {
         var kenshi = Skeleton();
@@ -96,6 +117,32 @@ public sealed class AttachmentsTests
         Assert.Equal(-mesh.Normals[3], mesh.Normals[3 + 6]);
         Assert.Equal([3, 4, 5, 6, 8, 7, 9, 11, 10, 12, 13, 14], mesh.Indices[3..]);
         Assert.All(mesh.Weights[3..], w => Assert.Equal(1, w[kenshi.Handle("Bip01 Head")]));
+    }
+
+    [Fact]
+    public void The_parts_of_an_option_each_fold_onto_their_bone_by_a_pose_of_their_own()
+    {
+        var kenshi = Skeleton();
+        var spec = new AttachmentSpec { Bones = ["Bip01 Head"], Height = 1, Option = "horns" };
+        var (mesh, _) = Attachments.Apply(Body(kenshi), [0, 1, 2], [Pair(spec), Pair(spec), Pair(new AttachmentSpec { Bones = ["Bip01 Head"], Height = 1 })], kenshi);
+
+        Assert.Equal(["horns_1_off", "horns_2_off"], mesh.Poses.Select(p => p.Name));
+        var first = mesh.Poses[0];
+        Assert.Equal(Enumerable.Range(3, 6), first.Offsets.Select(o => o.Vertex));
+        Assert.All(first.Offsets, o => Assert.Equal(Joints[^1].At, mesh.Positions[o.Vertex] + o.Offset));
+        Assert.Equal(Enumerable.Range(9, 6), mesh.Poses[1].Offsets.Select(o => o.Vertex));
+    }
+
+    [Fact]
+    public void The_strip_layout_keeps_the_body_at_its_size_and_stacks_four_square_tiles_at_the_right()
+    {
+        var strip = AtlasLayout.Strip;
+
+        Assert.Equal(4, strip.MaxParts);
+        Assert.Equal(new Vector2(0.8f, 0.5f), strip.BodyUv(new(1, 0.5f)));
+        Assert.Equal(new Vector2(0.3f, -0.4f), strip.BodyUv(new(0.3f, -0.4f)));
+        Assert.Equal(new Vector2(0.9f, 0.625f), strip.PartUv(new(0.5f, 0.5f), 2));
+        Assert.Equal((2048, 1536, 512, 512), strip.TilePixels(3, 2048));
     }
 
     /// <summary>
