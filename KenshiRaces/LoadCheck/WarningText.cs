@@ -29,10 +29,16 @@ static class WarningText
         "This save has characters made from records that aren't loaded, so the game made them as Exiles or left them out:";
 
     /// <summary>
-    /// The closing line of a save's warning.
+    /// The closing line of a save's warning when a race pack has some of the missing records.
     /// </summary>
     public const string Closing =
         "Don't save: a save now keeps them that way. Quit, enable these mods (Kenshi Races, then its packs) and load again.";
+
+    /// <summary>
+    /// The closing line of a save's warning when only other mods have the missing records, so no Kenshi Races pack is to blame.
+    /// </summary>
+    public const string ClosingOtherMods =
+        "None of these come from Kenshi Races. Don't save: a save now keeps them that way. Quit, enable these mods and load again.";
 
     /// <summary>
     /// The warning's lines for a save's missing records: the opening line, one line per mod that has them, the closing line.
@@ -44,7 +50,9 @@ static class WarningText
             .OrderBy(g => g.Key, StringComparer.Ordinal);
         var lines = new List<string> { Opening };
         foreach (var mod in byMod) lines.Add(ModLine(mod.Key, mod.SelectMany(m => m.Characters).Distinct().Order(StringComparer.Ordinal).ToList()));
-        lines.Add(Closing);
+
+        bool anyPack = missing.Any(m => PackOf(m.Id) is not null);
+        lines.Add(anyPack ? Closing : ClosingOtherMods);
         return lines;
     }
 

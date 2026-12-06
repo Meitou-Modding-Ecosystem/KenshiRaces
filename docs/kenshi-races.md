@@ -48,7 +48,8 @@ height less 40 pixels at each end and scrolls its lines, so OK stays on screen:
 - at start, when no race pack is loaded;
 - after each loaded save whose platoon files (read off the tick thread from the save folder, which still names the records it was made with)
   name a CHARACTER or a look's `race` the data lacks: one line per mod, a Kenshi Races record by its pack's folder and any other by its data
-  file, with up to six character names, and the advice not to save.
+  file, with up to six character names, and the advice not to save. Only a warning naming a Kenshi Races pack tells players to enable
+  Kenshi Races and its packs; one naming only other mods says none of them come from Kenshi Races.
 
 It runs only while Kenshi Races itself loads. Without it (not enabled, or refused because Kenshi Animations is loaded below it) only the
 loader's own refusal notice shows.
