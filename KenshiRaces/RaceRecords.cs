@@ -66,6 +66,11 @@ public static class RaceRecords
     internal const string BustEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_bust.xml";
 
     /// <summary>
+    /// The tieflings' character editor limits: the Scorchlander's sliders with a Skin Tone slider from red through purple and blue to near black.
+    /// </summary>
+    internal const string TieflingEditorLimits = $@".\mods\{Races.Folder}\items\races\kenshiraces_editor_tiefling.xml";
+
+    /// <summary>
     /// The CHARACTER's lists emptied: no kit, no money to spend.
     /// </summary>
     internal static readonly string[] KitLists = ["backpack", "clothing", "inventory", "shopping", "weapons"];
@@ -145,12 +150,13 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// The editor limits a subrace's RACE uses: its model's for the game's own human body (null: kept), tinted with a skin tone, with faces with
+    /// The editor limits a subrace's RACE uses: its body's own if it names them, its model's for the game's own human body (null: kept), tinted with a skin tone, with faces with
     /// the human head, with Breast size for a female body whose bust takes the slider, else the fitted bodies'.
     /// </summary>
     static string? EditorLimitsOf(Subrace subrace) =>
         (subrace.Male ?? subrace.Female) switch
         {
+            { EditorLimits: { } own } => own,
             { GameBody: true } => null,
             { SkinTone: true } => TintedEditorLimits,
             { PlateTone: true } => PlateEditorLimits,

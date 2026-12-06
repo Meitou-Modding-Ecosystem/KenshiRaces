@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kenshi Races character editor limits for the tieflings (docs/kenshi-races.md "Character editor"): the Scorchlander's sliders and ranges
+     (the game's editor_data_sundemon.xml) with a Skin Tone slider from red through crimson, magenta and purple (the middle, the editor's
+     default) to violet, indigo, blue, deep blue and near black. Each colour multiplies the human body's bare skin, about (204, 143, 112),
+     so a colour is the wanted skin over that, at most 255 a channel (blue cannot rise above 112). -->
+<Editor>
+ <Config gender="Male">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head size"/>
+   <Range max="110" min="90" name="Head shape"/>
+   <Range max="130" min="50" mid="85" name="Neck"/>
+   <Range max="130" min="50" mid="85" name="Neck width"/>
+   <Range max="110" min="90" name="Neck length"/>
+   <Range max="120" min="85" name="Jaw"/>
+   <Range target="wide_cheekbones" target_opposite="narrow_cheekbones" min="-150" max="100" name="Cheekbones"/>
+   <Range target="big_mouth" min="-100" max="120" name="Mouth size"/>
+   <Range target="wide_mouth" min="-130" max="150" name="Mouth width"/>
+   <Range target="wide_nose" min="-60" max="120" name="Nose width"/>
+   <Range target="long_nose" min="-65" max="100" name="Nose length"/>
+   <Range target="arch_nose" min="-130" max="135" name="Nose arch"/>
+   <Range target="high_nose" min="-165" max="165" name="Nose position"/>
+   <Range target="tiltup_nose" target_opposite="tiltdown_nose" min="-200" max="200" name="Nose tilt"/>
+   <Range target="high_brow" target_opposite="low_brow" min="-200" max="200" name="Brow position"/>
+   <Range target="tiltdown_brow" target_opposite="tiltup_brow" min="-200" max="200" name="Brow tilt"/>
+   <Range target="shallow_eyes" min="-180" max="180" name="Eyes depth"/>
+   <Range target="narrow_eyes" min="-100" max="100" name="Eyes narrow"/>
+   <Range target="close_eyes" min="-170" max="130" name="Eyes closeness"/>
+   <Range target="tiltup_eyes" target_opposite="tiltdown_eyes" min="-100" max="100" name="Eyes tilt"/>
+   <Range target="high_eyes" min="-150" max="100" name="Eyes height"/>
+   <Range target="big_eyes" min="0" max="100" name="Eyes size"/>
+   <Range target="overbite" target_opposite="underbite" min="-100" max="100" name="Chin depth"/>
+  </Category>
+  <Category name="Body">
+   <Range max="110" min="80" mid="95" name="Height"/>
+   <Range max="100" min="80" name="Frame"/>
+   <Range max="70" min="0" name="Posture"/>
+   <Range max="90" min="45" name="Shoulder set"/>
+   <Range max="80" min="25" mid="30" name="Neck position"/>
+   <Range max="110" min="70" mid="96" name="Leg length"/>
+   <Range max="110" min="90" mid="105" name="Shoulders"/>
+   <Range max="145" min="70" mid="100" name="Arm bulk"/>
+   <Range max="120" min="80" name="Hands"/>
+   <Range max="180" min="55" mid="100" name="Chest"/>
+   <Range max="200" min="70" mid="80" name="Stomach"/>
+   <Range max="155" min="35" name="Waist"/>
+   <Range max="145" min="75" mid="100" name="Hips"/>
+   <Range max="140" min="70" mid="95" name="Legs bulk"/>
+   <Range max="115" min="85" mid="95" name="Legs shape"/>
+   <Range max="120" min="80" name="Feet"/>
+   <ColourRange name="Skin Tone">
+    <Colour r="250" g="71" b="73" />
+    <Colour r="206" g="57" b="73" />
+    <Colour r="169" g="50" b="102" />
+    <Colour r="156" g="62" b="182" />
+    <Colour r="140" g="71" b="239" />
+    <Colour r="115" g="71" b="250" />
+    <Colour r="88" g="75" b="250" />
+    <Colour r="60" g="86" b="250" />
+    <Colour r="40" g="103" b="241" />
+    <Colour r="30" g="61" b="155" />
+    <Colour r="25" g="32" b="55" />
+   </ColourRange>
+  </Category>
+ </Config>
+ <Config gender="Female">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head size"/>
+   <Range max="110" min="90" name="Head shape"/>
+   <Range max="130" min="50" mid="85" name="Neck"/>
+   <Range max="130" min="50" mid="85" name="Neck width"/>
+   <Range max="115" min="85" name="Neck length"/>
+   <Range target="wide_cheekbones" target_opposite="narrow_cheekbones" min="-100" max="100" name="Cheekbones"/>
+   <Range target="big_mouth" min="-100" max="120" name="Mouth size"/>
+   <Range target="wide_mouth" min="-100" max="100" name="Mouth width"/>
+   <Range target="wide_nose" min="-60" max="120" name="Nose width"/>
+   <Range target="long_nose" min="-75" max="140" name="Nose length"/>
+   <Range target="arch_nose" min="-130" max="135" name="Nose arch"/>
+   <Range target="high_nose" min="-165" max="165" name="Nose position"/>
+   <Range target="tiltup_nose" target_opposite="tiltdown_nose" min="-150" max="100" name="Nose tilt"/>
+   <Range target="high_brows" target_opposite="low_brows" min="-100" max="100" name="Brow position"/>
+   <Range target="tiltdown_brow" target_opposite="tiltup_brow" min="-100" max="100" name="Brow tilt"/>
+   <Range target="shallow_eyes" min="-180" max="180" name="Eyes depth"/>
+   <Range target="narrow_eyes" min="-100" max="100" name="Eyes narrow"/>
+   <Range target="close_eyes" min="-170" max="130" name="Eyes closeness"/>
+   <Range target="tiltup_eyes" target_opposite="tiltdown_eyes" min="-100" max="100" name="Eyes tilt"/>
+   <Range target="high_eyes" min="-150" max="100" name="Eyes height"/>
+   <Range target="big_eyes" min="-10" max="100" name="Eyes size"/>
+   <Range target="wide_jaw" target_opposite="narrow_jaw" min="-100" max="100" name="Jaw"/>
+   <Range target="underbite" target_opposite="overbite" min="-150" max="100" name="Chin depth"/>
+   <Range target="down_chin" target_opposite="up_chin" min="-150" max="100" name="Chin height"/>
+   <Range target="wide_chin" min="-100" max="100" name="Chin width"/>
+  </Category>
+  <Category name="Body">
+   <Range max="110" min="80" mid="95" name="Height"/>
+   <Range max="100" min="80" name="Frame"/>
+   <Range max="70" min="0" name="Posture"/>
+   <Range max="90" min="45" name="Shoulder set"/>
+   <Range max="80" min="25" mid="30" name="Neck position"/>
+   <Range max="110" min="70" mid="96" name="Leg length"/>
+   <Range max="110" min="90" mid="105" name="Shoulders"/>
+   <Range max="145" min="70" mid="100" name="Arm bulk"/>
+   <Range max="120" min="80" name="Hands"/>
+   <Range max="180" min="55" mid="100" name="Chest"/>
+   <Range max="125" min="25" mid="72" name="Breast size"/>
+   <Range max="140" min="0" mid="125" name="Breast height"/>
+   <Range max="125" min="50" name="Breast spacing"/>
+   <Range max="200" min="60" mid="80" name="Stomach"/>
+   <Range max="155" min="15" name="Waist"/>
+   <Range max="145" min="75" mid="100" name="Hips"/>
+   <Range max="140" min="70" mid="95" name="Legs bulk"/>
+   <Range max="110" min="85" mid="95" name="Legs shape"/>
+   <Range max="120" min="80" name="Feet"/>
+   <ColourRange name="Skin Tone">
+    <Colour r="250" g="71" b="73" />
+    <Colour r="206" g="57" b="73" />
+    <Colour r="169" g="50" b="102" />
+    <Colour r="156" g="62" b="182" />
+    <Colour r="140" g="71" b="239" />
+    <Colour r="115" g="71" b="250" />
+    <Colour r="88" g="75" b="250" />
+    <Colour r="60" g="86" b="250" />
+    <Colour r="40" g="103" b="241" />
+    <Colour r="30" g="61" b="155" />
+    <Colour r="25" g="32" b="55" />
+   </ColourRange>
+  </Category>
+ </Config>
+</Editor>

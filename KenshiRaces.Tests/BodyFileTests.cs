@@ -275,6 +275,26 @@ public sealed class BodyFileTests
         Assert.InRange(darker[^1], 0, 0.35f);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_tiefling_editor_limits_run_the_skin_tone_from_red_through_purple_and_blue_to_near_black(bool female)
+    {
+        var limits = AppearanceLimits.Read(Path.Combine(Folder(), "kenshiraces_editor_tiefling.xml"), female, 0.2f);
+
+        Assert.NotNull(limits);
+        Assert.Contains(limits.Ranges, r => r.Name == "Stomach");
+        Assert.Equal(female, limits.Ranges.Any(r => r.Name == "Breast size"));
+        var tone = Assert.Single(limits.Colours, c => c.Name == "Skin Tone");
+        var bareSkin = new Vector3(204, 143, 112) / 255f;
+        var skin = tone.Colours.Select(c => c * bareSkin).ToList();
+        Assert.True(skin[0].X > 2 * skin[0].Y && skin[0].X > 2 * skin[0].Z, "starts red");
+        var middle = skin[tone.Mid / 10];
+        Assert.True(middle.X > 1.5f * middle.Y && middle.Z > 1.5f * middle.Y, "purple in the middle");
+        Assert.True(skin[^3].Z > 1.5f * skin[^3].X && skin[^3].Z > skin[^3].Y, "blue near the end");
+        Assert.InRange(skin[^1].X + skin[^1].Y + skin[^1].Z, 0, 0.3f);
+    }
+
     /// <summary>
     /// The Shekdom keep the model's own build (<c>rigid</c> without <c>conform</c>, docs/kenshi-races.md "Bodies"): pulled under the human skin
     /// their belly was about 2 units deep front to back, which read as a pinched waist in a deep crouch (<c>kr_mounted_crossbow</c>) and left the

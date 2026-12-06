@@ -53,7 +53,7 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void A_Scorchlander_subrace_keeps_the_Scorchlanders_fields_heads_and_editor_limits_with_its_bodies_masks_and_normal_variants()
+    public void A_Scorchlander_subrace_keeps_the_Scorchlanders_fields_and_heads_with_its_bodies_masks_normal_variants_and_tiefling_editor_limits()
     {
         var race = new FcsRecord { StringId = Races.TieflingRace, RecordType = FcsRecordType.Race, Name = "tiefling" };
 
@@ -65,7 +65,7 @@ public sealed class RaceRecordsTests
         Assert.Equal(folder + "kenshiraces_tieflingfemale_mask.dds", race.Filenames["body mask female"]);
         Assert.Equal(folder + "kenshiraces_tieflingmale_n_skinny.dds", race.Filenames["nm male skinny"]);
         Assert.Equal(folder + "kenshiraces_tieflingfemale_n_strong.dds", race.Filenames["nm female strong"]);
-        Assert.Equal("editor_data_sundemon.xml", race.Filenames["editor limits"]);
+        Assert.Equal(RaceRecords.TieflingEditorLimits, race.Filenames["editor limits"]);
         Assert.Equal(0.9f, race.Floats["strength"]);
         Assert.Equal("6-heads.mod", Assert.Single(race.References["heads male"]).TargetStringId);
         Assert.False(race.Bools["single gender"]);

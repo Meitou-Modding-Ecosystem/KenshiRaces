@@ -93,6 +93,12 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal bool BustSlider { get; init; }
 
     /// <summary>
+    /// The character editor limits the subrace uses in place of the ones its body's kind picks (docs/kenshi-races.md "Character editor"), null for
+    /// those, e.g. <see cref="RaceRecords.TieflingEditorLimits"/>.
+    /// </summary>
+    internal string? EditorLimits { get; init; }
+
+    /// <summary>
     /// The tail hung on the body's pelvis and wagged (docs/kenshi-races.md "Tails", <see cref="RaceTails"/>), null for none (a tail modelled into
     /// the body rides the pelvis without wagging).
     /// </summary>
