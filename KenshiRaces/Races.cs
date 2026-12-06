@@ -250,12 +250,15 @@ public static class Races
         [new("ghostcrab", GhostcrabCharacter, false)], CrabfolkTraits);
 
     /// <summary>
-    /// The tieflings: a Scorchlander's body, head and skin tones (the game's own human body, imported <c>human</c>) with a wagging spaded tail
-    /// (<see cref="RaceTails"/>) and a choice of horns (<see cref="RaceOptions"/>); a Scorchlander's traits.
+    /// The tieflings: a Scorchlander's body and head (the game's own human body, imported <c>human</c>) with a wagging spaded tail
+    /// (<see cref="RaceTails"/>), a choice of horns (<see cref="RaceOptions"/>) and skin tones from red through purple and blue to near black
+    /// (<see cref="RaceRecords.TieflingEditorLimits"/>); a Scorchlander's traits.
     /// </summary>
     public static readonly Subrace Tiefling = new("tiefling", TieflingRace,
-        GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns] },
-        GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns] },
+        GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns],
+            EditorLimits = RaceRecords.TieflingEditorLimits },
+        GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns],
+            EditorLimits = RaceRecords.TieflingEditorLimits },
         [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)], TieflingTraits);
 
     /// <summary>
