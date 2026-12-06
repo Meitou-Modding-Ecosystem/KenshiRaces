@@ -314,7 +314,7 @@ public sealed class BodyFileTests
     }
 
     /// <summary>
-    /// The tieflings' ram horns (docs/race-import.md "Attachments", placed as Matthew's reference) root in the top sides of the skull and curl out
+    /// The tieflings' ram horns (docs/race-import.md "Attachments", placed as the reference model) root in the top sides of the skull and curl out
     /// and away: higher than the head's top, reaching half a unit past its sides, and nowhere down by the eyes (they hung to the cheeks before).
     /// </summary>
     [Theory]

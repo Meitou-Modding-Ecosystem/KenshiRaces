@@ -337,7 +337,7 @@ A double-sided material's triangles are doubled facing back (the game culls back
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
 `horns` (the tieflings' short horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°;
-option `horns`), `ramhorns` (`ram horns 1.glb`, the tieflings' ram horns, placed as Matthew's reference `ram horns 2 example.glb`: 1.55 tall, each
+option `horns`), `ramhorns` (`ram horns 1.glb`, the tieflings' ram horns, placed as the reference `ram horns 2 example.glb`: 1.55 tall, each
 spiral facing forward, rolled 19° in, tipped 37.4° back and yawed 11.8° forward (the reference's rotation), its inner end 0.4 out and 0.65
 below the head's top, so the root sits in the skull's top side and the coil curls out past the temple; option `horns`) and `batwings` (folded, from the shoulder blades to the knees, 9 units tall, `Spine2` down to `Pelvis`, tipped back 10° and yawed 15° so
 they hang flat over the back, 0.05 behind it: further out they read as a gap in game). `cheroponwings` places `batwings.glb` on the
