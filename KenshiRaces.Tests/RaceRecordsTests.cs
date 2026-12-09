@@ -31,6 +31,7 @@ public sealed class RaceRecordsTests
         Assert.False(race.Bools["single gender"]);
         Assert.True(race.Bools["no shirts"]);
         Assert.True(race.Bools["playable"]);
+        Assert.True(race.Bools[RaceRecords.OffspringField]);
         Assert.Equal(RaceRecords.BustEditorLimits, race.Filenames["editor limits"]);
         Assert.Empty(race.References["hairs"]);
         Assert.Empty(race.References["hair colors"]);
