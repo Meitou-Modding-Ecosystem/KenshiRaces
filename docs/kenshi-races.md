@@ -171,6 +171,8 @@ needs no game:
   `kenshiraces_editor_reds.xml` with the plate and red tones). The game's own body (`RaceBody.GameBody`, internal: the tieflings) takes its
   own widened mask as `body mask`, its own skinny and strong normal maps, and keeps its model's `editor limits` unless the body names its
   own (the tieflings' `kenshiraces_editor_tiefling.xml`).
+  Every subrace sets `rtw offspring`, which registers it for children with Repopulate The Wasteland (men sire, women carry); a data field
+  only, nothing without that mod.
 - CHARACTER: a copy of Drifter (`2205-gamedata.base`) of the subrace and gender (`female chance` 100 or 0), no kit, money or bounty, with the
   recruit talk.
 - Engine: a CHARACTER's own `mesh` field overrides its race's body mesh.
