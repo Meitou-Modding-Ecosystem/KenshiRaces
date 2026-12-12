@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using KenshiRaces.Introductions;
 using KenshiRaces.LoadCheck;
 using Meitou.Data.Fcs;
@@ -28,6 +29,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
 
     public void Initialize(ModContext c)
     {
+        WhatsNewWindow.Add(c, c.AddSettings(new KenshiRacesSettings()));
         c.AddDebugCommand("Kenshi Races: races", _ => Describe(c));
         c.AddDebugCommand(SpawnRaceRow.Label, d => SpawnRaceRow.Run(d, c.Data), hasField: true);
         var editor = new EditorQueue();
