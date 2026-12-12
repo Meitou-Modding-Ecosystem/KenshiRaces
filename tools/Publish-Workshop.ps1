@@ -154,7 +154,12 @@ function Get-Releases {
 function Select-PackageRelease {
     param([object[]]$Releases, [string]$Slug)
 
-    return $Releases | Where-Object { -not $_.prerelease -and $_.tag_name -match "^$([regex]::Escape($Slug))-v\d" } | Select-Object -First 1
+    # The API's order is not by version (a later release can follow an earlier one), so pick the highest version.
+    $prefix = "$Slug-v"
+    return $Releases |
+        Where-Object { -not $_.prerelease -and $_.tag_name -match "^$([regex]::Escape($prefix))\d+\.\d+\.\d+$" } |
+        Sort-Object { [version]$_.tag_name.Substring($prefix.Length) } -Descending |
+        Select-Object -First 1
 }
 
 # Downloads the release's ZIP, checks its SHA-256 and unpacks it into $Work; the unpacked package's folder.

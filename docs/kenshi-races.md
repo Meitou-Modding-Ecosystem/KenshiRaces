@@ -14,6 +14,11 @@ Kenshi Races or its packs plays a clip, so without it the races keep only their 
 library only when its ANIMATION_FILE is loaded, `RaceRecords.AnimationFile`). The folders are listed in `packages.json`,
 which the release and beta workflows package one zip each from.
 
+A promotion to `release` publishes only the packages whose version has no release yet. Bump a package's version when it changes; a core
+minor bump moves every pack's dependency range, so every pack releases with it. An engine move (`engine-update.yml`, `bump-only`) bumps only
+Kenshi Races and Kenshi Animations: each race pack gets the new `gameVersion` floor in its `meitou.json` but keeps its version, so it ships
+the floor with its own next change and its published zip, built for its older floor, keeps loading on newer Meitou.
+
 | Mod (folder) | Id | Depends on | Holds |
 | --- | --- | --- | --- |
 | Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
@@ -564,3 +569,9 @@ Armour shares the body's skeleton, so it moves with these bodies, but it is mode
 under items with `hide parts` (coats, robes, jackets); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
 ([race import](race-import.md#slimming), [skin conform](race-import.md#skin-conform)). Shapes far from human (tails, manes, shells, claws) and the
 hands still poke through tight armour and gloves.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `KenshiRaces/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top. The core package (`kenshi.races`) shows it for every pack: its list names changes in the race packs too.
