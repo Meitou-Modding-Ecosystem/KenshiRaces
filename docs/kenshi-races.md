@@ -14,6 +14,11 @@ Kenshi Races or its packs plays a clip, so without it the races keep only their 
 library only when its ANIMATION_FILE is loaded, `RaceRecords.AnimationFile`). The folders are listed in `packages.json`,
 which the release and beta workflows package one zip each from.
 
+A promotion to `release` publishes only the packages whose version has no release yet. Bump a package's version when it changes; a core
+minor bump moves every pack's dependency range, so every pack releases with it. An engine move (`engine-update.yml`, `bump-only`) bumps only
+Kenshi Races and Kenshi Animations: each race pack gets the new `gameVersion` floor in its `meitou.json` but keeps its version, so it ships
+the floor with its own next change and its published zip, built for its older floor, keeps loading on newer Meitou.
+
 | Mod (folder) | Id | Depends on | Holds |
 | --- | --- | --- | --- |
 | Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
@@ -207,7 +212,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | tiefling (Scorchlander model) | (the Scorchlander's; `strength` 0.9, vision 1.25) | (the Scorchlander's) | the Scorchlander's | the Scorchlander's |
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
-| leviathan | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
+| leviathan | strength, dexterity, toughness, swimming, polearms | science, engineering, robotics, weapon, armour and crossbow smith, cooking | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
 | scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
@@ -429,12 +434,15 @@ Men and women with their own heads, folded bat wings and a tail that wags. A Gre
 
 ### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
 
-Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. They say their kind swim the deep water past the
-Fog Islands.
+Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. A tribal people of the deep sea,
+driven from their ancestral waters by something they will not name, now coming ashore on the northeast coast in crude armour with
+primitive spears, and strong enough to stand toe to toe with the United Cities' best.
 
 Men and women with their own shark heads, the men heavily muscled, and a build that still fits under every coat, shirt and pair of
-trousers. A Greenlander's skills.
+trousers.
 
+- **Better at:** strength, dexterity, toughness, swimming and polearms
+- **Worse at:** science, engineering, robotics, weapon, armour and crossbow smithing and cooking
 - **Gear:** no hats; no hat fits round a shark's head
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
@@ -498,7 +506,7 @@ rest of the model race) unless `RaceLore` gives it its own. The Crevan show the 
 gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
 Nest and study the hoard rather than go out for more. The valkyri Crevan show its guards, sworn by ritual to defend the Nest
 and bound by a code of honour and chastity. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
-spiders in the ruins.
+spiders in the ruins. The Leviathan show a tribal people of the deep, driven ashore on the northeast coast by an unknown force.
 
 ## Hairstyles
 
@@ -564,3 +572,9 @@ Armour shares the body's skeleton, so it moves with these bodies, but it is mode
 under items with `hide parts` (coats, robes, jackets); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
 ([race import](race-import.md#slimming), [skin conform](race-import.md#skin-conform)). Shapes far from human (tails, manes, shells, claws) and the
 hands still poke through tight armour and gloves.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `KenshiRaces/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top. The core package (`kenshi.races`) shows it for every pack: its list names changes in the race packs too.

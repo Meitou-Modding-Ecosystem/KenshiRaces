@@ -215,9 +215,18 @@ public static class Races
     };
 
     /// <summary>
-    /// Shark-headed people: a Greenlander's aptitudes; no hats, as no hat fits round a shark's head and dorsal fin.
+    /// Shark-headed tribal warriors: strong, quick and hard to hurt, at home in the water and with the spear, but no crafters or scholars; the
+    /// Greenlander's health; no hats, as no hat fits round a shark's head and dorsal fin.
     /// </summary>
-    public static readonly RaceTraits LeviathanTraits = new([], []) { NoHats = true };
+    public static readonly RaceTraits LeviathanTraits = new(
+        [StatsEnumerated.Strength, StatsEnumerated.Dexterity, StatsEnumerated.Toughness, StatsEnumerated.Swimming, StatsEnumerated.Polearms],
+        [
+            StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics, StatsEnumerated.SmithingWeapon,
+            StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Cooking,
+        ])
+    {
+        NoHats = true,
+    };
 
     /// <summary>
     /// Rat people of the Shun coast: nimble hands for crossbows, turrets, crafting, robotics and medicine, poor fighters, weak and frail; the

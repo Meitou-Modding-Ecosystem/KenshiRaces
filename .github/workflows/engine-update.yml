@@ -21,9 +21,12 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/engine-update.yml@3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/engine-update.yml@a8e031e0e60e2f435a5392bfa737e698f8c5e293
     with:
-      tools-ref: 3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
+      tools-ref: a8e031e0e60e2f435a5392bfa737e698f8c5e293
+      # Only the core packages take the next patch on an engine move; each race pack keeps its version (and its published build) until
+      # its own next change, which carries the new floor (docs/kenshi-races.md "Packages").
+      bump-only: KenshiRaces KenshiAnimations
     secrets:
       app-id: ${{ secrets.MEITOU_BOT_APP_ID }}
       app-key: ${{ secrets.MEITOU_BOT_KEY }}
