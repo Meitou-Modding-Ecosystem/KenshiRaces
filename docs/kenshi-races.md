@@ -66,6 +66,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Leoma `30-` | leoma `10-` | male, female | leomamale `11-`, leomafemale `17-` |
 | Crevan `31-` | crevan `18-` | male, female | crevanmale `19-`, crevanfemale `21-` |
 | | midnightcrevan `75-` | male, female | midnightcrevanmale `76-`, midnightcrevanfemale `77-` |
+| | valkyricrevan `81-` | male, female | valkyricrevanmale `82-`, valkyricrevanfemale `83-` |
 | Crabfolk `32-` | crabman `12-` | single | crabman `13-` |
 | | crabqueen `14-` | single | crabqueen `15-` |
 | | spidercrab `22-` | single | spidercrab `23-` |
@@ -86,7 +87,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan and the Scavmen). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan and the Scavmen). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
 face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
@@ -99,7 +100,7 @@ every Skeleton subrace), are imported the same way, as is the cat lady, a skelet
 feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), the man's palms, which face forward in his model, hang to the
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
-Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `crevanmale-midnight-rigged.glb` and `crevanfemale-midnight-rigged.glb` (the midnight Crevan: the Crevan models retextured blue and gold, rigged again without a head top joint, [race import](race-import.md#what-the-model-needs)), `spidercrab.glb`, `ghostcrab.glb` and
+Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `crevanmale-midnight-rigged.glb` and `crevanfemale-midnight-rigged.glb` (the midnight Crevan: the Crevan models retextured blue and gold, rigged again without a head top joint, [race import](race-import.md#what-the-model-needs)), `crevanmale-valkyri-rigged.glb` (`male`) and `crevanfemale-valkyri-rigged.glb` (`female`, a Mixamo rig) (the valkyri Crevan, black and violet), `spidercrab.glb`, `ghostcrab.glb` and
 `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
@@ -197,6 +198,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | --- | --- | --- | --- | --- |
 | leoma | strength, sabres, athletics, weapon smith, labouring | armour smith, farming, polearms, heavy weapons, robotics | 100 / 120 / 120 / 120 / 120 | all |
 | crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| valkyricrevan | katanas, hackers, polearms, melee attack and defence, strength, dexterity, perception | toughness, science, stealth, lockpicking, thieving, assassination, sabres, heavy weapons, blunt, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | midnightcrevan | science, engineering, robotics, weapon, armour and crossbow smith, perception, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
@@ -274,8 +276,8 @@ Crow people. Clever, light-fingered, and they never forget a face. They see ever
 yours. Count your cats after. They keep the Shadow Creed: they gather rare artifacts and old texts and carry them across the ocean to the
 Nest, which no outsider has seen.
 
-Men and women, playable in the character editor, in two plumages: black and silver, or midnight blue and gold. The midnight Crevan are
-the Nest's keepers, who study the hoard instead of adding to it.
+Men and women, playable in the character editor, in three plumages: black and silver, midnight blue and gold, or the valkyri's black and violet. The midnight Crevan are
+the Nest's keepers, who study the hoard instead of adding to it. The valkyri are its sworn guards.
 
 - **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
 - **Worse at:** melee weapons, farming, labouring (-20%)
@@ -283,6 +285,8 @@ the Nest's keepers, who study the hoard instead of adding to it.
 - **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
 - **Midnight Crevan:** better at science, engineering, robotics, weapon, armour and crossbow smithing, perception and dodge instead of the
   thieving skills; the same penalties, health and gear
+- **Valkyri Crevan:** better at katanas, hackers, polearms, melee attack and defence, strength, dexterity and perception; worse at
+  toughness, science and the thieving skills (their code of honour), sabres, heavy weapons, blunt, farming and labouring; the same health and gear
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
@@ -492,7 +496,8 @@ the bone plates and shorts keep their colour.
 A subrace's RACE `description`, which the character editor's Race Description panel shows, is the Greenlander's (copied with the
 rest of the model race) unless `RaceLore` gives it its own. The Crevan show the Shadow Creed: a secretive, insular flock that
 gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
-Nest and study the hoard rather than go out for more. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
+Nest and study the hoard rather than go out for more. The valkyri Crevan show its guards, sworn by ritual to defend the Nest
+and bound by a code of honour and chastity. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
 spiders in the ruins.
 
 ## Hairstyles

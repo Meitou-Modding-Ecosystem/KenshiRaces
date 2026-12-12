@@ -126,6 +126,8 @@ public sealed class IntroductionTests
     [InlineData("Leoma Female", Races.LeomaFemaleCharacter, false)]
     [InlineData("hostile crevan", Races.CrevanMaleCharacter, true)]
     [InlineData("midnightcrevanfemale", Races.MidnightCrevanFemaleCharacter, false)]
+    [InlineData("valkyricrevan hostile", Races.ValkyriCrevanMaleCharacter, true)]
+    [InlineData("valkyricrevanfemale", Races.ValkyriCrevanFemaleCharacter, false)]
     [InlineData("tiefling join", Races.TieflingMaleCharacter, false)]
     [InlineData("tieflingfemale", Races.TieflingFemaleCharacter, false)]
     [InlineData("crabqueen female", Races.CrabQueenCharacter, false)]
