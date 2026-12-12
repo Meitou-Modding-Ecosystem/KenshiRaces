@@ -74,6 +74,8 @@ static class IntroducerData
         [Races.CrevanFemaleCharacter] = "Crevan woman",
         [Races.MidnightCrevanMaleCharacter] = "Midnight Crevan man",
         [Races.MidnightCrevanFemaleCharacter] = "Midnight Crevan woman",
+        [Races.ValkyriCrevanMaleCharacter] = "Valkyri Crevan man",
+        [Races.ValkyriCrevanFemaleCharacter] = "Valkyri Crevan woman",
         [Races.CrabmanCharacter] = "crabman",
         [Races.CrabQueenCharacter] = "crab queen",
         [Races.SpidercrabCharacter] = "spider crab",
@@ -100,6 +102,7 @@ static class IntroducerData
         [Races.CheroponFemaleCharacter] = "Cheropon woman",
         [Races.LeviathanMaleCharacter] = "Leviathan man",
         [Races.LeviathanFemaleCharacter] = "Leviathan woman",
+        [Races.ScavmenCharacter] = "Scavman",
     };
 
     /// <summary>
@@ -347,7 +350,7 @@ static class IntroducerData
     static readonly Dictionary<string, string> Sayings = new()
     {
         [Races.LeomaGroup] = "The Leoma. Proud as a Shek and twice as hairy. Don't stare at the mane. A man or a woman?",
-        [Races.CrevanGroup] = "The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. Black or midnight blue, man or woman?",
+        [Races.CrevanGroup] = "The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. Black, midnight blue or the valkyri who guard them, man or woman?",
         [Races.CrabfolkGroup] = "Crab people, from the shallows past the end of the world. Which shell do you want?",
         [Races.TieflingGroup] = "Her. I'll warn her you're coming. Don't ask about the horns.",
         [Races.BatfolkGroup] = "The Batfolk. Faces like yours, wings like nothing you've seen. They sleep all day and see in the dark. A man or a woman?",
@@ -362,6 +365,8 @@ static class IntroducerData
             "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
         [Races.LeviathanGroup] =
             "The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?",
+        [Races.ScavmenGroup] =
+            "A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it.",
     };
 
     /// <summary>
@@ -381,6 +386,7 @@ static class IntroducerData
         [Races.VulpanGroup] = "The fox people.",
         [Races.CheroponGroup] = "The fox-bats.",
         [Races.LeviathanGroup] = "The shark people.",
+        [Races.ScavmenGroup] = "The rat people.",
     };
 
     /// <summary>
@@ -394,6 +400,8 @@ static class IntroducerData
         [Races.CrevanFemaleCharacter] = "A Crevan woman.",
         [Races.MidnightCrevanMaleCharacter] = "A midnight Crevan man, blue feathered and trimmed in gold.",
         [Races.MidnightCrevanFemaleCharacter] = "A midnight Crevan woman, blue feathered and trimmed in gold.",
+        [Races.ValkyriCrevanMaleCharacter] = "A valkyri Crevan man, black and violet feathered, sworn to guard the Nest.",
+        [Races.ValkyriCrevanFemaleCharacter] = "A valkyri Crevan woman, black and violet feathered, sworn to guard the Nest.",
         [Races.CrabmanCharacter] = "A crabman.",
         [Races.CrabQueenCharacter] = "A crab queen.",
         [Races.SpidercrabCharacter] = "A spider crab.",
@@ -420,6 +428,7 @@ static class IntroducerData
         [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
         [Races.LeviathanMaleCharacter] = "A Leviathan man.",
         [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
+        [Races.ScavmenCharacter] = "A Scavman.",
     };
 
     /// <summary>
