@@ -14,6 +14,11 @@ Kenshi Races or its packs plays a clip, so without it the races keep only their 
 library only when its ANIMATION_FILE is loaded, `RaceRecords.AnimationFile`). The folders are listed in `packages.json`,
 which the release and beta workflows package one zip each from.
 
+A promotion to `release` publishes only the packages whose version has no release yet. Bump a package's version when it changes; a core
+minor bump moves every pack's dependency range, so every pack releases with it. An engine move (`engine-update.yml`, `bump-only`) bumps only
+Kenshi Races and Kenshi Animations: each race pack gets the new `gameVersion` floor in its `meitou.json` but keeps its version, so it ships
+the floor with its own next change and its published zip, built for its older floor, keeps loading on newer Meitou.
+
 | Mod (folder) | Id | Depends on | Holds |
 | --- | --- | --- | --- |
 | Kenshi Animations (`KenshiAnimations`) | `kenshi.animations` | | the [animation library](animations.md) |
