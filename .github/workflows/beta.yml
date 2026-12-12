@@ -37,7 +37,7 @@ jobs:
         package: ${{ fromJSON(needs.packages.outputs.list) }}
     permissions:
       contents: write
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@3aae739eb4f2d38aa6b82e2c079ff5a90dc2ddbf
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@376e79c91e04d6e9ffbac13bef637e97cc072ef7
     with:
       mod-folder: ${{ matrix.package.folder }}
       slug: ${{ matrix.package.slug }}
