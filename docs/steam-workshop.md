@@ -13,7 +13,7 @@ refuses a pack without it, and Marlo comes with Kenshi Races. Kenshi Animations 
 off the required items.
 
 `tools\Publish-Workshop.ps1` publishes them in one run: for each package, in `packages.json` order (a pack's required items come first), it
-takes the newest full release, checks its ZIP against the `.sha256`, unpacks it and uploads it with
+takes its full release with the highest version (the GitHub list is not in version order), checks its ZIP against the `.sha256`, unpacks it and uploads it with
 [Workshop Watcher](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md)'s steamcmd and saved Steam login. A
 package the watcher already watches updates its item; any other gets a new item, which the script then adds to the watcher. After that the
 watcher uploads each new release of each package to its own item on its schedule. All steps run in **Windows PowerShell** on your PC, in **the
