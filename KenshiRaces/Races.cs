@@ -3,8 +3,8 @@ using Meitou.Data.Gameplay.Bodies;
 namespace KenshiRaces;
 
 /// <summary>
-/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): ten races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin, Owlkind, Vulpan, Cheropon and Leviathan, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): eleven races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
+/// Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan and Scavmen, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
 /// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
@@ -24,7 +24,7 @@ public static class Races
         BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
         CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind", ShekdomFolder = "KenshiRacesShekdom",
         VulpanFolder = "KenshiRacesVulpan", CheroponFolder = "KenshiRacesCheropon",
-        LeviathanFolder = "KenshiRacesLeviathan";
+        LeviathanFolder = "KenshiRacesLeviathan", ScavmenFolder = "KenshiRacesScavmen";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -39,7 +39,8 @@ public static class Races
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
         ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, DuskVulpanRace = "72-" + FileName, CheroponRace = "64-" + FileName,
-        LeviathanRace = "68-" + FileName, MidnightCrevanRace = "75-" + FileName;
+        LeviathanRace = "68-" + FileName, MidnightCrevanRace = "75-" + FileName,
+        ScavmenRace = "78-" + FileName, ValkyriCrevanRace = "81-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -56,7 +57,9 @@ public static class Races
         VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
         CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
         LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName,
-        MidnightCrevanMaleCharacter = "76-" + FileName, MidnightCrevanFemaleCharacter = "77-" + FileName;
+        MidnightCrevanMaleCharacter = "76-" + FileName, MidnightCrevanFemaleCharacter = "77-" + FileName,
+        ScavmenCharacter = "80-" + FileName, ValkyriCrevanMaleCharacter = "82-" + FileName,
+        ValkyriCrevanFemaleCharacter = "83-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -68,7 +71,7 @@ public static class Races
     /// </summary>
     public const string LeomaGroup = "30-" + FileName, CrevanGroup = "31-" + FileName, CrabfolkGroup = "32-" + FileName, TieflingGroup = "33-" + FileName,
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName,
-        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName, LeviathanGroup = "69-" + FileName;
+        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName, LeviathanGroup = "69-" + FileName, ScavmenGroup = "79-" + FileName;
 
     /// <summary>
     /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
@@ -129,6 +132,38 @@ public static class Races
     };
 
     /// <summary>
+    /// The midnight Crevan: the Crevan's frame and combat penalties, but scholars of their hoard, quick at science and the crafts instead of
+    /// the thieving skills.
+    /// </summary>
+    public static readonly RaceTraits MidnightCrevanTraits = CrevanTraits with
+    {
+        Good =
+        [
+            StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics, StatsEnumerated.SmithingWeapon,
+            StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Perception, StatsEnumerated.Dodge,
+        ],
+    };
+
+    /// <summary>
+    /// The valkyri Crevan, sworn guards of the Nest: katanas, hackers and polearms, melee, strength and dexterity, but frail bones (toughness), no
+    /// head for science and no thieving skills; the Crevan's health, gear and the rest of their penalties.
+    /// </summary>
+    public static readonly RaceTraits ValkyriCrevanTraits = CrevanTraits with
+    {
+        Good =
+        [
+            StatsEnumerated.Katanas, StatsEnumerated.Hackers, StatsEnumerated.Polearms, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence,
+            StatsEnumerated.Strength, StatsEnumerated.Dexterity, StatsEnumerated.Perception,
+        ],
+        Bad =
+        [
+            StatsEnumerated.Toughness, StatsEnumerated.Science, StatsEnumerated.Stealth, StatsEnumerated.Lockpicking, StatsEnumerated.Thieving,
+            StatsEnumerated.Assassination, StatsEnumerated.Sabres, StatsEnumerated.HeavyWeapons, StatsEnumerated.Blunt, StatsEnumerated.Farming,
+            StatsEnumerated.Labouring,
+        ],
+    };
+
+    /// <summary>
     /// Shelled brawlers: martial arts only (no weapons or crossbows), no helmets or sandals, heavy claws, a shell that turns a fifth of each blow.
     /// </summary>
     public static readonly RaceTraits CrabfolkTraits = new(
@@ -185,6 +220,21 @@ public static class Races
     public static readonly RaceTraits LeviathanTraits = new([], []) { NoHats = true };
 
     /// <summary>
+    /// Rat people of the Shun coast: nimble hands for crossbows, turrets, crafting, robotics and medicine, poor fighters, weak and frail; the
+    /// Greenlander's health. No head gear or footwear fits the ears and clawed feet.
+    /// </summary>
+    public static readonly RaceTraits ScavmenTraits = new(
+        [
+            StatsEnumerated.Dexterity, StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow,
+            StatsEnumerated.Robotics, StatsEnumerated.Medic, StatsEnumerated.Crossbows, StatsEnumerated.Turrets, StatsEnumerated.FriendlyFire,
+        ],
+        [
+            StatsEnumerated.Strength, StatsEnumerated.Toughness, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence, StatsEnumerated.Dodge,
+            StatsEnumerated.MartialArts, StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers, StatsEnumerated.HeavyWeapons,
+            StatsEnumerated.Blunt, StatsEnumerated.Polearms,
+        ]) { NoHats = true, NoShoes = true };
+
+    /// <summary>
     /// The Cheropon's spaded tail (docs/race-import.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9
     /// poses, 30 degrees of bend), placed on each body by <c>tailfit</c> with its defaults.
     /// </summary>
@@ -227,12 +277,22 @@ public static class Races
 
     /// <summary>
     /// Midnight Crevan: the Crevan with blue feathers and gold where theirs are black and silver, each body imported from its own recoloured
-    /// model (<c>crevanmale-midnight-rigged.glb</c>, <c>crevanfemale-midnight-rigged.glb</c>) with the Crevan's options; the Crevan's traits.
+    /// model (<c>crevanmale-midnight-rigged.glb</c>, <c>crevanfemale-midnight-rigged.glb</c>) with the Crevan's options
+    /// (<see cref="MidnightCrevanTraits"/>).
     /// </summary>
     public static readonly Subrace MidnightCrevan = new("midnightcrevan", MidnightCrevanRace, Body(CrevanFolder, "midnightcrevanmale", true),
         Body(CrevanFolder, "midnightcrevanfemale", true) with { BustSlider = true },
         [new("midnightcrevanmale", MidnightCrevanMaleCharacter, false), new("midnightcrevanfemale", MidnightCrevanFemaleCharacter, true)],
-        CrevanTraits);
+        MidnightCrevanTraits);
+
+    /// <summary>
+    /// The valkyri Crevan: black and violet feathered retextures of the Crevan, imported <c>male</c> and <c>female</c> from their own rigs
+    /// (<see cref="ValkyriCrevanTraits"/>).
+    /// </summary>
+    public static readonly Subrace ValkyriCrevan = new("valkyricrevan", ValkyriCrevanRace, Body(CrevanFolder, "valkyricrevanmale", true),
+        Body(CrevanFolder, "valkyricrevanfemale", true) with { BustSlider = true },
+        [new("valkyricrevanmale", ValkyriCrevanMaleCharacter, false), new("valkyricrevanfemale", ValkyriCrevanFemaleCharacter, true)],
+        ValkyriCrevanTraits);
 
     /// <summary>
     /// Crab-shelled men.
@@ -369,9 +429,16 @@ public static class Races
         [new("leviathanmale", LeviathanMaleCharacter, false), new("leviathanfemale", LeviathanFemaleCharacter, true)], LeviathanTraits);
 
     /// <summary>
+    /// Rat people with their own heads, round ears and a long bare tail that rides the pelvis (it may poke through armour), imported <c>palms
+    /// colour=&lt;high poly&gt;</c> (male fit, single gender, <see cref="ScavmenTraits"/>).
+    /// </summary>
+    public static readonly Subrace Scavmen = new("scavmen", ScavmenRace, Body(ScavmenFolder, "scavmen", true), null,
+        [new("scavmen", ScavmenCharacter, false)], ScavmenTraits);
+
+    /// <summary>
     /// The character editor's races.
     /// </summary>
-    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan]),
+    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan, ValkyriCrevan]),
         Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
         TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
@@ -380,6 +447,7 @@ public static class Races
         VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan, DuskVulpan]),
         CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
         LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
+        ScavmenRaces = new("Scavmen", ScavmenGroup, [Scavmen]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
@@ -396,14 +464,14 @@ public static class Races
     /// </summary>
     public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces,
-        CheroponRaces, LeviathanRaces];
+        CheroponRaces, LeviathanRaces, ScavmenRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces, CheroponRaces,
-        LeviathanRaces];
+        LeviathanRaces, ScavmenRaces];
 
     /// <summary>
     /// Every subrace of the mod.

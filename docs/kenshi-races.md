@@ -2,7 +2,7 @@
 
 Eight new races for the character editor, each with subraces, four new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
 chibot and the cat lady) and one of the game's Shek (the Shekdom), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
-skeletons plays the [animation library](animations.md) of 219 clips, a mod of its own. Mods use the races and clips, add subraces or add
+skeletons plays the [animation library](animations.md) of 226 clips, a mod of its own. Mods use the races and clips, add subraces or add
 their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
 
 ## Packages
@@ -33,6 +33,7 @@ which the release and beta workflows package one zip each from.
 | Kenshi Races: Vulpan (`KenshiRacesVulpan`) | `kenshi.races.vulpan` | `kenshi.races` | Vulpan |
 | Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
 | Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
+| Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -65,6 +66,7 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Leoma `30-` | leoma `10-` | male, female | leomamale `11-`, leomafemale `17-` |
 | Crevan `31-` | crevan `18-` | male, female | crevanmale `19-`, crevanfemale `21-` |
 | | midnightcrevan `75-` | male, female | midnightcrevanmale `76-`, midnightcrevanfemale `77-` |
+| | valkyricrevan `81-` | male, female | valkyricrevanmale `82-`, valkyricrevanfemale `83-` |
 | Crabfolk `32-` | crabman `12-` | single | crabman `13-` |
 | | crabqueen `14-` | single | crabqueen `15-` |
 | | spidercrab `22-` | single | spidercrab `23-` |
@@ -82,9 +84,10 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | | duskvulpan `72-` | male, female | duskvulpanmale `73-`, duskvulpanfemale `74-` |
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
+| Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon and the Leviathan). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan and the Scavmen). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
 face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
@@ -97,7 +100,7 @@ every Skeleton subrace), are imported the same way, as is the cat lady, a skelet
 feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), the man's palms, which face forward in his model, hang to the
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
-Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `crevanmale-midnight-rigged.glb` and `crevanfemale-midnight-rigged.glb` (the midnight Crevan: the Crevan models retextured blue and gold, rigged again without a head top joint, [race import](race-import.md#what-the-model-needs)), `spidercrab.glb`, `ghostcrab.glb` and
+Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `crevanmale-midnight-rigged.glb` and `crevanfemale-midnight-rigged.glb` (the midnight Crevan: the Crevan models retextured blue and gold, rigged again without a head top joint, [race import](race-import.md#what-the-model-needs)), `crevanmale-valkyri-rigged.glb` (`male`) and `crevanfemale-valkyri-rigged.glb` (`female`, a Mixamo rig) (the valkyri Crevan, black and violet), `spidercrab.glb`, `ghostcrab.glb` and
 `batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
 `wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
@@ -131,6 +134,9 @@ colour=leviathanmale.glb`; his lean body `kenshiraces_leviathanmale2` from `levi
 committed in the pack but worn by no race yet; leviathanfemale from `leviathanfemale-rigged.glb` (2,400 vertices) `female palms bulky
 colour=leviathanfemale.glb`. The Leviathan, shark-headed people with a dorsal fin, keep their own heads; their bulk is pulled under the
 clothing ([bulky](race-import.md#bulky)).
+scavmen from `scavmen-rigged.glb` (Meshy's rigged low poly, 6,217 vertices, a normal map only) `male palms colour=scavmen.glb`. The
+Scavmen, rat people, keep their own heads; their long tail is skinned to the pelvis with the body, so it swings with the hips and may poke
+through armour.
 
 ## Tails
 
@@ -191,7 +197,9 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | Subrace | +20% | -20% | Head / chest / stomach / arms / legs | Gear |
 | --- | --- | --- | --- | --- |
 | leoma | strength, sabres, athletics, weapon smith, labouring | armour smith, farming, polearms, heavy weapons, robotics | 100 / 120 / 120 / 120 / 120 | all |
-| crevan, midnightcrevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| valkyricrevan | katanas, hackers, polearms, melee attack and defence, strength, dexterity, perception | toughness, science, stealth, lockpicking, thieving, assassination, sabres, heavy weapons, blunt, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| midnightcrevan | science, engineering, robotics, weapon, armour and crossbow smith, perception, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
@@ -200,6 +208,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 | leviathan | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
+| scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
 - The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
@@ -223,7 +232,7 @@ Steam's BBCode; don't use double quotes (they become single ones). The bonuses r
 
 ### Kenshi Animations (`KenshiAnimations`)
 
-An animation library of 219 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
+An animation library of 226 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
 Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
 
 On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
@@ -267,12 +276,17 @@ Crow people. Clever, light-fingered, and they never forget a face. They see ever
 yours. Count your cats after. They keep the Shadow Creed: they gather rare artifacts and old texts and carry them across the ocean to the
 Nest, which no outsider has seen.
 
-Men and women, playable in the character editor, in two plumages: black and silver, or midnight blue and gold.
+Men and women, playable in the character editor, in three plumages: black and silver, midnight blue and gold, or the valkyri's black and violet. The midnight Crevan are
+the Nest's keepers, who study the hoard instead of adding to it. The valkyri are its sworn guards.
 
 - **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
 - **Worse at:** melee weapons, farming, labouring (-20%)
 - **Frail:** a hard head (140) but lighter arms and legs (90)
 - **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
+- **Midnight Crevan:** better at science, engineering, robotics, weapon, armour and crossbow smithing, perception and dodge instead of the
+  thieving skills; the same penalties, health and gear
+- **Valkyri Crevan:** better at katanas, hackers, polearms, melee attack and defence, strength, dexterity and perception; worse at
+  toughness, science and the thieving skills (their code of honour), sabres, heavy weapons, blunt, farming and labouring; the same health and gear
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
@@ -427,6 +441,21 @@ trousers. A Greenlander's skills.
 
 **Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
+### Kenshi Races: Scavmen (`KenshiRacesScavmen`)
+
+Rat people of the Shun coast. They scavenge the shore and the old ruins, hide from the skin spiders in cellars too small to follow them
+into, and mend whatever they drag home.
+
+Men with their own rat heads and a long tail that swings with the hips; the tail may poke through armour. A Greenlander's health.
+
+- **Good at:** dexterity, weapon, armour and crossbow smithing, robotics, field medic, crossbows, turrets and precision shooting
+- **Poor at:** strength, toughness and every melee skill, dodge and martial arts
+- **Gear:** no hats and no shoes
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
 ## Character editor
 
 The races are offered at character creation like the game's own. `KenshiRaces/items/races/kenshiraces_editor.xml` keeps only the sliders that
@@ -465,8 +494,11 @@ the bone plates and shorts keep their colour.
 ## Lore
 
 A subrace's RACE `description`, which the character editor's Race Description panel shows, is the Greenlander's (copied with the
-rest of the model race) unless `RaceLore` gives it its own. Both Crevan subraces show the Shadow Creed: a secretive, insular flock that
-gathers rare artifacts and old texts and carries them across the ocean to the Nest.
+rest of the model race) unless `RaceLore` gives it its own. The Crevan show the Shadow Creed: a secretive, insular flock that
+gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
+Nest and study the hoard rather than go out for more. The valkyri Crevan show its guards, sworn by ritual to defend the Nest
+and bound by a code of honour and chastity. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
+spiders in the ruins.
 
 ## Hairstyles
 

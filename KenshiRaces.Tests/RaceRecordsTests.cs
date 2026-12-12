@@ -238,18 +238,24 @@ public sealed class RaceRecordsTests
         Assert.Equal("75-KenshiRaces.mod", Races.MidnightCrevanRace);
         Assert.Equal("76-KenshiRaces.mod", Races.MidnightCrevanMaleCharacter);
         Assert.Equal("77-KenshiRaces.mod", Races.MidnightCrevanFemaleCharacter);
+        Assert.Equal("78-KenshiRaces.mod", Races.ScavmenRace);
+        Assert.Equal("79-KenshiRaces.mod", Races.ScavmenGroup);
+        Assert.Equal("80-KenshiRaces.mod", Races.ScavmenCharacter);
+        Assert.Equal("81-KenshiRaces.mod", Races.ValkyriCrevanRace);
+        Assert.Equal("82-KenshiRaces.mod", Races.ValkyriCrevanMaleCharacter);
+        Assert.Equal("83-KenshiRaces.mod", Races.ValkyriCrevanFemaleCharacter);
     }
 
     [Fact]
-    public void The_midnight_Crevan_are_a_Crevan_subrace_with_their_own_bodies_and_the_Crevan_traits()
+    public void The_midnight_Crevan_are_a_Crevan_subrace_with_their_own_bodies_and_traits()
     {
-        Assert.Equal([Races.Crevan, Races.MidnightCrevan], Races.CrevanRaces.Subraces);
+        Assert.Equal([Races.Crevan, Races.MidnightCrevan, Races.ValkyriCrevan], Races.CrevanRaces.Subraces);
         Assert.False(Races.MidnightCrevan.SingleGender);
         Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Male!.Folder);
         Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Female!.Folder);
         Assert.NotEqual(Races.Crevan.Male!.Stem, Races.MidnightCrevan.Male.Stem);
         Assert.NotEqual(Races.Crevan.Female!.Stem, Races.MidnightCrevan.Female.Stem);
-        Assert.Same(Races.CrevanTraits, Races.MidnightCrevan.Traits);
+        Assert.Same(Races.MidnightCrevanTraits, Races.MidnightCrevan.Traits);
     }
 
     [Fact]
@@ -294,7 +300,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.MidnightCrevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.MidnightCrevan, Races.ValkyriCrevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
@@ -307,21 +313,55 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void Both_Crevan_subraces_show_the_Shadow_Creed_in_the_editor_and_the_others_keep_their_models_description()
+    public void Each_Crevan_subrace_shows_its_own_Shadow_Creed_in_the_editor_and_the_others_keep_their_models_description()
     {
-        foreach (var subrace in new[] { Races.Crevan, Races.MidnightCrevan })
+        foreach (var (subrace, lore) in new[] { (Races.Crevan, RaceLore.Crevan), (Races.MidnightCrevan, RaceLore.MidnightCrevan),
+            (Races.ValkyriCrevan, RaceLore.ValkyriCrevan) })
         {
             var race = new FcsRecord { StringId = subrace.RaceId, RecordType = FcsRecordType.Race, Name = subrace.Name };
             RaceRecords.FillRace(race, Game(), subrace);
 
-            Assert.Equal(RaceLore.Crevan, race.Strings["description"]);
+            Assert.Equal(lore, race.Strings["description"]);
+            Assert.DoesNotContain(';', lore);
+            Assert.DoesNotContain('-', lore);
         }
 
         var leoma = new FcsRecord { StringId = Races.LeomaRace, RecordType = FcsRecordType.Race, Name = "leoma" };
         RaceRecords.FillRace(leoma, Game(), Races.Leoma);
         Assert.NotEqual(RaceLore.Crevan, leoma.Strings.GetValueOrDefault("description"));
-        Assert.DoesNotContain(';', RaceLore.Crevan);
-        Assert.DoesNotContain('-', RaceLore.Crevan);
+    }
+
+    [Fact]
+    public void The_midnight_Crevan_trade_the_thieving_skills_for_science_and_crafting_and_keep_the_Crevan_penalties()
+    {
+        StatsEnumerated[] thieving = [StatsEnumerated.Stealth, StatsEnumerated.Lockpicking, StatsEnumerated.Thieving, StatsEnumerated.Assassination];
+        StatsEnumerated[] crafts = [StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.SmithingWeapon,
+            StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow];
+        var traits = Races.MidnightCrevan.Traits!;
+
+        Assert.All(thieving, s => Assert.DoesNotContain(s, traits.Good));
+        Assert.All(crafts, s => Assert.Contains(s, traits.Good));
+        Assert.Equal(Races.CrevanTraits.Bad, traits.Bad);
+        Assert.Equal(Races.CrevanTraits.Health, traits.Health);
+        Assert.Same(Races.CrevanTraits, Races.Crevan.Traits);
+    }
+
+    [Fact]
+    public void The_valkyri_Crevan_fight_with_katanas_hackers_and_polearms_but_lack_toughness_science_and_thieving()
+    {
+        StatsEnumerated[] good = [StatsEnumerated.Katanas, StatsEnumerated.Hackers, StatsEnumerated.Polearms, StatsEnumerated.Strength,
+            StatsEnumerated.Dexterity];
+        StatsEnumerated[] bad = [StatsEnumerated.Toughness, StatsEnumerated.Science, StatsEnumerated.Stealth, StatsEnumerated.Lockpicking,
+            StatsEnumerated.Thieving, StatsEnumerated.Assassination];
+        var traits = Races.ValkyriCrevan.Traits!;
+
+        Assert.All(good, s => Assert.Contains(s, traits.Good));
+        Assert.All(bad, s => Assert.Contains(s, traits.Bad));
+        Assert.Empty(traits.Good.Intersect(traits.Bad));
+        Assert.Equal(Races.CrevanTraits.Health, traits.Health);
+        Assert.Same(Races.ValkyriCrevanTraits, traits);
+        Assert.Equal(Races.CrevanFolder, Races.ValkyriCrevan.Male!.Folder);
+        Assert.True(Races.ValkyriCrevan.Female!.BustSlider);
     }
 
     [Fact]
@@ -379,6 +419,46 @@ public sealed class RaceRecordsTests
         Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Male!.Folder);
         Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Female!.Folder);
         Assert.True(Races.Leviathan.Female.BustSlider);
+    }
+
+    [Fact]
+    public void The_Scavmen_are_a_single_gender_race_of_the_editor_from_their_own_pack()
+    {
+        Assert.Equal([Races.Scavmen], Races.ScavmenRaces.Subraces);
+        Assert.False(Races.ScavmenRaces.Existing);
+        Assert.Contains(Races.ScavmenRaces, Races.Packs);
+        Assert.Contains(Races.ScavmenRaces, Races.Groups);
+        Assert.True(Races.Scavmen.SingleGender);
+        Assert.Equal(Races.ScavmenFolder, Races.Scavmen.Male!.Folder);
+        Assert.Equal(Races.ScavmenCharacter, Races.Scavmen.Characters.Single().Id);
+    }
+
+    [Fact]
+    public void The_Scavmen_shoot_craft_and_heal_well_fight_poorly_and_keep_the_Greenlanders_health()
+    {
+        StatsEnumerated[] good = [StatsEnumerated.Dexterity, StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour,
+            StatsEnumerated.SmithingBow, StatsEnumerated.Robotics, StatsEnumerated.Medic, StatsEnumerated.Crossbows, StatsEnumerated.Turrets,
+            StatsEnumerated.FriendlyFire];
+        StatsEnumerated[] bad = [StatsEnumerated.Strength, StatsEnumerated.Toughness, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence,
+            StatsEnumerated.Dodge, StatsEnumerated.MartialArts, StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers,
+            StatsEnumerated.HeavyWeapons, StatsEnumerated.Blunt, StatsEnumerated.Polearms];
+        var race = new FcsRecord { StringId = Races.ScavmenRace, RecordType = FcsRecordType.Race, Name = "scavmen" };
+
+        RaceRecords.FillRace(race, Game(), Races.Scavmen);
+
+        Assert.Equal(good, Races.ScavmenTraits.Good);
+        Assert.Equal(bad, Races.ScavmenTraits.Bad);
+        Assert.Null(Races.ScavmenTraits.Health);
+        Assert.Equal(RaceModel.Greenlander, Races.ScavmenTraits.Model);
+        Assert.True(race.Bools["single gender"]);
+        Assert.True(race.Bools["no hats"]);
+        Assert.True(race.Bools["no shoes"]);
+        Assert.Equal(@".\mods\KenshiRacesScavmen\items\races\kenshiraces_scavmen.mesh", race.Filenames["male mesh"]);
+        Assert.Equal(RaceLore.Scavmen, race.Strings["description"]);
+        Assert.Contains("Shun", RaceLore.Scavmen);
+        Assert.Contains("spiders", RaceLore.Scavmen);
+        Assert.DoesNotContain(';', RaceLore.Scavmen);
+        Assert.DoesNotContain('-', RaceLore.Scavmen);
     }
 
     [Fact]

@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.crevan",
-  "version": "0.24.2",
+  "version": "0.24.4",
   "apiVersion": 3,
   "gameVersion": ">=0.27.1",
   "assemblies": [
@@ -10,7 +10,7 @@
   "dependencies": [
     {
       "id": "kenshi.races",
-      "version": ">=0.24.8 <0.25.0"
+      "version": ">=0.24.11 <0.25.0"
     }
   ]
 }
