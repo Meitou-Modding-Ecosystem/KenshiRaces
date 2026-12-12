@@ -1,7 +1,7 @@
 # Animations
 
 Kenshi Animations (`kenshi.animations`, folder `KenshiAnimations`, its own mod in this repo: [packages](kenshi-races.md#packages)) is an
-animation library: every clip of the races' source models (Meshy's animation library, 219 clips), retargeted onto the game's male and female
+animation library: every clip of the races' source models (Meshy's animation library, 226 clips), retargeted onto the game's male and female
 skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as every Kenshi Races race (the
 Cheropon included). Kenshi Races uses it when it is installed (it is optional); other mods play the clips through its API (namespace `KenshiAnimations`,
 [depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)) without depending on Kenshi Races.
@@ -35,8 +35,9 @@ Husbandry for its clips.
    the Mixamo roles the Motion Lab reads (a Mixamo rig such as `wolfman-rigged` already has them). A later model overwrites a clip an earlier one gave; the male Leoma's goes last.
    Source models: male Leoma ("Leonid Bare" and "Leonid" glbs), `leonidfemale`, `corvidmale`, `corvidfemale`, crabman, crabqueen and
    `spidercrab`, `ghostcrab`, `batman-rigged`, `batgirl-rigged`, `wolfman-rigged`, `wolfwoman-rigged`, then `tiefling-female`,
-   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged`, `vulpanfemale-rigged`, `cheroponmale-rigged`, `cheroponfemale-rigged` and `crevanmale-midnight-rigged` (clips they share with an earlier
-   model, such as Running and Walking, are not taken; the Cheropon models add none: their Running, Walking and All_Night_Dance are already in; the midnight Crevan man adds Drunken_Stagger and Drunken_Stumble).
+   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged`, `vulpanfemale-rigged`, `cheroponmale-rigged`, `cheroponfemale-rigged`, `crevanmale-midnight-rigged` and `scavmen-rigged` (clips they share with an earlier
+   model, such as Running and Walking, are not taken; the Cheropon models add none: their Running, Walking and All_Night_Dance are already in; the midnight Crevan man adds Drunken_Stagger and Drunken_Stumble; the Scavmen add Alert_Quick_Turn_Right,
+   Climb_Attempt_and_Fall_3, Fast_Stair_Climb, the two ladder clips and the two wall climbs).
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
 3. `python tools/AnimationExport/export.py <out>/human_<gender>_rigged.glb <gender>_skeleton.skeleton
@@ -271,3 +272,10 @@ skeleton's bones) to the end of each library file.
 | `kr_walk_to_sit` | `WalkToSit` | `516-` | Walk_to_Sit | 8.30 | 2.0 |
 | `kr_drunken_stagger` | `DrunkenStagger` | `517-` | Drunken_Stagger | 4.97 | 0.2 |
 | `kr_drunken_stumble` | `DrunkenStumble` | `518-` | Drunken_Stumble | 2.97 | 1.0 |
+| `kr_alert_quick_turn_right` | `AlertQuickTurnRight` | `519-` | Alert_Quick_Turn_Right | 2.77 | 0.0 |
+| `kr_climb_attempt_and_fall_3` | `ClimbAttemptAndFall3` | `520-` | Climb_Attempt_and_Fall_3 | 4.27 | 0.9 |
+| `kr_fast_stair_climb` | `FastStairClimb` | `521-` | Fast_Stair_Climb | 0.70 | 0.0 |
+| `kr_ladder_climb_finish` | `LadderClimbFinish` | `522-` | Ladder_Climb_Finish | 4.00 | 1.3 |
+| `kr_ladder_climb_loop` | `LadderClimbLoop` | `523-` | Ladder_Climb_Loop | 1.60 | 0.2 |
+| `kr_climbing_down_wall` | `ClimbingDownWall` | `524-` | climbing_down_wall | 2.00 | 0.0 |
+| `kr_climbing_up_wall` | `ClimbingUpWall` | `525-` | climbing_up_wall | 2.00 | 0.0 |

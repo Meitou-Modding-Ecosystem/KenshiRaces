@@ -238,6 +238,9 @@ public sealed class RaceRecordsTests
         Assert.Equal("75-KenshiRaces.mod", Races.MidnightCrevanRace);
         Assert.Equal("76-KenshiRaces.mod", Races.MidnightCrevanMaleCharacter);
         Assert.Equal("77-KenshiRaces.mod", Races.MidnightCrevanFemaleCharacter);
+        Assert.Equal("78-KenshiRaces.mod", Races.ScavmenRace);
+        Assert.Equal("79-KenshiRaces.mod", Races.ScavmenGroup);
+        Assert.Equal("80-KenshiRaces.mod", Races.ScavmenCharacter);
     }
 
     [Fact]
@@ -394,6 +397,46 @@ public sealed class RaceRecordsTests
         Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Male!.Folder);
         Assert.Equal(Races.LeviathanFolder, Races.Leviathan.Female!.Folder);
         Assert.True(Races.Leviathan.Female.BustSlider);
+    }
+
+    [Fact]
+    public void The_Scavmen_are_a_single_gender_race_of_the_editor_from_their_own_pack()
+    {
+        Assert.Equal([Races.Scavmen], Races.ScavmenRaces.Subraces);
+        Assert.False(Races.ScavmenRaces.Existing);
+        Assert.Contains(Races.ScavmenRaces, Races.Packs);
+        Assert.Contains(Races.ScavmenRaces, Races.Groups);
+        Assert.True(Races.Scavmen.SingleGender);
+        Assert.Equal(Races.ScavmenFolder, Races.Scavmen.Male!.Folder);
+        Assert.Equal(Races.ScavmenCharacter, Races.Scavmen.Characters.Single().Id);
+    }
+
+    [Fact]
+    public void The_Scavmen_shoot_craft_and_heal_well_fight_poorly_and_keep_the_Greenlanders_health()
+    {
+        StatsEnumerated[] good = [StatsEnumerated.Dexterity, StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour,
+            StatsEnumerated.SmithingBow, StatsEnumerated.Robotics, StatsEnumerated.Medic, StatsEnumerated.Crossbows, StatsEnumerated.Turrets,
+            StatsEnumerated.FriendlyFire];
+        StatsEnumerated[] bad = [StatsEnumerated.Strength, StatsEnumerated.Toughness, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence,
+            StatsEnumerated.Dodge, StatsEnumerated.MartialArts, StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers,
+            StatsEnumerated.HeavyWeapons, StatsEnumerated.Blunt, StatsEnumerated.Polearms];
+        var race = new FcsRecord { StringId = Races.ScavmenRace, RecordType = FcsRecordType.Race, Name = "scavmen" };
+
+        RaceRecords.FillRace(race, Game(), Races.Scavmen);
+
+        Assert.Equal(good, Races.ScavmenTraits.Good);
+        Assert.Equal(bad, Races.ScavmenTraits.Bad);
+        Assert.Null(Races.ScavmenTraits.Health);
+        Assert.Equal(RaceModel.Greenlander, Races.ScavmenTraits.Model);
+        Assert.True(race.Bools["single gender"]);
+        Assert.True(race.Bools["no hats"]);
+        Assert.True(race.Bools["no shoes"]);
+        Assert.Equal(@".\mods\KenshiRacesScavmen\items\races\kenshiraces_scavmen.mesh", race.Filenames["male mesh"]);
+        Assert.Equal(RaceLore.Scavmen, race.Strings["description"]);
+        Assert.Contains("Shun", RaceLore.Scavmen);
+        Assert.Contains("spiders", RaceLore.Scavmen);
+        Assert.DoesNotContain(';', RaceLore.Scavmen);
+        Assert.DoesNotContain('-', RaceLore.Scavmen);
     }
 
     [Fact]

@@ -11,6 +11,7 @@ namespace KenshiAnimations;
 /// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, <c>490-</c> to
 /// <c>492-</c> in name order for the cat lady's 3, <c>493-</c> for the Shekdom's 1, <c>494-</c> to <c>504-</c>
 /// in name order for the Vulpan man's 11, <c>505-</c> to <c>516-</c> for the Vulpan woman's 12, <c>517-</c> and <c>518-</c> for the midnight Crevan man's 2,
+/// <c>519-</c> to <c>525-</c> in name order for the Scavmen's 7,
 /// each new clip taking the next free id.
 /// </summary>
 public static class RaceAnimations
@@ -1112,6 +1113,41 @@ public static class RaceAnimations
     public static readonly RaceAnimation DrunkenStumble = new("kr_drunken_stumble", "Drunken_Stumble", 2.967f, Technique(518));
 
     /// <summary>
+    /// Meshy's <c>Alert_Quick_Turn_Right</c>, 2.77 s.
+    /// </summary>
+    public static readonly RaceAnimation AlertQuickTurnRight = new("kr_alert_quick_turn_right", "Alert_Quick_Turn_Right", 2.767f, Technique(519));
+
+    /// <summary>
+    /// Meshy's <c>Climb_Attempt_and_Fall_3</c>, 4.27 s.
+    /// </summary>
+    public static readonly RaceAnimation ClimbAttemptAndFall3 = new("kr_climb_attempt_and_fall_3", "Climb_Attempt_and_Fall_3", 4.267f, Technique(520));
+
+    /// <summary>
+    /// Meshy's <c>Fast_Stair_Climb</c>, 0.70 s.
+    /// </summary>
+    public static readonly RaceAnimation FastStairClimb = new("kr_fast_stair_climb", "Fast_Stair_Climb", 0.7f, Technique(521));
+
+    /// <summary>
+    /// Meshy's <c>Ladder_Climb_Finish</c>, 4.00 s.
+    /// </summary>
+    public static readonly RaceAnimation LadderClimbFinish = new("kr_ladder_climb_finish", "Ladder_Climb_Finish", 4.0f, Technique(522));
+
+    /// <summary>
+    /// Meshy's <c>Ladder_Climb_Loop</c>, 1.60 s.
+    /// </summary>
+    public static readonly RaceAnimation LadderClimbLoop = new("kr_ladder_climb_loop", "Ladder_Climb_Loop", 1.6f, Technique(523));
+
+    /// <summary>
+    /// Meshy's <c>climbing_down_wall</c>, 2.00 s.
+    /// </summary>
+    public static readonly RaceAnimation ClimbingDownWall = new("kr_climbing_down_wall", "climbing_down_wall", 2.0f, Technique(524));
+
+    /// <summary>
+    /// Meshy's <c>climbing_up_wall</c>, 2.00 s.
+    /// </summary>
+    public static readonly RaceAnimation ClimbingUpWall = new("kr_climbing_up_wall", "climbing_up_wall", 2.0f, Technique(525));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1145,7 +1181,8 @@ public static class RaceAnimations
         SitCheerWithLeftHand, SitCrossLegged, SitFingerWagNo, SitLieBed, SitThumbsUpRight, SitToStandTransitionF, SitToStandTransitionM,
         SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
-        StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble
+        StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble, AlertQuickTurnRight, ClimbAttemptAndFall3, FastStairClimb,
+        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall
     ];
 
     /// <summary>

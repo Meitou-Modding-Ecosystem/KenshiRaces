@@ -1,6 +1,6 @@
 {
   "id": "kenshi.animations",
-  "version": "0.22.3",
+  "version": "0.22.4",
   "apiVersion": 3,
   "gameVersion": ">=0.27.1",
   "assemblies": [
