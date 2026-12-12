@@ -48,6 +48,19 @@ static class RaceLore
         "nobody takes the hoard back.";
 
     /// <summary>
+    /// The Leviathan: tribal shark people driven out of their ancestral deep by something they will not name.
+    /// </summary>
+    public const string Leviathan =
+        "The Leviathan are a tribal people of the deep sea, shark from the neck up and built like a cliff below it. For as long as anyone " +
+        "remembers they kept to their ancestral waters far beneath the waves, and the people of the land knew them only as a fisherman's tale.\n\n" +
+        "That has changed. Something in the depths has driven them out, and they will not say what it was. Year by year more of them haul " +
+        "themselves onto the northeast coast, hungry and angry and far from home.\n\n" +
+        "They wear crude armour lashed together from shell and scrap, and they fight with spears no better than a sharpened pole. It hardly " +
+        "matters. A Leviathan is stronger and quicker than any man and takes a blow that would fold a Shek, and the few United Cities samurai " +
+        "who have met them on the shore came away with a new respect for the old tales. Do not ask one to mend your sword or read your books. " +
+        "Ask one to hold a line, and that line will not break.";
+
+    /// <summary>
     /// The Scavmen: rat folk who scavenge the coasts of Shun and hide from the spiders in the ruins.
     /// </summary>
     public const string Scavmen =
@@ -68,6 +81,7 @@ static class RaceLore
         Races.MidnightCrevanRace => MidnightCrevan,
         Races.ValkyriCrevanRace => ValkyriCrevan,
         Races.ScavmenRace => Scavmen,
+        Races.LeviathanRace => Leviathan,
         _ => null,
     };
 }
