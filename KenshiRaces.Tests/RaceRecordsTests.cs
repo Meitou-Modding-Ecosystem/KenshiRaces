@@ -235,6 +235,21 @@ public sealed class RaceRecordsTests
         Assert.Equal("69-KenshiRaces.mod", Races.LeviathanGroup);
         Assert.Equal("70-KenshiRaces.mod", Races.LeviathanMaleCharacter);
         Assert.Equal("71-KenshiRaces.mod", Races.LeviathanFemaleCharacter);
+        Assert.Equal("75-KenshiRaces.mod", Races.MidnightCrevanRace);
+        Assert.Equal("76-KenshiRaces.mod", Races.MidnightCrevanMaleCharacter);
+        Assert.Equal("77-KenshiRaces.mod", Races.MidnightCrevanFemaleCharacter);
+    }
+
+    [Fact]
+    public void The_midnight_Crevan_are_a_Crevan_subrace_with_their_own_bodies_and_the_Crevan_traits()
+    {
+        Assert.Equal([Races.Crevan, Races.MidnightCrevan], Races.CrevanRaces.Subraces);
+        Assert.False(Races.MidnightCrevan.SingleGender);
+        Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Male!.Folder);
+        Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Female!.Folder);
+        Assert.NotEqual(Races.Crevan.Male!.Stem, Races.MidnightCrevan.Male.Stem);
+        Assert.NotEqual(Races.Crevan.Female!.Stem, Races.MidnightCrevan.Female.Stem);
+        Assert.Same(Races.CrevanTraits, Races.MidnightCrevan.Traits);
     }
 
     [Fact]
@@ -279,7 +294,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.MidnightCrevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
@@ -289,6 +304,24 @@ public sealed class RaceRecordsTests
         }
 
         Assert.DoesNotContain(Races.All.Where(s => !bust.Contains(s)), s => s.Female?.BustSlider == true);
+    }
+
+    [Fact]
+    public void Both_Crevan_subraces_show_the_Shadow_Creed_in_the_editor_and_the_others_keep_their_models_description()
+    {
+        foreach (var subrace in new[] { Races.Crevan, Races.MidnightCrevan })
+        {
+            var race = new FcsRecord { StringId = subrace.RaceId, RecordType = FcsRecordType.Race, Name = subrace.Name };
+            RaceRecords.FillRace(race, Game(), subrace);
+
+            Assert.Equal(RaceLore.Crevan, race.Strings["description"]);
+        }
+
+        var leoma = new FcsRecord { StringId = Races.LeomaRace, RecordType = FcsRecordType.Race, Name = "leoma" };
+        RaceRecords.FillRace(leoma, Game(), Races.Leoma);
+        Assert.NotEqual(RaceLore.Crevan, leoma.Strings.GetValueOrDefault("description"));
+        Assert.DoesNotContain(';', RaceLore.Crevan);
+        Assert.DoesNotContain('-', RaceLore.Crevan);
     }
 
     [Fact]

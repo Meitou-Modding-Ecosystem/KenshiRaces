@@ -3,7 +3,7 @@
 [Français](translations/fr/README.md) · [Deutsch](translations/de/README.md) · [Español](translations/es/README.md) · [Italiano](translations/it/README.md) · [Português do Brasil](translations/pt-BR/README.md) · [Русский](translations/ru/README.md) · [日本語](translations/ja/README.md) · [한국어](translations/ko/README.md) · [简体中文](translations/zh-CN/README.md)
 
 New races for [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) on the game's human skeletons, playable in the character
-editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), the Shekdom (male and female, an antlered subrace of the game's Shek), the Vulpan (barefoot fox people, male and female, red or dusk: black and blue), the Cheropon (barefoot fox-bats with folded wings and a wagging spaded tail, male and female), the Leviathan (shark people, the men heavily muscled, male and female), an animation library of 217 clips for every human-skeleton race (Kenshi Animations), and the framework
+editor, each race its own mod so you install only the ones you want: Leoma and Crevan (male and female, the Crevan black and silver or midnight: blue and gold), the Crabfolk (crabman, crabqueen, spidercrab, ghostcrab), the Tiefling, the Batfolk and the Wolfkin (male and female, with human faces), the beepbot, the Kat-Lon, the chibot and the cat lady (skeletal robots, subraces of the game's Skeleton), the Owlkind (male and female), the Shekdom (male and female, an antlered subrace of the game's Shek), the Vulpan (barefoot fox people, male and female, red or dusk: black and blue), the Cheropon (barefoot fox-bats with folded wings and a wagging spaded tail, male and female), the Leviathan (shark people, the men heavily muscled, male and female), an animation library of 219 clips for every human-skeleton race (Kenshi Animations), and the framework
 other mods add their own races and subraces with. GPL-3.0-or-later.
 
 - **Mod order:** Kenshi Animations (optional: the extra clips), then Kenshi Races, then the race packs you want (Kenshi Races: Leoma, ...: Crabfolk, ...: Catlady, ...: Shekdom, ...: Vulpan, ...: Cheropon, ...: Leviathan, ...; each subrace of a game race is its own pack)
@@ -13,7 +13,7 @@ other mods add their own races and subraces with. GPL-3.0-or-later.
 - The races, their records and testing them in game: [docs/kenshi-races.md](docs/kenshi-races.md).
 - Using these races or adding your own from another mod: [docs/depending-on-kenshi-races.md](docs/depending-on-kenshi-races.md) (agent skill
   `.claude/skills/kenshi-races-dependent`).
-- The animation library (217 clips for every race on the human skeletons) and how it was made: [docs/animations.md](docs/animations.md).
+- The animation library (219 clips for every race on the human skeletons) and how it was made: [docs/animations.md](docs/animations.md).
 - Fitting a rigged `.glb` body (Meshy, Hi3D "3ds Max Biped") onto the game's skeleton: [docs/race-import.md](docs/race-import.md).
 - The whole character pipeline, `.glb` to playable race (hands, chest, clothing, sliders), and how it compares with the Motion Lab: [docs/character-pipeline.md](docs/character-pipeline.md).
 

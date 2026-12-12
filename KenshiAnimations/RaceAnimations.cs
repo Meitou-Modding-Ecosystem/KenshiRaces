@@ -10,7 +10,8 @@ namespace KenshiAnimations;
 /// Batfolk's 24, <c>412-</c> to <c>434-</c> for the Wolfkin's 23 (moved off <c>200-</c> to <c>234-</c>, the introducer's records), <c>435-</c>
 /// to <c>487-</c> in name order for the tieflings', the beepbot's and the Owlkind's 53, <c>488-</c> and <c>489-</c> for the chibot's 2, <c>490-</c> to
 /// <c>492-</c> in name order for the cat lady's 3, <c>493-</c> for the Shekdom's 1, <c>494-</c> to <c>504-</c>
-/// in name order for the Vulpan man's 11, <c>505-</c> to <c>516-</c> for the Vulpan woman's 12, each new clip taking the next free id.
+/// in name order for the Vulpan man's 11, <c>505-</c> to <c>516-</c> for the Vulpan woman's 12, <c>517-</c> and <c>518-</c> for the midnight Crevan man's 2,
+/// each new clip taking the next free id.
 /// </summary>
 public static class RaceAnimations
 {
@@ -1101,6 +1102,16 @@ public static class RaceAnimations
     public static readonly RaceAnimation WalkToSit = new("kr_walk_to_sit", "Walk_to_Sit", 8.3f, Technique(516));
 
     /// <summary>
+    /// Meshy's <c>Drunken_Stagger</c>, 4.97 s.
+    /// </summary>
+    public static readonly RaceAnimation DrunkenStagger = new("kr_drunken_stagger", "Drunken_Stagger", 4.967f, Technique(517));
+
+    /// <summary>
+    /// Meshy's <c>Drunken_Stumble</c>, 2.97 s.
+    /// </summary>
+    public static readonly RaceAnimation DrunkenStumble = new("kr_drunken_stumble", "Drunken_Stumble", 2.967f, Technique(518));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1134,7 +1145,7 @@ public static class RaceAnimations
         SitCheerWithLeftHand, SitCrossLegged, SitFingerWagNo, SitLieBed, SitThumbsUpRight, SitToStandTransitionF, SitToStandTransitionM,
         SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
-        StandClapAndSitDown, StandDodge, WalkToSit
+        StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble
     ];
 
     /// <summary>

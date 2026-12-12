@@ -72,6 +72,8 @@ static class IntroducerData
         [Races.LeomaFemaleCharacter] = "Leoma woman",
         [Races.CrevanMaleCharacter] = "Crevan man",
         [Races.CrevanFemaleCharacter] = "Crevan woman",
+        [Races.MidnightCrevanMaleCharacter] = "Midnight Crevan man",
+        [Races.MidnightCrevanFemaleCharacter] = "Midnight Crevan woman",
         [Races.CrabmanCharacter] = "crabman",
         [Races.CrabQueenCharacter] = "crab queen",
         [Races.SpidercrabCharacter] = "spider crab",
@@ -345,7 +347,7 @@ static class IntroducerData
     static readonly Dictionary<string, string> Sayings = new()
     {
         [Races.LeomaGroup] = "The Leoma. Proud as a Shek and twice as hairy. Don't stare at the mane. A man or a woman?",
-        [Races.CrevanGroup] = "The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. A man or a woman?",
+        [Races.CrevanGroup] = "The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. Black or midnight blue, man or woman?",
         [Races.CrabfolkGroup] = "Crab people, from the shallows past the end of the world. Which shell do you want?",
         [Races.TieflingGroup] = "Her. I'll warn her you're coming. Don't ask about the horns.",
         [Races.BatfolkGroup] = "The Batfolk. Faces like yours, wings like nothing you've seen. They sleep all day and see in the dark. A man or a woman?",
@@ -390,6 +392,8 @@ static class IntroducerData
         [Races.LeomaFemaleCharacter] = "A Leoma woman.",
         [Races.CrevanMaleCharacter] = "A Crevan man.",
         [Races.CrevanFemaleCharacter] = "A Crevan woman.",
+        [Races.MidnightCrevanMaleCharacter] = "A midnight Crevan man, blue feathered and trimmed in gold.",
+        [Races.MidnightCrevanFemaleCharacter] = "A midnight Crevan woman, blue feathered and trimmed in gold.",
         [Races.CrabmanCharacter] = "A crabman.",
         [Races.CrabQueenCharacter] = "A crab queen.",
         [Races.SpidercrabCharacter] = "A spider crab.",

@@ -39,7 +39,7 @@ public static class Races
         BatfolkRace = "28-" + FileName, WolfkinRace = "36-" + FileName, BeepbotRace = "16-" + FileName, OwlkindRace = "43-" + FileName,
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
         ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, DuskVulpanRace = "72-" + FileName, CheroponRace = "64-" + FileName,
-        LeviathanRace = "68-" + FileName;
+        LeviathanRace = "68-" + FileName, MidnightCrevanRace = "75-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -55,7 +55,8 @@ public static class Races
         ShekdomMaleCharacter = "57-" + FileName, ShekdomFemaleCharacter = "58-" + FileName, VulpanMaleCharacter = "61-" + FileName,
         VulpanFemaleCharacter = "62-" + FileName, CheroponMaleCharacter = "66-" + FileName,
         CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
-        LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName;
+        LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName,
+        MidnightCrevanMaleCharacter = "76-" + FileName, MidnightCrevanFemaleCharacter = "77-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -225,6 +226,15 @@ public static class Races
         [new("crevanmale", CrevanMaleCharacter, false), new("crevanfemale", CrevanFemaleCharacter, true)], CrevanTraits);
 
     /// <summary>
+    /// Midnight Crevan: the Crevan with blue feathers and gold where theirs are black and silver, each body imported from its own recoloured
+    /// model (<c>crevanmale-midnight-rigged.glb</c>, <c>crevanfemale-midnight-rigged.glb</c>) with the Crevan's options; the Crevan's traits.
+    /// </summary>
+    public static readonly Subrace MidnightCrevan = new("midnightcrevan", MidnightCrevanRace, Body(CrevanFolder, "midnightcrevanmale", true),
+        Body(CrevanFolder, "midnightcrevanfemale", true) with { BustSlider = true },
+        [new("midnightcrevanmale", MidnightCrevanMaleCharacter, false), new("midnightcrevanfemale", MidnightCrevanFemaleCharacter, true)],
+        CrevanTraits);
+
+    /// <summary>
     /// Crab-shelled men.
     /// </summary>
     public static readonly Subrace Crabman = new("crabman", CrabmanRace, Body(CrabfolkFolder, "crabman", false),
@@ -361,7 +371,7 @@ public static class Races
     /// <summary>
     /// The character editor's races.
     /// </summary>
-    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan]),
+    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan]),
         Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
         TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
