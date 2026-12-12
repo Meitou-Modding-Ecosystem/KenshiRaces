@@ -475,6 +475,27 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void The_Leviathan_are_strong_tough_swimmers_with_spears_but_no_crafters_and_show_their_own_lore()
+    {
+        StatsEnumerated[] good = [StatsEnumerated.Strength, StatsEnumerated.Dexterity, StatsEnumerated.Toughness, StatsEnumerated.Swimming,
+            StatsEnumerated.Polearms];
+        StatsEnumerated[] bad = [StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics, StatsEnumerated.SmithingWeapon,
+            StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Cooking];
+        var race = new FcsRecord { StringId = Races.LeviathanRace, RecordType = FcsRecordType.Race, Name = "leviathan" };
+
+        RaceRecords.FillRace(race, Game(), Races.Leviathan);
+
+        Assert.Equal(good, Races.LeviathanTraits.Good);
+        Assert.Equal(bad, Races.LeviathanTraits.Bad);
+        Assert.Null(Races.LeviathanTraits.Health);
+        Assert.Equal(RaceLore.Leviathan, race.Strings["description"]);
+        Assert.Contains("northeast coast", RaceLore.Leviathan);
+        Assert.Contains("United Cities", RaceLore.Leviathan);
+        Assert.DoesNotContain(';', RaceLore.Leviathan);
+        Assert.DoesNotContain('-', RaceLore.Leviathan);
+    }
+
+    [Fact]
     public void The_Shekdom_joins_the_games_Shek_race_from_its_own_pack()
     {
         Assert.Equal([Races.Shekdom], Races.ShekRaces.Subraces);
