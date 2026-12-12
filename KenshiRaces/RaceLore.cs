@@ -12,7 +12,7 @@ static class RaceLore
     public const string Field = "description";
 
     /// <summary>
-    /// The Crevan's Shadow Creed, shared by every Crevan subrace.
+    /// The Crevan's Shadow Creed.
     /// </summary>
     public const string Crevan =
         "The Crevan keep the Shadow Creed, and few outsiders have heard more than its name. They live in small, closed flocks that say little to " +
@@ -23,11 +23,24 @@ static class RaceLore
         "The Holy Nation calls them thieves and heretics. The Tech Hunters call them rivals. The Crevan say nothing, and remember everything.";
 
     /// <summary>
+    /// The midnight Crevan's turn on the Shadow Creed: the keepers of the Nest, who study the hoard rather than add to it.
+    /// </summary>
+    public const string MidnightCrevan =
+        "The midnight Crevan keep the Shadow Creed as their black feathered kin do, but they keep it at home. Few of them ever leave the Nest. " +
+        "They live among the hoard, in halls stacked with ancient science books, engineering research and relics of the First Empire, and " +
+        "they spend their lives taking it apart and putting it back together.\n\n" +
+        "Their kin call them hoarders and lazy. The midnight Crevan call themselves the keepers. A thing stolen is only worth something once " +
+        "someone understands it, and they would rather spend a year over one cracked machine than an hour on the road looking for another.\n\n" +
+        "The few who do cross the ocean come with tools, not lockpicks. They will mend your gear, price your relics to the cat and ask a great " +
+        "many questions about where you found them.";
+
+    /// <summary>
     /// The description of a subrace, null to keep its model race's.
     /// </summary>
     public static string? Of(Subrace subrace) => subrace.RaceId switch
     {
-        Races.CrevanRace or Races.MidnightCrevanRace => Crevan,
+        Races.CrevanRace => Crevan,
+        Races.MidnightCrevanRace => MidnightCrevan,
         _ => null,
     };
 }

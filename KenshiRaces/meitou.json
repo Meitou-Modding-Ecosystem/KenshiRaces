@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races",
-  "version": "0.24.8",
+  "version": "0.24.9",
   "apiVersion": 3,
   "gameVersion": ">=0.27.1",
   "assemblies": [

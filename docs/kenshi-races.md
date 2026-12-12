@@ -191,7 +191,8 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | Subrace | +20% | -20% | Head / chest / stomach / arms / legs | Gear |
 | --- | --- | --- | --- | --- |
 | leoma | strength, sabres, athletics, weapon smith, labouring | armour smith, farming, polearms, heavy weapons, robotics | 100 / 120 / 120 / 120 / 120 | all |
-| crevan, midnightcrevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
+| midnightcrevan | science, engineering, robotics, weapon, armour and crossbow smith, perception, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
@@ -267,12 +268,15 @@ Crow people. Clever, light-fingered, and they never forget a face. They see ever
 yours. Count your cats after. They keep the Shadow Creed: they gather rare artifacts and old texts and carry them across the ocean to the
 Nest, which no outsider has seen.
 
-Men and women, playable in the character editor, in two plumages: black and silver, or midnight blue and gold.
+Men and women, playable in the character editor, in two plumages: black and silver, or midnight blue and gold. The midnight Crevan are
+the Nest's keepers, who study the hoard instead of adding to it.
 
 - **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
 - **Worse at:** melee weapons, farming, labouring (-20%)
 - **Frail:** a hard head (140) but lighter arms and legs (90)
 - **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
+- **Midnight Crevan:** better at science, engineering, robotics, weapon, armour and crossbow smithing, perception and dodge instead of the
+  thieving skills; the same penalties, health and gear
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
@@ -465,8 +469,9 @@ the bone plates and shorts keep their colour.
 ## Lore
 
 A subrace's RACE `description`, which the character editor's Race Description panel shows, is the Greenlander's (copied with the
-rest of the model race) unless `RaceLore` gives it its own. Both Crevan subraces show the Shadow Creed: a secretive, insular flock that
-gathers rare artifacts and old texts and carries them across the ocean to the Nest.
+rest of the model race) unless `RaceLore` gives it its own. The Crevan show the Shadow Creed: a secretive, insular flock that
+gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
+Nest and study the hoard rather than go out for more.
 
 ## Hairstyles
 
