@@ -129,6 +129,19 @@ public static class Races
     };
 
     /// <summary>
+    /// The midnight Crevan: the Crevan's frame and combat penalties, but scholars of their hoard, quick at science and the crafts instead of
+    /// the thieving skills.
+    /// </summary>
+    public static readonly RaceTraits MidnightCrevanTraits = CrevanTraits with
+    {
+        Good =
+        [
+            StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics, StatsEnumerated.SmithingWeapon,
+            StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Perception, StatsEnumerated.Dodge,
+        ],
+    };
+
+    /// <summary>
     /// Shelled brawlers: martial arts only (no weapons or crossbows), no helmets or sandals, heavy claws, a shell that turns a fifth of each blow.
     /// </summary>
     public static readonly RaceTraits CrabfolkTraits = new(
@@ -227,12 +240,13 @@ public static class Races
 
     /// <summary>
     /// Midnight Crevan: the Crevan with blue feathers and gold where theirs are black and silver, each body imported from its own recoloured
-    /// model (<c>crevanmale-midnight-rigged.glb</c>, <c>crevanfemale-midnight-rigged.glb</c>) with the Crevan's options; the Crevan's traits.
+    /// model (<c>crevanmale-midnight-rigged.glb</c>, <c>crevanfemale-midnight-rigged.glb</c>) with the Crevan's options
+    /// (<see cref="MidnightCrevanTraits"/>).
     /// </summary>
     public static readonly Subrace MidnightCrevan = new("midnightcrevan", MidnightCrevanRace, Body(CrevanFolder, "midnightcrevanmale", true),
         Body(CrevanFolder, "midnightcrevanfemale", true) with { BustSlider = true },
         [new("midnightcrevanmale", MidnightCrevanMaleCharacter, false), new("midnightcrevanfemale", MidnightCrevanFemaleCharacter, true)],
-        CrevanTraits);
+        MidnightCrevanTraits);
 
     /// <summary>
     /// Crab-shelled men.
