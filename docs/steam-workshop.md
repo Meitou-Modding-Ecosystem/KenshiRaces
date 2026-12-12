@@ -45,6 +45,8 @@ Invoke-WebRequest https://raw.githubusercontent.com/TheIvoryDisaster/GutenStruct
    bonuses restate the race's traits: check them against [Traits](kenshi-races.md#traits).
 2. Save each new item's preview image as `$HOME\Downloads\KenshiRaces-Workshop\previews\<Mod>.png` (or `.jpg`), `<Mod>` the package's
    folder: under 1 MB, square (512 x 512 pixels works). An existing item keeps its preview unless you give a new one and run with `-Text`.
+   Previews made from in-game screenshots are kept in `docs/workshop-previews/<Mod>.png` (780 x 780, HUD cropped out); pass
+   `-Previews docs\workshop-previews` to use them.
 
 ## 4. Publish
 
