@@ -169,6 +169,7 @@ public sealed class BodyFit
         _palms = palms;
         _headPitch = headPitch;
         _source = body.JointNames.Select((n, i) => (Name: Short(n) ?? n, i)).GroupBy(p => p.Name).ToDictionary(g => g.Key, g => body.JointPositions[g.First().i]);
+        if (!_source.ContainsKey(HeadTopJoint) && HeadTop(body) is { } top) _source[HeadTopJoint] = top;
         Scale = HeadHeight(kenshi) / (Source("Head").Y - body.Positions.Min(p => p.Y));
         Fits = BuildFits();
     }
@@ -212,6 +213,29 @@ public sealed class BodyFit
         }
 
         return fits;
+    }
+
+    /// <summary>
+    /// The model's joint above the head (<see cref="Directions"/>' head child).
+    /// </summary>
+    const string HeadTopJoint = "mixamorig:HeadTop_End";
+
+    /// <summary>
+    /// Where a rig without a head top joint would put it: over the head joint, at the highest vertex its head joint carries most (a Meshy rig
+    /// puts the head top over the mesh's highest point, docs/race-import.md "What the model needs"); null without a head joint or vertices on it.
+    /// </summary>
+    public static Vector3? HeadTop(SourceBody body)
+    {
+        int head = Array.FindIndex(body.JointNames, n => Short(n) == "Head");
+        if (head < 0) return null;
+
+        var carried = Enumerable.Range(0, body.Positions.Length)
+            .Where(v => body.Influences[v].Length > 0 && body.Influences[v].MaxBy(w => w.Weight).Joint == head)
+            .ToArray();
+        if (carried.Length == 0) return null;
+
+        var top = body.Positions[carried.MaxBy(v => body.Positions[v].Y)];
+        return top with { X = body.JointPositions[head].X };
     }
 
     /// <summary>

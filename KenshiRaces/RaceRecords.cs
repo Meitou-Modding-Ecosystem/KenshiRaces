@@ -129,6 +129,7 @@ public static class RaceRecords
         race.Bools["no shirts"] = true;
         race.Bools["playable"] = true;
         race.Bools[OffspringField] = true;
+        if (RaceLore.Of(subrace) is { } lore) race.Strings[RaceLore.Field] = lore;
         if (EditorLimitsOf(subrace) is { } limits) race.Filenames["editor limits"] = limits;
         SetBody(race, "male", subrace.Body(female: false));
         SetBody(race, "female", subrace.Body(female: true));
