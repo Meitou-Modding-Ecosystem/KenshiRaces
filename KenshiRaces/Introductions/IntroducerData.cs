@@ -100,6 +100,7 @@ static class IntroducerData
         [Races.CheroponFemaleCharacter] = "Cheropon woman",
         [Races.LeviathanMaleCharacter] = "Leviathan man",
         [Races.LeviathanFemaleCharacter] = "Leviathan woman",
+        [Races.ScavmenCharacter] = "Scavman",
     };
 
     /// <summary>
@@ -362,6 +363,8 @@ static class IntroducerData
             "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
         [Races.LeviathanGroup] =
             "The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?",
+        [Races.ScavmenGroup] =
+            "A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it.",
     };
 
     /// <summary>
@@ -381,6 +384,7 @@ static class IntroducerData
         [Races.VulpanGroup] = "The fox people.",
         [Races.CheroponGroup] = "The fox-bats.",
         [Races.LeviathanGroup] = "The shark people.",
+        [Races.ScavmenGroup] = "The rat people.",
     };
 
     /// <summary>
@@ -420,6 +424,7 @@ static class IntroducerData
         [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
         [Races.LeviathanMaleCharacter] = "A Leviathan man.",
         [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
+        [Races.ScavmenCharacter] = "A Scavman.",
     };
 
     /// <summary>

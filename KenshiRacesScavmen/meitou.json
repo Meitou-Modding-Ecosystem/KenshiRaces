@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.scavmen",
+  "version": "0.24.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "KenshiRacesScavmen.dll"
+  ],
+  "entry": "KenshiRacesScavmen.ScavmenPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.24.10 <0.25.0"
+    }
+  ]
+}

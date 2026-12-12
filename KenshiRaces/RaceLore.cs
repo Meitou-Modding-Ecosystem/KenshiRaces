@@ -35,12 +35,25 @@ static class RaceLore
         "many questions about where you found them.";
 
     /// <summary>
+    /// The Scavmen: rat folk who scavenge the coasts of Shun and hide from the spiders in the ruins.
+    /// </summary>
+    public const string Scavmen =
+        "The Scavmen are small, quick rat folk from the coasts of Shun. Nobody knows where they came from, and they don't much care to say. " +
+        "They live in the old ruins along the shore, in cellars and broken towers the skin spiders can't fit into, and they come out at low " +
+        "tide to pick over whatever the sea and the First Empire left behind.\n\n" +
+        "A Scavman would rather run than fight, and he is right to. They are weak in the arm and soft in the hide, and a spider eats them whole. " +
+        "So they learned to be clever instead. They mend what they find, patch each other up after a bad night, and keep a loaded crossbow " +
+        "by the door. A ruin held by Scavmen bristles with turrets built from salvage, and they hit what they aim at.\n\n" +
+        "Traders on the coast call them vermin until something breaks. Then they go looking for a Scavman.";
+
+    /// <summary>
     /// The description of a subrace, null to keep its model race's.
     /// </summary>
     public static string? Of(Subrace subrace) => subrace.RaceId switch
     {
         Races.CrevanRace => Crevan,
         Races.MidnightCrevanRace => MidnightCrevan,
+        Races.ScavmenRace => Scavmen,
         _ => null,
     };
 }
