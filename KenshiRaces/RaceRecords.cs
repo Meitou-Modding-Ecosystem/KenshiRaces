@@ -128,6 +128,8 @@ public static class RaceRecords
         race.Bools["single gender"] = subrace.SingleGender;
         race.Bools["no shirts"] = true;
         race.Bools["playable"] = true;
+        race.Bools[OffspringField] = true;
+        if (RaceLore.Of(subrace) is { } lore) race.Strings[RaceLore.Field] = lore;
         if (EditorLimitsOf(subrace) is { } limits) race.Filenames["editor limits"] = limits;
         SetBody(race, "male", subrace.Body(female: false));
         SetBody(race, "female", subrace.Body(female: true));
@@ -164,6 +166,12 @@ public static class RaceRecords
             _ when subrace.HumanHead => FaceEditorLimits,
             _ => subrace.Female is { BustSlider: true } ? BustEditorLimits : EditorLimits,
         };
+
+    /// <summary>
+    /// The RACE field that registers a race for children with Repopulate The Wasteland (its men sire, its women carry: that mod's defaults); data
+    /// only, so nothing depends on that mod and without it the field does nothing.
+    /// </summary>
+    public const string OffspringField = "rtw offspring";
 
     /// <summary>
     /// The RACE fields <see cref="RaceRules"/> reads back: head gear allowed by name, footwear refused by name, no weapons, damage taken.

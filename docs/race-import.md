@@ -91,6 +91,9 @@ When a change to the tool alters fitted bodies, re-import every body it affects 
   `Forearm`, `Hand`, `Thigh`, `Calf`, `Foot`, `Toe0`, and `mixamorig:HeadTop_End` above the head, or the same joints by their Mixamo names
   (`mixamorig:Hips`, `Spine`, `LeftArm`, `LeftForeArm`, `LeftUpLeg`, ...), which the import renames to the Biped's (`SourceBody`). Extra joints (fingers, tails, helpers)
   follow their nearest Biped ancestor; one without, which no vertex uses (a stray root bone), follows the pelvis. **Verified** on Leoma, Crevan, Crabman and the Crab Queen (Meshy exports).
+- A rig without `mixamorig:HeadTop_End` (the midnight Crevan's) gets one over the head joint at the height and depth of the highest vertex the
+  head carries most. **Observed** on the Crevan rigs, which have the joint: the stand-in sits 0.007 m higher and 0.025 m (man) and 0.002 m
+  (woman) further back than it, a forward lean under 6 degrees.
 - A base colour texture (or `colour=` with a high poly that has one); a metallic-roughness and a normal texture are used when present.
 - Any rest pose: T-pose and A-pose both fit (the game's bind pose has the arms down).
 

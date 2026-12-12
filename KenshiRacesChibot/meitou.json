@@ -1,8 +1,8 @@
 {
   "id": "kenshi.races.chibot",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "apiVersion": 3,
-  "gameVersion": ">=0.26.3",
+  "gameVersion": ">=0.27.1",
   "assemblies": [
     "KenshiRacesChibot.dll"
   ],
