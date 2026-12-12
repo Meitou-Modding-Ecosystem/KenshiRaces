@@ -201,7 +201,7 @@ public static class Races
 
     /// <summary>
     /// Rat people of the Shun coast: nimble hands for crossbows, turrets, crafting, robotics and medicine, poor fighters, weak and frail; the
-    /// Greenlander's health.
+    /// Greenlander's health. No head gear or footwear fits the ears and clawed feet.
     /// </summary>
     public static readonly RaceTraits ScavmenTraits = new(
         [
@@ -212,7 +212,7 @@ public static class Races
             StatsEnumerated.Strength, StatsEnumerated.Toughness, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence, StatsEnumerated.Dodge,
             StatsEnumerated.MartialArts, StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers, StatsEnumerated.HeavyWeapons,
             StatsEnumerated.Blunt, StatsEnumerated.Polearms,
-        ]);
+        ]) { NoHats = true, NoShoes = true };
 
     /// <summary>
     /// The Cheropon's spaded tail (docs/race-import.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9

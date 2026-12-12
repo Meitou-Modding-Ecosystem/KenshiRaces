@@ -429,6 +429,8 @@ public sealed class RaceRecordsTests
         Assert.Null(Races.ScavmenTraits.Health);
         Assert.Equal(RaceModel.Greenlander, Races.ScavmenTraits.Model);
         Assert.True(race.Bools["single gender"]);
+        Assert.True(race.Bools["no hats"]);
+        Assert.True(race.Bools["no shoes"]);
         Assert.Equal(@".\mods\KenshiRacesScavmen\items\races\kenshiraces_scavmen.mesh", race.Filenames["male mesh"]);
         Assert.Equal(RaceLore.Scavmen, race.Strings["description"]);
         Assert.Contains("Shun", RaceLore.Scavmen);
