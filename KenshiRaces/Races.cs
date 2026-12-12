@@ -40,7 +40,7 @@ public static class Races
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
         ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, DuskVulpanRace = "72-" + FileName, CheroponRace = "64-" + FileName,
         LeviathanRace = "68-" + FileName, MidnightCrevanRace = "75-" + FileName,
-        ScavmenRace = "78-" + FileName;
+        ScavmenRace = "78-" + FileName, ValkyriCrevanRace = "81-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -58,7 +58,8 @@ public static class Races
         CheroponFemaleCharacter = "67-" + FileName, LeviathanMaleCharacter = "70-" + FileName,
         LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName,
         MidnightCrevanMaleCharacter = "76-" + FileName, MidnightCrevanFemaleCharacter = "77-" + FileName,
-        ScavmenCharacter = "80-" + FileName;
+        ScavmenCharacter = "80-" + FileName, ValkyriCrevanMaleCharacter = "82-" + FileName,
+        ValkyriCrevanFemaleCharacter = "83-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -140,6 +141,25 @@ public static class Races
         [
             StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics, StatsEnumerated.SmithingWeapon,
             StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Perception, StatsEnumerated.Dodge,
+        ],
+    };
+
+    /// <summary>
+    /// The valkyri Crevan, sworn guards of the Nest: katanas, hackers and polearms, melee, strength and dexterity, but frail bones (toughness), no
+    /// head for science and no thieving skills; the Crevan's health, gear and the rest of their penalties.
+    /// </summary>
+    public static readonly RaceTraits ValkyriCrevanTraits = CrevanTraits with
+    {
+        Good =
+        [
+            StatsEnumerated.Katanas, StatsEnumerated.Hackers, StatsEnumerated.Polearms, StatsEnumerated.MeleeAttack, StatsEnumerated.MeleeDefence,
+            StatsEnumerated.Strength, StatsEnumerated.Dexterity, StatsEnumerated.Perception,
+        ],
+        Bad =
+        [
+            StatsEnumerated.Toughness, StatsEnumerated.Science, StatsEnumerated.Stealth, StatsEnumerated.Lockpicking, StatsEnumerated.Thieving,
+            StatsEnumerated.Assassination, StatsEnumerated.Sabres, StatsEnumerated.HeavyWeapons, StatsEnumerated.Blunt, StatsEnumerated.Farming,
+            StatsEnumerated.Labouring,
         ],
     };
 
@@ -264,6 +284,15 @@ public static class Races
         Body(CrevanFolder, "midnightcrevanfemale", true) with { BustSlider = true },
         [new("midnightcrevanmale", MidnightCrevanMaleCharacter, false), new("midnightcrevanfemale", MidnightCrevanFemaleCharacter, true)],
         MidnightCrevanTraits);
+
+    /// <summary>
+    /// The valkyri Crevan: black and violet feathered retextures of the Crevan, imported <c>male</c> and <c>female</c> from their own rigs
+    /// (<see cref="ValkyriCrevanTraits"/>).
+    /// </summary>
+    public static readonly Subrace ValkyriCrevan = new("valkyricrevan", ValkyriCrevanRace, Body(CrevanFolder, "valkyricrevanmale", true),
+        Body(CrevanFolder, "valkyricrevanfemale", true) with { BustSlider = true },
+        [new("valkyricrevanmale", ValkyriCrevanMaleCharacter, false), new("valkyricrevanfemale", ValkyriCrevanFemaleCharacter, true)],
+        ValkyriCrevanTraits);
 
     /// <summary>
     /// Crab-shelled men.
@@ -409,7 +438,7 @@ public static class Races
     /// <summary>
     /// The character editor's races.
     /// </summary>
-    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan]),
+    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan, ValkyriCrevan]),
         Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
         TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
         WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),

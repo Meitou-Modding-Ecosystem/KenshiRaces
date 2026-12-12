@@ -241,12 +241,15 @@ public sealed class RaceRecordsTests
         Assert.Equal("78-KenshiRaces.mod", Races.ScavmenRace);
         Assert.Equal("79-KenshiRaces.mod", Races.ScavmenGroup);
         Assert.Equal("80-KenshiRaces.mod", Races.ScavmenCharacter);
+        Assert.Equal("81-KenshiRaces.mod", Races.ValkyriCrevanRace);
+        Assert.Equal("82-KenshiRaces.mod", Races.ValkyriCrevanMaleCharacter);
+        Assert.Equal("83-KenshiRaces.mod", Races.ValkyriCrevanFemaleCharacter);
     }
 
     [Fact]
     public void The_midnight_Crevan_are_a_Crevan_subrace_with_their_own_bodies_and_traits()
     {
-        Assert.Equal([Races.Crevan, Races.MidnightCrevan], Races.CrevanRaces.Subraces);
+        Assert.Equal([Races.Crevan, Races.MidnightCrevan, Races.ValkyriCrevan], Races.CrevanRaces.Subraces);
         Assert.False(Races.MidnightCrevan.SingleGender);
         Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Male!.Folder);
         Assert.Equal(Races.CrevanFolder, Races.MidnightCrevan.Female!.Folder);
@@ -297,7 +300,7 @@ public sealed class RaceRecordsTests
     [Fact]
     public void The_Leoma_Crevan_Vulpan_Cheropon_and_Leviathan_offer_the_breast_size_slider()
     {
-        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.MidnightCrevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
+        Subrace[] bust = [Races.Leoma, Races.Crevan, Races.MidnightCrevan, Races.ValkyriCrevan, Races.Vulpan, Races.DuskVulpan, Races.Cheropon, Races.Leviathan];
         foreach (var subrace in bust)
         {
             var race = new FcsRecord { StringId = "1-test.mod", RecordType = FcsRecordType.Race, Name = subrace.Name };
@@ -312,7 +315,8 @@ public sealed class RaceRecordsTests
     [Fact]
     public void Each_Crevan_subrace_shows_its_own_Shadow_Creed_in_the_editor_and_the_others_keep_their_models_description()
     {
-        foreach (var (subrace, lore) in new[] { (Races.Crevan, RaceLore.Crevan), (Races.MidnightCrevan, RaceLore.MidnightCrevan) })
+        foreach (var (subrace, lore) in new[] { (Races.Crevan, RaceLore.Crevan), (Races.MidnightCrevan, RaceLore.MidnightCrevan),
+            (Races.ValkyriCrevan, RaceLore.ValkyriCrevan) })
         {
             var race = new FcsRecord { StringId = subrace.RaceId, RecordType = FcsRecordType.Race, Name = subrace.Name };
             RaceRecords.FillRace(race, Game(), subrace);
@@ -340,6 +344,24 @@ public sealed class RaceRecordsTests
         Assert.Equal(Races.CrevanTraits.Bad, traits.Bad);
         Assert.Equal(Races.CrevanTraits.Health, traits.Health);
         Assert.Same(Races.CrevanTraits, Races.Crevan.Traits);
+    }
+
+    [Fact]
+    public void The_valkyri_Crevan_fight_with_katanas_hackers_and_polearms_but_lack_toughness_science_and_thieving()
+    {
+        StatsEnumerated[] good = [StatsEnumerated.Katanas, StatsEnumerated.Hackers, StatsEnumerated.Polearms, StatsEnumerated.Strength,
+            StatsEnumerated.Dexterity];
+        StatsEnumerated[] bad = [StatsEnumerated.Toughness, StatsEnumerated.Science, StatsEnumerated.Stealth, StatsEnumerated.Lockpicking,
+            StatsEnumerated.Thieving, StatsEnumerated.Assassination];
+        var traits = Races.ValkyriCrevan.Traits!;
+
+        Assert.All(good, s => Assert.Contains(s, traits.Good));
+        Assert.All(bad, s => Assert.Contains(s, traits.Bad));
+        Assert.Empty(traits.Good.Intersect(traits.Bad));
+        Assert.Equal(Races.CrevanTraits.Health, traits.Health);
+        Assert.Same(Races.ValkyriCrevanTraits, traits);
+        Assert.Equal(Races.CrevanFolder, Races.ValkyriCrevan.Male!.Folder);
+        Assert.True(Races.ValkyriCrevan.Female!.BustSlider);
     }
 
     [Fact]

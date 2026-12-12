@@ -35,6 +35,19 @@ static class RaceLore
         "many questions about where you found them.";
 
     /// <summary>
+    /// The valkyri Crevan's turn on the Shadow Creed: the sworn guards of the Nest.
+    /// </summary>
+    public const string ValkyriCrevan =
+        "The valkyri are the Crevan who swore their lives to the Nest. Where their kin creep and steal, the valkyri stand guard, and they take " +
+        "that oath in a ritual no outsider has watched and lived to describe. They train from the day they can hold a blade, with the katana, " +
+        "the hacker and the long polearm, until the fighting comes as easily as breathing.\n\n" +
+        "Their bones are light and hollow like all their kind, so a heavy blow hurts them more than it should, and they know it. They strike " +
+        "first and strike hard so that it never lands.\n\n" +
+        "The valkyri live by a strict code of honour and chastity. They will not pick a lock or lift a purse, and they look down on kin who do. " +
+        "Nor do they have much patience for the old books in the hoard. They leave the reading to the keepers. Their task is to make sure " +
+        "nobody takes the hoard back.";
+
+    /// <summary>
     /// The Scavmen: rat folk who scavenge the coasts of Shun and hide from the spiders in the ruins.
     /// </summary>
     public const string Scavmen =
@@ -53,6 +66,7 @@ static class RaceLore
     {
         Races.CrevanRace => Crevan,
         Races.MidnightCrevanRace => MidnightCrevan,
+        Races.ValkyriCrevanRace => ValkyriCrevan,
         Races.ScavmenRace => Scavmen,
         _ => null,
     };
