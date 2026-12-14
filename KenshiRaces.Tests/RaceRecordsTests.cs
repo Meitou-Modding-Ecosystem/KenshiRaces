@@ -575,6 +575,17 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void Armed_Crabfolk_learn_martial_arts_at_the_human_rate_and_other_races_keep_theirs()
+    {
+        var crabs = Races.Crabfolk.Subraces.Select(s => s.RaceId).ToHashSet(StringComparer.Ordinal);
+
+        Assert.Equal(1f, KenshiRacesCrabfolk.ClawTraining.Scaled(KenshiRacesCrabfolk.ClawTraining.GoodRate, Races.CrabmanRace, crabs), 5);
+        Assert.Equal(1f, KenshiRacesCrabfolk.ClawTraining.Scaled(1, Races.LeomaRace, crabs));
+        Assert.Equal(1f, KenshiRacesCrabfolk.ClawTraining.Scaled(1, null, crabs));
+        Assert.Contains(StatsEnumerated.MartialArts, Races.CrabfolkTraits.Good);
+    }
+
+    [Fact]
     public void A_character_is_a_kitless_Drifter_of_its_gender_and_subrace_with_the_recruit_talk()
     {
         var female = Races.Leoma.Characters.Single(c => c.Female);

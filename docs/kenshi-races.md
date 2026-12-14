@@ -225,7 +225,9 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
   checked (Kenshi Races' characters spawn with none).
 - A pack may lift a race's weapon ban while a setting is on (`RaceRules.LiftWeaponBan`): the Crabfolk pack's setting "Crabfolk hold weapons"
   (off by default) lets its four subraces hold weapons and crossbows. The rule asks it at each check, so it applies at the next equip without a
-  restart; turned off, a weapon already held stays until taken off. Their aptitudes are data and stay as they are (crossbows -20%).
+  restart; turned off, a weapon already held stays until taken off. While it is on they also learn martial arts at the human rate: an
+  experience filter divides their martial arts gains by the x1.2 of `stats good` (`ClawTraining`). The rest of their aptitudes, the starting
+  martial arts a new character rolls with, the editor's race text and the claws stay as they are.
 - Crabfolk fists: a copy of the skeletons' `FISTS- robo` (cut x1.2, bleed 0.2, robot damage 1; the people's `FISTS`: 1, 0.05, 0.6) with cut
   x1.3 and blunt x1.1, named by the RACE's `fists lv1` and `fists lv100`.
 - Crabfolk shell: every blow landing on them (melee, bolt, execution) is x0.8 before armour and toughness (a hit filter, engine docs/modding.md
@@ -310,7 +312,7 @@ armour, claws like hammers, and no idea what to do with a sword.
 - **Shell:** every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
 - **Claws:** their fists cut harder than a skeleton's
 - **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws. The setting Crabfolk hold weapons lets them hold
-  weapons and crossbows too
+  weapons and crossbows too, and drops their martial arts learning bonus while it is on
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 

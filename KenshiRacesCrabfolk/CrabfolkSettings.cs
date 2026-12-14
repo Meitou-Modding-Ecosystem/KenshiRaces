@@ -8,10 +8,11 @@ namespace KenshiRacesCrabfolk;
 public sealed class CrabfolkSettings
 {
     /// <summary>
-    /// Whether the Crabfolk hold weapons and crossbows (and so train the weapon skills) as well as fighting with their claws. Applies at the next
-    /// equip, without a restart; off again, a weapon already held stays until it is taken off.
+    /// Whether the Crabfolk hold weapons and crossbows (and so train the weapon skills) as well as fighting with their claws, and learn martial arts
+    /// at the human rate (<see cref="ClawTraining"/>). Applies at the next equip and the next tick, without a restart; off again, a weapon
+    /// already held stays until it is taken off.
     /// </summary>
-    [Setting("Crabfolk hold weapons", Hint = "Lets the Crabfolk equip weapons and crossbows as well as fighting with their claws. Takes effect at once.")]
+    [Setting("Crabfolk hold weapons", Hint = "Lets the Crabfolk equip weapons and crossbows. They lose their martial arts learning bonus while it is on. Takes effect at once.")]
     public bool HoldWeapons { get => _holdWeapons; set => _holdWeapons = value; }
 
     /// <summary>
