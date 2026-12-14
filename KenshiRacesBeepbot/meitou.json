@@ -2,7 +2,7 @@
   "id": "kenshi.races.beepbot",
   "version": "0.24.1",
   "apiVersion": 3,
-  "gameVersion": ">=0.28.0",
+  "gameVersion": ">=0.24.0",
   "assemblies": [
     "KenshiRacesBeepbot.dll"
   ],
