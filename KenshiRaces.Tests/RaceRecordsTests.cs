@@ -548,6 +548,33 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
+    public void A_lifted_weapon_ban_lets_weapons_on_while_the_switch_is_on_and_keeps_the_other_limits()
+    {
+        const string race = "lift-test-race", weapon = "9-test.mod", sandals = "b2-test.mod";
+        var refused = new Dictionary<string, HashSet<string>> { [race] = [weapon, sandals] };
+        HashSet<string> weapons = [weapon];
+        bool on = false;
+
+        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+        RaceRules.LiftWeaponBan([race], () => on);
+        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+
+        on = true;
+        Assert.True(RaceRules.Allows(refused, weapons, weapon, race));
+        Assert.False(RaceRules.Allows(refused, weapons, sandals, race));
+        Assert.True(RaceRules.Allows(refused, weapons, sandals, "other-race"));
+
+        on = false;
+        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+    }
+
+    [Fact]
+    public void The_Crabfolk_keep_to_their_claws_until_the_player_turns_weapons_on()
+    {
+        Assert.False(new KenshiRacesCrabfolk.CrabfolkSettings().HoldWeapons);
+    }
+
+    [Fact]
     public void A_character_is_a_kitless_Drifter_of_its_gender_and_subrace_with_the_recruit_talk()
     {
         var female = Races.Leoma.Characters.Single(c => c.Female);
