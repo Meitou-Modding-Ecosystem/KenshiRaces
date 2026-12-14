@@ -205,7 +205,7 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | crevan | perception, stealth, lockpicking, thieving, assassination, robotics, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | valkyricrevan | katanas, hackers, polearms, melee attack and defence, strength, dexterity, perception | toughness, science, stealth, lockpicking, thieving, assassination, sabres, heavy weapons, blunt, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
 | midnightcrevan | science, engineering, robotics, weapon, armour and crossbow smith, perception, dodge | the weapons above, farming, labouring | 140 / 100 / 100 / 90 / 90 | `no shoes`; head gear only named `Ashland...` (the Ashland Hat, the Ashlander Stormgoggles) |
-| crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows |
+| crabman, crabqueen, spidercrab, ghostcrab | martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering | dodge, turrets, crossbows, precision shooting, stealth, lockpicking, thieving, assassination, field medic, weapon, armour and crossbow smith | 100 / 200 / 200 / 250 / 120 | `no hats`; no footwear named `Sandals`; no weapons or crossbows (unless the pack's setting lifts it) |
 | beepbot, katlon, chibot, catlady (Skeleton model) | heavy weapons, turrets, robotics (the Skeleton's) | thieving, stealth, dodge (the Skeleton's) | 200 / 200 / 200 / 200 / 200 (the Skeleton's) | all hats; `no shoes` |
 | shekdom (Shek model) | melee attack, toughness; `strength` 1.1 (the Shek's) | robotics, thieving, stealth, athletics, science, labouring, farming, dodge (the Shek's) | the Shek's | the Shek's |
 | vulpan, duskvulpan | stealth, lockpicking, thieving, assassination | labouring, farming, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the bandanas, hachiganes, goggles (Square, Ashlander Storm), Armoured Face Plates and Skeleton Mask, which leave the ears free |
@@ -223,6 +223,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
   fields `kenshi races hats only` and `kenshi races no footwear` ('|'-separated names) and `kenshi races no weapons`, so a dependent's subrace
   with traits gets them. They refuse equipping, buying into a slot and a loaded save's worn gear; a generated character's weapons are not
   checked (Kenshi Races' characters spawn with none).
+- A pack may lift a race's weapon ban while a setting is on (`RaceRules.LiftWeaponBan`): the Crabfolk pack's setting "Crabfolk hold weapons"
+  (off by default) lets its four subraces hold weapons and crossbows. The rule asks it at each check, so it applies at the next equip without a
+  restart; turned off, a weapon already held stays until taken off. While it is on they also learn martial arts at the human rate: an
+  experience filter divides their martial arts gains by the x1.2 of `stats good` (`ClawTraining`). The rest of their aptitudes, the starting
+  martial arts a new character rolls with, the editor's race text and the claws stay as they are.
 - Crabfolk fists: a copy of the skeletons' `FISTS- robo` (cut x1.2, bleed 0.2, robot damage 1; the people's `FISTS`: 1, 0.05, 0.6) with cut
   x1.3 and blunt x1.1, named by the RACE's `fists lv1` and `fists lv100`.
 - Crabfolk shell: every blow landing on them (melee, bolt, execution) is x0.8 before armour and toughness (a hit filter, engine docs/modding.md
@@ -306,7 +311,8 @@ armour, claws like hammers, and no idea what to do with a sword.
 - **Worse at:** dodge, turrets, crossbows, precision shooting, stealth, thieving, field medic, smithing (-20%)
 - **Shell:** every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
 - **Claws:** their fists cut harder than a skeleton's
-- **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws
+- **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws. The setting Crabfolk hold weapons lets them hold
+  weapons and crossbows too, and drops their martial arts learning bonus while it is on
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 

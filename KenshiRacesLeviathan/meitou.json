@@ -2,7 +2,7 @@
   "id": "kenshi.races.leviathan",
   "version": "0.24.2",
   "apiVersion": 3,
-  "gameVersion": ">=0.27.1",
+  "gameVersion": ">=0.24.0",
   "assemblies": [
     "KenshiRacesLeviathan.dll"
   ],

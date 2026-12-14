@@ -2,7 +2,7 @@
   "id": "kenshi.races.crevan",
   "version": "0.24.4",
   "apiVersion": 3,
-  "gameVersion": ">=0.27.1",
+  "gameVersion": ">=0.24.0",
   "assemblies": [
     "KenshiRacesCrevan.dll"
   ],

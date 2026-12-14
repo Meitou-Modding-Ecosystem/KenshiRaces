@@ -2,7 +2,7 @@
   "id": "kenshi.races.leoma",
   "version": "0.24.1",
   "apiVersion": 3,
-  "gameVersion": ">=0.27.1",
+  "gameVersion": ">=0.24.0",
   "assemblies": [
     "KenshiRacesLeoma.dll"
   ],
