@@ -2,7 +2,7 @@
   "id": "kenshi.animations",
   "version": "0.22.5",
   "apiVersion": 3,
-  "gameVersion": ">=0.28.0",
+  "gameVersion": ">=0.23.0",
   "assemblies": [
     "KenshiAnimations.dll"
   ],
