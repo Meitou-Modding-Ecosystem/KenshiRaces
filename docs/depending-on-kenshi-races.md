@@ -114,7 +114,8 @@ public void EditData(ModDataContext c)
   ([kenshi-races.md](kenshi-races.md#traits)); a hermit crab can reuse `Races.CrabfolkTraits`. Without traits a subrace keeps the Greenlander's. `Model = RaceModel.Skeleton`
   copies the Skeleton's RACE instead (robot health, repairs, no hunger), as `Races.BeepbotTraits` does; `RaceModel.Scorchlander` (0.24.0)
   the Scorchlander's (its strength, vision and editor limits), as `Races.TieflingTraits` does; empty `good` and `bad` keep the model's
-  aptitudes.
+  aptitudes. `RaceRules.LiftWeaponBan(raceIds, () => settings.X)` (0.24.14, from `Initialize`) lets a `NoWeapons` subrace hold weapons
+  while your setting is on, at once, as the Crabfolk pack's "Crabfolk hold weapons" does.
 - A wagging tail: bake it with the race import's `tail` and place it with `tailfit` ([race-import.md](race-import.md#tails)), give each body
   `with { Tail = new RaceTail("mymod_tail", 9, offset, rotation) }` (the values `tailfit` logs), and call `RaceTails.Add(c, [HermitCrab])`
   from your entry's `Initialize` ([kenshi-races.md](kenshi-races.md#tails)). Needs `kenshi.races` 0.23.0.

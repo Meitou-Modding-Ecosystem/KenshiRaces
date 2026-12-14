@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.24.14",
+    "lines": [
+      "Crabfolk can now hold weapons and crossbows if you turn on Crabfolk hold weapons in the Crabfolk's settings. While it is on they lose their martial arts learning bonus. It takes effect at once."
+    ]
+  },
+  {
     "version": "0.24.13",
     "lines": [
       "Leviathan are now stronger, quicker and tougher, better swimmers and spear fighters, worse at crafting and science, with their own story in the character editor."
