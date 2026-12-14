@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Editor>
+ <Config gender="Male">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head shape" />
+  </Category>
+  <Category name="Body">
+   <Range max="120" min="80" name="Height" random_group="0" />
+   <Range max="120" min="80" name="Frame" />
+   <Range max="115" min="85" name="Leg length" random_group="0" />
+   <Range max="110" min="90" name="Shoulders" random_group="1" />
+   <Range max="145" min="70" name="Arm bulk" />
+   <Range max="120" min="80" name="Hands" random_group="0" />
+   <Range max="120" min="80" name="Feet" />
+  </Category>
+ </Config>
+ <Config gender="Female">
+  <Category name="Face">
+   <Range max="110" min="90" name="Head shape" />
+  </Category>
+  <Category name="Body">
+   <Range max="120" min="80" name="Height" />
+   <Range max="120" min="80" name="Frame" />
+   <Range max="120" min="80" mid="100" name="Leg length" />
+   <Range max="110" min="90" name="Shoulders" />
+   <Range max="145" min="70" mid="100" name="Arm bulk" />
+   <Range max="120" min="80" name="Hands" />
+   <Range max="120" min="80" name="Feet" />
+   <Range name="Breast size" min="65" max="125" mid="100" />
+   <Range name="Breast height" min="75" max="125" mid="100" />
+   <Range name="Breast spacing" min="75" max="125" mid="100" />
+  </Category>
+ </Config>
+</Editor>
