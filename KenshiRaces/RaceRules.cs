@@ -9,7 +9,8 @@ namespace KenshiRaces;
 /// <summary>
 /// The race traits the game's RACE fields can't hold (docs/kenshi-races.md "Traits"), read back from the fields <see cref="RaceRecords.FillRace"/>
 /// writes, for every loaded race (a dependent's too): gear a race may not wear or hold (engine docs/modding.md "Wear rules") and the share of a
-/// blow's damage that reaches its body ("Hits before they land").
+/// blow's damage that reaches its body ("Hits before they land"). A race pack may lift a race's weapon ban while a setting allows it
+/// (<see cref="LiftWeaponBan"/>).
 /// </summary>
 public static class RaceRules
 {
@@ -19,13 +20,36 @@ public static class RaceRules
     const int HeadSlot = 3, BootsSlot = 9;
 
     /// <summary>
+    /// Per RACE id, whether its weapon ban is lifted now (<see cref="LiftWeaponBan"/>); copied on write, so the wear rule reads it from any thread.
+    /// </summary>
+    static volatile Dictionary<string, Func<bool>> s_lifts = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Lets the races of <paramref name="raceIds"/> hold weapons and crossbows whenever <paramref name="lifted"/> answers true, though their traits
+    /// ban them (<see cref="RaceTraits.NoWeapons"/>), e.g. a pack's setting. Asked at each check, so a change applies to the next equip without a
+    /// restart; a weapon already held stays. Call it from <c>Initialize</c>; <paramref name="lifted"/> must be quick and may run on any thread.
+    /// </summary>
+    public static void LiftWeaponBan(IEnumerable<string> raceIds, Func<bool> lifted)
+    {
+        var lifts = new Dictionary<string, Func<bool>>(s_lifts, StringComparer.Ordinal);
+        foreach (var id in raceIds) lifts[id] = lifted;
+        s_lifts = lifts;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="race"/>'s weapon ban is lifted now.
+    /// </summary>
+    internal static bool WeaponsLifted(string race) => s_lifts.TryGetValue(race, out var lifted) && lifted();
+
+    /// <summary>
     /// Registers the wear rule and, when a race takes less damage, the hit filter.
     /// </summary>
     public static void Register(ModContext c)
     {
         var races = c.Records((int)FcsRecordType.Race).ToList();
-        var refused = Refused(c, races);
-        if (refused.Count > 0) c.AddWearRule((item, race, _) => !(refused.TryGetValue(race, out var items) && items.Contains(item)));
+        var weapons = Weapons(c);
+        var refused = Refused(c, races, weapons);
+        if (refused.Count > 0) c.AddWearRule((item, race, _) => Allows(refused, weapons, item, race));
 
         var damage = races
             .Where(r => r.Floats.TryGetValue(RaceRecords.DamageTakenField, out float share) && share != 1)
@@ -34,16 +58,31 @@ public static class RaceRules
     }
 
     /// <summary>
-    /// Per race with gear limits, the item ids it may not wear or hold.
+    /// The wear rule: whether a wearer of <paramref name="race"/> may wear or hold <paramref name="item"/>. A refused weapon is allowed while the
+    /// race's weapon ban is lifted.
     /// </summary>
-    static Dictionary<string, HashSet<string>> Refused(ModContext c, List<GameRecord> races)
+    internal static bool Allows(Dictionary<string, HashSet<string>> refused, HashSet<string> weapons, string item, string race)
     {
-        var armour = c.Records((int)FcsRecordType.Armour).ToList();
-        var weapons = c.Records((int)FcsRecordType.Weapon)
+        if (!refused.TryGetValue(race, out var items) || !items.Contains(item)) return true;
+
+        return weapons.Contains(item) && WeaponsLifted(race);
+    }
+
+    /// <summary>
+    /// The ids of every WEAPON and CROSSBOW.
+    /// </summary>
+    static HashSet<string> Weapons(ModContext c) =>
+        c.Records((int)FcsRecordType.Weapon)
             .Concat(c.Records((int)FcsRecordType.Crossbow))
             .Select(r => r.StringId)
-            .ToList();
+            .ToHashSet(StringComparer.Ordinal);
 
+    /// <summary>
+    /// Per race with gear limits, the item ids it may not wear or hold.
+    /// </summary>
+    static Dictionary<string, HashSet<string>> Refused(ModContext c, List<GameRecord> races, HashSet<string> weapons)
+    {
+        var armour = c.Records((int)FcsRecordType.Armour).ToList();
         var result = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         foreach (var race in races)
         {
@@ -58,7 +97,7 @@ public static class RaceRules
     /// The items one race refuses: head gear not named by its hats-only list, footwear named in its no-footwear list, and every weapon and
     /// crossbow when it holds none.
     /// </summary>
-    internal static HashSet<string> RefusedBy(GameRecord race, List<GameRecord> armour, List<string> weapons)
+    internal static HashSet<string> RefusedBy(GameRecord race, List<GameRecord> armour, IEnumerable<string> weapons)
     {
         var hatsOnly = Names(race, RaceRecords.HatsOnlyField);
         var noFootwear = Names(race, RaceRecords.NoFootwearField);
