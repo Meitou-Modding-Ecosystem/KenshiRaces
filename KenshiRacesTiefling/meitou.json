@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.tiefling",
-  "version": "0.24.3",
+  "version": "0.24.4",
   "apiVersion": 3,
   "gameVersion": ">=0.24.0",
   "assemblies": [
