@@ -82,6 +82,11 @@ static class RaceLore
         Races.ValkyriCrevanRace => ValkyriCrevan,
         Races.ScavmenRace => Scavmen,
         Races.LeviathanRace => Leviathan,
+        Races.MoonfangRace =>
+            "Moonfang hunt in small packs across the Cannibal Plains. They would sooner eat what they steal from traders or fishing villages " +
+            "than grow or cook it themselves. One packmate keeps the watch talking while the others lift the catch, and that is one " +
+            "of their simpler capers. They make an art of mischief and keep their roving caravans hidden.\n\n" +
+            "On a clear night out on the plains, you can sometimes hear them howling at the midnight sky.",
         _ => null,
     };
 }

@@ -444,6 +444,33 @@ public static class Races
     public static readonly Subrace Scavmen = new("scavmen", ScavmenRace, Body(ScavmenFolder, "scavmen", true), null,
         [new("scavmen", ScavmenCharacter, false)], ScavmenTraits);
 
+    /// <summary>The Moonfang pack folder.</summary>
+    public const string MoonfangFolder = "KenshiRacesMoonfang";
+
+    /// <summary>The Moonfang race record.</summary>
+    public const string MoonfangRace = "84-" + FileName;
+
+    const string MoonfangEditor = @".\mods\KenshiRacesMoonfang\items\races\kenshiraces_editor_moonfang.xml";
+    const string MoonfangTail = "kenshiraces_moonfangtail";
+
+    /// <summary>Pack hunters of the Cannibal Plains.</summary>
+    public static readonly Subrace Moonfang = new("moonfang", MoonfangRace,
+        Body(MoonfangFolder, "moonfangmale", true) with
+        {
+            EditorLimits = MoonfangEditor, Tail = new(MoonfangTail, 9, new(-0.460f, 0.045f, 1.265f), FromPelvis),
+        },
+        Body(MoonfangFolder, "moonfangfemale", true) with
+        {
+            EditorLimits = MoonfangEditor, Tail = new(MoonfangTail, 9, new(0f, 0.045f, 0.911f), FromPelvis),
+        },
+        [new("moonfangmale", "85-" + FileName, false), new("moonfangfemale", "86-" + FileName, true)],
+        new([StatsEnumerated.Thieving, StatsEnumerated.Assassination, StatsEnumerated.Athletics, StatsEnumerated.Lockpicking, StatsEnumerated.Blunt],
+            [StatsEnumerated.Farming, StatsEnumerated.Cooking, StatsEnumerated.Crossbows, StatsEnumerated.Turrets])
+        { NoHats = true, NoShoes = true });
+
+    /// <summary>The Moonfang editor group and release pack.</summary>
+    public static readonly RaceGroup MoonfangRaces = new("Moonfang", "87-" + FileName, [Moonfang]);
+
     /// <summary>
     /// The character editor's races.
     /// </summary>
@@ -473,14 +500,14 @@ public static class Races
     /// </summary>
     public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces,
-        CheroponRaces, LeviathanRaces, ScavmenRaces];
+        CheroponRaces, LeviathanRaces, ScavmenRaces, MoonfangRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces, CheroponRaces,
-        LeviathanRaces, ScavmenRaces];
+        LeviathanRaces, ScavmenRaces, MoonfangRaces];
 
     /// <summary>
     /// Every subrace of the mod.

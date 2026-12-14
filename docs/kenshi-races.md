@@ -39,6 +39,7 @@ the floor with its own next change and its published zip, built for its older fl
 | Kenshi Races: Cheropon (`KenshiRacesCheropon`) | `kenshi.races.cheropon` | `kenshi.races` | Cheropon |
 | Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
 | Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
+| Kenshi Races: Moonfang (`KenshiRacesMoonfang`) | `kenshi.races.moonfang` | `kenshi.races` | Moonfang |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -463,6 +464,11 @@ Men with their own rat heads and a long tail that swings with the hips; the tail
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 
 **Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
+### Kenshi Races: Moonfang (`KenshiRacesMoonfang`)
+
+Moonfang hunt in small packs on the Cannibal Plains. Their raids on traders and fishing villages rely on misdirection and pack tactics.
+Both sexes are playable, with fitted bodies and animated tails. Moonfang cannot wear headgear or boots.
 
 ## Character editor
 

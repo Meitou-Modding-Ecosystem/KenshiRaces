@@ -38,6 +38,7 @@ public sealed class ManifestTests
         new(Races.CheroponFolder, typeof(KenshiRacesCheropon.CheroponPack), KenshiRacesCheropon.CheroponPack.Id, KenshiRacesMod.Id),
         new(Races.LeviathanFolder, typeof(KenshiRacesLeviathan.LeviathanPack), KenshiRacesLeviathan.LeviathanPack.Id, KenshiRacesMod.Id),
         new(Races.ScavmenFolder, typeof(KenshiRacesScavmen.ScavmenPack), KenshiRacesScavmen.ScavmenPack.Id, KenshiRacesMod.Id),
+        new(Races.MoonfangFolder, typeof(KenshiRacesMoonfang.MoonfangPack), KenshiRacesMoonfang.MoonfangPack.Id, KenshiRacesMod.Id),
     ];
 
     public static TheoryData<string> Folders => [.. All.Select(p => p.Folder)];
