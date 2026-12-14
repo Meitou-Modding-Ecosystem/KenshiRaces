@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.leviathan",
-  "version": "0.24.2",
+  "version": "0.24.3",
   "apiVersion": 3,
   "gameVersion": ">=0.24.0",
   "assemblies": [
