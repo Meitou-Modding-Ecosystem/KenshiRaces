@@ -1,0 +1,13 @@
+Rat people of the Shun coast. They scavenge the shore and the old ruins, hide from the skin spiders in cellars too small to follow them into, and mend whatever they drag home.
+
+Men with their own rat heads and a long tail that swings with the hips; the tail may poke through armour. A Greenlander's health.
+
+[list]
+[*][b]Good at:[/b] dexterity, weapon, armour and crossbow smithing, robotics, field medic, crossbows, turrets and precision shooting
+[*][b]Poor at:[/b] strength, toughness and every melee skill, dodge and martial arts
+[*][b]Gear:[/b] no hats and no shoes
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

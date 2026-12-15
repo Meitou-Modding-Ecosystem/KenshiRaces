@@ -1,0 +1,7 @@
+Bunny people with long ears, on a Greenlander's body or a Scorchlander's.
+
+Men and women, with human faces, every face and body slider, and an Ear colour row for the fur. Only head gear that leaves the ears free.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

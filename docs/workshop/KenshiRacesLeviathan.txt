@@ -1,0 +1,13 @@
+Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. A tribal people of the deep sea, driven from their ancestral waters by something they will not name, now coming ashore on the northeast coast in crude armour with primitive spears, and strong enough to stand toe to toe with the United Cities' best.
+
+Men and women with their own shark heads, the men heavily muscled, and a build that still fits under every coat, shirt and pair of trousers.
+
+[list]
+[*][b]Better at:[/b] strength, dexterity, toughness, swimming and polearms
+[*][b]Worse at:[/b] science, engineering, robotics, weapon, armour and crossbow smithing and cooking
+[*][b]Gear:[/b] no hats; no hat fits round a shark's head
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

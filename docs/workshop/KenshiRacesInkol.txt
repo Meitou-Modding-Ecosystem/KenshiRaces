@@ -1,0 +1,7 @@
+Squid people. A tall mantle stands where a head should be, and a fringe of tentacles hangs over the chest.
+
+Men only, with their own squid heads. No hat fits on the mantle. A Greenlander's skills and health.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

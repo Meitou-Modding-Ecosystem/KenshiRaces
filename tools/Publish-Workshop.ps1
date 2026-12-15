@@ -12,7 +12,7 @@ The item to update is the one Workshop Watcher watches for that package (asset <
 which the script then adds to the watcher.
 
 A new item gets the title, description, preview and visibility. An existing one gets the new content and change note, plus the title,
-description and preview with -Text. Titles and descriptions come from docs/kenshi-races.md "Workshop descriptions". Previews are
+description and preview with -Text. Titles come from packages.json, descriptions from docs/workshop/<Mod>.txt. Previews are
 <Previews>\<Mod>.png (or .jpg), each under 1 MB.
 
 .PARAMETER Package
@@ -70,68 +70,15 @@ $SteamCmd = Join-Path $WatcherDir 'steamcmd\steamcmd.exe'
 
 #region Descriptions
 
-# The packages' titles and descriptions: each "### <title> (`<folder>`)" section of docs/kenshi-races.md "Workshop descriptions".
-function Get-WorkshopTexts {
-    param([Parameter(Mandatory)][string]$Path)
+# A package's Workshop title (packages.json) and description (docs/workshop/<folder>.txt, Steam BBCode).
+function Get-WorkshopText {
+    param([Parameter(Mandatory)]$Entry)
 
-    $texts = @{}
-    $inSection = $false
-    $current = $null
-    foreach ($line in Get-Content $Path -Encoding UTF8) {
-        if ($line -match '^## ') {
-            $inSection = $line -eq '## Workshop descriptions'
-            $current = $null
-            continue
-        }
+    $path = Join-Path $Root "docs\workshop\$($Entry.folder).txt"
+    if (-not (Test-Path $path)) { return $null }
 
-        if (-not $inSection) { continue }
-
-        if ($line -match '^### (.+) \(`([A-Za-z]+)`\)\s*$') {
-            $current = [pscustomobject]@{ Title = $Matches[1]; Lines = [System.Collections.Generic.List[string]]::new() }
-            $texts[$Matches[2]] = $current
-            continue
-        }
-
-        if ($current) { $current.Lines.Add($line) }
-    }
-
-    return $texts
-}
-
-# A description's Markdown as Steam's BBCode: paragraphs, "- " lists and **bold**.
-function ConvertTo-BBCode {
-    param([string[]]$Lines)
-
-    # Join each paragraph's or list item's wrapped lines first: Steam keeps every line break.
-    $blocks = [System.Collections.Generic.List[string]]::new()
-    $open = $false
-    foreach ($line in $Lines) {
-        $line = $line.Trim()
-        if (-not $line) { $blocks.Add(''); $open = $false; continue }
-        if ($open -and $line -notmatch '^- ') { $blocks[$blocks.Count - 1] += " $line"; continue }
-
-        $blocks.Add($line)
-        $open = $true
-    }
-
-    $out = [System.Collections.Generic.List[string]]::new()
-    $inList = $false
-    foreach ($block in $blocks) {
-        $text = $block -replace '\*\*(.+?)\*\*', '[b]$1[/b]'
-        if ($text -match '^- (.*)$') {
-            if (-not $inList) { $out.Add('[list]') }
-            $out.Add("[*]$($Matches[1])")
-            $inList = $true
-            continue
-        }
-
-        if ($inList) { $out.Add('[/list]') }
-        $inList = $false
-        $out.Add($text)
-    }
-
-    if ($inList) { $out.Add('[/list]') }
-    return (($out -join "`n") -replace "`n{3,}", "`n`n").Trim()
+    $description = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8).Trim()
+    return [pscustomobject]@{ Title = $Entry.title; Description = $description }
 }
 
 #endregion
@@ -269,7 +216,7 @@ function Invoke-Upload {
 
 # One package: its VDF written and, unless a dry run, uploaded; a new item added to the watcher. A line for the summary.
 function Publish-Package {
-    param($Entry, $Releases, $Config, $Texts)
+    param($Entry, $Releases, $Config)
 
     $mod = $Entry.folder
     $release = Select-PackageRelease -Releases $Releases -Slug $Entry.slug
@@ -278,8 +225,8 @@ function Publish-Package {
     $version = $release.tag_name.Substring("$($Entry.slug)-v".Length)
     $itemId = Get-ItemId -Config $Config -Mod $mod
     $isNew = $itemId -eq 0
-    $text = $Texts[$mod]
-    if (($isNew -or $Text) -and -not $text) { throw "docs/kenshi-races.md has no Workshop description for $mod." }
+    $text = Get-WorkshopText -Entry $Entry
+    if (($isNew -or $Text) -and -not $text) { throw "docs/workshop/$mod.txt is missing." }
 
     $preview = @('png', 'jpg') | ForEach-Object { Join-Path $Previews "$mod.$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
     if ($isNew -and -not $preview) { throw "A new item needs a preview: $(Join-Path $Previews "$mod.png")." }
@@ -289,7 +236,7 @@ function Publish-Package {
     $vdfArgs = @{ ItemId = $itemId; Content = $content; Note = "$mod $version"; NewVisibility = $Visibility }
     if ($isNew -or $Text) {
         $vdfArgs.Title = "[Meitou] $($text.Title)"
-        $vdfArgs.Description = ConvertTo-BBCode $text.Lines
+        $vdfArgs.Description = $text.Description
         $vdfArgs.Preview = $preview
     }
 
@@ -331,12 +278,11 @@ if (-not $SteamUser) { throw 'No Steam account: pass -SteamUser or set one in Wo
 if (-not $DryRun -and -not (Test-Path $SteamCmd)) { throw "No steamcmd at ${SteamCmd}: install Workshop Watcher first." }
 
 [void](New-Item -ItemType Directory -Force $Work)
-$texts = Get-WorkshopTexts -Path (Join-Path $Root 'docs\kenshi-races.md')
 $releases = Get-Releases
 $failed = 0
 foreach ($entry in $packages) {
     try {
-        Write-Host (Publish-Package -Entry $entry -Releases $releases -Config $config -Texts $texts)
+        Write-Host (Publish-Package -Entry $entry -Releases $releases -Config $config)
     }
     catch {
         $failed++

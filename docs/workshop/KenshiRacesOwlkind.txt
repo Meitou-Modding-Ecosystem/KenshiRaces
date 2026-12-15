@@ -1,0 +1,7 @@
+Owl people. She'll see you long before you see her, and she hunts at night. Mind the talons.
+
+Men and women with feathered, beaked heads and taloned hands and feet. A Greenlander's skills.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
