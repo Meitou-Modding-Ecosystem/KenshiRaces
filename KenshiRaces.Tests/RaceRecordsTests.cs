@@ -657,17 +657,17 @@ public sealed class RaceRecordsTests
         HashSet<string> weapons = [weapon];
         bool on = false;
 
-        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+        Assert.False(RaceRules.Allows(refused, weapons, [], weapon, race));
         RaceRules.LiftWeaponBan([race], () => on);
-        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+        Assert.False(RaceRules.Allows(refused, weapons, [], weapon, race));
 
         on = true;
-        Assert.True(RaceRules.Allows(refused, weapons, weapon, race));
-        Assert.False(RaceRules.Allows(refused, weapons, sandals, race));
-        Assert.True(RaceRules.Allows(refused, weapons, sandals, "other-race"));
+        Assert.True(RaceRules.Allows(refused, weapons, [], weapon, race));
+        Assert.False(RaceRules.Allows(refused, weapons, [], sandals, race));
+        Assert.True(RaceRules.Allows(refused, weapons, [], sandals, "other-race"));
 
         on = false;
-        Assert.False(RaceRules.Allows(refused, weapons, weapon, race));
+        Assert.False(RaceRules.Allows(refused, weapons, [], weapon, race));
     }
 
     [Fact]
@@ -826,7 +826,7 @@ public sealed class RaceRecordsTests
     /// <summary>
     /// An ARMOUR record of an FCS slot.
     /// </summary>
-    static FcsRecord Armour(string id, string name, int slot)
+    internal static FcsRecord Armour(string id, string name, int slot)
     {
         var record = new FcsRecord { StringId = id, RecordType = FcsRecordType.Armour, Name = name };
         record.Ints["slot"] = slot;
@@ -836,7 +836,7 @@ public sealed class RaceRecordsTests
     /// <summary>
     /// A database of <paramref name="records"/>, from a data file written to a temporary folder.
     /// </summary>
-    static GameDatabase Load(IEnumerable<FcsRecord> records)
+    internal static GameDatabase Load(IEnumerable<FcsRecord> records)
     {
         string path = Path.Combine(Directory.CreateTempSubdirectory("kenshiraces").FullName, "test.mod");
         var file = new FcsFile();

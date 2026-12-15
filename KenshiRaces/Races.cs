@@ -340,25 +340,25 @@ public static class Races
     /// </summary>
     public static readonly Subrace Tiefling = new("tiefling", TieflingRace,
         GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns],
-            EditorLimits = RaceRecords.TieflingEditorLimits },
+            EditorLimits = RaceRecords.TieflingEditorLimits, HeadParts = true },
         GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns],
-            EditorLimits = RaceRecords.TieflingEditorLimits },
+            EditorLimits = RaceRecords.TieflingEditorLimits, HeadParts = true },
         [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)], TieflingTraits);
 
     /// <summary>
     /// Bat people: a human head and face (the Greenlander's heads, hair and face sliders) on a furred body with wing membranes along the arms,
     /// folded behind them; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, HeadedBody(BatfolkFolder, "batfolkmale", true),
-        HeadedBody(BatfolkFolder, "batfolkfemale", false),
+    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, EaredBody(BatfolkFolder, "batfolkmale", true),
+        EaredBody(BatfolkFolder, "batfolkfemale", false),
         [new("batfolkmale", BatfolkMaleCharacter, false), new("batfolkfemale", BatfolkFemaleCharacter, true)]);
 
     /// <summary>
     /// Wolf people: a human head and face (the Greenlander's heads, hair and face sliders) with the model's wolf ears on the skull, on a furred
     /// body; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, HeadedBody(WolfkinFolder, "wolfkinmale", true),
-        HeadedBody(WolfkinFolder, "wolfkinfemale", true),
+    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, EaredBody(WolfkinFolder, "wolfkinmale", true),
+        EaredBody(WolfkinFolder, "wolfkinfemale", true),
         [new("wolfkinmale", WolfkinMaleCharacter, false), new("wolfkinfemale", WolfkinFemaleCharacter, true)]);
 
     /// <summary>
@@ -505,7 +505,7 @@ public static class Races
     /// One of the bunny bodies: the game's human body with the human ears taken off and the bunny ears on the skull, imported
     /// <c>human earless attach=bunnyears.glb</c>.
     /// </summary>
-    static RaceBody BunnyBody(string name) => GameBody(BunnyFolder, name) with { Colours = [EarColour] };
+    static RaceBody BunnyBody(string name) => GameBody(BunnyFolder, name) with { Colours = [EarColour], HeadParts = true };
 
     /// <summary>
     /// The bunny bodies, which both bunny subraces wear.
@@ -607,6 +607,11 @@ public static class Races
     /// One of the races' bodies wearing the human head (<see cref="RaceBody.HumanHead"/>).
     /// </summary>
     static RaceBody HeadedBody(string folder, string name, bool normalMap) => Body(folder, name, normalMap) with { HumanHead = true };
+
+    /// <summary>
+    /// One of the races' bodies with a human head and the wolf ears on its skull, which hats hide (<see cref="RaceBody.HeadParts"/>).
+    /// </summary>
+    static RaceBody EaredBody(string folder, string name, bool normalMap) => HeadedBody(folder, name, normalMap) with { HeadParts = true };
 
     /// <summary>
     /// One of the races' bodies, with a normal map, whose red skin takes the editor's skin tone (<see cref="RaceBody.RedTone"/>).

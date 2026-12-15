@@ -27,15 +27,23 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         foreach (var record in IntroducerData.Build(c.Data)) c.Apply(record);
     }
 
+    /// <summary>
+    /// The late data pass: every hat, a later mod's too, hides the races' head parts (<see cref="HatParts"/>).
+    /// </summary>
+    public void EditLateData(ModDataContext c) => HatParts.HideUnderHats(c);
+
     public void Initialize(ModContext c)
     {
-        WhatsNewWindow.Add(c, c.AddSettings(new KenshiRacesSettings()));
+        var settings = new KenshiRacesSettings();
+        HatParts.ShowLoaded(c, settings);
+        WhatsNewWindow.Add(c, c.AddSettings(settings));
         c.AddDebugCommand("Kenshi Races: races", _ => Describe(c));
         c.AddDebugCommand(SpawnRaceRow.Label, d => SpawnRaceRow.Run(d, c.Data), hasField: true);
         var editor = new EditorQueue();
         c.AddFrame(_ => editor.Open(c.Interface));
         RaceRules.Register(c);
         RaceColours.Add(c, Races.All);
+        HatParts.Register(c, settings);
         c.AddDialogueCondition(IntroducerData.NoneOnTheWay, IntroductionSystem.NoneOnTheWay);
         c.AddDialogueCondition(IntroducerData.GroupLoaded, check => check.Matches(IntroducerData.AnyLoaded(c.Data, check.Condition.Tag)));
         c.AddDialogueCondition(IntroducerData.RaceLoaded, check => RaceLoaded(c, check));
