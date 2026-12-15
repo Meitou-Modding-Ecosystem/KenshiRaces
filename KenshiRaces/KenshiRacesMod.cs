@@ -35,6 +35,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         var editor = new EditorQueue();
         c.AddFrame(_ => editor.Open(c.Interface));
         RaceRules.Register(c);
+        RaceColours.Add(c, Races.All);
         c.AddDialogueCondition(IntroducerData.NoneOnTheWay, IntroductionSystem.NoneOnTheWay);
         c.AddDialogueCondition(IntroducerData.GroupLoaded, check => check.Matches(IntroducerData.AnyLoaded(c.Data, check.Condition.Tag)));
         c.AddDialogueCondition(IntroducerData.RaceLoaded, check => RaceLoaded(c, check));

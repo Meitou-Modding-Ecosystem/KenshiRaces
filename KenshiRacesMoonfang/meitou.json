@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.moonfang",
+  "version": "0.1.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "KenshiRacesMoonfang.dll"
+  ],
+  "entry": "KenshiRacesMoonfang.MoonfangPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.24.14 <0.25.0"
+    }
+  ]
+}

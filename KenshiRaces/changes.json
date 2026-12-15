@@ -1,7 +1,26 @@
 [
   {
+    "version": "0.24.17",
+    "lines": [
+      "Added the bunny people, Greenlander or Scorchlander, in their own pack (Kenshi Races: Bunnyfolk), with an Ear colour row on the HAIR tab."
+    ]
+  },
+  {
+    "version": "0.24.16",
+    "lines": [
+      "Added the Inkol, squid people, in their own pack (Kenshi Races: Inkol)."
+    ]
+  },
+  {
+    "version": "0.24.15",
+    "lines": [
+      "Wolfkin and Batfolk no longer have human ears under their wolf ears."
+    ]
+  },
+  {
     "version": "0.24.14",
     "lines": [
+      "Added framework support for the Moonfang race pack.",
       "Crabfolk can now hold weapons and crossbows if you turn on Crabfolk hold weapons in the Crabfolk's settings. While it is on they lose their martial arts learning bonus. It takes effect at once.",
       "Works with Meitou 0.24.0 and newer again."
     ]

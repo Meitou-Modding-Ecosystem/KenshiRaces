@@ -42,6 +42,9 @@
     <ProjectReference Include="../KenshiRacesCheropon/KenshiRacesCheropon.csproj" />
     <ProjectReference Include="../KenshiRacesLeviathan/KenshiRacesLeviathan.csproj" />
     <ProjectReference Include="../KenshiRacesScavmen/KenshiRacesScavmen.csproj" />
+    <ProjectReference Include="../KenshiRacesMoonfang/KenshiRacesMoonfang.csproj" />
+    <ProjectReference Include="../KenshiRacesInkol/KenshiRacesInkol.csproj" />
+    <ProjectReference Include="../KenshiRacesBunny/KenshiRacesBunny.csproj" />
     <ProjectReference Include="../tools/RaceImport/RaceImport.csproj" />
   </ItemGroup>
 

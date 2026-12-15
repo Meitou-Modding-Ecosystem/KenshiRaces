@@ -7,7 +7,8 @@ namespace KenshiRaces.Tests;
 
 /// <summary>
 /// Every body's fitted files are committed where its records point (its pack's items/races, which Play and the release copy), and each mesh is skinned to
-/// the game's skeleton of its gender (a single-gender subrace's one body: the male) with at most the four bones a vertex blends.
+/// the game's skeleton of its gender (a single-gender subrace's one body: the male) with at most the four bones a vertex blends. A body two
+/// subraces wear (the bunny people's) is tested once.
 /// </summary>
 public sealed class BodyFileTests
 {
@@ -407,7 +408,11 @@ public sealed class BodyFileTests
     /// Every body of the mod's subraces with whether it is a female one.
     /// </summary>
     static IEnumerable<(RaceBody Body, bool Female)> Bodies() =>
-        Races.All.SelectMany(s => new[] { (s.Male, false), (s.Female, true) }).Where(b => b.Item1 is not null).Select(b => (b.Item1!, b.Item2));
+        Races.All
+            .SelectMany(s => new[] { (s.Male, false), (s.Female, true) })
+            .Where(b => b.Item1 is not null)
+            .Select(b => (b.Item1!, b.Item2))
+            .Distinct();
 
     /// <summary>
     /// The items/races of the pack holding a body's files.
