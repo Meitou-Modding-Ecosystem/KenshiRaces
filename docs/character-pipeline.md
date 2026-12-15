@@ -21,7 +21,10 @@ cd $Repo
 ## 1. Get a model the import reads
 
 - Meshy: export a humanoid with the **3ds Max Biped** skeleton template (joints `Bip001 ...`). A Mixamo rig (`mixamorig:Hips`, ...) also
-  works. The required joints: [race-import.md "What the model needs"](race-import.md#what-the-model-needs).
+  works. The required joints: [race-import.md "What the model needs"](race-import.md#what-the-model-needs). Meshy's smaller auto-rig
+  (no `Spine1`, clavicles or `Head`, the head weighted to the neck) works too: the import adds those joints
+  ([reduced rigs](race-import.md#reduced-rigs)).
+- Meshy's rigged low poly has only a normal map. Keep its unrigged original (the textured high poly) next to it for `colour=` (step 3).
 - One skinned mesh, one material, a base colour texture. A normal map and a metallic-roughness map are used when present.
 - Any rest pose (T-pose, A-pose).
 - Inspect it:
@@ -59,6 +62,7 @@ the low-poly). In Blender (or Blender as Python, `pip install bpy`):
 | Separate ears, horns or folded wings | `attach=<part>.glb` with a spec in `tools/RaceImport/parts/` |
 | A mechanical body (open ribs, springs, joints) | `rigid` |
 | Red skin that should take the editor's Skin Tone, reds to black, plates kept | `redtone` |
+| A Meshy rigged low poly with only a normal map | `colour=<high.glb>`: its unrigged original's colours baked on ([Colour bake](race-import.md#colour-bake)) |
 
 ## 4. Run the import
 
@@ -103,6 +107,17 @@ Check each body before committing:
   (0), and move the editor's sliders.
 - Clothing fit without the game: measure and render against the human body as in
   [race-import.md "Re-import every race"](race-import.md#re-import-every-race), steps 3 and 4.
+- Without Windows or the game installed (an agent in a Linux container): the import needs only these files of the install, kept in their
+  folders under any root passed as the Kenshi folder: `data/character/meshes/human/human_male.mesh` and `human_female.mesh`,
+  `data/character/meshes/male_skeleton/male_skeleton.skeleton`, `.../female_skeleton/female_skeleton.skeleton`, and
+  `data/character/skins/masks/MaleMask_Default.png` and `FemaleMask_Default.png`. Never commit them.
+
+## After changing the import
+
+A change to `tools/RaceImport` must leave the committed bodies as they are unless it means to change them. Re-import one or more bodies
+whose options the change doesn't touch, from their source models with the options in [kenshi-races.md](kenshi-races.md#races), into a
+scratch folder, and compare the `.mesh` byte for byte with the committed one (`fc /b` on Windows, `cmp` elsewhere). Re-import the bodies it
+does change and commit them with the change.
 
 ## 7. Make it a race
 
@@ -129,6 +144,17 @@ Check each body before committing:
 
 Clips in the source `.glb` don't come through the import: the body plays the game's human animations. To add them to the shared library
 (`kr_<clip>`, playable by every human-skeleton race), follow [animations.md "Making them"](animations.md#making-them) with `$MotionLab`.
+
+Before retargeting, check each clip and fix what it needs:
+
+| Problem | Fix |
+| --- | --- |
+| The rig has no head joint (the Motion Lab refuses it: "reference has no bone for: head") | `python tools\AnimationExport\head.py <clip>.glb` |
+| The clip breaks near its end (limbs fly apart, a snap) | Find the first broken frame (render frames, or the summed joint turn per frame jumping to several times the clip's mean), then `loop.py` with that frame as the end |
+| A clip that should loop ends far from its first pose | `python tools\AnimationExport\loop.py <clip>.glb <out>.glb <end frame> <blend frames>`: cut at the end frame, the last blend frames blended into the first (45 at 30 fps is 1.5 s) |
+
+Add only the new clips to the library: retarget and export them alone and append their animations to each library file
+([animations.md](animations.md#making-them)), so the clips already in it stay byte for byte.
 
 ## 9. Export the fitted body (optional)
 
