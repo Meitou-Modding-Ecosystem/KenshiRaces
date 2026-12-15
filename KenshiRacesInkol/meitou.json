@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.inkol",
+  "version": "0.24.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "KenshiRacesInkol.dll"
+  ],
+  "entry": "KenshiRacesInkol.InkolPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.24.16 <0.25.0"
+    }
+  ]
+}

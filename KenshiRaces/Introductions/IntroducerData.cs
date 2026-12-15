@@ -103,6 +103,7 @@ static class IntroducerData
         [Races.LeviathanMaleCharacter] = "Leviathan man",
         [Races.LeviathanFemaleCharacter] = "Leviathan woman",
         [Races.ScavmenCharacter] = "Scavman",
+        [Races.InkolCharacter] = "Inkol",
     };
 
     /// <summary>
@@ -367,6 +368,8 @@ static class IntroducerData
             "The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?",
         [Races.ScavmenGroup] =
             "A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it.",
+        [Races.InkolGroup] =
+            "An Inkol. Squid from the shoulders up, with a face full of tentacles. I've never seen one eat, and I've never asked.",
     };
 
     /// <summary>
@@ -387,6 +390,7 @@ static class IntroducerData
         [Races.CheroponGroup] = "The fox-bats.",
         [Races.LeviathanGroup] = "The shark people.",
         [Races.ScavmenGroup] = "The rat people.",
+        [Races.InkolGroup] = "The squid people.",
     };
 
     /// <summary>
@@ -429,6 +433,7 @@ static class IntroducerData
         [Races.LeviathanMaleCharacter] = "A Leviathan man.",
         [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
         [Races.ScavmenCharacter] = "A Scavman.",
+        [Races.InkolCharacter] = "An Inkol.",
     };
 
     /// <summary>

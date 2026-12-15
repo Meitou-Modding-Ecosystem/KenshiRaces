@@ -1,7 +1,7 @@
 # Animations
 
 Kenshi Animations (`kenshi.animations`, folder `KenshiAnimations`, its own mod in this repo: [packages](kenshi-races.md#packages)) is an
-animation library: every clip of the races' source models (Meshy's animation library, 226 clips), retargeted onto the game's male and female
+animation library: every clip of the races' source models (Meshy's animation library, 229 clips), retargeted onto the game's male and female
 skeletons, so any character on those skeletons can play it, humans, shek, hivers and skeletons as well as every Kenshi Races race (the
 Cheropon included). Kenshi Races uses it when it is installed (it is optional); other mods play the clips through its API (namespace `KenshiAnimations`,
 [depending-on-kenshi-races.md](depending-on-kenshi-races.md#6-play-its-animations)) without depending on Kenshi Races.
@@ -35,9 +35,13 @@ Husbandry for its clips.
    the Mixamo roles the Motion Lab reads (a Mixamo rig such as `wolfman-rigged` already has them). A later model overwrites a clip an earlier one gave; the male Leoma's goes last.
    Source models: male Leoma ("Leonid Bare" and "Leonid" glbs), `leonidfemale`, `corvidmale`, `corvidfemale`, crabman, crabqueen and
    `spidercrab`, `ghostcrab`, `batman-rigged`, `batgirl-rigged`, `wolfman-rigged`, `wolfwoman-rigged`, then `tiefling-female`,
-   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged`, `vulpanfemale-rigged`, `cheroponmale-rigged`, `cheroponfemale-rigged`, `crevanmale-midnight-rigged` and `scavmen-rigged` (clips they share with an earlier
+   `tieflingmale-rigged`, `beepbot-rigged`, `owlkindfemale-rigged`, `chibot-rigged`, `catlady-rigged`, `shekdom-rigged`, `vulpanmale-rigged`, `vulpanfemale-rigged`, `cheroponmale-rigged`, `cheroponfemale-rigged`, `crevanmale-midnight-rigged`, `scavmen-rigged` and `inkolmale-rigged` (clips they share with an earlier
    model, such as Running and Walking, are not taken; the Cheropon models add none: their Running, Walking and All_Night_Dance are already in; the midnight Crevan man adds Drunken_Stagger and Drunken_Stumble; the Scavmen add Alert_Quick_Turn_Right,
-   Climb_Attempt_and_Fall_3, Fast_Stair_Climb, the two ladder clips and the two wall climbs).
+   Climb_Attempt_and_Fall_3, Fast_Stair_Climb, the two ladder clips and the two wall climbs; the Inkol add Big_Spoon, Little_Spoon and
+   Labor). The Inkol's reduced rig has no head joint: `python tools/AnimationExport/head.py <clip>.glb` gives each of its references a
+   `mixamorig:Head` 0.12 m up the neck, without keys, so the head turns with the neck. Labor was cut and looped first with `python
+   tools/AnimationExport/loop.py Labor.glb Labor.glb 270 45`: its last second (from frame 270, 9.0 s, where its arms and legs fly apart) is
+   dropped and its last 45 frames are blended (smoothstep, rotations slerped) into its first 45, so the 7.5 s clip ends on its first frame.
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
 3. `python tools/AnimationExport/export.py <out>/human_<gender>_rigged.glb <gender>_skeleton.skeleton
@@ -45,7 +49,7 @@ Husbandry for its clips.
 
 Every clip plays in place: where a source clip travelled (the Travel column, metres), the root's ground travel is taken out as a straight
 line, sway and bob kept. All face the game's forward: the root's yaw matches the bind pose's -90°, as the game's own idles do (**Verified**,
-`idle_stand_normal` in `male_skeleton.skeleton`). A new clip also needs its line in `RaceAnimations`, with the next free technique id (519 on), and its row here. New clips can be added
+`idle_stand_normal` in `male_skeleton.skeleton`). A new clip also needs its line in `RaceAnimations`, with the next free technique id (529 on), and its row here. New clips can be added
 without redoing the rest: retarget only them, export them, and append the export's animation chunks (what follows its copy of the game
 skeleton's bones) to the end of each library file.
 
@@ -279,3 +283,6 @@ skeleton's bones) to the end of each library file.
 | `kr_ladder_climb_loop` | `LadderClimbLoop` | `523-` | Ladder_Climb_Loop | 1.60 | 0.2 |
 | `kr_climbing_down_wall` | `ClimbingDownWall` | `524-` | climbing_down_wall | 2.00 | 0.0 |
 | `kr_climbing_up_wall` | `ClimbingUpWall` | `525-` | climbing_up_wall | 2.00 | 0.0 |
+| `kr_big_spoon` | `BigSpoon` | `526-` | Big_Spoon | 4.97 | 0.1 |
+| `kr_little_spoon` | `LittleSpoon` | `527-` | Little_Spoon | 2.97 | 0.0 |
+| `kr_labor` | `Labor` | `528-` | Labor | 7.50 | 0.0 |

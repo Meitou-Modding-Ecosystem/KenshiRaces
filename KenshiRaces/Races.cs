@@ -3,8 +3,8 @@ using Meitou.Data.Gameplay.Bodies;
 namespace KenshiRaces;
 
 /// <summary>
-/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): eleven races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan and Scavmen, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// The races Kenshi Races adds (docs/kenshi-races.md "Races"): thirteen races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
+/// Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan, Scavmen, Moonfang and Inkol, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
 /// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
@@ -24,7 +24,7 @@ public static class Races
         BeepbotFolder = "KenshiRacesBeepbot", KatlonFolder = "KenshiRacesKatlon", ChibotFolder = "KenshiRacesChibot",
         CatladyFolder = "KenshiRacesCatlady", OwlkindFolder = "KenshiRacesOwlkind", ShekdomFolder = "KenshiRacesShekdom",
         VulpanFolder = "KenshiRacesVulpan", CheroponFolder = "KenshiRacesCheropon",
-        LeviathanFolder = "KenshiRacesLeviathan", ScavmenFolder = "KenshiRacesScavmen";
+        LeviathanFolder = "KenshiRacesLeviathan", ScavmenFolder = "KenshiRacesScavmen", InkolFolder = "KenshiRacesInkol";
 
     /// <summary>
     /// The talk that lets a character of these races join the player's squad (<see cref="RecruitTalk"/>).
@@ -40,7 +40,7 @@ public static class Races
         KatlonRace = "47-" + FileName, ChibotRace = "49-" + FileName, CatladyRace = "52-" + FileName,
         ShekdomRace = "56-" + FileName, VulpanRace = "59-" + FileName, DuskVulpanRace = "72-" + FileName, CheroponRace = "64-" + FileName,
         LeviathanRace = "68-" + FileName, MidnightCrevanRace = "75-" + FileName,
-        ScavmenRace = "78-" + FileName, ValkyriCrevanRace = "81-" + FileName;
+        ScavmenRace = "78-" + FileName, ValkyriCrevanRace = "81-" + FileName, InkolRace = "88-" + FileName;
 
     /// <summary>
     /// The CHARACTER ids.
@@ -59,7 +59,7 @@ public static class Races
         LeviathanFemaleCharacter = "71-" + FileName, DuskVulpanMaleCharacter = "73-" + FileName, DuskVulpanFemaleCharacter = "74-" + FileName,
         MidnightCrevanMaleCharacter = "76-" + FileName, MidnightCrevanFemaleCharacter = "77-" + FileName,
         ScavmenCharacter = "80-" + FileName, ValkyriCrevanMaleCharacter = "82-" + FileName,
-        ValkyriCrevanFemaleCharacter = "83-" + FileName;
+        ValkyriCrevanFemaleCharacter = "83-" + FileName, InkolCharacter = "90-" + FileName;
 
     /// <summary>
     /// The chibot's braids: their ATTACHMENT and their colour's COLOR_DATA (<see cref="RaceHair"/>).
@@ -71,7 +71,8 @@ public static class Races
     /// </summary>
     public const string LeomaGroup = "30-" + FileName, CrevanGroup = "31-" + FileName, CrabfolkGroup = "32-" + FileName, TieflingGroup = "33-" + FileName,
         BatfolkGroup = "34-" + FileName, WolfkinGroup = "39-" + FileName, OwlkindGroup = "45-" + FileName,
-        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName, LeviathanGroup = "69-" + FileName, ScavmenGroup = "79-" + FileName;
+        VulpanGroup = "60-" + FileName, CheroponGroup = "65-" + FileName, LeviathanGroup = "69-" + FileName, ScavmenGroup = "79-" + FileName,
+        InkolGroup = "89-" + FileName;
 
     /// <summary>
     /// The game's own Skeleton RACE_GROUP (rebirth.mod), which the beepbot, the Kat-Lon, the chibot and the cat lady join (<see cref="SkeletonRaces"/>).
@@ -444,6 +445,18 @@ public static class Races
     public static readonly Subrace Scavmen = new("scavmen", ScavmenRace, Body(ScavmenFolder, "scavmen", true), null,
         [new("scavmen", ScavmenCharacter, false)], ScavmenTraits);
 
+    /// <summary>
+    /// Squid people: no traits of their own yet (the Greenlander's skills and health); no head gear, as no hat fits on the mantle.
+    /// </summary>
+    public static readonly RaceTraits InkolTraits = new([], []) { NoHats = true };
+
+    /// <summary>
+    /// Squid people whose tall mantle stands on the neck, tentacles hanging over the chest, from Meshy's reduced rig (docs/race-import.md
+    /// "Reduced rigs"), imported <c>colour=&lt;high poly&gt;</c> (male fit, single gender, <see cref="InkolTraits"/>).
+    /// </summary>
+    public static readonly Subrace Inkol = new("inkol", InkolRace, Body(InkolFolder, "inkol", true), null,
+        [new("inkol", InkolCharacter, false)], InkolTraits);
+
     /// <summary>The Moonfang pack folder.</summary>
     public const string MoonfangFolder = "KenshiRacesMoonfang";
 
@@ -484,6 +497,7 @@ public static class Races
         CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
         LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
         ScavmenRaces = new("Scavmen", ScavmenGroup, [Scavmen]),
+        InkolRaces = new("Inkol", InkolGroup, [Inkol]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
@@ -500,14 +514,14 @@ public static class Races
     /// </summary>
     public static IReadOnlyList<RaceGroup> Packs { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         BeepbotRaces, KatlonRaces, ChibotRaces, CatladyRaces, OwlkindRaces, ShekRaces, VulpanRaces,
-        CheroponRaces, LeviathanRaces, ScavmenRaces, MoonfangRaces];
+        CheroponRaces, LeviathanRaces, ScavmenRaces, MoonfangRaces, InkolRaces];
 
     /// <summary>
     /// Every race of the mod, in the editor's order.
     /// </summary>
     public static IReadOnlyList<RaceGroup> Groups { get; } = [LeomaRaces, CrevanRaces, Crabfolk, TieflingRaces, BatfolkRaces, WolfkinRaces,
         SkeletonRaces, OwlkindRaces, ShekRaces, VulpanRaces, CheroponRaces,
-        LeviathanRaces, ScavmenRaces, MoonfangRaces];
+        LeviathanRaces, ScavmenRaces, MoonfangRaces, InkolRaces];
 
     /// <summary>
     /// Every subrace of the mod.
