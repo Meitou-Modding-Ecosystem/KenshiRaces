@@ -1,0 +1,16 @@
+{
+  "id": "kenshi.races.bunny",
+  "version": "0.24.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "KenshiRacesBunny.dll"
+  ],
+  "entry": "KenshiRacesBunny.BunnyPack",
+  "dependencies": [
+    {
+      "id": "kenshi.races",
+      "version": ">=0.24.17 <0.25.0"
+    }
+  ]
+}

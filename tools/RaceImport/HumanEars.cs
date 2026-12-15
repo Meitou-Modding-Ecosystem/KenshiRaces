@@ -78,6 +78,45 @@ public static class HumanEars
         };
     }
 
+    /// <summary>
+    /// The game's whole human body (<see cref="GameBody"/>) wearing <paramref name="head"/> in place of its own head (the vertices whose uv lies
+    /// below 0), for the <c>human</c> command: the body's vertices keep their normals, weights and pose offsets, the head's take the earless head's.
+    /// No triangle of the game's bodies joins head and body vertices (**Verified**, <c>human_male.mesh</c> and <c>human_female.mesh</c>), so none
+    /// is lost.
+    /// </summary>
+    public static SkinnedMesh WithHead(SkinnedMesh body, HumanHead head)
+    {
+        var kept = Enumerable.Range(0, body.Positions.Length).Where(v => body.Uvs[v].Y >= 0).ToArray();
+        var index = kept.Select((v, i) => (v, i)).ToDictionary(p => p.v, p => p.i);
+        var triangles = new List<int>();
+        for (int t = 0; t + 2 < body.Indices.Length; t += 3)
+            if (Corners(body.Indices, t / 3).All(index.ContainsKey)) triangles.AddRange(Corners(body.Indices, t / 3).Select(v => index[v]));
+
+        return new SkinnedMesh(
+            [.. kept.Select(v => body.Positions[v]), .. head.Positions],
+            [.. kept.Select(v => body.Normals[v]), .. head.Normals],
+            [.. kept.Select(v => body.Uvs[v]), .. head.Uvs],
+            [],
+            [.. triangles, .. head.Indices.Select(v => v + kept.Length)],
+            [.. kept.Select(v => body.Weights[v]), .. head.Weights])
+        {
+            Poses = MergedPoses(body.Poses, head.Poses, index, kept.Length),
+        };
+    }
+
+    /// <summary>
+    /// Each pose's offsets on the kept body vertices (renumbered) and on the new head's vertices (after them), by name.
+    /// </summary>
+    static MeshPose[] MergedPoses(MeshPose[] body, MeshPose[] head, Dictionary<int, int> index, int headStart)
+    {
+        var names = body.Select(p => p.Name).Concat(head.Select(p => p.Name)).Distinct();
+        return [.. names.Select(name => new MeshPose(name,
+        [
+            .. body.Where(p => p.Name == name).SelectMany(p => p.Offsets).Where(o => index.ContainsKey(o.Vertex)).Select(o => (index[o.Vertex], o.Offset)),
+            .. head.Where(p => p.Name == name).SelectMany(p => p.Offsets).Select(o => (o.Vertex + headStart, o.Offset)),
+        ]))];
+    }
+
     #region Finding the ear
 
     /// <summary>

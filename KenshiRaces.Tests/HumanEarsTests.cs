@@ -80,6 +80,33 @@ public sealed class HumanEarsTests
         Assert.DoesNotContain(worn.Positions, p => MathF.Abs(p.X) > 1);
     }
 
+    [Fact]
+    public void The_game_body_takes_the_earless_head_and_keeps_its_own_poses()
+    {
+        var head = Head();
+        var (earless, _) = HumanEars.Remove(head);
+        int n = 3 + head.Positions.Length;
+        var body = new SkinnedMesh(
+            [new(0, -5, 0), new(1, -5, 0), new(0, -5, 1), .. head.Positions],
+            [.. Enumerable.Repeat(Vector3.UnitY, n)],
+            [new(0.5f, 0.5f), new(0.5f, 0.5f), new(0.5f, 0.5f), .. head.Uvs],
+            [],
+            [0, 1, 2, .. head.Indices.Select(v => v + 3)],
+            [.. Enumerable.Range(0, n).Select(_ => new Dictionary<ushort, float> { [1] = 1 })])
+        {
+            Poses = [new MeshPose("chest", [(1, Vector3.UnitZ), (5, Vector3.UnitZ)])],
+        };
+
+        var worn = HumanEars.WithHead(body, earless);
+
+        Assert.Equal(3 + earless.Positions.Length, worn.Positions.Length);
+        Assert.Equal([0, 1, 2], worn.Indices[..3]);
+        Assert.Equal(3 + earless.Indices.Length, worn.Indices.Length);
+        Assert.Equal((1, Vector3.UnitZ), worn.Poses.Single(p => p.Name == "chest").Offsets.Single());
+        Assert.Equal(earless.Poses.Single(p => p.Name == "base").Offsets.Length, worn.Poses.Single(p => p.Name == "base").Offsets.Length);
+        Assert.All(worn.Poses.Single(p => p.Name == "base").Offsets, o => Assert.True(o.Vertex >= 3));
+    }
+
     /// <summary>
     /// The offset of the "base" pose, which moves the ears' base rings.
     /// </summary>

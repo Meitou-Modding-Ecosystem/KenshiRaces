@@ -41,6 +41,7 @@ the floor with its own next change and its published zip, built for its older fl
 | Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
 | Kenshi Races: Moonfang (`KenshiRacesMoonfang`) | `kenshi.races.moonfang` | `kenshi.races` | Moonfang |
 | Kenshi Races: Inkol (`KenshiRacesInkol`) | `kenshi.races.inkol` | `kenshi.races` | Inkol |
+| Kenshi Races: Bunnyfolk (`KenshiRacesBunny`) | `kenshi.races.bunny` | `kenshi.races` | Bunnyfolk |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -93,6 +94,8 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 | Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
 | Inkol `89-` | inkol `88-` | male | inkol `90-` |
+| Bunnyfolk `92-` | bunny `91-` | male, female | bunnymale `93-`, bunnyfemale `94-` |
+| | scorchbunny `95-` | male, female | scorchbunnymale `96-`, scorchbunnyfemale `97-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
 files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan, the Scavmen and the Inkol). Male bodies are fitted to `male_skeleton`,
@@ -148,6 +151,12 @@ through armour.
 inkol from `inkolmale-rigged.glb` (Meshy's reduced rig, 2,702 vertices, a normal map only) `male colour=inkolmale.glb`: the import adds the
 joints the rig lacks ([reduced rigs](race-import.md#reduced-rigs)). The Inkol, squid people, keep their own heads: a tall mantle leaning
 back over the neck, which stands about a fifth above a Greenlander's head, and tentacles hanging over the chest.
+bunnymale and bunnyfemale are the game's own human bodies, `human <Kenshi> KenshiRacesBunny/items/races kenshiraces_bunny<male|female>
+<male|female> earless attach=bunnyears.glb` ([human body](race-import.md#human-body)): the human ears taken off and long bunny ears on the
+skull, white fur with a pink lining. Both bunny subraces wear them (the only bodies two subraces share): bunny is a Greenlander, scorchbunny a
+Scorchlander (its heads, skin tones and traits). `bunnyears.glb` is `Fluffy Bunny Ears.obj` cut to 4,000 triangles, its two vertex
+colours baked into one 256 square texture: the fur's uvs in a white disk in the middle, the lining's in a pink corner, so a disk over the
+middle colours the fur alone ([Colours](#colours)).
 
 ## Tails
 
@@ -172,6 +181,15 @@ character, and the editor's RANDOMISE of the HAIR tab or of everything, takes on
 body file keeps its own. Mod rows come after the game's own, and on the FACE tab a Scorchlander's 23 face sliders put the list out of view
 (**Observed**, 2026-12-06), so options go on HAIR, which has five rows. The tieflings' option is Horns: None, Ram horns (the default) and Short horns. The parts stay in the mesh's
 level-of-detail copies, so a far character's horns fold the same way.
+
+## Colours
+
+A part of a body can take its colour from the editor (`RaceBody.Colours`, internal: a `RaceColour` of a key, a caption, a disk on the body
+texture and the row's starting colour). Kenshi Races adds a colour row to the HAIR tab for each (MeitouClient docs/modding.md "Character editor
+rows", `LookRow.Colour`), keeps it on the look record under `kenshi.races:<key>`, and lays it over the disk as a `LookTint` (engine "Look
+extras"): each texel keeps its brightness and takes the colour's hue and saturation, so the brightness slider changes nothing and a white part
+takes the colour fully. A look whose colour is not set shows the part as modelled. The bunny ears' row is Ear colour, over their tile at the
+top right of the human body's strip (centre 0.9, 0.125, radius 0.09).
 
 ## Records
 
@@ -220,9 +238,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 | leviathan | strength, dexterity, toughness, swimming, polearms | science, engineering, robotics, weapon, armour and crossbow smith, cooking | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
 | inkol | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits on the mantle) |
+| bunny | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | head gear only the Vulpan's list, which leaves the ears free |
+| scorchbunny (Scorchlander model) | (the Scorchlander's) | (the Scorchlander's) | the Scorchlander's | head gear only the Vulpan's list |
 | scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin, the Owlkind and the Inkol have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin, the Owlkind, the Inkol and the bunny people have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -487,6 +507,16 @@ Both sexes are playable, with fitted bodies and animated tails. Moonfang cannot 
 Squid people. A tall mantle stands where a head should be, and a fringe of tentacles hangs over the chest.
 
 Men only, with their own squid heads. No hat fits on the mantle. A Greenlander's skills and health.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+
+### Kenshi Races: Bunnyfolk (`KenshiRacesBunny`)
+
+Bunny people with long ears, on a Greenlander's body or a Scorchlander's.
+
+Men and women, with human faces, every face and body slider, and an Ear colour row for the fur. Only head gear that leaves the ears free.
 
 **Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
 

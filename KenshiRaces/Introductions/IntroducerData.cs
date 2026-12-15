@@ -104,6 +104,10 @@ static class IntroducerData
         [Races.LeviathanFemaleCharacter] = "Leviathan woman",
         [Races.ScavmenCharacter] = "Scavman",
         [Races.InkolCharacter] = "Inkol",
+        [Races.BunnyMaleCharacter] = "bunny man",
+        [Races.BunnyFemaleCharacter] = "bunny woman",
+        [Races.ScorchBunnyMaleCharacter] = "Scorchlander bunny man",
+        [Races.ScorchBunnyFemaleCharacter] = "Scorchlander bunny woman",
     };
 
     /// <summary>
@@ -370,6 +374,8 @@ static class IntroducerData
             "A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it.",
         [Races.InkolGroup] =
             "An Inkol. Squid from the shoulders up, with a face full of tentacles. I've never seen one eat, and I've never asked.",
+        [Races.BunnyGroup] =
+            "Bunny folk. Ears as long as your forearm and they hear every word you say with them. Greenlander or Scorchlander, man or woman?",
     };
 
     /// <summary>
@@ -391,6 +397,7 @@ static class IntroducerData
         [Races.LeviathanGroup] = "The shark people.",
         [Races.ScavmenGroup] = "The rat people.",
         [Races.InkolGroup] = "The squid people.",
+        [Races.BunnyGroup] = "The bunny people.",
     };
 
     /// <summary>
@@ -434,6 +441,10 @@ static class IntroducerData
         [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
         [Races.ScavmenCharacter] = "A Scavman.",
         [Races.InkolCharacter] = "An Inkol.",
+        [Races.BunnyMaleCharacter] = "A bunny man.",
+        [Races.BunnyFemaleCharacter] = "A bunny woman.",
+        [Races.ScorchBunnyMaleCharacter] = "A Scorchlander bunny man.",
+        [Races.ScorchBunnyFemaleCharacter] = "A Scorchlander bunny woman.",
     };
 
     /// <summary>
