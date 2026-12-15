@@ -1,0 +1,8 @@
+{
+  "bones": ["Bip01 Head"],
+  "height": 2.4,
+  "anchor": [0.3, 0.0, 0.5],
+  "relativeTo": "HeadTop",
+  "at": [0.35, -0.45, -0.15],
+  "roll": 5
+}

@@ -244,6 +244,16 @@ public sealed class RaceRecordsTests
         Assert.Equal("81-KenshiRaces.mod", Races.ValkyriCrevanRace);
         Assert.Equal("82-KenshiRaces.mod", Races.ValkyriCrevanMaleCharacter);
         Assert.Equal("83-KenshiRaces.mod", Races.ValkyriCrevanFemaleCharacter);
+        Assert.Equal("88-KenshiRaces.mod", Races.InkolRace);
+        Assert.Equal("89-KenshiRaces.mod", Races.InkolGroup);
+        Assert.Equal("90-KenshiRaces.mod", Races.InkolCharacter);
+        Assert.Equal("91-KenshiRaces.mod", Races.BunnyRace);
+        Assert.Equal("92-KenshiRaces.mod", Races.BunnyGroup);
+        Assert.Equal("93-KenshiRaces.mod", Races.BunnyMaleCharacter);
+        Assert.Equal("94-KenshiRaces.mod", Races.BunnyFemaleCharacter);
+        Assert.Equal("95-KenshiRaces.mod", Races.ScorchBunnyRace);
+        Assert.Equal("96-KenshiRaces.mod", Races.ScorchBunnyMaleCharacter);
+        Assert.Equal("97-KenshiRaces.mod", Races.ScorchBunnyFemaleCharacter);
     }
 
     [Fact]
@@ -459,6 +469,52 @@ public sealed class RaceRecordsTests
         Assert.Contains("spiders", RaceLore.Scavmen);
         Assert.DoesNotContain(';', RaceLore.Scavmen);
         Assert.DoesNotContain('-', RaceLore.Scavmen);
+    }
+
+    [Fact]
+    public void The_Inkol_are_a_single_gender_race_of_the_editor_from_their_own_pack_and_wear_no_hats()
+    {
+        var race = new FcsRecord { StringId = Races.InkolRace, RecordType = FcsRecordType.Race, Name = "inkol" };
+
+        RaceRecords.FillRace(race, Game(), Races.Inkol);
+
+        Assert.Equal([Races.Inkol], Races.InkolRaces.Subraces);
+        Assert.False(Races.InkolRaces.Existing);
+        Assert.Contains(Races.InkolRaces, Races.Packs);
+        Assert.Contains(Races.InkolRaces, Races.Groups);
+        Assert.Equal(Races.InkolCharacter, Races.Inkol.Characters.Single().Id);
+        Assert.True(race.Bools["single gender"]);
+        Assert.True(race.Bools["no hats"]);
+        Assert.Equal(@".\mods\KenshiRacesInkol\items\races\kenshiraces_inkol.mesh", race.Filenames["male mesh"]);
+    }
+
+    [Fact]
+    public void The_bunny_people_share_their_bodies_between_a_Greenlander_and_a_Scorchlander_subrace_from_their_own_pack()
+    {
+        var bunny = new FcsRecord { StringId = Races.BunnyRace, RecordType = FcsRecordType.Race, Name = "bunny" };
+        var scorch = new FcsRecord { StringId = Races.ScorchBunnyRace, RecordType = FcsRecordType.Race, Name = "scorchbunny" };
+
+        RaceRecords.FillRace(bunny, Game(), Races.Bunny);
+        RaceRecords.FillRace(scorch, Game(), Races.ScorchBunny);
+
+        Assert.Equal([Races.Bunny, Races.ScorchBunny], Races.BunnyRaces.Subraces);
+        Assert.False(Races.BunnyRaces.Existing);
+        Assert.Contains(Races.BunnyRaces, Races.Packs);
+        Assert.Contains(Races.BunnyRaces, Races.Groups);
+        const string folder = @".\mods\KenshiRacesBunny\items\races\";
+        foreach (var race in new[] { bunny, scorch })
+        {
+            Assert.Equal(folder + "kenshiraces_bunnymale.mesh", race.Filenames["male mesh"]);
+            Assert.Equal(folder + "kenshiraces_bunnyfemale_mask.dds", race.Filenames["body mask female"]);
+            Assert.Equal(folder + "kenshiraces_bunnyfemale_n_strong.dds", race.Filenames["nm female strong"]);
+            Assert.False(race.Bools["single gender"]);
+        }
+
+        Assert.Equal("1-heads.mod", Assert.Single(bunny.References["heads male"]).TargetStringId);
+        Assert.Equal("6-heads.mod", Assert.Single(scorch.References["heads male"]).TargetStringId);
+        Assert.Equal(0.9f, scorch.Floats["strength"]);
+        Assert.Equal(Races.VulpanTraits.HatsOnly, Races.BunnyTraits.HatsOnly);
+        Assert.Equal(Races.Bunny.Male!.Colours, Races.ScorchBunny.Female!.Colours);
     }
 
     [Fact]

@@ -25,6 +25,7 @@ public static class HumanImport
         var rig = options.Rig;
         var kenshi = KenshiSkeleton.Load(kenshiFolder, rig);
         var body = GameBody.Load(kenshiFolder, rig);
+        if (options.Earless) body = HumanEars.WithHead(body, HumanEars.Remove(HumanHead.Load(kenshiFolder, rig)).Head);
         var parts = options.Attach.Select(Attachment.Load).ToArray();
         var (mesh, _) = Attachments.Apply(body, [.. Enumerable.Range(0, body.Positions.Length)], parts, kenshi, AtlasLayout.Strip);
         mesh = mesh with { Tangents = BodyImporter.Tangents(mesh.Positions, mesh.Normals, mesh.Uvs, mesh.Indices) };

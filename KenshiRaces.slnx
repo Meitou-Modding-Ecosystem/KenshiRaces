@@ -22,6 +22,9 @@
     <Project Path="KenshiRacesCheropon/KenshiRacesCheropon.csproj" />
     <Project Path="KenshiRacesLeviathan/KenshiRacesLeviathan.csproj" />
     <Project Path="KenshiRacesScavmen/KenshiRacesScavmen.csproj" />
+    <Project Path="KenshiRacesMoonfang/KenshiRacesMoonfang.csproj" />
+    <Project Path="KenshiRacesInkol/KenshiRacesInkol.csproj" />
+    <Project Path="KenshiRacesBunny/KenshiRacesBunny.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/RaceImport/RaceImport.csproj" />

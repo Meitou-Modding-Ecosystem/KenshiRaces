@@ -1148,6 +1148,22 @@ public static class RaceAnimations
     public static readonly RaceAnimation ClimbingUpWall = new("kr_climbing_up_wall", "climbing_up_wall", 2.0f, Technique(525));
 
     /// <summary>
+    /// Meshy's <c>Big_Spoon</c>, 4.97 s: lying on the side, holding a partner from behind (the Inkol rig).
+    /// </summary>
+    public static readonly RaceAnimation BigSpoon = new("kr_big_spoon", "Big_Spoon", 4.967f, Technique(526));
+
+    /// <summary>
+    /// Meshy's <c>Little_Spoon</c>, 2.97 s: lying on the side, held by a partner from behind (the Inkol rig).
+    /// </summary>
+    public static readonly RaceAnimation LittleSpoon = new("kr_little_spoon", "Little_Spoon", 2.967f, Technique(527));
+
+    /// <summary>
+    /// Meshy's <c>Labor</c> (the Inkol rig), lying on the back in labor, 7.50 s: its broken last second cut off at 9.0 s and its last 1.5 s
+    /// blended into its first so it loops without a jump.
+    /// </summary>
+    public static readonly RaceAnimation Labor = new("kr_labor", "Labor", 7.5f, Technique(528));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1182,7 +1198,7 @@ public static class RaceAnimations
         SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
         StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble, AlertQuickTurnRight, ClimbAttemptAndFall3, FastStairClimb,
-        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall
+        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor
     ];
 
     /// <summary>

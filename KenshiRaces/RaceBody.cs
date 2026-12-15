@@ -69,6 +69,11 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal IReadOnlyList<RaceOption> Options { get; init; } = [];
 
     /// <summary>
+    /// The parts whose colour the editor sets (docs/kenshi-races.md "Colours", <see cref="RaceColours"/>), e.g. a bunny's ear fur; empty for none.
+    /// </summary>
+    internal IReadOnlyList<RaceColour> Colours { get; init; } = [];
+
+    /// <summary>
     /// Whether the editor's skin tone tints the body's bright plates (imported <c>platetone</c>, docs/race-import.md "Plate tone"): the mask covers
     /// them and the subrace gets <see cref="RaceRecords.PlateEditorLimits"/>.
     /// </summary>
@@ -114,6 +119,18 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     /// </summary>
     internal string HairTexture => File("_hair.dds");
 }
+
+/// <summary>
+/// A part of a body whose colour the editor sets (docs/kenshi-races.md "Colours"): a colour row on the character editor's HAIR tab, laid over a
+/// disk of the body texture (the part's tile, docs/race-import.md "Human body") as a tint that keeps each texel's brightness and takes the colour's
+/// hue and saturation.
+/// </summary>
+/// <param name="Key">The look record's key for the colour.</param>
+/// <param name="Caption">The editor row's caption.</param>
+/// <param name="Centre">The disk's centre on the body texture, 0..1 across and down.</param>
+/// <param name="Radius">The disk's radius in texture coordinates (0..1 across).</param>
+/// <param name="Default">The row's hue, saturation and brightness (each 0..1) until the player sets it; a look without a colour is left untinted.</param>
+internal sealed record RaceColour(string Key, string Caption, System.Numerics.Vector2 Centre, float Radius, System.Numerics.Vector3 Default);
 
 /// <summary>
 /// A choice of parts on a body (docs/kenshi-races.md "Options"): imported as the parts of one option (docs/race-import.md "Options"), each

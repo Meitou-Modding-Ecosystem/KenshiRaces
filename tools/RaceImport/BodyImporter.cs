@@ -136,7 +136,7 @@ public static class BodyImporter
     }
 
     /// <summary>
-    /// The fitted mesh with the human head grafted on when the options say headless (<see cref="HeadGraft"/>), and each vertex's source vertex
+    /// The fitted mesh with the human head grafted on when the options say headless (<see cref="HeadGraft"/>; earless: its ears off, <see cref="HumanEars"/>), and each vertex's source vertex
     /// (-1 for the head's).
     /// </summary>
     static (SkinnedMesh Mesh, int[] Source) Headed(SkinnedMesh mesh, ImportOptions options, string kenshiFolder, HumanBody human,
@@ -145,7 +145,14 @@ public static class BodyImporter
         if (!options.Headless) return (mesh, [.. Enumerable.Range(0, mesh.Positions.Length)]);
 
         ushort? ears = options.Ears ? kenshi.Handle("Bip01 Head") : null;
-        return HeadGraft.Apply(mesh, human, HumanHead.Load(kenshiFolder, options.Rig), ears, hair);
+        var head = HumanHead.Load(kenshiFolder, options.Rig);
+        if (options.Earless)
+        {
+            head = HumanEars.Remove(head).Head;
+            human = HumanEars.WithHead(human, head);
+        }
+
+        return HeadGraft.Apply(mesh, human, head, ears, hair);
     }
 
     /// <summary>
