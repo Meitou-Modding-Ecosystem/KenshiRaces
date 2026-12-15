@@ -192,6 +192,16 @@ extras"): each texel keeps its brightness and takes the colour's hue and saturat
 takes the colour fully. A look whose colour is not set shows the part as modelled. The bunny ears' row is Ear colour, over their tile at the
 top right of the human body's strip (centre 0.9, 0.125, radius 0.09).
 
+## Head parts under hats
+
+Parts on the head (the Wolfkin's and Batfolk's wolf ears, the tieflings' horns, the Lagoviera's ears; `RaceBody.HeadParts`, internal) are
+painted in the part map's yellow (0xFFFF00, `hide parts` bit 0x10, `HatParts.Bit`), which no game item hides ([race
+import](race-import.md#part-map)). Kenshi Races' late data pass sets that bit in every hat's `hide parts` (ARMOUR `slot` 3, any mod's), so a
+worn hat hides them. Each race has a setting under Head gear, on by default and shown while its pack is loaded. Records can't change after
+the data phase, so off draws the race's body with `<stem>_parts_bare.png`, the map without the yellow (a look extras `LookBody`, MeitouClient
+docs/modding.md "Look extras", Meitou 0.27.0): the parts show through hats, and the body loses the strong and skinny normal maps (a game body's
+build) while it is off. On, the race's head gear limit (`HatsOnly`) is lifted. A change applies when a look is next built (gear, a load).
+
 ## Records
 
 Added in the data phase from the loaded game's own records (`RaceRecords`, each pack's through `RacePack`), so every `.mod` ships empty and CI
@@ -376,7 +386,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
 ## Clothing
 
 Armour shares the body's skeleton, so it moves with these bodies, but it is modelled around the human body. The part map hides the skin
-under items with `hide parts` (coats, robes, jackets); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
+under items with `hide parts` (coats, robes, jackets) and hats hide the head parts ([head parts under hats](#head-parts-under-hats)); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
 ([race import](race-import.md#slimming), [skin conform](race-import.md#skin-conform)). Shapes far from human (tails, manes, shells, claws) and the
 hands still poke through tight armour and gloves.
 
