@@ -1,6 +1,6 @@
-Bunny people with long ears, on a Greenlander's body or a Scorchlander's.
+The Lagoviera, rabbit people of the deep forests. Whoever leaves the forest can never go back, so the ones you meet in the United Cities are outcasts. A Greenlander's body or a Scorchlander's.
 
-Men and women, with human faces, every face and body slider, and an Ear colour row for the fur. Only head gear that leaves the ears free.
+Men and women, with human faces, every face and body slider, and an Ear colour row for the fur. Strong and sharp-eyed, good with heavy weapons, crossbows, farming and labouring. Clumsy with other weapons, poor swimmers, cooks and smiths. Only head gear that leaves the ears free.
 
 [b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
 

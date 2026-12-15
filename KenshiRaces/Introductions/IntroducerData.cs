@@ -104,10 +104,10 @@ static class IntroducerData
         [Races.LeviathanFemaleCharacter] = "Leviathan woman",
         [Races.ScavmenCharacter] = "Scavman",
         [Races.InkolCharacter] = "Inkol",
-        [Races.BunnyMaleCharacter] = "bunny man",
-        [Races.BunnyFemaleCharacter] = "bunny woman",
-        [Races.ScorchBunnyMaleCharacter] = "Scorchlander bunny man",
-        [Races.ScorchBunnyFemaleCharacter] = "Scorchlander bunny woman",
+        [Races.BunnyMaleCharacter] = "Lagoviera man",
+        [Races.BunnyFemaleCharacter] = "Lagoviera woman",
+        [Races.ScorchBunnyMaleCharacter] = "Scorchlander Lagoviera man",
+        [Races.ScorchBunnyFemaleCharacter] = "Scorchlander Lagoviera woman",
     };
 
     /// <summary>
@@ -375,7 +375,7 @@ static class IntroducerData
         [Races.InkolGroup] =
             "An Inkol. Squid from the shoulders up, with a face full of tentacles. I've never seen one eat, and I've never asked.",
         [Races.BunnyGroup] =
-            "Bunny folk. Ears as long as your forearm and they hear every word you say with them. Greenlander or Scorchlander, man or woman?",
+            "A Lagoviera. Rabbit folk out of the deep forest, and if you meet one out here, their own people threw them out. I wouldn't ask why. Greenlander or Scorchlander, man or woman?",
     };
 
     /// <summary>
@@ -397,7 +397,7 @@ static class IntroducerData
         [Races.LeviathanGroup] = "The shark people.",
         [Races.ScavmenGroup] = "The rat people.",
         [Races.InkolGroup] = "The squid people.",
-        [Races.BunnyGroup] = "The bunny people.",
+        [Races.BunnyGroup] = "The rabbit people.",
     };
 
     /// <summary>
@@ -441,10 +441,10 @@ static class IntroducerData
         [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
         [Races.ScavmenCharacter] = "A Scavman.",
         [Races.InkolCharacter] = "An Inkol.",
-        [Races.BunnyMaleCharacter] = "A bunny man.",
-        [Races.BunnyFemaleCharacter] = "A bunny woman.",
-        [Races.ScorchBunnyMaleCharacter] = "A Scorchlander bunny man.",
-        [Races.ScorchBunnyFemaleCharacter] = "A Scorchlander bunny woman.",
+        [Races.BunnyMaleCharacter] = "A Lagoviera man.",
+        [Races.BunnyFemaleCharacter] = "A Lagoviera woman.",
+        [Races.ScorchBunnyMaleCharacter] = "A Scorchlander Lagoviera man.",
+        [Races.ScorchBunnyFemaleCharacter] = "A Scorchlander Lagoviera woman.",
     };
 
     /// <summary>

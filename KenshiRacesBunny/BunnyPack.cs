@@ -4,7 +4,7 @@ using Meitou.Modding;
 namespace KenshiRacesBunny;
 
 /// <summary>
-/// The Bunnyfolk pack's entry (docs/kenshi-races.md "Packages"): adds the bunny people, on a Greenlander's or a Scorchlander's body, in the data
+/// The Lagoviera pack's entry (docs/kenshi-races.md "Packages"): adds the bunny people, on a Greenlander's or a Scorchlander's body, in the data
 /// phase (<see cref="RacePack.Add"/> with <see cref="Races.BunnyRaces"/>), from the loaded game's own records, so the shipped KenshiRacesBunny.mod
 /// is empty. Kenshi Races offers their ears' colour in the editor.
 /// </summary>
