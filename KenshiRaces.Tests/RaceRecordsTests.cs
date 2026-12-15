@@ -489,10 +489,57 @@ public sealed class RaceRecordsTests
     }
 
     [Fact]
-    public void The_bunny_people_share_their_bodies_between_a_Greenlander_and_a_Scorchlander_subrace_from_their_own_pack()
+    public void The_Inkol_swim_tinker_and_pick_locks_fumble_human_weapons_have_soft_limbs_and_eat_little()
     {
-        var bunny = new FcsRecord { StringId = Races.BunnyRace, RecordType = FcsRecordType.Race, Name = "bunny" };
-        var scorch = new FcsRecord { StringId = Races.ScorchBunnyRace, RecordType = FcsRecordType.Race, Name = "scorchbunny" };
+        var race = new FcsRecord { StringId = Races.InkolRace, RecordType = FcsRecordType.Race, Name = "inkol" };
+
+        RaceRecords.FillRace(race, Game(), Races.Inkol);
+
+        Assert.Contains((int)StatsEnumerated.Swimming, Values(race, "stats good"));
+        Assert.Contains((int)StatsEnumerated.Lockpicking, Values(race, "stats good"));
+        Assert.Contains((int)StatsEnumerated.Turrets, Values(race, "stats good"));
+        Assert.Contains((int)StatsEnumerated.Crossbows, Values(race, "stats bad"));
+        Assert.Contains((int)StatsEnumerated.Athletics, Values(race, "stats bad"));
+        Assert.Equal(1, race.Floats["strength"]);
+        Assert.Equal([100, 80, 120, 80], race.References["combat anatomy"].Select(r => r.Value1));
+        Assert.Equal(1.4f, race.Floats["hunger rate"], 4);
+        Assert.Equal(RaceLore.Inkol, race.Strings["description"]);
+        Assert.Contains("Leviathan", RaceLore.Inkol);
+        Assert.DoesNotContain(';', RaceLore.Inkol);
+        Assert.DoesNotContain('-', RaceLore.Inkol);
+    }
+
+    [Fact]
+    public void The_Lagoviera_are_strong_farmers_with_heavy_weapons_and_crossbows_and_outcasts_from_their_forests()
+    {
+        var race = new FcsRecord { StringId = Races.ScorchBunnyRace, RecordType = FcsRecordType.Race, Name = "scorchlagoviera" };
+
+        RaceRecords.FillRace(race, Game(), Races.ScorchBunny);
+
+        Assert.Equal(1.2f, race.Floats["strength"]);
+        Assert.Contains((int)StatsEnumerated.HeavyWeapons, Values(race, "stats good"));
+        Assert.Contains((int)StatsEnumerated.Farming, Values(race, "stats good"));
+        Assert.Contains((int)StatsEnumerated.Katanas, Values(race, "stats bad"));
+        Assert.Contains((int)StatsEnumerated.Swimming, Values(race, "stats bad"));
+        Assert.Equal(2, race.Floats.GetValueOrDefault("hunger rate", 2));
+        Assert.Equal("Lagoviera", Races.BunnyRaces.Name);
+        Assert.Equal(RaceLore.Lagoviera, race.Strings["description"]);
+        Assert.Contains("United Cities", RaceLore.Lagoviera);
+        Assert.DoesNotContain(';', RaceLore.Lagoviera);
+        Assert.DoesNotContain('-', RaceLore.Lagoviera);
+    }
+
+    /// <summary>
+    /// The stat numbers of a RACE's <c>stats good&lt;N&gt;</c> or <c>stats bad&lt;N&gt;</c>.
+    /// </summary>
+    static IEnumerable<int> Values(FcsRecord race, string prefix) =>
+        race.Ints.Where(p => p.Key.StartsWith(prefix, StringComparison.Ordinal)).Select(p => p.Value);
+
+    [Fact]
+    public void The_Lagoviera_share_their_bodies_between_a_Greenlander_and_a_Scorchlander_subrace_from_their_own_pack()
+    {
+        var bunny = new FcsRecord { StringId = Races.BunnyRace, RecordType = FcsRecordType.Race, Name = "lagoviera" };
+        var scorch = new FcsRecord { StringId = Races.ScorchBunnyRace, RecordType = FcsRecordType.Race, Name = "scorchlagoviera" };
 
         RaceRecords.FillRace(bunny, Game(), Races.Bunny);
         RaceRecords.FillRace(scorch, Game(), Races.ScorchBunny);
@@ -512,7 +559,6 @@ public sealed class RaceRecordsTests
 
         Assert.Equal("1-heads.mod", Assert.Single(bunny.References["heads male"]).TargetStringId);
         Assert.Equal("6-heads.mod", Assert.Single(scorch.References["heads male"]).TargetStringId);
-        Assert.Equal(0.9f, scorch.Floats["strength"]);
         Assert.Equal(Races.VulpanTraits.HatsOnly, Races.BunnyTraits.HatsOnly);
         Assert.Equal(Races.Bunny.Male!.Colours, Races.ScorchBunny.Female!.Colours);
     }
@@ -697,6 +743,7 @@ public sealed class RaceRecordsTests
     {
         var greenlander = new FcsRecord { StringId = RaceRecords.Greenlander, RecordType = FcsRecordType.Race, Name = "Greenlander" };
         greenlander.Floats["walk speed"] = 1.25f;
+        greenlander.Floats["hunger rate"] = 2;
         greenlander.Filenames["male mesh"] = "human_male.mesh";
         greenlander.Ints["morph num"] = 5;
         greenlander.References["heads male"] = [new("1-heads.mod", 100, 0, 0)];

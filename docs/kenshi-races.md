@@ -41,7 +41,7 @@ the floor with its own next change and its published zip, built for its older fl
 | Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
 | Kenshi Races: Moonfang (`KenshiRacesMoonfang`) | `kenshi.races.moonfang` | `kenshi.races` | Moonfang |
 | Kenshi Races: Inkol (`KenshiRacesInkol`) | `kenshi.races.inkol` | `kenshi.races` | Inkol |
-| Kenshi Races: Bunnyfolk (`KenshiRacesBunny`) | `kenshi.races.bunny` | `kenshi.races` | Bunnyfolk |
+| Kenshi Races: Lagoviera (`KenshiRacesBunny`) | `kenshi.races.bunny` | `kenshi.races` | Lagoviera |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -94,8 +94,8 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 | Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
 | Inkol `89-` | inkol `88-` | male | inkol `90-` |
-| Bunnyfolk `92-` | bunny `91-` | male, female | bunnymale `93-`, bunnyfemale `94-` |
-| | scorchbunny `95-` | male, female | scorchbunnymale `96-`, scorchbunnyfemale `97-` |
+| Lagoviera `92-` | lagoviera `91-` | male, female | bunnymale `93-`, bunnyfemale `94-` |
+| | scorchlagoviera `95-` | male, female | scorchbunnymale `96-`, scorchbunnyfemale `97-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
 files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan, the Scavmen and the Inkol). Male bodies are fitted to `male_skeleton`,
@@ -153,8 +153,9 @@ joints the rig lacks ([reduced rigs](race-import.md#reduced-rigs)). The Inkol, s
 back over the neck, which stands about a fifth above a Greenlander's head, and tentacles hanging over the chest.
 bunnymale and bunnyfemale are the game's own human bodies, `human <Kenshi> KenshiRacesBunny/items/races kenshiraces_bunny<male|female>
 <male|female> earless attach=bunnyears.glb` ([human body](race-import.md#human-body)): the human ears taken off and long bunny ears on the
-skull, white fur with a pink lining. Both bunny subraces wear them (the only bodies two subraces share): bunny is a Greenlander, scorchbunny a
-Scorchlander (its heads, skin tones and traits). `bunnyears.glb` is `Fluffy Bunny Ears.obj` cut to 4,000 triangles, its two vertex
+skull, white fur with a pink lining. Both Lagoviera subraces wear them (the only bodies two subraces share): lagoviera is a Greenlander,
+scorchlagoviera a Scorchlander (its heads, skin tones, strength and sight). The pack's folder, id and the characters keep the race's working
+name, bunny, as released. `bunnyears.glb` is `Fluffy Bunny Ears.obj` cut to 4,000 triangles, its two vertex
 colours baked into one 256 square texture: the fur's uvs in a white disk in the middle, the lining's in a pink corner, so a disk over the
 middle colours the fur alone ([Colours](#colours)).
 
@@ -237,12 +238,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 | leviathan | strength, dexterity, toughness, swimming, polearms | science, engineering, robotics, weapon, armour and crossbow smith, cooking | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
-| inkol | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits on the mantle) |
-| bunny | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | head gear only the Vulpan's list, which leaves the ears free |
-| scorchbunny (Scorchlander model) | (the Scorchlander's) | (the Scorchlander's) | the Scorchlander's | head gear only the Vulpan's list |
+| inkol | swimming, field medic, science, engineering, robotics, weapon, armour and crossbow smith, lockpicking, turrets | athletics, katanas, sabres, hackers, heavy weapons, blunt, polearms, crossbows | 100 / 120 / 120 / 80 / 80; `hunger rate` 0.7 of the Greenlander's (`RaceTraits.Hunger`) | `no hats` (no hat fits on the mantle) |
+| lagoviera, scorchlagoviera (Scorchlander model) | strength, perception, heavy weapons, crossbows, farming, labouring | katanas, sabres, hackers, blunt, polearms, swimming, cooking, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 (the Scorchlander's for scorchlagoviera) | head gear only the Vulpan's list, which leaves the ears free |
 | scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin, the Owlkind, the Inkol and the bunny people have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -311,7 +311,9 @@ rest of the model race) unless `RaceLore` gives it its own. The Crevan show the 
 gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
 Nest and study the hoard rather than go out for more. The valkyri Crevan show its guards, sworn by ritual to defend the Nest
 and bound by a code of honour and chastity. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
-spiders in the ruins. The Leviathan show a tribal people of the deep, driven ashore on the northeast coast by an unknown force.
+spiders in the ruins. The Leviathan show a tribal people of the deep, driven ashore on the northeast coast by an unknown force. The
+Inkol show squid people chased ashore by the Leviathan ahead of them, who live alone near the water. Both Lagoviera subraces show rabbit
+people of the deep forests, met in the United Cities only as outcasts, since whoever leaves the forest may never return.
 
 ## Hairstyles
 
