@@ -53,7 +53,7 @@ the low-poly). In Blender (or Blender as Python, `pip install bpy`):
 | Claws or pincers instead of hands | no `palms` |
 | A stretched neck in the first import | `neck=0.7` (lower for shorter) |
 | Meant to look bulkier than its clothes | a number from 0 to 1, e.g. `0.5` (slimming strength, default 1) |
-| Should wear the human head, its hair and face sliders | `headless`; `ears` keeps the model's ears; `nohair` drops the model's hair |
+| Should wear the human head, its hair and face sliders | `headless`; `ears` keeps the model's ears; `earless` takes the human ears off (for ears of its own, e.g. `attach=wolfears.glb`); `nohair` drops the model's hair |
 | Should take the editor's Skin Tone slider | `skintone` (with the human head) |
 | Wing membranes under the arms | `wings` |
 | Separate ears, horns or folded wings | `attach=<part>.glb` with a spec in `tools/RaceImport/parts/` |

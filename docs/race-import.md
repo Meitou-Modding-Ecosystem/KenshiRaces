@@ -7,7 +7,7 @@ map. It reads the rig's skeleton, human body and part map from the game install,
 ## Run it
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [pulltail] [bulky] [hair] [colour=<high.glb>] [attach=<part.glb>]...
+dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> <pack>/items/races kenshiraces_<character> [male|female] [slim] [bust=male|female] [neck=<share>] [headpitch=<degrees>] [wings] [headless] [ears] [earless] [nohair] [hairback] [skintone] [relief=<0-1>] [armfill] [palms] [rigid] [conform] [hips] [platetone] [redtone] [tailtrim] [pulltail] [bulky] [hair] [colour=<high.glb>] [attach=<part.glb>]...
 ```
 
 - `<Kenshi folder>`: the game folder (`data/` inside it), e.g. `"C:\Program Files (x86)\Steam\steamapps\common\Kenshi"`.
@@ -24,6 +24,7 @@ dotnet run --project tools/RaceImport -c Release -- <model.glb> <Kenshi folder> 
 - `wings`: the arms carry wing membranes ([Wings](#wings)).
 - `headless`: replace the model's head with the human head, its face poses and the Greenlander's heads and hair ([Headless](#headless)).
 - `ears`: `headless`, keeping the model's ears on the human head ([Ears](#ears)).
+- `earless`: `headless`, taking the human head's own ears off, for a body that wears ears of its own on the skull ([Earless](#earless)).
 - `nohair`: `headless`, dropping the model's own hair with its head ([Headless](#headless)).
 - `hairback`: `nohair`, also clearing what the hair left over the back ([Headless](#headless)).
 - `skintone`: the skin takes the editor's skin tone with the human head ([Skin tone](#skin-tone)); writes `<stem>_mask.dds`.
@@ -316,6 +317,21 @@ head's height and within half that across, joined to that point through the mode
 skull (its other dropped vertices' box) to the human head's box, snapped to the head's nearest vertex and moved 0.1 inside it, and the ear is
 scaled 1.4 about it, so it stands out of the skull and the hair; every ear vertex is carried by `Bip01 Head` alone. Ears fused with the
 model's hair bring some of it along; hats clip them. A separate ears model is an [attachment](#attachments) instead.
+
+## Earless
+
+With `earless` the human head loses its ears before the graft (`HumanEars`). The game's ears are fused to the head's skin, with no uv island
+or bone of their own, but meshed far finer than the skull around them: on each side the ear is the vertices reached from the head's
+outermost vertex through edges shorter than 0.044 of the head's height, staying more than 0.2 of it out from the head's middle.
+**Observed** (`human_male.mesh`, `human_female.mesh`): that is each whole ear and nothing else, 84 (male) or 91 (female) triangles per side
+with one root loop; no face pose is an ear pose, and only `wide_cheekbones` and `narrow_cheekbones` move ear vertices (at most 0.03).
+
+The ear's triangles go. Root vertices standing more than 0.02 out of the skull beside them (the mean of their neighbours outside the ear)
+are pulled in to that, since the ear's back meets the skull along long edges. A fan of new triangles to the loop's middle closes the
+hole, all of one uv, the head's under the lowest root vertex (bare skin below the lobe), so the patch shows the head's skin tone and none
+of the painted ear. Its corners take the weights and face-pose offsets of the root vertices they sit on (the middle their mean), so the
+face sliders move it with the skin around it. The graft then sinks the body's neck under this earless head, not under the ear that is gone.
+The head's other vertices, triangles and poses are kept; the count of face poses is unchanged.
 
 ## Attachments
 
