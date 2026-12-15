@@ -1,0 +1,13 @@
+Crab people from the shallows past the end of the world: the crabman, the crab queen, the spider crab and the ghost crab. Shells like plate armour, claws like hammers, and no idea what to do with a sword.
+
+[list]
+[*][b]Better at:[/b] martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering (+20%)
+[*][b]Worse at:[/b] dodge, turrets, crossbows, precision shooting, stealth, thieving, field medic, smithing (-20%)
+[*][b]Shell:[/b] every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
+[*][b]Claws:[/b] their fists cut harder than a skeleton's
+[*][b]Gear:[/b] no hats, no sandals, no weapons or crossbows: they fight with their claws. The setting Crabfolk hold weapons lets them hold weapons and crossbows too, and drops their martial arts learning bonus while it is on
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

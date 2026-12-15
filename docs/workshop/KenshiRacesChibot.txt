@@ -1,0 +1,7 @@
+A slim skeletal robot with a woman's figure and looped braids. Her plates take any shade from white to a skeleton's grey, and her braids take your hair colour.
+
+A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

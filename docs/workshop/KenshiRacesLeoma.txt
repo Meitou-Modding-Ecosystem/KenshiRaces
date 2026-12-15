@@ -1,0 +1,13 @@
+Lion people from the grasslands past the southern deserts. Proud as a Shek and twice as hairy, they fight with sabres and work like oxen. Don't stare at the mane.
+
+Men and women, playable in the character editor.
+
+[list]
+[*][b]Better at:[/b] strength, sabres, athletics, weapon smithing, labouring (+20%)
+[*][b]Worse at:[/b] armour smithing, farming, polearms, heavy weapons, robotics (-20%)
+[*][b]Tougher:[/b] chest, stomach, arms and legs take 20% more damage before failing
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

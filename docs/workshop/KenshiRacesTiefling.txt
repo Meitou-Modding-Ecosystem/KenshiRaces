@@ -1,0 +1,7 @@
+Horned, tailed people of the Scorchlands. Nobody knows where they come from, and they don't say. Don't ask about the horns.
+
+Men and women with a Scorchlander's body, face and skills, a spaded tail that wags, and a choice of ram horns or short horns (or none) in the character editor.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
