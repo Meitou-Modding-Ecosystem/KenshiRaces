@@ -57,11 +57,12 @@ A race that keeps a human body (the tieflings: Scorchlanders with horns) is not 
 own body of the rig with parts merged in.
 
 ```powershell
-dotnet run --project tools/RaceImport -c Release -- human <Kenshi folder> <pack>/items/races <stem> [male|female] [attach=<part.glb>[@<spec>]]...
+dotnet run --project tools/RaceImport -c Release -- human <Kenshi folder> <pack>/items/races <stem> [male|female] [earless] [attach=<part.glb>[@<spec>]]...
 ```
 
 - The mesh is `human_male.mesh` or `human_female.mesh` unchanged: every vertex, weight and face pose, the head included (its uvs below 0
   take the HEAD record's texture, so the editor's heads and skin tones work as on a human).
+- `earless` swaps that head for the [earless](#earless) one (the body's triangles, weights and poses kept), for parts worn as ears.
 - Parts are placed as [attachments](#attachments) are; a part with an `option` gets its fold pose.
 - Textures are the game's body textures (`<rig>_body_diffuse`, `_normal`, `_normal_skinny`, `_normal_muscular`, `_mask_HI`) widened by a
   strip for the parts (`AtlasLayout.Strip`): 2560 × 2048, the game's 2048² at the left at its own size (the body's uvs scaled by 0.8 across),
