@@ -99,7 +99,7 @@ animations and voice (the game and Meitou make a single-gender race's characters
 face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
 ([options](#options)), and a spaded tail that wags ([tails](#tails)). The Batfolk wear the human head (imported `wings headless`, [race import](race-import.md#headless)): the
 Greenlander's heads, hair and face sliders on their own bodies, their arm-wing membranes spanning arm and flank, opening as the arms rise. The Wolfkin wear it too; both races wear
-wolf ears on the skull, and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
+wolf ears on the skull in place of the human ears ([earless](race-import.md#earless)), and the Batfolk folded bat wings on their backs ([attachments](race-import.md#attachments)). The beepbot, a skeletal robot, is a male fit imported `rigid`
 ([race import](race-import.md#rigid)): its ribs, springs and joints keep their shape and its own weights. The Kat-Lon, a skeletal robot with a broad
 swept-back helmet head, and the chibot, a slim one with a woman's figure and looped braids (a male fit, single gender like
 every Skeleton subrace), are imported the same way, as is the cat lady, a skeletal robot with cat ears in a long rag dress. The Owlkind keep their own beaked,
@@ -107,8 +107,8 @@ feathered heads and talons; imported `palms` ([hands](race-import.md#hands)), th
 thigh, and both models' thumbs, which Meshy hangs off the forearm, follow the hands. Source
 models (Meshy exports, slim 1): leomamale "Leonid Bare - 3ds Max Biped.glb", crabman (`neck=0.7`) and crabqueen (`bust=female`) "... - 3ds
 Max Biped.glb", the others `leonidfemale.glb`, `corvidmale.glb`, `corvidfemale.glb`, `crevanmale-midnight-rigged.glb` and `crevanfemale-midnight-rigged.glb` (the midnight Crevan: the Crevan models retextured blue and gold, rigged again without a head top joint, [race import](race-import.md#what-the-model-needs)), `crevanmale-valkyri-rigged.glb` (`male`) and `crevanfemale-valkyri-rigged.glb` (`female`, a Mixamo rig) (the valkyri Crevan, black and violet), `spidercrab.glb`, `ghostcrab.glb` and
-`batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings headless armfill attach=wolfears.glb attach=batwings.glb`, and
-`wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `headless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
+`batman-rigged.glb` (male) and `batgirl-rigged.glb` (female), both `wings earless armfill attach=wolfears.glb attach=batwings.glb`, and
+`wolfman-rigged.glb` (male, a Mixamo rig) and `wolfwoman-rigged.glb` (female), both `earless palms attach=wolfears.glb`; owlkindmale from `owlkindmale-rigged.glb` (`male palms`) and owlkindfemale from `owlkindfemale-rigged.glb` (`female palms`); beepbot from `beepbot-highpoly.glb` (1M vertices, unrigged), decimated to 40,000
 triangles with its normals baked, carrying the weights of the Meshy rig of the low-poly `beepbot-rigged.glb` (nearest face, same frame after
 that rig's scale 1.711 and lift 0.85 m), `rigid`; katlon from `kittycatlon-rigged.glb` (3,550 vertices, Meshy rig) `male rigid`; chibot from `chibot-rigged.glb`
 (3,443 vertices, Meshy rig, unrigged twin `chibot.glb`) `male rigid conform platetone hair`; catlady from `catlady-rigged.glb` (5,354 vertices, Meshy rig on

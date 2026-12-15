@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.24.15",
+    "lines": [
+      "Wolfkin and Batfolk no longer have human ears under their wolf ears."
+    ]
+  },
+  {
     "version": "0.24.14",
     "lines": [
       "Added framework support for the Moonfang race pack.",
