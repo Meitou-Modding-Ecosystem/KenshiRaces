@@ -95,8 +95,23 @@ When a change to the tool alters fitted bodies, re-import every body it affects 
 - A rig without `mixamorig:HeadTop_End` (the midnight Crevan's) gets one over the head joint at the height and depth of the highest vertex the
   head carries most. **Observed** on the Crevan rigs, which have the joint: the stand-in sits 0.007 m higher and 0.025 m (man) and 0.002 m
   (woman) further back than it, a forward lean under 6 degrees.
+- A reduced rig without `Spine1`, the clavicles or `Head` gets them ([reduced rigs](#reduced-rigs)).
 - A base colour texture (or `colour=` with a high poly that has one); a metallic-roughness and a normal texture are used when present.
 - Any rest pose: T-pose and A-pose both fit (the game's bind pose has the arms down).
+
+## Reduced rigs
+
+Meshy's smaller auto-rig (the Inkol's: pelvis, spine, `Spine2`, neck, arms, legs and fingers) has no `Spine1`, no clavicles and no `Head`,
+and weights the whole head to `Neck`. `RigCompletion` adds what it lacks, from the joints it has, when the model is loaded:
+
+- `Spine1` halfway between `Spine` and `Spine2`, and each clavicle 0.7 of the way from `Spine2` to the neck and 0.3 of the way out to its
+  upper arm; they carry no vertices.
+- `Head` 0.4 of the neck joint's height over `Spine2` above the neck, on the line from `Spine2`. It takes the neck's whole weight above
+  it and a share growing from none at the neck joint below it.
+- `mixamorig:HeadTop_End` straight over the head joint at the head's highest vertex, so the fit keeps the head's own lean (the Inkol's
+  mantle leans back about 30 degrees).
+
+A rig with all of them is left as it is (the committed bodies re-import byte for byte).
 
 ## How the fit works
 

@@ -2,7 +2,7 @@
 
 Eight new races for the character editor, each with subraces, four new subraces of the game's Skeleton (the beepbot, the Kat-Lon, the
 chibot and the cat lady) and one of the game's Shek (the Shekdom), on the game's human skeletons: every record added at load, the bodies fitted by the [race import](race-import.md). Every race on those
-skeletons plays the [animation library](animations.md) of 226 clips, a mod of its own. Mods use the races and clips, add subraces or add
+skeletons plays the [animation library](animations.md) of 229 clips, a mod of its own. Mods use the races and clips, add subraces or add
 their own races: [depending-on-kenshi-races.md](depending-on-kenshi-races.md).
 
 ## Packages
@@ -40,6 +40,7 @@ the floor with its own next change and its published zip, built for its older fl
 | Kenshi Races: Leviathan (`KenshiRacesLeviathan`) | `kenshi.races.leviathan` | `kenshi.races` | Leviathan |
 | Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
 | Kenshi Races: Moonfang (`KenshiRacesMoonfang`) | `kenshi.races.moonfang` | `kenshi.races` | Moonfang |
+| Kenshi Races: Inkol (`KenshiRacesInkol`) | `kenshi.races.inkol` | `kenshi.races` | Inkol |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -91,9 +92,10 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Cheropon `65-` | cheropon `64-` | male, female | cheroponmale `66-`, cheroponfemale `67-` |
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 | Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
+| Inkol `89-` | inkol `88-` | male | inkol `90-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
-files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan and the Scavmen). Male bodies are fitted to `male_skeleton`,
+files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan, the Scavmen and the Inkol). Male bodies are fitted to `male_skeleton`,
 female ones to `female_skeleton`; the crab bodies are male fits, so the crab queen (a woman, `bust=female`) is single gender with the male
 animations and voice (the game and Meitou make a single-gender race's characters male). The tieflings are Scorchlanders: the game's own human bodies, heads and
 face poses untouched ([human body](race-import.md#human-body)), with two sets of horns on the head, of which the editor shows one
@@ -143,6 +145,9 @@ clothing ([bulky](race-import.md#bulky)).
 scavmen from `scavmen-rigged.glb` (Meshy's rigged low poly, 6,217 vertices, a normal map only) `male palms colour=scavmen.glb`. The
 Scavmen, rat people, keep their own heads; their long tail is skinned to the pelvis with the body, so it swings with the hips and may poke
 through armour.
+inkol from `inkolmale-rigged.glb` (Meshy's reduced rig, 2,702 vertices, a normal map only) `male colour=inkolmale.glb`: the import adds the
+joints the rig lacks ([reduced rigs](race-import.md#reduced-rigs)). The Inkol, squid people, keep their own heads: a tall mantle leaning
+back over the neck, which stands about a fifth above a Greenlander's head, and tentacles hanging over the chest.
 
 ## Tails
 
@@ -214,9 +219,10 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 | leviathan | strength, dexterity, toughness, swimming, polearms | science, engineering, robotics, weapon, armour and crossbow smith, cooking | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
+| inkol | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits on the mantle) |
 | scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin, the Owlkind and the Inkol have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -243,7 +249,7 @@ Steam's BBCode; don't use double quotes (they become single ones). The bonuses r
 
 ### Kenshi Animations (`KenshiAnimations`)
 
-An animation library of 226 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
+An animation library of 229 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
 Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
 
 On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
@@ -475,6 +481,16 @@ Men with their own rat heads and a long tail that swings with the hips; the tail
 
 Moonfang hunt in small packs on the Cannibal Plains. Their raids on traders and fishing villages rely on misdirection and pack tactics.
 Both sexes are playable, with fitted bodies and animated tails. Moonfang cannot wear headgear or boots.
+
+### Kenshi Races: Inkol (`KenshiRacesInkol`)
+
+Squid people. A tall mantle stands where a head should be, and a fringe of tentacles hangs over the chest.
+
+Men only, with their own squid heads. No hat fits on the mantle. A Greenlander's skills and health.
+
+**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
 
 ## Character editor
 

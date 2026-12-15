@@ -145,6 +145,7 @@ public sealed class IntroductionTests
     [InlineData("leviathan hostile", Races.LeviathanMaleCharacter, true)]
     [InlineData("leviathanfemale", Races.LeviathanFemaleCharacter, false)]
     [InlineData("scavmen hostile", Races.ScavmenCharacter, true)]
+    [InlineData("inkol", Races.InkolCharacter, false)]
     public void The_spawn_field_names_a_character_or_a_subrace_and_hostile_or_not(string field, string id, bool hostile)
     {
         var parsed = SpawnRaceRow.Parse(field);

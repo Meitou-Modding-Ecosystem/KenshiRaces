@@ -244,6 +244,9 @@ public sealed class RaceRecordsTests
         Assert.Equal("81-KenshiRaces.mod", Races.ValkyriCrevanRace);
         Assert.Equal("82-KenshiRaces.mod", Races.ValkyriCrevanMaleCharacter);
         Assert.Equal("83-KenshiRaces.mod", Races.ValkyriCrevanFemaleCharacter);
+        Assert.Equal("88-KenshiRaces.mod", Races.InkolRace);
+        Assert.Equal("89-KenshiRaces.mod", Races.InkolGroup);
+        Assert.Equal("90-KenshiRaces.mod", Races.InkolCharacter);
     }
 
     [Fact]
@@ -459,6 +462,23 @@ public sealed class RaceRecordsTests
         Assert.Contains("spiders", RaceLore.Scavmen);
         Assert.DoesNotContain(';', RaceLore.Scavmen);
         Assert.DoesNotContain('-', RaceLore.Scavmen);
+    }
+
+    [Fact]
+    public void The_Inkol_are_a_single_gender_race_of_the_editor_from_their_own_pack_and_wear_no_hats()
+    {
+        var race = new FcsRecord { StringId = Races.InkolRace, RecordType = FcsRecordType.Race, Name = "inkol" };
+
+        RaceRecords.FillRace(race, Game(), Races.Inkol);
+
+        Assert.Equal([Races.Inkol], Races.InkolRaces.Subraces);
+        Assert.False(Races.InkolRaces.Existing);
+        Assert.Contains(Races.InkolRaces, Races.Packs);
+        Assert.Contains(Races.InkolRaces, Races.Groups);
+        Assert.Equal(Races.InkolCharacter, Races.Inkol.Characters.Single().Id);
+        Assert.True(race.Bools["single gender"]);
+        Assert.True(race.Bools["no hats"]);
+        Assert.Equal(@".\mods\KenshiRacesInkol\items\races\kenshiraces_inkol.mesh", race.Filenames["male mesh"]);
     }
 
     [Fact]

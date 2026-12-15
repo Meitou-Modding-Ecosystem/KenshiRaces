@@ -65,7 +65,8 @@ public sealed class SourceBody
     public byte[]? NormalImage { get; init; }
 
     /// <summary>
-    /// The first skinned mesh of the file. Throws when it has none.
+    /// The first skinned mesh of the file, with the Biped joints a reduced rig leaves out added (<see cref="RigCompletion"/>). Throws when it
+    /// has none.
     /// </summary>
     public static SourceBody Load(string path)
     {
@@ -79,7 +80,7 @@ public sealed class SourceBody
         var geometry = Geometry.Read(node.Mesh, node.WorldMatrix, skinning);
         var material = node.Mesh.Primitives[0].Material;
 
-        return new SourceBody
+        return RigCompletion.Complete(new SourceBody
         {
             Positions = [.. geometry.Positions],
             Normals = [.. geometry.Normals],
@@ -92,7 +93,7 @@ public sealed class SourceBody
             BaseColourImage = Image(material?.FindChannel("BaseColor")),
             MetallicRoughnessImage = Image(material?.FindChannel("MetallicRoughness")),
             NormalImage = Image(material?.FindChannel("Normal")),
-        };
+        });
     }
 
     /// <summary>
