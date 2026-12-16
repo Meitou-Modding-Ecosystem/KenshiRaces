@@ -1,6 +1,6 @@
 ---
 name: kenshi-races-dependent
-description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan, Scavmen, Inkol or Bunnyfolk races, the Skeleton subraces beepbot, Kat-Lon, chibot and cat lady, the Shek subrace Shekdom, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
+description: Use when making a Meitou code mod depend on Kenshi Races, using the Leoma, Crevan, Crabfolk, Tiefling, Batfolk, Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan, Scavmen, Inkol or Lagoviera races, the Skeleton subraces beepbot, Kat-Lon, chibot and cat lady, the Shek subrace Shekdom, adding a subrace (e.g. a hermit crab), playing its animation library (wave, dance, throw...), or fitting a new rigged .glb body as a race.
 ---
 
 # Build on Kenshi Races

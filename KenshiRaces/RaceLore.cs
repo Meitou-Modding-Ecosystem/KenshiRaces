@@ -73,6 +73,33 @@ static class RaceLore
         "Traders on the coast call them vermin until something breaks. Then they go looking for a Scavman.";
 
     /// <summary>
+    /// The Lagoviera: rabbit people of the deep forests, seen in the United Cities only as outcasts.
+    /// </summary>
+    public const string Lagoviera =
+        "The Lagoviera are rabbit people of the deep forests, where the trees still stand tall enough to hide a whole village. They live in " +
+        "close clans bound to their woods, and they say the forest speaks to anyone with ears long enough to hear it. Their elders keep the old " +
+        "laws, and the oldest of them is this. Whoever leaves the forest can never come back.\n\n" +
+        "So every Lagoviera you meet in the United Cities is an outcast. Some broke a law, some wanted to see the world, and some could not " +
+        "stand the quiet. The forest closes behind them all the same, and few of them will talk about it.\n\n" +
+        "In the cities they find work where strength counts. They swing heavy blades and shoot a crossbow with a hunter's eye, and they can " +
+        "work a field from dawn to dusk. They want nothing to do with deep water, the stove or the forge. Nobles hire them as guards for the " +
+        "ears alone, since nothing creeps up on a Lagoviera.";
+
+    /// <summary>
+    /// The Inkol: squid people who fled the deep ahead of the Leviathan.
+    /// </summary>
+    public const string Inkol =
+        "The Inkol came ashore before the Leviathan did, and for a long while nobody knew what to make of them. Squid from the shoulders up, " +
+        "soft of limb and slow on dry land, they crawled out of the surf looking hunted. The few who would talk said the shark people had " +
+        "chased them out of the deep water.\n\n" +
+        "Now the Leviathan are coming ashore too, more of them every year, and rumours are spreading about what could drive both peoples up " +
+        "from the depths at once. The Inkol say nothing. Perhaps they do not know.\n\n" +
+        "They keep to themselves, apart even from their own kind, in quiet places near the water. An Inkol is curious about everything. They " +
+        "take machines apart for the joy of it, close a wound with a dozen careful fingers and open a lock before its owner finds the key. " +
+        "Swords and bows were made for human hands, and an Inkol holds one like a stranger. Brace one against a wall behind a harpoon turret, " +
+        "though, and every limb finds its work. They eat little, but their limbs are soft and break easily.";
+
+    /// <summary>
     /// The description of a subrace, null to keep its model race's.
     /// </summary>
     public static string? Of(Subrace subrace) => subrace.RaceId switch
@@ -82,6 +109,8 @@ static class RaceLore
         Races.ValkyriCrevanRace => ValkyriCrevan,
         Races.ScavmenRace => Scavmen,
         Races.LeviathanRace => Leviathan,
+        Races.BunnyRace or Races.ScorchBunnyRace => Lagoviera,
+        Races.InkolRace => Inkol,
         Races.MoonfangRace =>
             "Moonfang hunt in small packs across the Cannibal Plains. They would sooner eat what they steal from traders or fishing villages " +
             "than grow or cook it themselves. One packmate keeps the watch talking while the others lift the catch, and that is one " +

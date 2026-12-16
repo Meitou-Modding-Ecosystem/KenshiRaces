@@ -1,0 +1,11 @@
+Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that never stops twitching. They hear a coin drop across town.
+
+Men and women with their own heads, folded bat wings and a tail that wags. A Greenlander's skills.
+
+[list]
+[*][b]Gear:[/b] barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

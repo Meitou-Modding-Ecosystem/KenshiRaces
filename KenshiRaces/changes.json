@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.24.19",
+    "lines": [
+      "Hats and helmets now hide the Wolfkin and Batfolk ears, the Tiefling horns and the Lagoviera ears, and the Lagoviera may now wear any head gear.",
+      "Each race has its own switch under Head gear in the mod's settings to show its ears or horns through hats instead."
+    ]
+  },
+  {
+    "version": "0.24.18",
+    "lines": [
+      "The bunny people are now the Lagoviera, with their own skills and story.",
+      "The Inkol have their own skills, softer limbs, a smaller appetite and their own story."
+    ]
+  },
+  {
     "version": "0.24.17",
     "lines": [
       "Added the bunny people, Greenlander or Scorchlander, in their own pack (Kenshi Races: Bunnyfolk), with an Ear colour row on the HAIR tab."
