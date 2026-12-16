@@ -259,6 +259,8 @@ jackets, skin suits and Crab Armour 7; Holy Servant Rags, Monk Pants and hoods 0
 **Observed** (`FemaleMask_Default.png` at `human_female.mesh` uvs): red the bust (1,102 vertices), white the upper-arm bands (560), green the
 belly (250).
 
+With `human`, each head part's tile of the strip is painted yellow the same way, and `_parts_bare.png` is the map before it.
+
 ## Hands
 
 The fit turns each bone onto the game's direction but keeps its twist, so a model whose palms face forward or down in its rest pose keeps
@@ -368,7 +370,10 @@ another way on another race):
 | `option` | The option the part is one choice of (e.g. `horns`): the mesh gets a pose `<option>_<n>_off` (n counting that option's parts from 1 in `attach` order) folding the part onto its bone's joint; the race shows one choice (kenshi-races.md [options](kenshi-races.md#options)). Such a part rides one bone |
 
 A double-sided material's triangles are doubled facing back (the game culls back faces). The part's vertices are no body part in the
-[part map](#part-map) (clothing never hides them) and have no source vertex (-1, like the head's). The body texture becomes an atlas
+[part map](#part-map) (clothing never hides them), except a part on `Bip01 Head` (ears, horns): its vertices that `Bip01 Head` carries most
+are painted yellow (0xFFFF00, `hide parts` bit 0x10), which Kenshi Races sets on every hat (kenshi-races.md
+[head parts under hats](kenshi-races.md#head-parts-under-hats)), and the map without them is written beside it as `_parts_bare.png`. They have
+no source vertex (-1, like the head's). The body texture becomes an atlas
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
 half, two by two in `attach` order. Parts: `wolfears` (on `Bip01 Head`, at the top sides of the skull, rolled out 15°; hair may clip them),
 `horns` (the tieflings' short horns on `Bip01 Head`, rooted in the scalp's top sides from their inner end, rolled out 25° and tipped back 10°;

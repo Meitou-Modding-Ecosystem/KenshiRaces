@@ -1,0 +1,13 @@
+The framework behind the Kenshi Races packs. It adds no race by itself; subscribe to the race packs you want.
+
+[list]
+[*][b]Marlo the Far-Walker[/b], in the bar of Black Scratch, has friends from beyond the edge of the map. For 10,000 cats he introduces you to one of any race you have installed, and they come to your outpost to join you.
+[*]F10 [b]Kenshi Races: spawn race[/b] spawns any installed race's character, as a recruit or hostile.
+[*]Gear limits for races that can't wear everything (horns, ears, pincers, paws).
+[/list]
+
+[b]Requires[/b] MeitouClient. Kenshi Animations is optional and adds its clips to every race.
+
+[b]Load order:[/b] Kenshi Animations (optional), Kenshi Races, then the race packs.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

@@ -4,7 +4,7 @@ namespace KenshiRaces;
 
 /// <summary>
 /// The races Kenshi Races adds (docs/kenshi-races.md "Races"): fourteen races of the character editor, Leoma, Crevan, Crabfolk, Tiefling, Batfolk,
-/// Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan, Scavmen, Moonfang, Inkol and Bunnyfolk, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
+/// Wolfkin, Owlkind, Vulpan, Cheropon, Leviathan, Scavmen, Moonfang, Inkol and Lagoviera, with their subraces, the beepbot, the Kat-Lon, the chibot and the cat lady as subraces of the game's Skeleton, and the
 /// Shekdom as a subrace of the game's Shek. Dependents use the
 /// ids in their own records (a CHARACTER's <c>race</c>, a squad's members) and add subraces with <see cref="RaceRecords.JoinGroup"/>. Subrace and character names are one lowercase word, so the console's <c>spawn</c> takes them unquoted.
 /// </summary>
@@ -340,25 +340,25 @@ public static class Races
     /// </summary>
     public static readonly Subrace Tiefling = new("tiefling", TieflingRace,
         GameBody(TieflingFolder, "tieflingmale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.994f), FromPelvis), Options = [Horns],
-            EditorLimits = RaceRecords.TieflingEditorLimits },
+            EditorLimits = RaceRecords.TieflingEditorLimits, HeadParts = true },
         GameBody(TieflingFolder, "tieflingfemale") with { Tail = new(TieflingTail, 9, new(0.600f, 0.045f, 0.861f), FromPelvis), Options = [Horns],
-            EditorLimits = RaceRecords.TieflingEditorLimits },
+            EditorLimits = RaceRecords.TieflingEditorLimits, HeadParts = true },
         [new("tieflingmale", TieflingMaleCharacter, false), new("tieflingfemale", TieflingFemaleCharacter, true)], TieflingTraits);
 
     /// <summary>
     /// Bat people: a human head and face (the Greenlander's heads, hair and face sliders) on a furred body with wing membranes along the arms,
     /// folded behind them; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, HeadedBody(BatfolkFolder, "batfolkmale", true),
-        HeadedBody(BatfolkFolder, "batfolkfemale", false),
+    public static readonly Subrace Batfolk = new("batfolk", BatfolkRace, EaredBody(BatfolkFolder, "batfolkmale", true),
+        EaredBody(BatfolkFolder, "batfolkfemale", false),
         [new("batfolkmale", BatfolkMaleCharacter, false), new("batfolkfemale", BatfolkFemaleCharacter, true)]);
 
     /// <summary>
     /// Wolf people: a human head and face (the Greenlander's heads, hair and face sliders) with the model's wolf ears on the skull, on a furred
     /// body; a Greenlander's traits.
     /// </summary>
-    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, HeadedBody(WolfkinFolder, "wolfkinmale", true),
-        HeadedBody(WolfkinFolder, "wolfkinfemale", true),
+    public static readonly Subrace Wolfkin = new("wolfkin", WolfkinRace, EaredBody(WolfkinFolder, "wolfkinmale", true),
+        EaredBody(WolfkinFolder, "wolfkinfemale", true),
         [new("wolfkinmale", WolfkinMaleCharacter, false), new("wolfkinfemale", WolfkinFemaleCharacter, true)]);
 
     /// <summary>
@@ -450,9 +450,26 @@ public static class Races
         [new("scavmen", ScavmenCharacter, false)], ScavmenTraits);
 
     /// <summary>
-    /// Squid people: no traits of their own yet (the Greenlander's skills and health); no head gear, as no hat fits on the mantle.
+    /// Squid people: born swimmers, curious and deft with medicine, technology, crafting and above all locks, and braced against a wall their
+    /// many limbs make them fine turret gunners (the wall-mounted harpoons). Weapons made for human fingers and running on land come hard to them.
+    /// Soft limbs (80 hit points; the head 100, the body 120) and a slow hunger (0.7 of the Greenlander's). No head gear, as no hat fits on the
+    /// mantle.
     /// </summary>
-    public static readonly RaceTraits InkolTraits = new([], []) { NoHats = true };
+    public static readonly RaceTraits InkolTraits = new(
+        [
+            StatsEnumerated.Swimming, StatsEnumerated.Medic, StatsEnumerated.Science, StatsEnumerated.Engineering, StatsEnumerated.Robotics,
+            StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour, StatsEnumerated.SmithingBow, StatsEnumerated.Lockpicking,
+            StatsEnumerated.Turrets,
+        ],
+        [
+            StatsEnumerated.Athletics, StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers, StatsEnumerated.HeavyWeapons,
+            StatsEnumerated.Blunt, StatsEnumerated.Polearms, StatsEnumerated.Crossbows,
+        ])
+    {
+        Health = new PartHealth(Head: 100, Chest: 120, Stomach: 120, Arms: 80, Legs: 80),
+        Hunger = 0.7f,
+        NoHats = true,
+    };
 
     /// <summary>
     /// Squid people whose tall mantle stands on the neck, tentacles hanging over the chest, from Meshy's reduced rig (docs/race-import.md
@@ -462,10 +479,20 @@ public static class Races
         [new("inkol", InkolCharacter, false)], InkolTraits);
 
     /// <summary>
-    /// Bunny people: no traits of their own yet (the Greenlander's or, for <see cref="ScorchBunny"/>, the Scorchlander's skills and health); of
-    /// head gear only what leaves their tall ears free, as the Vulpan.
+    /// The Lagoviera, rabbit people of the deep forests: strong and sharp-eyed, at home with heavy weapons, crossbows, the farm and hard labour;
+    /// clumsy with the other weapons, poor swimmers, cooks and crafters. Of head gear only what leaves their tall ears free, as the Vulpan. The
+    /// Scorchlander subrace (<see cref="ScorchBunny"/>) takes the same aptitudes on the Scorchlander's body.
     /// </summary>
-    public static readonly RaceTraits BunnyTraits = new([], []) { HatsOnly = VulpanTraits.HatsOnly };
+    public static readonly RaceTraits BunnyTraits = new(
+        [
+            StatsEnumerated.Strength, StatsEnumerated.Perception, StatsEnumerated.HeavyWeapons, StatsEnumerated.Crossbows,
+            StatsEnumerated.Farming, StatsEnumerated.Labouring,
+        ],
+        [
+            StatsEnumerated.Katanas, StatsEnumerated.Sabres, StatsEnumerated.Hackers, StatsEnumerated.Blunt, StatsEnumerated.Polearms,
+            StatsEnumerated.Swimming, StatsEnumerated.Cooking, StatsEnumerated.SmithingWeapon, StatsEnumerated.SmithingArmour,
+            StatsEnumerated.SmithingBow,
+        ]) { HatsOnly = VulpanTraits.HatsOnly };
 
     /// <summary>
     /// The colour of the bunny ears' fur (docs/kenshi-races.md "Colours"): the ears are the first part of the human body's strip
@@ -478,7 +505,7 @@ public static class Races
     /// One of the bunny bodies: the game's human body with the human ears taken off and the bunny ears on the skull, imported
     /// <c>human earless attach=bunnyears.glb</c>.
     /// </summary>
-    static RaceBody BunnyBody(string name) => GameBody(BunnyFolder, name) with { Colours = [EarColour] };
+    static RaceBody BunnyBody(string name) => GameBody(BunnyFolder, name) with { Colours = [EarColour], HeadParts = true };
 
     /// <summary>
     /// The bunny bodies, which both bunny subraces wear.
@@ -486,15 +513,16 @@ public static class Races
     static readonly RaceBody BunnyMale = BunnyBody("bunnymale"), BunnyFemale = BunnyBody("bunnyfemale");
 
     /// <summary>
-    /// Bunny people on a Greenlander's body and head, the human ears taken off for long bunny ears whose fur the editor colours.
+    /// The Lagoviera, rabbit people on a Greenlander's body and head, the human ears taken off for long rabbit ears whose fur the editor colours.
     /// </summary>
-    public static readonly Subrace Bunny = new("bunny", BunnyRace, BunnyMale, BunnyFemale,
+    public static readonly Subrace Bunny = new("lagoviera", BunnyRace, BunnyMale, BunnyFemale,
         [new("bunnymale", BunnyMaleCharacter, false), new("bunnyfemale", BunnyFemaleCharacter, true)], BunnyTraits);
 
     /// <summary>
-    /// Bunny people on a Scorchlander's body and head: the same bodies as <see cref="Bunny"/>, with the Scorchlander's skin tones and traits.
+    /// The Scorchlander Lagoviera: the same bodies and aptitudes as <see cref="Bunny"/> on the Scorchlander's model (its heads, skin tones,
+    /// strength and sight).
     /// </summary>
-    public static readonly Subrace ScorchBunny = new("scorchbunny", ScorchBunnyRace, BunnyMale, BunnyFemale,
+    public static readonly Subrace ScorchBunny = new("scorchlagoviera", ScorchBunnyRace, BunnyMale, BunnyFemale,
         [new("scorchbunnymale", ScorchBunnyMaleCharacter, false), new("scorchbunnyfemale", ScorchBunnyFemaleCharacter, true)],
         BunnyTraits with { Model = RaceModel.Scorchlander });
 
@@ -539,7 +567,7 @@ public static class Races
         LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
         ScavmenRaces = new("Scavmen", ScavmenGroup, [Scavmen]),
         InkolRaces = new("Inkol", InkolGroup, [Inkol]),
-        BunnyRaces = new("Bunnyfolk", BunnyGroup, [Bunny, ScorchBunny]),
+        BunnyRaces = new("Lagoviera", BunnyGroup, [Bunny, ScorchBunny]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
@@ -579,6 +607,11 @@ public static class Races
     /// One of the races' bodies wearing the human head (<see cref="RaceBody.HumanHead"/>).
     /// </summary>
     static RaceBody HeadedBody(string folder, string name, bool normalMap) => Body(folder, name, normalMap) with { HumanHead = true };
+
+    /// <summary>
+    /// One of the races' bodies with a human head and the wolf ears on its skull, which hats hide (<see cref="RaceBody.HeadParts"/>).
+    /// </summary>
+    static RaceBody EaredBody(string folder, string name, bool normalMap) => HeadedBody(folder, name, normalMap) with { HeadParts = true };
 
     /// <summary>
     /// One of the races' bodies, with a normal map, whose red skin takes the editor's skin tone (<see cref="RaceBody.RedTone"/>).

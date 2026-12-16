@@ -1,0 +1,7 @@
+An animation library of 229 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons. Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
+
+On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
+
+[b]Requires[/b] MeitouClient. Put it above Kenshi Races and every other animation mod (Husbandry...) in the mod list.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

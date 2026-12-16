@@ -1,0 +1,7 @@
+Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them.
+
+Men and women, a subrace of the game's Shek with the Shek's strength, skills and gear. Their red skin takes the skin tone slider from orange red to black.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

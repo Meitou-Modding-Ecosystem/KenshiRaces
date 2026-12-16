@@ -60,7 +60,11 @@ public static class BodyImporter
             : options.RedTone ? RedTone.WriteMask(outFolder, stem, BaseColour(body))
             : 0;
         bool[] attached = [.. source.Select(v => v == -1)];
-        int hideable = WritePartMap(kenshiFolder, rig, Path.Combine(outFolder, stem + "_parts.png"), mesh, human, sleeved, parts.Length > 0 ? attached : null);
+        var heaviest = mesh.Weights.Select(w => w.MaxBy(p => p.Value).Key).ToArray();
+        ushort head = kenshi.Handle(HeadBone);
+        bool[] onHead = [.. attached.Select((a, v) => a && heaviest[v] == head && parts.Any(p => p.Spec.Bones.Contains(HeadBone)))];
+        int hideable = WritePartMap(kenshiFolder, rig, Path.Combine(outFolder, stem + "_parts.png"), mesh, heaviest, human, sleeved,
+            parts.Length > 0 ? attached : null, onHead);
 
         var min = mesh.Positions.Aggregate(Vector3.Min);
         var max = mesh.Positions.Aggregate(Vector3.Max);
@@ -203,15 +207,22 @@ public static class BodyImporter
         SkinTone.WriteMask(outFolder, stem, mesh, source, body.Indices, classes);
 
     /// <summary>
-    /// The part map of the fitted mesh from the rig's human one, the <paramref name="attached"/> parts' vertices in none (and the map as wide as
-    /// the atlas); returns how many vertices got a part.
+    /// The part map of the fitted mesh from the rig's human one, the <paramref name="attached"/> parts' vertices in none but those
+    /// <paramref name="onHead"/> marks, worn on the head, in <see cref="PartMap.HatPart"/> (and the map as wide as the atlas); returns how many
+    /// vertices got a part.
     /// </summary>
-    static int WritePartMap(string kenshiFolder, HumanRig rig, string path, SkinnedMesh mesh, HumanBody human, bool[] sleeved, bool[]? attached)
+    static int WritePartMap(string kenshiFolder, HumanRig rig, string path, SkinnedMesh mesh, ushort[] heaviest, HumanBody human, bool[] sleeved,
+        bool[]? attached, bool[] onHead)
     {
         var humanMap = Rgba.Decode(File.ReadAllBytes(KenshiSkeleton.GameFile(kenshiFolder, rig.Mask)));
-        var heaviest = mesh.Weights.Select(w => w.MaxBy(p => p.Value).Key).ToArray();
-        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, attached is not null, rig.CollarV);
+        return PartMap.Write(path, mesh.Positions, mesh.Uvs, heaviest, human, humanMap, sleeved, attached, onHead, attached is not null,
+            rig.CollarV);
     }
+
+    /// <summary>
+    /// The bone a part worn on the head rides (docs/kenshi-races.md "Head parts under hats").
+    /// </summary>
+    const string HeadBone = "Bip01 Head";
 
     /// <summary>
     /// Copies of the weights of the vertices <paramref name="kept"/> marks (the wing membrane's, which the torso's weight copy must not touch).

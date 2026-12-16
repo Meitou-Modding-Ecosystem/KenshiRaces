@@ -1,0 +1,7 @@
+They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs.
+
+Men and women with human faces, hair and face sliders, and wolf ears. A Greenlander's skills.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

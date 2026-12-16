@@ -1,0 +1,16 @@
+Crow people. Clever, light-fingered, and they never forget a face. They see everything and own little, and what they own was probably yours. Count your cats after. They keep the Shadow Creed: they gather rare artifacts and old texts and carry them across the ocean to the Nest, which no outsider has seen.
+
+Men and women, playable in the character editor, in three plumages: black and silver, midnight blue and gold, or the valkyri's black and violet. The midnight Crevan are the Nest's keepers, who study the hoard instead of adding to it. The valkyri are its sworn guards.
+
+[list]
+[*][b]Better at:[/b] perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
+[*][b]Worse at:[/b] melee weapons, farming, labouring (-20%)
+[*][b]Frail:[/b] a hard head (140) but lighter arms and legs (90)
+[*][b]Gear:[/b] barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
+[*][b]Midnight Crevan:[/b] better at science, engineering, robotics, weapon, armour and crossbow smithing, perception and dodge instead of the thieving skills; the same penalties, health and gear
+[*][b]Valkyri Crevan:[/b] better at katanas, hackers, polearms, melee attack and defence, strength, dexterity and perception; worse at toughness, science and the thieving skills (their code of honour), sabres, heavy weapons, blunt, farming and labouring; the same health and gear
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

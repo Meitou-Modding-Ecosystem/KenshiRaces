@@ -376,6 +376,40 @@ public sealed class BodyFileTests
         Assert.Empty(others);
     }
 
+    public static TheoryData<string> HeadPartStems => [.. Bodies().Where(b => b.Body.HeadParts).Select(b => b.Body.Stem)];
+
+    [Theory]
+    [MemberData(nameof(HeadPartStems))]
+    public void Head_parts_are_painted_in_the_colour_hats_hide_and_the_bare_map_lacks_them(string stem)
+    {
+        var parts = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+        var bare = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts_bare.png")));
+
+        Assert.Equal((parts.Width, parts.Height), (bare.Width, bare.Height));
+        Assert.True(Count(parts, Yellow) > 1000, "the head parts are painted yellow");
+        Assert.Equal(0, Count(bare, Yellow));
+        for (int i = 0; i < parts.Pixels.Length; i += 4)
+            if (!Yellow(parts.Pixels, i)) Assert.True(parts.Pixels.AsSpan(i, 4).SequenceEqual(bare.Pixels.AsSpan(i, 4)), $"texel {i / 4} differs");
+    }
+
+    [Fact]
+    public void Only_bodies_with_head_parts_have_a_bare_part_map()
+    {
+        foreach (var (body, _) in Bodies())
+            Assert.Equal(body.HeadParts, File.Exists(Path.Combine(BodyFolder(body.Stem), body.Stem + "_parts_bare.png")));
+    }
+
+    /// <summary>
+    /// Whether the texel at byte <paramref name="i"/> is the part map's yellow (0xFFFF00), the colour of <see cref="HatParts.Bit"/>.
+    /// </summary>
+    static bool Yellow(byte[] pixels, int i) => pixels[i] == 255 && pixels[i + 1] == 255 && pixels[i + 2] == 0;
+
+    /// <summary>
+    /// The texels of an image that pass <paramref name="test"/>.
+    /// </summary>
+    static int Count(StructureImport.Rgba image, Func<byte[], int, bool> test) =>
+        Enumerable.Range(0, image.Pixels.Length / 4).Count(t => test(image.Pixels, t * 4));
+
     public static TheoryData<string> TailStems => [.. Bodies().Select(b => b.Body).Where(b => b.Tail is not null).Select(b => b.Stem)];
 
     [Theory]

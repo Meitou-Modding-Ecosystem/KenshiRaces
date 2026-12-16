@@ -41,6 +41,18 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     public string PartMap => File("_parts.png");
 
     /// <summary>
+    /// Whether the body has parts on the head that a worn hat hides (docs/kenshi-races.md "Head parts under hats"): ears or horns painted in the
+    /// part map's colour <see cref="HatParts.Bit"/>, with a copy of the map without it (<see cref="BarePartMap"/>) for a race whose setting
+    /// shows them under hats.
+    /// </summary>
+    internal bool HeadParts { get; init; }
+
+    /// <summary>
+    /// The path of the part map without the head parts hats hide (<see cref="HeadParts"/>).
+    /// </summary>
+    internal string BarePartMap => File("_parts_bare.png");
+
+    /// <summary>
     /// The skin-tone body mask's path (white where the skin takes the editor's skin tone), empty without <see cref="SkinTone"/>.
     /// </summary>
     public string Mask => SkinTone || PlateTone || RedTone || GameBody ? File("_mask.dds") : "";

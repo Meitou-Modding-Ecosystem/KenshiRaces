@@ -1,0 +1,13 @@
+Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
+
+Men and women with their own heads and tails, red or dusk (black and blue).
+
+[list]
+[*][b]Better at:[/b] stealth, lockpicking, thieving, assassination (+20%)
+[*][b]Worse at:[/b] labouring, farming, weapon, armour and crossbow smithing (-20%)
+[*][b]Gear:[/b] barefoot (paws); of head gear only bandanas, hachiganes, goggles, face plates and the skeleton mask, which leave the ears free
+[/list]
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

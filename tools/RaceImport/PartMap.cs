@@ -53,13 +53,34 @@ public static class PartMap
     const uint Membrane = 0xFFFFFF;
 
     /// <summary>
+    /// The part of parts worn on the head (ears, horns): a colour the game's own bodies leave unused, which Kenshi Races adds to every hat's
+    /// <c>hide parts</c> (docs/kenshi-races.md "Head parts under hats"), so a hat hides them.
+    /// </summary>
+    public const uint HatPart = 0xFFFF00;
+
+    /// <summary>
+    /// The path of a body's part map with its head parts in no part (docs/kenshi-races.md "Head parts under hats"): <c>&lt;stem&gt;_parts_bare.png</c>
+    /// beside <paramref name="path"/>, its <c>&lt;stem&gt;_parts.png</c>.
+    /// </summary>
+    public static string BarePath(string path) => path[..^".png".Length] + "_bare.png";
+
+    /// <summary>
     /// Writes <paramref name="path"/> for a body of the given fitted positions, uvs and heaviest bones, with the vertices
     /// <paramref name="membrane"/> marks in <see cref="Membrane"/> and those <paramref name="unhidden"/> marks in none (attached parts); twice as
     /// wide when <paramref name="wide"/> (a body texture with parts beside it, <see cref="Attachments"/>), the front left shown in a coat's open
     /// collar <paramref name="collarV"/> deep (<see cref="HumanRig.CollarV"/>). Returns how many vertices got a part.
     /// </summary>
     public static int Write(string path, Vector3[] positions, Vector2[] uvs, ushort[] bones, HumanBody human, Rgba humanMap, bool[] membrane,
-        bool[]? unhidden = null, bool wide = false, float collarV = 0)
+        bool[]? unhidden = null, bool wide = false, float collarV = 0) =>
+        Write(path, positions, uvs, bones, human, humanMap, membrane, unhidden, null, wide, collarV);
+
+    /// <summary>
+    /// <see cref="Write(string, Vector3[], Vector2[], ushort[], HumanBody, Rgba, bool[], bool[], bool, float)"/> with the attached vertices
+    /// <paramref name="onHead"/> marks (parts worn on the head) in <see cref="HatPart"/>; when any is, the map without them is written to
+    /// <see cref="BarePath"/> too.
+    /// </summary>
+    public static int Write(string path, Vector3[] positions, Vector2[] uvs, ushort[] bones, HumanBody human, Rgba humanMap, bool[] membrane,
+        bool[]? unhidden, bool[]? onHead, bool wide, float collarV)
     {
         var map = new Rgba(wide ? 2 * Side : Side, Side);
         var parts = Grown(human, humanMap);
@@ -80,7 +101,7 @@ public static class PartMap
             marked++;
         }
 
-        WritePng(path, map);
+        WriteWithHeadParts(path, map, uvs, onHead);
         return marked;
     }
 
@@ -176,6 +197,18 @@ public static class PartMap
     /// An 8-bit RGBA PNG: signature, header, one zlib-compressed data chunk, end.
     /// </summary>
     static void WritePng(string path, Rgba image) => File.WriteAllBytes(path, Png(image));
+
+    /// <summary>
+    /// Writes <paramref name="map"/> to <paramref name="path"/> with the vertices <paramref name="onHead"/> marks in <see cref="HatPart"/>, and when
+    /// any is, the map as it was to <see cref="BarePath"/>. A vertex of the head texture (uv below 0: the grafted head, its earless patch) is none.
+    /// </summary>
+    static void WriteWithHeadParts(string path, Rgba map, Vector2[] uvs, bool[]? onHead)
+    {
+        var heads = Enumerable.Range(0, uvs.Length).Where(v => onHead?[v] == true && uvs[v].Y >= 0).ToList();
+        if (heads.Count > 0) WritePng(BarePath(path), map);
+        foreach (int v in heads) Set(map, uvs[v], HatPart);
+        WritePng(path, map);
+    }
 
     /// <summary>
     /// <paramref name="image"/> encoded as an 8-bit RGBA PNG (<see cref="WritePng"/>).

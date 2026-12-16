@@ -1,0 +1,7 @@
+Faces like yours, wings like nothing you've seen. The Batfolk sleep all day and see in the dark. Their arm membranes open as they raise their arms, and folded wings hang on their backs.
+
+Men and women with human faces, hair and face sliders. A Greenlander's skills.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

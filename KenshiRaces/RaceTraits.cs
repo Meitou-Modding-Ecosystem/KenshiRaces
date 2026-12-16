@@ -25,6 +25,11 @@ public sealed record RaceTraits(IReadOnlyList<StatsEnumerated> Good, IReadOnlyLi
     public PartHealth? Health { get; init; }
 
     /// <summary>
+    /// The race's hunger as a share of its model's: the RACE's <c>hunger rate</c> times this (0.7: eats 70% of what the model eats).
+    /// </summary>
+    public float Hunger { get; init; } = 1;
+
+    /// <summary>
     /// The RACE's <c>no hats</c>: the head slot is closed.
     /// </summary>
     public bool NoHats { get; init; }

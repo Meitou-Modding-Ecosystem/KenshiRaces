@@ -42,14 +42,37 @@ public static class RaceRules
     internal static bool WeaponsLifted(string race) => s_lifts.TryGetValue(race, out var lifted) && lifted();
 
     /// <summary>
+    /// Per RACE id, whether its head gear limit is lifted now (<see cref="LiftHatLimit"/>); copied on write.
+    /// </summary>
+    static volatile Dictionary<string, Func<bool>> s_hatLifts = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Lets the races of <paramref name="raceIds"/> wear any head gear whenever <paramref name="lifted"/> answers true, though their traits limit it
+    /// (<see cref="RaceTraits.HatsOnly"/>): while hats hide their head parts (<see cref="HatParts"/>). Asked at each check.
+    /// </summary>
+    internal static void LiftHatLimit(IEnumerable<string> raceIds, Func<bool> lifted)
+    {
+        var lifts = new Dictionary<string, Func<bool>>(s_hatLifts, StringComparer.Ordinal);
+        foreach (var id in raceIds) lifts[id] = lifted;
+        s_hatLifts = lifts;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="race"/>'s head gear limit is lifted now.
+    /// </summary>
+    internal static bool HatsLifted(string race) => s_hatLifts.TryGetValue(race, out var lifted) && lifted();
+
+    /// <summary>
     /// Registers the wear rule and, when a race takes less damage, the hit filter.
     /// </summary>
     public static void Register(ModContext c)
     {
         var races = c.Records((int)FcsRecordType.Race).ToList();
         var weapons = Weapons(c);
+        var hats = c.Records((int)FcsRecordType.Armour).Where(r => r.Ints.GetValueOrDefault("slot") == HeadSlot).Select(r => r.StringId)
+            .ToHashSet(StringComparer.Ordinal);
         var refused = Refused(c, races, weapons);
-        if (refused.Count > 0) c.AddWearRule((item, race, _) => Allows(refused, weapons, item, race));
+        if (refused.Count > 0) c.AddWearRule((item, race, _) => Allows(refused, weapons, hats, item, race));
 
         var damage = races
             .Where(r => r.Floats.TryGetValue(RaceRecords.DamageTakenField, out float share) && share != 1)
@@ -59,11 +82,12 @@ public static class RaceRules
 
     /// <summary>
     /// The wear rule: whether a wearer of <paramref name="race"/> may wear or hold <paramref name="item"/>. A refused weapon is allowed while the
-    /// race's weapon ban is lifted.
+    /// race's weapon ban is lifted, a refused hat while its head gear limit is.
     /// </summary>
-    internal static bool Allows(Dictionary<string, HashSet<string>> refused, HashSet<string> weapons, string item, string race)
+    internal static bool Allows(Dictionary<string, HashSet<string>> refused, HashSet<string> weapons, HashSet<string> hats, string item, string race)
     {
         if (!refused.TryGetValue(race, out var items) || !items.Contains(item)) return true;
+        if (hats.Contains(item)) return HatsLifted(race);
 
         return weapons.Contains(item) && WeaponsLifted(race);
     }

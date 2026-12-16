@@ -1,0 +1,7 @@
+Squid people. A tall mantle stands where a head should be, and a fringe of tentacles hangs over the chest.
+
+Men only, with their own squid heads. They fled the deep ahead of the Leviathan and keep to themselves near the water. Born swimmers, good with medicine, science, engineering, robotics, smithing, locks and turrets, but slow runners and clumsy with weapons made for human hands. Soft limbs, and they eat less than a Greenlander. No hat fits on the mantle.
+
+[b]Requires[/b] MeitouClient and Kenshi Races. Load it below Kenshi Races.
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/KenshiRaces

@@ -41,7 +41,7 @@ the floor with its own next change and its published zip, built for its older fl
 | Kenshi Races: Scavmen (`KenshiRacesScavmen`) | `kenshi.races.scavmen` | `kenshi.races` | Scavmen |
 | Kenshi Races: Moonfang (`KenshiRacesMoonfang`) | `kenshi.races.moonfang` | `kenshi.races` | Moonfang |
 | Kenshi Races: Inkol (`KenshiRacesInkol`) | `kenshi.races.inkol` | `kenshi.races` | Inkol |
-| Kenshi Races: Bunnyfolk (`KenshiRacesBunny`) | `kenshi.races.bunny` | `kenshi.races` | Bunnyfolk |
+| Kenshi Races: Lagoviera (`KenshiRacesBunny`) | `kenshi.races.bunny` | `kenshi.races` | Lagoviera |
 
 The core keeps the whole catalogue (`Races`: every id, body and trait), so record ids stay `KenshiRaces.mod`'s whichever pack adds them and
 saves keep them. A pack is an entry type whose data phase calls `RacePack.Add(c, <entry of Races.Packs>)` (its subraces, RACE_GROUP or the join to
@@ -94,8 +94,8 @@ the Shekdom joins the game's Shek RACE_GROUP the same way.
 | Leviathan `69-` | leviathan `68-` | male, female | leviathanmale `70-`, leviathanfemale `71-` |
 | Scavmen `79-` | scavmen `78-` | male | scavmen `80-` |
 | Inkol `89-` | inkol `88-` | male | inkol `90-` |
-| Bunnyfolk `92-` | bunny `91-` | male, female | bunnymale `93-`, bunnyfemale `94-` |
-| | scorchbunny `95-` | male, female | scorchbunnymale `96-`, scorchbunnyfemale `97-` |
+| Lagoviera `92-` | lagoviera `91-` | male, female | bunnymale `93-`, bunnyfemale `94-` |
+| | scorchlagoviera `95-` | male, female | scorchbunnymale `96-`, scorchbunnyfemale `97-` |
 
 Ids end in `KenshiRaces.mod`. Subrace and CHARACTER names are one lowercase word, so the console's `spawn` takes them without quotes. Each body's
 files are `<pack>/items/races/kenshiraces_<character>*` (normal maps on Leoma, Crevan, the midnight and valkyri Crevan, the spider crab, the ghost crab, the tieflings, the Batfolk man, the Wolfkin, the beepbot, the Kat-Lon, the chibot, the cat lady, the Shekdom, the Vulpan, the Cheropon, the Leviathan, the Scavmen and the Inkol). Male bodies are fitted to `male_skeleton`,
@@ -153,8 +153,9 @@ joints the rig lacks ([reduced rigs](race-import.md#reduced-rigs)). The Inkol, s
 back over the neck, which stands about a fifth above a Greenlander's head, and tentacles hanging over the chest.
 bunnymale and bunnyfemale are the game's own human bodies, `human <Kenshi> KenshiRacesBunny/items/races kenshiraces_bunny<male|female>
 <male|female> earless attach=bunnyears.glb` ([human body](race-import.md#human-body)): the human ears taken off and long bunny ears on the
-skull, white fur with a pink lining. Both bunny subraces wear them (the only bodies two subraces share): bunny is a Greenlander, scorchbunny a
-Scorchlander (its heads, skin tones and traits). `bunnyears.glb` is `Fluffy Bunny Ears.obj` cut to 4,000 triangles, its two vertex
+skull, white fur with a pink lining. Both Lagoviera subraces wear them (the only bodies two subraces share): lagoviera is a Greenlander,
+scorchlagoviera a Scorchlander (its heads, skin tones, strength and sight). The pack's folder, id and the characters keep the race's working
+name, bunny, as released. `bunnyears.glb` is `Fluffy Bunny Ears.obj` cut to 4,000 triangles, its two vertex
 colours baked into one 256 square texture: the fur's uvs in a white disk in the middle, the lining's in a pink corner, so a disk over the
 middle colours the fur alone ([Colours](#colours)).
 
@@ -190,6 +191,16 @@ rows", `LookRow.Colour`), keeps it on the look record under `kenshi.races:<key>`
 extras"): each texel keeps its brightness and takes the colour's hue and saturation, so the brightness slider changes nothing and a white part
 takes the colour fully. A look whose colour is not set shows the part as modelled. The bunny ears' row is Ear colour, over their tile at the
 top right of the human body's strip (centre 0.9, 0.125, radius 0.09).
+
+## Head parts under hats
+
+Parts on the head (the Wolfkin's and Batfolk's wolf ears, the tieflings' horns, the Lagoviera's ears; `RaceBody.HeadParts`, internal) are
+painted in the part map's yellow (0xFFFF00, `hide parts` bit 0x10, `HatParts.Bit`), which no game item hides ([race
+import](race-import.md#part-map)). Kenshi Races' late data pass sets that bit in every hat's `hide parts` (ARMOUR `slot` 3, any mod's), so a
+worn hat hides them. Each race has a setting under Head gear, on by default and shown while its pack is loaded. Records can't change after
+the data phase, so off draws the race's body with `<stem>_parts_bare.png`, the map without the yellow (a look extras `LookBody`, MeitouClient
+docs/modding.md "Look extras", Meitou 0.27.0): the parts show through hats, and the body loses the strong and skinny normal maps (a game body's
+build) while it is off. On, the race's head gear limit (`HatsOnly`) is lifted. A change applies when a look is next built (gear, a load).
 
 ## Records
 
@@ -237,12 +248,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 | batfolk, wolfkin, owlkind | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | all |
 | cheropon | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no shoes`; head gear only the Vulpan's list, which leaves the ears free |
 | leviathan | strength, dexterity, toughness, swimming, polearms | science, engineering, robotics, weapon, armour and crossbow smith, cooking | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits round the shark head and fin) |
-| inkol | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | `no hats` (no hat fits on the mantle) |
-| bunny | (the Greenlander's) | (the Greenlander's) | 100 / 100 / 100 / 100 / 100 | head gear only the Vulpan's list, which leaves the ears free |
-| scorchbunny (Scorchlander model) | (the Scorchlander's) | (the Scorchlander's) | the Scorchlander's | head gear only the Vulpan's list |
+| inkol | swimming, field medic, science, engineering, robotics, weapon, armour and crossbow smith, lockpicking, turrets | athletics, katanas, sabres, hackers, heavy weapons, blunt, polearms, crossbows | 100 / 120 / 120 / 80 / 80; `hunger rate` 0.7 of the Greenlander's (`RaceTraits.Hunger`) | `no hats` (no hat fits on the mantle) |
+| lagoviera, scorchlagoviera (Scorchlander model) | strength, perception, heavy weapons, crossbows, farming, labouring | katanas, sabres, hackers, blunt, polearms, swimming, cooking, weapon, armour and crossbow smith | 100 / 100 / 100 / 100 / 100 (the Scorchlander's for scorchlagoviera) | head gear only the Vulpan's list, which leaves the ears free |
 | scavmen | dexterity, weapon, armour and crossbow smith, robotics, field medic, crossbows, turrets, precision shooting | strength, toughness, melee attack and defence, dodge, martial arts, katanas, sabres, hackers, heavy weapons, blunt, polearms | 100 / 100 / 100 / 100 / 100 | `no hats`, `no shoes` |
 
-- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin, the Owlkind, the Inkol and the bunny people have none yet.
+- The spider and ghost crabs share the Crabfolk traits until their own are settled; the Batfolk, the Wolfkin and the Owlkind have none yet.
 - The beepbot, the Kat-Lon, the chibot and the cat lady keep the rest of the Skeleton's RACE (base data, `Meitou.Tools record Skeleton`): `is robot`, `hunger rate` 0, `bleed rate`
   0.1, `heal stat` 6 (repaired with Robotics), `heal rate` 2, weather immunity, `FISTS- robo`, no swimming, `combat move speed mult` 0.9,
   `vision range mult` 1.25, and no limb replacements or severed limbs; its own body, no head and the animation library are set over them.
@@ -263,264 +273,11 @@ XP) and `stats bad` (x0.8), `strength` 1.2 for strength, which the game lays ove
 
 ## Workshop descriptions
 
-Each package's Steam Workshop title and description, which `tools/Publish-Workshop.ps1` uploads ([publishing](steam-workshop.md)): one
-`### <title> (`<folder>`)` section per package of `packages.json`, its text the description. Paragraphs, `- ` lists and `**bold**` become
-Steam's BBCode; don't use double quotes (they become single ones). The bonuses restate [traits](#traits) for players: change both together.
-
-### Kenshi Animations (`KenshiAnimations`)
-
-An animation library of 229 clips (dances, waves, throws, sword forms, idles and more), retargeted onto Kenshi's male and female skeletons.
-Humans, Shek, Hivers, Skeletons and every Kenshi Races race can play them.
-
-On its own it changes nothing you can see: other mods play its clips. Kenshi Races and its packs use it when it is installed.
-
-**Requires** MeitouClient. Put it above Kenshi Races and every other animation mod (Husbandry...) in the mod list.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races (`KenshiRaces`)
-
-The framework behind the Kenshi Races packs. It adds no race by itself; subscribe to the race packs you want.
-
-- **Marlo the Far-Walker**, in the bar of Black Scratch, has friends from beyond the edge of the map. For 10,000 cats he introduces you to one of any race you have installed, and they come to your outpost to join you.
-- F10 **Kenshi Races: spawn race** spawns any installed race's character, as a recruit or hostile.
-- Gear limits for races that can't wear everything (horns, ears, pincers, paws).
-
-**Requires** MeitouClient. Kenshi Animations is optional and adds its clips to every race.
-
-**Load order:** Kenshi Animations (optional), Kenshi Races, then the race packs.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Leoma (`KenshiRacesLeoma`)
-
-Lion people from the grasslands past the southern deserts. Proud as a Shek and twice as hairy, they fight with sabres and work like oxen.
-Don't stare at the mane.
-
-Men and women, playable in the character editor.
-
-- **Better at:** strength, sabres, athletics, weapon smithing, labouring (+20%)
-- **Worse at:** armour smithing, farming, polearms, heavy weapons, robotics (-20%)
-- **Tougher:** chest, stomach, arms and legs take 20% more damage before failing
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Crevan (`KenshiRacesCrevan`)
-
-Crow people. Clever, light-fingered, and they never forget a face. They see everything and own little, and what they own was probably
-yours. Count your cats after. They keep the Shadow Creed: they gather rare artifacts and old texts and carry them across the ocean to the
-Nest, which no outsider has seen.
-
-Men and women, playable in the character editor, in three plumages: black and silver, midnight blue and gold, or the valkyri's black and violet. The midnight Crevan are
-the Nest's keepers, who study the hoard instead of adding to it. The valkyri are its sworn guards.
-
-- **Better at:** perception, stealth, lockpicking, thieving, assassination, robotics, dodge (+20%)
-- **Worse at:** melee weapons, farming, labouring (-20%)
-- **Frail:** a hard head (140) but lighter arms and legs (90)
-- **Gear:** barefoot (taloned feet); of head gear only Ashland hats and goggles fit over the beak
-- **Midnight Crevan:** better at science, engineering, robotics, weapon, armour and crossbow smithing, perception and dodge instead of the
-  thieving skills; the same penalties, health and gear
-- **Valkyri Crevan:** better at katanas, hackers, polearms, melee attack and defence, strength, dexterity and perception; worse at
-  toughness, science and the thieving skills (their code of honour), sabres, heavy weapons, blunt, farming and labouring; the same health and gear
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Crabfolk (`KenshiRacesCrabfolk`)
-
-Crab people from the shallows past the end of the world: the crabman, the crab queen, the spider crab and the ghost crab. Shells like plate
-armour, claws like hammers, and no idea what to do with a sword.
-
-- **Better at:** martial arts, strength, toughness, melee attack and defence, swimming, labouring, engineering (+20%)
-- **Worse at:** dodge, turrets, crossbows, precision shooting, stealth, thieving, field medic, smithing (-20%)
-- **Shell:** every blow does 20% less; chest and stomach twice as hard, arms 2.5 times
-- **Claws:** their fists cut harder than a skeleton's
-- **Gear:** no hats, no sandals, no weapons or crossbows: they fight with their claws. The setting Crabfolk hold weapons lets them hold
-  weapons and crossbows too, and drops their martial arts learning bonus while it is on
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Tiefling (`KenshiRacesTiefling`)
-
-Horned, tailed people of the Scorchlands. Nobody knows where they come from, and they don't say. Don't ask about the horns.
-
-Men and women with a Scorchlander's body, face and skills, a spaded tail that wags, and a choice of ram horns or short horns (or none) in
-the character editor.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Batfolk (`KenshiRacesBatfolk`)
-
-Faces like yours, wings like nothing you've seen. The Batfolk sleep all day and see in the dark. Their arm membranes open as they raise
-their arms, and folded wings hang on their backs.
-
-Men and women with human faces, hair and face sliders. A Greenlander's skills.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Wolfkin (`KenshiRacesWolfkin`)
-
-They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs.
-
-Men and women with human faces, hair and face sliders, and wolf ears. A Greenlander's skills.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Beepbot (`KenshiRacesBeepbot`)
-
-A skeletal robot of ribs, springs and joints. Scrap that walks and talks, more or less.
-
-A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Katlon (`KenshiRacesKatlon`)
-
-A skeletal robot with a broad, swept-back helmet head, built for something nobody remembers.
-
-A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Chibot (`KenshiRacesChibot`)
-
-A slim skeletal robot with a woman's figure and looped braids. Her plates take any shade from white to a skeleton's grey, and her braids
-take your hair colour.
-
-A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Catlady (`KenshiRacesCatlady`)
-
-A skeletal robot with cat ears in a long rag dress. Whoever built her had a sense of humour.
-
-A subrace of the game's Skeleton: robot health and repairs, no hunger, heavy weapons, turrets and robotics like any skeleton. Goes barefoot.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Owlkind (`KenshiRacesOwlkind`)
-
-Owl people. She'll see you long before you see her, and she hunts at night. Mind the talons.
-
-Men and women with feathered, beaked heads and taloned hands and feet. A Greenlander's skills.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Shekdom (`KenshiRacesShekdom`)
-
-Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them.
-
-Men and women, a subrace of the game's Shek with the Shek's strength, skills and gear. Their red skin takes the skin tone slider from orange
-red to black.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Vulpan (`KenshiRacesVulpan`)
-
-Fox people. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk.
-
-Men and women with their own heads and tails, red or dusk (black and blue).
-
-- **Better at:** stealth, lockpicking, thieving, assassination (+20%)
-- **Worse at:** labouring, farming, weapon, armour and crossbow smithing (-20%)
-- **Gear:** barefoot (paws); of head gear only bandanas, hachiganes, goggles, face plates and the skeleton mask, which leave the ears free
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Cheropon (`KenshiRacesCheropon`)
-
-Fox-bats. Ears like sails, wings folded on their backs, and a spaded tail that never stops twitching. They hear a coin drop across town.
-
-Men and women with their own heads, folded bat wings and a tail that wags. A Greenlander's skills.
-
-- **Gear:** barefoot (clawed feet); of head gear only what leaves the ears free, as the Vulpan
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Leviathan (`KenshiRacesLeviathan`)
-
-Shark people. Shark from the neck up, dorsal fin and all, and the men are built like a wall below it. A tribal people of the deep sea,
-driven from their ancestral waters by something they will not name, now coming ashore on the northeast coast in crude armour with
-primitive spears, and strong enough to stand toe to toe with the United Cities' best.
-
-Men and women with their own shark heads, the men heavily muscled, and a build that still fits under every coat, shirt and pair of
-trousers.
-
-- **Better at:** strength, dexterity, toughness, swimming and polearms
-- **Worse at:** science, engineering, robotics, weapon, armour and crossbow smithing and cooking
-- **Gear:** no hats; no hat fits round a shark's head
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Scavmen (`KenshiRacesScavmen`)
-
-Rat people of the Shun coast. They scavenge the shore and the old ruins, hide from the skin spiders in cellars too small to follow them
-into, and mend whatever they drag home.
-
-Men with their own rat heads and a long tail that swings with the hips; the tail may poke through armour. A Greenlander's health.
-
-- **Good at:** dexterity, weapon, armour and crossbow smithing, robotics, field medic, crossbows, turrets and precision shooting
-- **Poor at:** strength, toughness and every melee skill, dodge and martial arts
-- **Gear:** no hats and no shoes
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Moonfang (`KenshiRacesMoonfang`)
-
-Moonfang hunt in small packs on the Cannibal Plains. Their raids on traders and fishing villages rely on misdirection and pack tactics.
-Both sexes are playable, with fitted bodies and animated tails. Moonfang cannot wear headgear or boots.
-
-### Kenshi Races: Inkol (`KenshiRacesInkol`)
-
-Squid people. A tall mantle stands where a head should be, and a fringe of tentacles hangs over the chest.
-
-Men only, with their own squid heads. No hat fits on the mantle. A Greenlander's skills and health.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
-
-### Kenshi Races: Bunnyfolk (`KenshiRacesBunny`)
-
-Bunny people with long ears, on a Greenlander's body or a Scorchlander's.
-
-Men and women, with human faces, every face and body slider, and an Ear colour row for the fur. Only head gear that leaves the ears free.
-
-**Requires** MeitouClient and Kenshi Races. Load it below Kenshi Races.
-
-**Source and issues:** https://github.com/Meitou-Modding-Ecosystem/KenshiRaces
+Each package's Steam Workshop description is [`docs/workshop/<folder>.txt`](workshop/) (Steam BBCode, no double quotes or backslashes) and
+its title the package's `title` in `packages.json`. Workshop Watcher uploads the description with each release and puts
+`Requires MeitouClient <floor> or newer.` above it from the package's `gameVersion`, so leave the version out; `tools/Publish-Workshop.ps1`
+uses both for a new item and with `-Text` ([publishing](steam-workshop.md)). The bonuses restate [traits](#traits) for players: change both
+together.
 
 ## Character editor
 
@@ -564,7 +321,9 @@ rest of the model race) unless `RaceLore` gives it its own. The Crevan show the 
 gathers rare artifacts and old texts and carries them across the ocean to the Nest. The midnight Crevan show its keepers, who stay in the
 Nest and study the hoard rather than go out for more. The valkyri Crevan show its guards, sworn by ritual to defend the Nest
 and bound by a code of honour and chastity. The Scavmen show rat folk who scavenge the coasts of Shun and hide from the
-spiders in the ruins. The Leviathan show a tribal people of the deep, driven ashore on the northeast coast by an unknown force.
+spiders in the ruins. The Leviathan show a tribal people of the deep, driven ashore on the northeast coast by an unknown force. The
+Inkol show squid people chased ashore by the Leviathan ahead of them, who live alone near the water. Both Lagoviera subraces show rabbit
+people of the deep forests, met in the United Cities only as outcasts, since whoever leaves the forest may never return.
 
 ## Hairstyles
 
@@ -627,7 +386,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
 ## Clothing
 
 Armour shares the body's skeleton, so it moves with these bodies, but it is modelled around the human body. The part map hides the skin
-under items with `hide parts` (coats, robes, jackets); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
+under items with `hide parts` (coats, robes, jackets) and hats hide the head parts ([head parts under hats](#head-parts-under-hats)); slimming and the skin conform pull the torso, hips, legs, feet, arms and the front of the crotch onto the human's skin
 ([race import](race-import.md#slimming), [skin conform](race-import.md#skin-conform)). Shapes far from human (tails, manes, shells, claws) and the
 hands still poke through tight armour and gloves.
 

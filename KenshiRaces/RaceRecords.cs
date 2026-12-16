@@ -188,6 +188,7 @@ public static class RaceRecords
     {
         if (traits.Good.Count + traits.Bad.Count > 0) SetAptitudes(race, traits);
         if (traits.Health is { } health) SetHealth(race, game, health);
+        if (traits.Hunger != 1) race.Floats["hunger rate"] = race.Floats.GetValueOrDefault("hunger rate", 1) * traits.Hunger;
         race.Bools["no hats"] = traits.NoHats;
         race.Bools["no shoes"] = traits.NoShoes;
         if (traits.Fists is { } fists)
