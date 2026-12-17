@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data.Fcs;
 using Meitou.Modding;
 
@@ -38,8 +39,9 @@ public static class RecruitTalk
         Chances(talk);
         talk.References["lines"] = [new FcsReference(Greeting, 0, 0, 0)];
 
-        Line(c, Greeting, Character, "You look like you could use another pair of hands.").References["lines"] = [new FcsReference(Join, 0, 0, 0)];
-        Line(c, Join, Player, "Join us.").References["effects"] = [new FcsReference(JoinAction, 0, 0, 0)];
+        var greeting = Line(c, Greeting, Character, ModText.Mark("You look like you could use another pair of hands."));
+        greeting.References["lines"] = [new FcsReference(Join, 0, 0, 0)];
+        Line(c, Join, Player, ModText.Mark("Join us.")).References["effects"] = [new FcsReference(JoinAction, 0, 0, 0)];
         c.Add(JoinAction, FcsRecordType.DialogAction, "DIALOG_ACTION").Ints["action name"] = JoinSquad;
     }
 
@@ -51,7 +53,7 @@ public static class RecruitTalk
         var line = c.Add(id, FcsRecordType.DialogueLine, "DIALOGUE_LINE");
         Chances(line);
         line.Ints["speaker"] = speaker;
-        line.Strings["text0"] = text;
+        line.Strings["text0"] = ModText.Get(text);
         return line;
     }
 

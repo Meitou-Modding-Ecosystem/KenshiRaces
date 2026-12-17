@@ -1,3 +1,5 @@
+using GutenStructure.Localisation;
+
 namespace KenshiRaces.LoadCheck;
 
 /// <summary>
@@ -13,32 +15,32 @@ static class WarningText
     /// <summary>
     /// The warning's title.
     /// </summary>
-    public const string Title = "Kenshi Races: characters are missing their race";
+    public static readonly string Title = ModText.Mark("Kenshi Races: characters are missing their race");
 
     /// <summary>
     /// The warning when Kenshi Races loads without any race pack.
     /// </summary>
-    public const string NoPacks =
+    public static readonly string NoPacks = ModText.Mark(
         "Kenshi Races is enabled without any race pack. Enable the packs you use (KenshiRacesLeoma, KenshiRacesCrevan...) below Kenshi Races, "
-        + "or saved characters of those races load as Exiles.";
+        + "or saved characters of those races load as Exiles.");
 
     /// <summary>
     /// The opening line of a save's warning.
     /// </summary>
-    public const string Opening =
-        "This save has characters made from records that aren't loaded, so the game made them as Exiles or left them out:";
+    public static readonly string Opening =
+        ModText.Mark("This save has characters made from records that aren't loaded, so the game made them as Exiles or left them out:");
 
     /// <summary>
     /// The closing line of a save's warning when a race pack has some of the missing records.
     /// </summary>
-    public const string Closing =
-        "Don't save: a save now keeps them that way. Quit, enable these mods (Kenshi Races, then its packs) and load again.";
+    public static readonly string Closing =
+        ModText.Mark("Don't save: a save now keeps them that way. Quit, enable these mods (Kenshi Races, then its packs) and load again.");
 
     /// <summary>
     /// The closing line of a save's warning when only other mods have the missing records, so no Kenshi Races pack is to blame.
     /// </summary>
-    public const string ClosingOtherMods =
-        "None of these come from Kenshi Races. Don't save: a save now keeps them that way. Quit, enable these mods and load again.";
+    public static readonly string ClosingOtherMods =
+        ModText.Mark("None of these come from Kenshi Races. Don't save: a save now keeps them that way. Quit, enable these mods and load again.");
 
     /// <summary>
     /// The warning's lines for a save's missing records: the opening line, one line per mod that has them, the closing line.
@@ -48,11 +50,11 @@ static class WarningText
         var byMod = missing
             .GroupBy(m => ModOf(m.Id))
             .OrderBy(g => g.Key, StringComparer.Ordinal);
-        var lines = new List<string> { Opening };
+        var lines = new List<string> { ModText.Get(Opening) };
         foreach (var mod in byMod) lines.Add(ModLine(mod.Key, mod.SelectMany(m => m.Characters).Distinct().Order(StringComparer.Ordinal).ToList()));
 
         bool anyPack = missing.Any(m => PackOf(m.Id) is not null);
-        lines.Add(anyPack ? Closing : ClosingOtherMods);
+        lines.Add(ModText.Get(anyPack ? Closing : ClosingOtherMods));
         return lines;
     }
 
@@ -82,6 +84,6 @@ static class WarningText
     static string ModLine(string mod, IReadOnlyList<string> names)
     {
         string shown = string.Join(", ", names.Take(MostNames));
-        return names.Count > MostNames ? $"- {mod}: {shown} and {names.Count - MostNames} more" : $"- {mod}: {shown}";
+        return names.Count > MostNames ? ModText.Format("- {1}: {2} and {3} more", mod, shown, names.Count - MostNames) : $"- {mod}: {shown}";
     }
 }
