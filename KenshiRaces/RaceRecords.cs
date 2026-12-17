@@ -1,6 +1,7 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
-using Meitou.Data.Gameplay.Bodies;
 using Meitou.Data.Fcs;
+using Meitou.Data.Gameplay.Bodies;
 using Meitou.Modding;
 
 namespace KenshiRaces;
@@ -88,7 +89,7 @@ public static class RaceRecords
             return;
         }
 
-        var record = c.Add(group.Id, FcsRecordType.RaceGroup, group.Name);
+        var record = c.Add(group.Id, FcsRecordType.RaceGroup, ModText.Get(group.Name));
         record.References["races"] = [.. group.Subraces.Select(s => new FcsReference(s.RaceId, 0, 0, 0))];
     }
 
@@ -129,7 +130,7 @@ public static class RaceRecords
         race.Bools["no shirts"] = true;
         race.Bools["playable"] = true;
         race.Bools[OffspringField] = true;
-        if (RaceLore.Of(subrace) is { } lore) race.Strings[RaceLore.Field] = lore;
+        if (RaceLore.Of(subrace) is { } lore) race.Strings[RaceLore.Field] = ModText.Get(lore);
         if (EditorLimitsOf(subrace) is { } limits) race.Filenames["editor limits"] = limits;
         SetBody(race, "male", subrace.Body(female: false));
         SetBody(race, "female", subrace.Body(female: true));

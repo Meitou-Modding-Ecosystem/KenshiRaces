@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using GutenStructure.Localisation;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Construction;
@@ -165,7 +166,10 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
 
         system.Pending = new Introduction(act.Effect.Value, act.World.GameHours + DelayHours);
         system._nextTry = 0;
-        act.World.Post($"{IntroducerData.Name} will send word to a friend of his: a {Label(character)}. Expect them at your outpost in three days.");
+        act.World.Post(ModText.Format(
+            "{1} will send word to a friend of his: a {2}. Expect them at your outpost in three days.",
+            ModText.Get(IntroducerData.Name),
+            Label(character)));
     }
 
     /// <summary>
@@ -199,7 +203,8 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         var character = IntroducerData.Of(introduction.Number)!;
         if (Outpost(world) is not { } outpost)
         {
-            if (!introduction.ToldWaiting) world.Post($"Marlo's friend, the {Label(character)}, is waiting for word of your outpost. Build one and they will come.");
+            if (!introduction.ToldWaiting)
+                world.Post(ModText.Format("Marlo's friend, the {1}, is waiting for word of your outpost. Build one and they will come.", Label(character)));
             introduction.ToldWaiting = true;
             return;
         }
@@ -215,7 +220,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         world.Platoons.Find(id)!.ModTags[_modId] = Tag;
         PopulationSystem.SendPlatoon(world, id, _modId, at);
         introduction.Spawned = true;
-        world.Post($"Marlo's friend, the {Label(character)}, is on the road to {outpost.Name}.");
+        world.Post(ModText.Format("Marlo's friend, the {1}, is on the road to {2}.", Label(character), outpost.Name));
     }
 
     /// <summary>
@@ -235,7 +240,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         if (introduction.ToldArrived) return;
 
         introduction.ToldArrived = true;
-        world.Post($"Marlo's friend, the {Label(IntroducerData.Of(introduction.Number)!)}, has reached {outpost.Name}. Talk to them.");
+        world.Post(ModText.Format("Marlo's friend, the {1}, has reached {2}. Talk to them.", Label(IntroducerData.Of(introduction.Number)!), outpost.Name));
     }
 
     /// <summary>
@@ -248,7 +253,9 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         var table = world.Characters;
         bool joined = table.TryResolveNext(_friend, out int s) && table.Cold(s) is { IsPlayer: true };
         string name = Label(IntroducerData.Of(introduction.Number)!);
-        world.Post(joined ? $"The {name} Marlo sent has joined you." : $"The {name} Marlo sent will not be joining you. Marlo can send another.");
+        world.Post(joined
+            ? ModText.Format("The {1} Marlo sent has joined you.", name)
+            : ModText.Format("The {1} Marlo sent will not be joining you. Marlo can send another.", name));
         Pending = null;
         _friend = CharacterId.None;
     }
@@ -292,7 +299,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
 
         var at = new Vector2(command.At.X, command.At.Z);
         bool done = command.Hostile ? SpawnHostile(world, character, at) : SpawnToEdit(world, character, at, command.Selected);
-        if (!done) world.Post($"Kenshi Races: could not spawn a {Label(character)} there (pick a walkable spot near your squad).");
+        if (!done) world.Post(ModText.Format("Kenshi Races: could not spawn a {1} there (pick a walkable spot near your squad).", Label(character)));
     }
 
     /// <summary>

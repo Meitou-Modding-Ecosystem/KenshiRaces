@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Game.Ui;
 
 namespace KenshiRaces.LoadCheck;
@@ -163,7 +164,7 @@ sealed class LoadWarning : IUiExtension
     {
         Placement = new UiPlacement(Width - 2 * Margin, Line, Left: Margin, Top: Margin),
         Style = _title,
-        Text = WarningText.Title,
+        Text = ModText.Get(WarningText.Title),
     };
 
     /// <summary>
@@ -198,7 +199,7 @@ sealed class LoadWarning : IUiExtension
     {
         Placement = new UiPlacement(100, Line + 6, Right: Margin, Bottom: Margin),
         Style = _button,
-        Text = "OK",
+        Text = ModText.Get("OK"),
         Action = _close,
     };
 

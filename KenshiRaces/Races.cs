@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data.Gameplay.Bodies;
 
 namespace KenshiRaces;
@@ -269,7 +270,8 @@ public static class Races
     /// The tieflings' horns (docs/kenshi-races.md "Options"): imported <c>attach=ramhorns.glb attach=horns.glb</c>, the curled ram horns
     /// round the ears or the short swept ones.
     /// </summary>
-    static readonly RaceOption Horns = new("horns", "Horns", ["None", "Ram horns", "Short horns"]);
+    static readonly RaceOption Horns =
+        new("horns", ModText.Mark("Horns"), [ModText.Mark("None"), ModText.Mark("Ram horns"), ModText.Mark("Short horns")]);
 
     /// <summary>
     /// The turn from <c>Bip01 Pelvis</c>'s frame to the body's axes, the same on both rigs (<c>tailfit</c>'s rotation).
@@ -499,7 +501,7 @@ public static class Races
     /// (<c>attach=bunnyears.glb</c>, the 512 square tile at the top right of the 2560 by 2048 texture), whose fur sits in the tile's middle round
     /// its centre and whose pink lining in its corner, out of the disk. Untinted, the fur is the model's white.
     /// </summary>
-    static readonly RaceColour EarColour = new("ears", "Ear colour", new(0.9f, 0.125f), 0.09f, new(0.08f, 0.07f, 0.88f));
+    static readonly RaceColour EarColour = new("ears", ModText.Mark("Ear colour"), new(0.9f, 0.125f), 0.09f, new(0.08f, 0.07f, 0.88f));
 
     /// <summary>
     /// One of the bunny bodies: the game's human body with the human ears taken off and the bunny ears on the skull, imported
@@ -551,23 +553,24 @@ public static class Races
         { NoHats = true, NoShoes = true });
 
     /// <summary>The Moonfang editor group and release pack.</summary>
-    public static readonly RaceGroup MoonfangRaces = new("Moonfang", "87-" + FileName, [Moonfang]);
+    public static readonly RaceGroup MoonfangRaces = new(ModText.Mark("Moonfang"), "87-" + FileName, [Moonfang]);
 
     /// <summary>
     /// The character editor's races.
     /// </summary>
-    public static readonly RaceGroup LeomaRaces = new("Leoma", LeomaGroup, [Leoma]), CrevanRaces = new("Crevan", CrevanGroup, [Crevan, MidnightCrevan, ValkyriCrevan]),
-        Crabfolk = new("Crabfolk", CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
-        TieflingRaces = new("Tiefling", TieflingGroup, [Tiefling]), BatfolkRaces = new("Batfolk", BatfolkGroup, [Batfolk]),
-        WolfkinRaces = new("Wolfkin", WolfkinGroup, [Wolfkin]),
+    public static readonly RaceGroup LeomaRaces = new(ModText.Mark("Leoma"), LeomaGroup, [Leoma]),
+        CrevanRaces = new(ModText.Mark("Crevan"), CrevanGroup, [Crevan, MidnightCrevan, ValkyriCrevan]),
+        Crabfolk = new(ModText.Mark("Crabfolk"), CrabfolkGroup, [Crabman, CrabQueen, Spidercrab, Ghostcrab]),
+        TieflingRaces = new(ModText.Mark("Tiefling"), TieflingGroup, [Tiefling]), BatfolkRaces = new(ModText.Mark("Batfolk"), BatfolkGroup, [Batfolk]),
+        WolfkinRaces = new(ModText.Mark("Wolfkin"), WolfkinGroup, [Wolfkin]),
         SkeletonRaces = new("Skeleton", SkeletonGroup, [Beepbot, Katlon, Chibot, Catlady], Existing: true),
-        OwlkindRaces = new("Owlkind", OwlkindGroup, [Owlkind]),
-        VulpanRaces = new("Vulpan", VulpanGroup, [Vulpan, DuskVulpan]),
-        CheroponRaces = new("Cheropon", CheroponGroup, [Cheropon]),
-        LeviathanRaces = new("Leviathan", LeviathanGroup, [Leviathan]),
-        ScavmenRaces = new("Scavmen", ScavmenGroup, [Scavmen]),
-        InkolRaces = new("Inkol", InkolGroup, [Inkol]),
-        BunnyRaces = new("Lagoviera", BunnyGroup, [Bunny, ScorchBunny]),
+        OwlkindRaces = new(ModText.Mark("Owlkind"), OwlkindGroup, [Owlkind]),
+        VulpanRaces = new(ModText.Mark("Vulpan"), VulpanGroup, [Vulpan, DuskVulpan]),
+        CheroponRaces = new(ModText.Mark("Cheropon"), CheroponGroup, [Cheropon]),
+        LeviathanRaces = new(ModText.Mark("Leviathan"), LeviathanGroup, [Leviathan]),
+        ScavmenRaces = new(ModText.Mark("Scavmen"), ScavmenGroup, [Scavmen]),
+        InkolRaces = new(ModText.Mark("Inkol"), InkolGroup, [Inkol]),
+        BunnyRaces = new(ModText.Mark("Lagoviera"), BunnyGroup, [Bunny, ScorchBunny]),
         ShekRaces = new("Shek", ShekGroup, [Shekdom], Existing: true);
 
     /// <summary>
