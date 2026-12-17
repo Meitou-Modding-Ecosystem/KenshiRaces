@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 
@@ -22,7 +23,7 @@ static class IntroducerData
     /// <summary>
     /// His name.
     /// </summary>
-    public const string Name = "Marlo the Far-Walker";
+    public static readonly string Name = ModText.Mark("Marlo the Far-Walker");
 
     /// <summary>
     /// The introduction's price in cats.
@@ -68,52 +69,52 @@ static class IntroducerData
     /// </summary>
     static readonly Dictionary<string, string> Labels = new()
     {
-        [Races.LeomaMaleCharacter] = "Leoma man",
-        [Races.LeomaFemaleCharacter] = "Leoma woman",
-        [Races.CrevanMaleCharacter] = "Crevan man",
-        [Races.CrevanFemaleCharacter] = "Crevan woman",
-        [Races.MidnightCrevanMaleCharacter] = "Midnight Crevan man",
-        [Races.MidnightCrevanFemaleCharacter] = "Midnight Crevan woman",
-        [Races.ValkyriCrevanMaleCharacter] = "Valkyri Crevan man",
-        [Races.ValkyriCrevanFemaleCharacter] = "Valkyri Crevan woman",
-        [Races.CrabmanCharacter] = "crabman",
-        [Races.CrabQueenCharacter] = "crab queen",
-        [Races.SpidercrabCharacter] = "spider crab",
-        [Races.GhostcrabCharacter] = "ghost crab",
-        [Races.TieflingMaleCharacter] = "tiefling man",
-        [Races.TieflingFemaleCharacter] = "tiefling woman",
-        [Races.BatfolkMaleCharacter] = "Batfolk man",
-        [Races.BatfolkFemaleCharacter] = "Batfolk woman",
-        [Races.WolfkinMaleCharacter] = "Wolfkin man",
-        [Races.WolfkinFemaleCharacter] = "Wolfkin woman",
-        [Races.BeepbotCharacter] = "beepbot",
-        [Races.KatlonCharacter] = "Kat-Lon",
-        [Races.ChibotCharacter] = "chibot",
-        [Races.CatladyCharacter] = "cat lady",
-        [Races.OwlkindMaleCharacter] = "Owlkind man",
-        [Races.OwlkindFemaleCharacter] = "Owlkind woman",
-        [Races.ShekdomMaleCharacter] = "Shekdom man",
-        [Races.ShekdomFemaleCharacter] = "Shekdom woman",
-        [Races.VulpanMaleCharacter] = "Vulpan man",
-        [Races.VulpanFemaleCharacter] = "Vulpan woman",
-        [Races.DuskVulpanMaleCharacter] = "Dusk Vulpan man",
-        [Races.DuskVulpanFemaleCharacter] = "Dusk Vulpan woman",
-        [Races.CheroponMaleCharacter] = "Cheropon man",
-        [Races.CheroponFemaleCharacter] = "Cheropon woman",
-        [Races.LeviathanMaleCharacter] = "Leviathan man",
-        [Races.LeviathanFemaleCharacter] = "Leviathan woman",
-        [Races.ScavmenCharacter] = "Scavman",
-        [Races.InkolCharacter] = "Inkol",
-        [Races.BunnyMaleCharacter] = "Lagoviera man",
-        [Races.BunnyFemaleCharacter] = "Lagoviera woman",
-        [Races.ScorchBunnyMaleCharacter] = "Scorchlander Lagoviera man",
-        [Races.ScorchBunnyFemaleCharacter] = "Scorchlander Lagoviera woman",
+        [Races.LeomaMaleCharacter] = ModText.Mark("Leoma man"),
+        [Races.LeomaFemaleCharacter] = ModText.Mark("Leoma woman"),
+        [Races.CrevanMaleCharacter] = ModText.Mark("Crevan man"),
+        [Races.CrevanFemaleCharacter] = ModText.Mark("Crevan woman"),
+        [Races.MidnightCrevanMaleCharacter] = ModText.Mark("Midnight Crevan man"),
+        [Races.MidnightCrevanFemaleCharacter] = ModText.Mark("Midnight Crevan woman"),
+        [Races.ValkyriCrevanMaleCharacter] = ModText.Mark("Valkyri Crevan man"),
+        [Races.ValkyriCrevanFemaleCharacter] = ModText.Mark("Valkyri Crevan woman"),
+        [Races.CrabmanCharacter] = ModText.Mark("crabman"),
+        [Races.CrabQueenCharacter] = ModText.Mark("crab queen"),
+        [Races.SpidercrabCharacter] = ModText.Mark("spider crab"),
+        [Races.GhostcrabCharacter] = ModText.Mark("ghost crab"),
+        [Races.TieflingMaleCharacter] = ModText.Mark("tiefling man"),
+        [Races.TieflingFemaleCharacter] = ModText.Mark("tiefling woman"),
+        [Races.BatfolkMaleCharacter] = ModText.Mark("Batfolk man"),
+        [Races.BatfolkFemaleCharacter] = ModText.Mark("Batfolk woman"),
+        [Races.WolfkinMaleCharacter] = ModText.Mark("Wolfkin man"),
+        [Races.WolfkinFemaleCharacter] = ModText.Mark("Wolfkin woman"),
+        [Races.BeepbotCharacter] = ModText.Mark("beepbot"),
+        [Races.KatlonCharacter] = ModText.Mark("Kat-Lon"),
+        [Races.ChibotCharacter] = ModText.Mark("chibot"),
+        [Races.CatladyCharacter] = ModText.Mark("cat lady"),
+        [Races.OwlkindMaleCharacter] = ModText.Mark("Owlkind man"),
+        [Races.OwlkindFemaleCharacter] = ModText.Mark("Owlkind woman"),
+        [Races.ShekdomMaleCharacter] = ModText.Mark("Shekdom man"),
+        [Races.ShekdomFemaleCharacter] = ModText.Mark("Shekdom woman"),
+        [Races.VulpanMaleCharacter] = ModText.Mark("Vulpan man"),
+        [Races.VulpanFemaleCharacter] = ModText.Mark("Vulpan woman"),
+        [Races.DuskVulpanMaleCharacter] = ModText.Mark("Dusk Vulpan man"),
+        [Races.DuskVulpanFemaleCharacter] = ModText.Mark("Dusk Vulpan woman"),
+        [Races.CheroponMaleCharacter] = ModText.Mark("Cheropon man"),
+        [Races.CheroponFemaleCharacter] = ModText.Mark("Cheropon woman"),
+        [Races.LeviathanMaleCharacter] = ModText.Mark("Leviathan man"),
+        [Races.LeviathanFemaleCharacter] = ModText.Mark("Leviathan woman"),
+        [Races.ScavmenCharacter] = ModText.Mark("Scavman"),
+        [Races.InkolCharacter] = ModText.Mark("Inkol"),
+        [Races.BunnyMaleCharacter] = ModText.Mark("Lagoviera man"),
+        [Races.BunnyFemaleCharacter] = ModText.Mark("Lagoviera woman"),
+        [Races.ScorchBunnyMaleCharacter] = ModText.Mark("Scorchlander Lagoviera man"),
+        [Races.ScorchBunnyFemaleCharacter] = ModText.Mark("Scorchlander Lagoviera woman"),
     };
 
     /// <summary>
     /// A race character as the player reads it in messages; its name for one without a label.
     /// </summary>
-    public static string Label(RaceCharacter character) => Labels.GetValueOrDefault(character.Id, character.Name);
+    public static string Label(RaceCharacter character) => ModText.Get(Labels.GetValueOrDefault(character.Id, character.Name));
 
     /// <summary>
     /// The game's records he names: the Drifters (his faction and his friends'), Armoured Rags and an Ashland Hat.
@@ -132,7 +133,7 @@ static class IntroducerData
     /// <summary>
     /// Every record of the core, in id order: his character, squad and conversation.
     /// </summary>
-    public static IEnumerable<FcsRecord> Build(GameDatabase game) => [CharacterRecord(game), SquadRecord(game, Squad, Name, Character), .. Conversation()];
+    public static IEnumerable<FcsRecord> Build(GameDatabase game) => [CharacterRecord(game), SquadRecord(game, Squad, ModText.Get(Name), Character), .. Conversation()];
 
     /// <summary>
     /// The introducer: a Drifter (<see cref="RaceRecords.FillCharacter"/>'s model) of the Greenlander race, a man, in Armoured Rags and an Ashland
@@ -140,7 +141,7 @@ static class IntroducerData
     /// </summary>
     static FcsRecord CharacterRecord(GameDatabase game)
     {
-        var record = New(Character, FcsRecordType.Character, Name);
+        var record = New(Character, FcsRecordType.Character, ModText.Get(Name));
         RaceRecords.CopyFrom(RaceRecords.Model(game, FcsRecordType.Character, RaceRecords.Drifter, RaceRecords.DrifterName), record);
         record.Ints["female chance"] = 0;
         record.Ints["money min"] = 0;
@@ -178,7 +179,7 @@ static class IntroducerData
     /// One squad per character of a race group, named for it: what the group's pack adds (<see cref="RacePack"/>).
     /// </summary>
     public static IEnumerable<FcsRecord> ArrivalSquads(GameDatabase game, RaceGroup group) =>
-        group.Subraces.SelectMany(s => s.Characters).Select(c => SquadRecord(game, ArrivalSquad(c), "Marlo's friend: " + c.Name, c.Id));
+        group.Subraces.SelectMany(s => s.Characters).Select(c => SquadRecord(game, ArrivalSquad(c), ModText.Format("Marlo's friend: {1}", Label(c)), c.Id));
 
     /// <summary>
     /// Links to those of the game's records that exist, each with the values given.
@@ -315,33 +316,33 @@ static class IntroducerData
     static IEnumerable<FcsRecord> Lines() =>
     [
         Line(Greeting, Him, Choices,
-            "Psst. You there. You've the look of someone who's walked a few roads. Not as many as old Marlo, mind. Nobody has."),
-        Line(AskWhere, Player, [Where], "Where have you been, then?"),
+            ModText.Mark("Psst. You there. You've the look of someone who's walked a few roads. Not as many as old Marlo, mind. Nobody has.")),
+        Line(AskWhere, Player, [Where], ModText.Mark("Where have you been, then?")),
         Line(Where, Him, Choices,
-            "Past the edge of every map the Hub ever sold. South over the acid sea, east where the Ashlands just... stop. Sand like glass, skies"
-                + " the wrong colour. Lost a boot in a place the old machines never reached. Came back with stories nobody wants to hear."),
-        Line(AskFriends, Player, [Friends], "Strange places. Strange people too?"),
+            ModText.Mark("Past the edge of every map the Hub ever sold. South over the acid sea, east where the Ashlands just... stop. Sand like glass, skies"
+                + " the wrong colour. Lost a boot in a place the old machines never reached. Came back with stories nobody wants to hear.")),
+        Line(AskFriends, Player, [Friends], ModText.Mark("Strange places. Strange people too?")),
         Line(Friends, Him, [Doubt, .. Choices],
-            "Friends, I'd call them. Lion folk with manes like a beak thing's ruff. Crow people, feathers and all, who'd steal the teeth from"
+            ModText.Mark("Friends, I'd call them. Lion folk with manes like a beak thing's ruff. Crow people, feathers and all, who'd steal the teeth from"
                 + " your mouth. Crabs that walk like men and think like them too. A lass with horns who smiles like she knows how you'll die."
-                + " Bats with faces like ours, and wolves who'll hear you before you see them."),
-        Line(Doubt, Player, [Proof], "You expect me to believe that?"),
+                + " Bats with faces like ours, and wolves who'll hear you before you see them.")),
+        Line(Doubt, Player, [Proof], ModText.Mark("You expect me to believe that?")),
         Line(Proof, Him, Choices,
-            "No. Nobody does. That's why I'm drinking alone in Black Scratch. But a man gets lonely out there, and a friend owes a favour."
-                + " Pay me and I'll send word. They'll come and find you. Then you can tell me I'm a liar."),
-        Line(AskMeet, Player, [Offer, Busy], "Introduce me to one of your friends."),
+            ModText.Mark("No. Nobody does. That's why I'm drinking alone in Black Scratch. But a man gets lonely out there, and a friend owes a favour."
+                + " Pay me and I'll send word. They'll come and find you. Then you can tell me I'm a liar.")),
+        Line(AskMeet, Player, [Offer, Busy], ModText.Mark("Introduce me to one of your friends.")),
         Line(Offer, Him, [.. GroupPicks(), Decline],
-            "Ten thousand cats. Don't look at me like that, the road's long and the messages cost. Who'd you like to meet?",
+            ModText.Mark("Ten thousand cats. Don't look at me like that, the road's long and the messages cost. Who'd you like to meet?"),
             conditions: [(FreeCondition, 1)]),
         Line(Busy, Him, Choices,
-            "One at a time, friend. The last one's still on the road to you, and I'm not sending another until you've met them.",
+            ModText.Mark("One at a time, friend. The last one's still on the road to you, and I'm not sending another until you've met them."),
             conditions: [(FreeCondition, 0)]),
-        Line(Bye, Player, [], "I'll be going."),
-        Line(Decline, Player, [Shrug], "Not today."),
-        Line(Shrug, Him, Choices, "Suit yourself. I'll be here. Nobody else listens to me."),
+        Line(Bye, Player, [], ModText.Mark("I'll be going.")),
+        Line(Decline, Player, [Shrug], ModText.Mark("Not today.")),
+        Line(Shrug, Him, Choices, ModText.Mark("Suit yourself. I'll be here. Nobody else listens to me.")),
         Line(Deal, Him, Choices,
-            "Done. I'll send word tonight. Give it three days and they'll turn up at your outpost. No outpost? Then they'll wait until you've built"
-                + " one. Patient folk, my friends. Mostly."),
+            ModText.Mark("Done. I'll send word tonight. Give it three days and they'll turn up at your outpost. No outpost? Then they'll wait until you've built"
+                + " one. Patient folk, my friends. Mostly.")),
     ];
 
     /// <summary>
@@ -354,28 +355,28 @@ static class IntroducerData
     /// </summary>
     static readonly Dictionary<string, string> Sayings = new()
     {
-        [Races.LeomaGroup] = "The Leoma. Proud as a Shek and twice as hairy. Don't stare at the mane. A man or a woman?",
-        [Races.CrevanGroup] = "The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. Black, midnight blue or the valkyri who guard them, man or woman?",
-        [Races.CrabfolkGroup] = "Crab people, from the shallows past the end of the world. Which shell do you want?",
-        [Races.TieflingGroup] = "Her. I'll warn her you're coming. Don't ask about the horns.",
-        [Races.BatfolkGroup] = "The Batfolk. Faces like yours, wings like nothing you've seen. They sleep all day and see in the dark. A man or a woman?",
+        [Races.LeomaGroup] = ModText.Mark("The Leoma. Proud as a Shek and twice as hairy. Don't stare at the mane. A man or a woman?"),
+        [Races.CrevanGroup] = ModText.Mark("The Crevan. Clever, light-fingered, and they never forget a face. Count your cats after. Black, midnight blue or the valkyri who guard them, man or woman?"),
+        [Races.CrabfolkGroup] = ModText.Mark("Crab people, from the shallows past the end of the world. Which shell do you want?"),
+        [Races.TieflingGroup] = ModText.Mark("Her. I'll warn her you're coming. Don't ask about the horns."),
+        [Races.BatfolkGroup] = ModText.Mark("The Batfolk. Faces like yours, wings like nothing you've seen. They sleep all day and see in the dark. A man or a woman?"),
         [Races.WolfkinGroup] =
-            "The Wolfkin. They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs. A man or a woman?",
+            ModText.Mark("The Wolfkin. They hear you coming a mile off, and they run in packs. Loyal to the bone, once you're one of theirs. A man or a woman?"),
         [Races.SkeletonGroup] =
-            "The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?",
-        [Races.OwlkindGroup] = "An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons.",
-        [Races.ShekGroup] = "Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. A man or a woman?",
-        [Races.VulpanGroup] = "The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. Red or dusk, man or woman?",
+            ModText.Mark("The machines. Scrap and springs that walk and talk, more or less. Nobody knows who built them, and they don't say. Which one?"),
+        [Races.OwlkindGroup] = ModText.Mark("An Owlkind. She'll see you long before you see her, and she hunts at night. Mind the talons."),
+        [Races.ShekGroup] = ModText.Mark("Shekdom. Red as rust, plated in bone, antlers like a beak thing's ribs. The Shek don't talk about them. A man or a woman?"),
+        [Races.VulpanGroup] = ModText.Mark("The Vulpan. Light on their feet and lighter with their fingers. Keep a hand on your purse while you talk. Red or dusk, man or woman?"),
         [Races.CheroponGroup] =
-            "The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?",
+            ModText.Mark("The Cheropon. Ears like sails, wings folded on their backs, and a tail that never stops twitching. They hear a coin drop across town. A man or a woman?"),
         [Races.LeviathanGroup] =
-            "The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?",
+            ModText.Mark("The Leviathan. Shark from the neck up, and the men are built like a wall below it. They say their kind swim the deep water past the Fog Islands. A man or a woman?"),
         [Races.ScavmenGroup] =
-            "A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it.",
+            ModText.Mark("A Scavman. Rat folk off the Shun coast, all whiskers and tail. They live in the ruins and keep out of the spiders' way. Hand him a broken thing and he'll fix it."),
         [Races.InkolGroup] =
-            "An Inkol. Squid from the shoulders up, with a face full of tentacles. I've never seen one eat, and I've never asked.",
+            ModText.Mark("An Inkol. Squid from the shoulders up, with a face full of tentacles. I've never seen one eat, and I've never asked."),
         [Races.BunnyGroup] =
-            "A Lagoviera. Rabbit folk out of the deep forest, and if you meet one out here, their own people threw them out. I wouldn't ask why. Greenlander or Scorchlander, man or woman?",
+            ModText.Mark("A Lagoviera. Rabbit folk out of the deep forest, and if you meet one out here, their own people threw them out. I wouldn't ask why. Greenlander or Scorchlander, man or woman?"),
     };
 
     /// <summary>
@@ -383,21 +384,21 @@ static class IntroducerData
     /// </summary>
     static readonly Dictionary<string, string> Picks = new()
     {
-        [Races.LeomaGroup] = "The lion folk.",
-        [Races.CrevanGroup] = "The crow people.",
-        [Races.CrabfolkGroup] = "The crabs.",
-        [Races.TieflingGroup] = "The woman with horns.",
-        [Races.BatfolkGroup] = "The bat people.",
-        [Races.WolfkinGroup] = "The wolf people.",
-        [Races.SkeletonGroup] = "The machines.",
-        [Races.OwlkindGroup] = "The owl people.",
-        [Races.ShekGroup] = "The red Shek with antlers.",
-        [Races.VulpanGroup] = "The fox people.",
-        [Races.CheroponGroup] = "The fox-bats.",
-        [Races.LeviathanGroup] = "The shark people.",
-        [Races.ScavmenGroup] = "The rat people.",
-        [Races.InkolGroup] = "The squid people.",
-        [Races.BunnyGroup] = "The rabbit people.",
+        [Races.LeomaGroup] = ModText.Mark("The lion folk."),
+        [Races.CrevanGroup] = ModText.Mark("The crow people."),
+        [Races.CrabfolkGroup] = ModText.Mark("The crabs."),
+        [Races.TieflingGroup] = ModText.Mark("The woman with horns."),
+        [Races.BatfolkGroup] = ModText.Mark("The bat people."),
+        [Races.WolfkinGroup] = ModText.Mark("The wolf people."),
+        [Races.SkeletonGroup] = ModText.Mark("The machines."),
+        [Races.OwlkindGroup] = ModText.Mark("The owl people."),
+        [Races.ShekGroup] = ModText.Mark("The red Shek with antlers."),
+        [Races.VulpanGroup] = ModText.Mark("The fox people."),
+        [Races.CheroponGroup] = ModText.Mark("The fox-bats."),
+        [Races.LeviathanGroup] = ModText.Mark("The shark people."),
+        [Races.ScavmenGroup] = ModText.Mark("The rat people."),
+        [Races.InkolGroup] = ModText.Mark("The squid people."),
+        [Races.BunnyGroup] = ModText.Mark("The rabbit people."),
     };
 
     /// <summary>
@@ -405,46 +406,46 @@ static class IntroducerData
     /// </summary>
     static readonly Dictionary<string, string> Characters = new()
     {
-        [Races.LeomaMaleCharacter] = "A Leoma man.",
-        [Races.LeomaFemaleCharacter] = "A Leoma woman.",
-        [Races.CrevanMaleCharacter] = "A Crevan man.",
-        [Races.CrevanFemaleCharacter] = "A Crevan woman.",
-        [Races.MidnightCrevanMaleCharacter] = "A midnight Crevan man, blue feathered and trimmed in gold.",
-        [Races.MidnightCrevanFemaleCharacter] = "A midnight Crevan woman, blue feathered and trimmed in gold.",
-        [Races.ValkyriCrevanMaleCharacter] = "A valkyri Crevan man, black and violet feathered, sworn to guard the Nest.",
-        [Races.ValkyriCrevanFemaleCharacter] = "A valkyri Crevan woman, black and violet feathered, sworn to guard the Nest.",
-        [Races.CrabmanCharacter] = "A crabman.",
-        [Races.CrabQueenCharacter] = "A crab queen.",
-        [Races.SpidercrabCharacter] = "A spider crab.",
-        [Races.GhostcrabCharacter] = "A ghost crab.",
-        [Races.TieflingMaleCharacter] = "A tiefling man.",
-        [Races.TieflingFemaleCharacter] = "A tiefling woman.",
-        [Races.BatfolkMaleCharacter] = "A Batfolk man.",
-        [Races.BatfolkFemaleCharacter] = "A Batfolk woman.",
-        [Races.WolfkinMaleCharacter] = "A Wolfkin man.",
-        [Races.WolfkinFemaleCharacter] = "A Wolfkin woman.",
-        [Races.BeepbotCharacter] = "A beepbot.",
-        [Races.KatlonCharacter] = "A Kat-Lon.",
-        [Races.ChibotCharacter] = "A chibot.",
-        [Races.CatladyCharacter] = "A cat lady.",
-        [Races.OwlkindMaleCharacter] = "An Owlkind man.",
-        [Races.OwlkindFemaleCharacter] = "An Owlkind woman.",
-        [Races.ShekdomMaleCharacter] = "A Shekdom man.",
-        [Races.ShekdomFemaleCharacter] = "A Shekdom woman.",
-        [Races.VulpanMaleCharacter] = "A Vulpan man.",
-        [Races.VulpanFemaleCharacter] = "A Vulpan woman.",
-        [Races.DuskVulpanMaleCharacter] = "A dusk Vulpan man, black with blue fur.",
-        [Races.DuskVulpanFemaleCharacter] = "A dusk Vulpan woman, black with a blue ruff.",
-        [Races.CheroponMaleCharacter] = "A Cheropon man.",
-        [Races.CheroponFemaleCharacter] = "A Cheropon woman.",
-        [Races.LeviathanMaleCharacter] = "A Leviathan man.",
-        [Races.LeviathanFemaleCharacter] = "A Leviathan woman.",
-        [Races.ScavmenCharacter] = "A Scavman.",
-        [Races.InkolCharacter] = "An Inkol.",
-        [Races.BunnyMaleCharacter] = "A Lagoviera man.",
-        [Races.BunnyFemaleCharacter] = "A Lagoviera woman.",
-        [Races.ScorchBunnyMaleCharacter] = "A Scorchlander Lagoviera man.",
-        [Races.ScorchBunnyFemaleCharacter] = "A Scorchlander Lagoviera woman.",
+        [Races.LeomaMaleCharacter] = ModText.Mark("A Leoma man."),
+        [Races.LeomaFemaleCharacter] = ModText.Mark("A Leoma woman."),
+        [Races.CrevanMaleCharacter] = ModText.Mark("A Crevan man."),
+        [Races.CrevanFemaleCharacter] = ModText.Mark("A Crevan woman."),
+        [Races.MidnightCrevanMaleCharacter] = ModText.Mark("A midnight Crevan man, blue feathered and trimmed in gold."),
+        [Races.MidnightCrevanFemaleCharacter] = ModText.Mark("A midnight Crevan woman, blue feathered and trimmed in gold."),
+        [Races.ValkyriCrevanMaleCharacter] = ModText.Mark("A valkyri Crevan man, black and violet feathered, sworn to guard the Nest."),
+        [Races.ValkyriCrevanFemaleCharacter] = ModText.Mark("A valkyri Crevan woman, black and violet feathered, sworn to guard the Nest."),
+        [Races.CrabmanCharacter] = ModText.Mark("A crabman."),
+        [Races.CrabQueenCharacter] = ModText.Mark("A crab queen."),
+        [Races.SpidercrabCharacter] = ModText.Mark("A spider crab."),
+        [Races.GhostcrabCharacter] = ModText.Mark("A ghost crab."),
+        [Races.TieflingMaleCharacter] = ModText.Mark("A tiefling man."),
+        [Races.TieflingFemaleCharacter] = ModText.Mark("A tiefling woman."),
+        [Races.BatfolkMaleCharacter] = ModText.Mark("A Batfolk man."),
+        [Races.BatfolkFemaleCharacter] = ModText.Mark("A Batfolk woman."),
+        [Races.WolfkinMaleCharacter] = ModText.Mark("A Wolfkin man."),
+        [Races.WolfkinFemaleCharacter] = ModText.Mark("A Wolfkin woman."),
+        [Races.BeepbotCharacter] = ModText.Mark("A beepbot."),
+        [Races.KatlonCharacter] = ModText.Mark("A Kat-Lon."),
+        [Races.ChibotCharacter] = ModText.Mark("A chibot."),
+        [Races.CatladyCharacter] = ModText.Mark("A cat lady."),
+        [Races.OwlkindMaleCharacter] = ModText.Mark("An Owlkind man."),
+        [Races.OwlkindFemaleCharacter] = ModText.Mark("An Owlkind woman."),
+        [Races.ShekdomMaleCharacter] = ModText.Mark("A Shekdom man."),
+        [Races.ShekdomFemaleCharacter] = ModText.Mark("A Shekdom woman."),
+        [Races.VulpanMaleCharacter] = ModText.Mark("A Vulpan man."),
+        [Races.VulpanFemaleCharacter] = ModText.Mark("A Vulpan woman."),
+        [Races.DuskVulpanMaleCharacter] = ModText.Mark("A dusk Vulpan man, black with blue fur."),
+        [Races.DuskVulpanFemaleCharacter] = ModText.Mark("A dusk Vulpan woman, black with a blue ruff."),
+        [Races.CheroponMaleCharacter] = ModText.Mark("A Cheropon man."),
+        [Races.CheroponFemaleCharacter] = ModText.Mark("A Cheropon woman."),
+        [Races.LeviathanMaleCharacter] = ModText.Mark("A Leviathan man."),
+        [Races.LeviathanFemaleCharacter] = ModText.Mark("A Leviathan woman."),
+        [Races.ScavmenCharacter] = ModText.Mark("A Scavman."),
+        [Races.InkolCharacter] = ModText.Mark("An Inkol."),
+        [Races.BunnyMaleCharacter] = ModText.Mark("A Lagoviera man."),
+        [Races.BunnyFemaleCharacter] = ModText.Mark("A Lagoviera woman."),
+        [Races.ScorchBunnyMaleCharacter] = ModText.Mark("A Scorchlander Lagoviera man."),
+        [Races.ScorchBunnyFemaleCharacter] = ModText.Mark("A Scorchlander Lagoviera woman."),
     };
 
     /// <summary>
@@ -458,9 +459,9 @@ static class IntroducerData
             int pick = FirstGroupLine + 2 * index;
             var characters = group.Subraces.SelectMany(s => s.Characters).ToList();
             int[] picks = [.. characters.Select(c => FirstCharacterLine + Number(c)), Decline];
-            yield return Line(pick, Player, [pick + 1], Picks.GetValueOrDefault(group.Id, group.Name + "."),
+            yield return Line(pick, Player, [pick + 1], Picks.GetValueOrDefault(group.Id, ModText.Get(group.Name) + "."),
                 conditions: [(FirstLoadedCondition + index, 1)]);
-            yield return Line(pick + 1, Him, picks, Sayings.GetValueOrDefault(group.Id, "Them? I know a few. Which one?"));
+            yield return Line(pick + 1, Him, picks, Sayings.GetValueOrDefault(group.Id, ModText.Mark("Them? I know a few. Which one?")));
             foreach (var subrace in group.Subraces)
             {
                 foreach (var character in subrace.Characters) yield return CharacterPick(character, subrace);
@@ -490,7 +491,7 @@ static class IntroducerData
         var line = New(Id(number), FcsRecordType.DialogueLine, "DIALOGUE_LINE");
         Chances(line);
         line.Ints["speaker"] = speaker;
-        line.Strings["text0"] = text;
+        line.Strings["text0"] = ModText.Get(text);
         if (next.Length > 0) line.References["lines"] = [.. next.Select(Ref)];
         if (conditions is not null) line.References["conditions"] = [.. conditions.Select(c => new FcsReference(Id(c.Record), c.Value, 0, 0))];
 

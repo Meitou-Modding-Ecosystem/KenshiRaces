@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
@@ -39,7 +40,7 @@ internal static class RaceColours
     /// A colour row on the HAIR tab for each colour, below the hair colour, where the FACE tab's face sliders would push it out of view.
     /// </summary>
     internal static IEnumerable<LookRow> Rows(IReadOnlyList<RaceColour> colours) =>
-        colours.Select(p => LookRow.Colour(EditorTab.Hair, p.Key, p.Caption, p.Default.X, p.Default.Y, p.Default.Z));
+        colours.Select(p => LookRow.Colour(EditorTab.Hair, p.Key, ModText.Get(p.Caption), p.Default.X, p.Default.Y, p.Default.Z));
 
     /// <summary>
     /// A tint over each part whose colour <paramref name="rgb"/> answers (red, green and blue 0..1; null: not set, left as modelled); null when

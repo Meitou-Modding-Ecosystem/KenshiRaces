@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
@@ -40,7 +41,8 @@ public static class RaceOptions
     /// A list on the HAIR tab for each option of the body: its five rows leave it in view, where the FACE tab's face sliders push it below the fold.
     /// </summary>
     internal static IEnumerable<LookRow> Rows(Dictionary<string, Subrace> table, GameRecord race, bool female) =>
-        OptionsOf(table, race, female).Select(o => LookRow.Choice(EditorTab.Hair, o.Key, o.Caption, o.Choices, o.Default));
+        OptionsOf(table, race, female)
+            .Select(o => LookRow.Choice(EditorTab.Hair, o.Key, ModText.Get(o.Caption), [.. o.Choices.Select(ModText.Get)], o.Default));
 
     /// <summary>
     /// The pose weights that show each option's choice on the look (its default without one); null for a body without options.
