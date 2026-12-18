@@ -11,9 +11,9 @@ namespace KenshiRaces.Introductions;
 
 /// <summary>
 /// The race character the introducer has sent for (docs/kenshi-races.md "Getting the races"): its record number, when it sets out (game hours),
-/// and how far it has got.
+/// the faction that asked for it, and how far it has got.
 /// </summary>
-sealed class Introduction(int number, double due)
+sealed class Introduction(int number, double due, string faction = "")
 {
     /// <summary>
     /// The race character's record number (<see cref="IntroducerData.Of"/>).
@@ -24,6 +24,12 @@ sealed class Introduction(int number, double due)
     /// When the friend sets out for the player's outpost, in game hours.
     /// </summary>
     public double Due { get; } = due;
+
+    /// <summary>
+    /// The FACTION record id of the human faction that asked (in a shared game a clan's, not only the host's): the friend goes to its outpost
+    /// and its messages go to it. Empty: the host's (an introduction saved before factions were kept).
+    /// </summary>
+    public string Faction { get; } = faction;
 
     /// <summary>
     /// Whether the friend's platoon is in the world.
@@ -44,8 +50,9 @@ sealed class Introduction(int number, double due)
 /// <summary>
 /// Kenshi Races' world system (docs/kenshi-races.md "Getting the races"): keeps the introducer in Black Scratch's bar (<see cref="Introducer"/>),
 /// runs the introduction he sells (dialogue effect and condition <see cref="IntroducerData.Introduce"/>: three days after the deal the friend sets
-/// out for the player's outpost, waiting until there is one, walks up to it and offers to join with the recruit talk; one at a time), and the
-/// debug menu's race spawns (<see cref="SpawnRaceCommand"/>). Serial steps only.
+/// out for the asking faction's outpost, waiting until there is one, walks up to it and offers to join with the recruit talk; one at a time), and
+/// the debug menu's race spawns (<see cref="SpawnRaceCommand"/>, the host's only: the command is not networked, being a cheat a mod can't check
+/// an admin for). Serial steps only.
 /// </summary>
 sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
 {
@@ -164,9 +171,12 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     {
         if (For(act.World) is not { Pending: null } system || IntroducerData.Of(act.Effect.Value) is not { } character) return;
 
-        system.Pending = new Introduction(act.Effect.Value, act.World.GameHours + DelayHours);
+        var world = act.World;
+        int faction = Asker(world, act.Speaker, act.Target);
+        string id = faction == world.Player.Faction ? "" : system._population?.Data.FactionId(faction) ?? "";
+        system.Pending = new Introduction(act.Effect.Value, world.GameHours + DelayHours, id);
         system._nextTry = 0;
-        act.World.Post(ModText.Format(
+        world.PostAbout(faction, ModText.Format(
             "{1} will send word to a friend of his: a {2}. Expect them at your outpost in three days.",
             ModText.Get(IntroducerData.Name),
             Label(character)));
@@ -201,10 +211,11 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     void SetOut(World world, Introduction introduction)
     {
         var character = IntroducerData.Of(introduction.Number)!;
-        if (Outpost(world) is not { } outpost)
+        int faction = FactionOf(world, introduction);
+        if (Outpost(world, faction) is not { } outpost)
         {
             if (!introduction.ToldWaiting)
-                world.Post(ModText.Format("Marlo's friend, the {1}, is waiting for word of your outpost. Build one and they will come.", Label(character)));
+                world.PostAbout(faction, ModText.Format("Marlo's friend, the {1}, is waiting for word of your outpost. Build one and they will come.", Label(character)));
             introduction.ToldWaiting = true;
             return;
         }
@@ -220,7 +231,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         world.Platoons.Find(id)!.ModTags[_modId] = Tag;
         PopulationSystem.SendPlatoon(world, id, _modId, at);
         introduction.Spawned = true;
-        world.Post(ModText.Format("Marlo's friend, the {1}, is on the road to {2}.", Label(character), outpost.Name));
+        world.PostAbout(faction, ModText.Format("Marlo's friend, the {1}, is on the road to {2}.", Label(character), outpost.Name));
     }
 
     /// <summary>
@@ -229,7 +240,8 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     void Approach(World world, Introduction introduction, int friend)
     {
         _friend = world.Characters.IdOf(friend);
-        if (Outpost(world) is not { } outpost || !Placing.Idle(world, friend, world.Characters.Cold(friend)!)) return;
+        int faction = FactionOf(world, introduction);
+        if (Outpost(world, faction) is not { } outpost || !Placing.Idle(world, friend, world.Characters.Cold(friend)!)) return;
 
         if (Placing.Flat(world.Characters.Next[friend].Position, outpost.Position) > OutpostReach)
         {
@@ -240,7 +252,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         if (introduction.ToldArrived) return;
 
         introduction.ToldArrived = true;
-        world.Post(ModText.Format("Marlo's friend, the {1}, has reached {2}. Talk to them.", Label(IntroducerData.Of(introduction.Number)!), outpost.Name));
+        world.PostAbout(faction, ModText.Format("Marlo's friend, the {1}, has reached {2}. Talk to them.", Label(IntroducerData.Of(introduction.Number)!), outpost.Name));
     }
 
     /// <summary>
@@ -253,7 +265,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         var table = world.Characters;
         bool joined = table.TryResolveNext(_friend, out int s) && table.Cold(s) is { IsPlayer: true };
         string name = Label(IntroducerData.Of(introduction.Number)!);
-        world.Post(joined
+        world.PostAbout(FactionOf(world, introduction), joined
             ? ModText.Format("The {1} Marlo sent has joined you.", name)
             : ModText.Format("The {1} Marlo sent will not be joining you. Marlo can send another.", name));
         Pending = null;
@@ -261,10 +273,32 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     }
 
     /// <summary>
-    /// The player's first outpost; null when they have none.
+    /// The first outpost of the faction at <paramref name="faction"/>; null when it has none (or no faction).
     /// </summary>
-    static PlayerTown? Outpost(World world) =>
-        world.Player.Exists ? world.Buildings.Towns.Where(t => t.Owner == world.Player.Faction).MinBy(t => t.Number) : null;
+    internal static PlayerTown? Outpost(World world, int faction) =>
+        faction >= 0 ? world.Buildings.Towns.Where(t => t.Owner == faction).MinBy(t => t.Number) : null;
+
+    /// <summary>
+    /// The faction an introduction is for, as a position in the faction list: the host's for an empty id, else the asking faction's (-1 when its
+    /// record is gone).
+    /// </summary>
+    int FactionOf(World world, Introduction introduction) =>
+        introduction.Faction.Length == 0 ? world.Player.Faction : _population?.Data.FactionIndex(introduction.Faction) ?? -1;
+
+    /// <summary>
+    /// The human faction that asked Marlo: the played faction of whichever of the two speakers a human plays (the first one's when both are),
+    /// else the host's.
+    /// </summary>
+    internal static int Asker(World world, CharacterId a, CharacterId b) =>
+        PlayedFaction(world, a) is >= 0 and var f ? f : PlayedFaction(world, b) is >= 0 and var g ? g : world.Player.Faction;
+
+    /// <summary>
+    /// The faction of a character a human plays (the host's or a clan's), else -1.
+    /// </summary>
+    static int PlayedFaction(World world, CharacterId character) =>
+        world.Characters.TryResolveNext(character, out int slot) && world.Characters.Cold(slot) is { } c && world.Players.Of(c.Faction) is not null
+            ? c.Faction
+            : -1;
 
     /// <summary>
     /// A race character as the player reads it: "crab queen", "Leoma woman".
@@ -298,23 +332,29 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         if (_population is null || IntroducerData.Of(command.Number) is not { } character) return;
 
         var at = new Vector2(command.At.X, command.At.Z);
-        bool done = command.Hostile ? SpawnHostile(world, character, at) : SpawnToEdit(world, character, at, command.Selected);
+        bool done = command.Hostile ? SpawnHostile(world, character, at) : SpawnToEdit(world, character, at, command);
         if (!done) world.Post(ModText.Format("Kenshi Races: could not spawn a {1} there (pick a walkable spot near your squad).", Label(character)));
     }
 
     /// <summary>
-    /// A race character joining a player squad, given a <see cref="SpawnCoat"/> and handed to the character editor; false when it could not be
-    /// placed.
+    /// A race character joining a player squad, given a <see cref="SpawnCoat"/> and handed to the character editor of the seat that asked when
+    /// that is the host's (<see cref="OffersEditor"/>); false when it could not be placed.
     /// </summary>
-    bool SpawnToEdit(World world, RaceCharacter character, Vector2 at, IReadOnlyList<CharacterId> selected)
+    bool SpawnToEdit(World world, RaceCharacter character, Vector2 at, SpawnRaceCommand command)
     {
-        var id = SpawnRecruit(world, character, at, selected);
+        var id = SpawnRecruit(world, character, at, command.Selected);
         if (id.IsNone) return false;
 
         world.Commands.Enqueue(Coat(world, id));
-        _editor.Offer([id]);
+        if (OffersEditor(command)) _editor.Offer([id]);
         return true;
     }
+
+    /// <summary>
+    /// Whether a debug spawn opens the editor here: only for the host's seat (0), whose screen the frame's interface is; another seat's editor
+    /// can't be opened from the host.
+    /// </summary>
+    internal static bool OffersEditor(SimCommand command) => command.Seat == 0;
 
     /// <summary>
     /// A race character in a player squad.
@@ -324,7 +364,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         var table = world.Characters;
         int squad = selected
             .Select(id => table.TryResolveNext(id, out int s) ? table.Cold(s) : null)
-            .FirstOrDefault(c => c is { IsPlayer: true })?.SquadId
+            .FirstOrDefault(c => c is { IsPlayer: true } && c.Faction == world.Player.Faction)?.SquadId
             ?? SquadManagement.PlayerSquads(world).FirstOrDefault()?.Id
             ?? -1;
         return _population!.SpawnIntoPlayerSquad(world, squad, character.Id, at);
@@ -385,7 +425,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     /// <summary>
     /// The save format's version.
     /// </summary>
-    const byte Version = 1;
+    const byte Version = 2;
 
     /// <summary>
     /// Writes the introduction on its way.
@@ -402,22 +442,23 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         w.Write(p.Spawned);
         w.Write(p.ToldWaiting);
         w.Write(p.ToldArrived);
+        w.Write(p.Faction);
     }
 
     /// <summary>
-    /// Reads the introduction on its way (a newer version's data is ignored).
+    /// Reads the introduction on its way: version 1 has no faction (the host's); a newer version's data is ignored.
     /// </summary>
     public void Read(Stream stream)
     {
         using var r = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);
-        if (r.ReadByte() != Version || !r.ReadBoolean()) return;
+        byte version = r.ReadByte();
+        if (version is < 1 or > Version || !r.ReadBoolean()) return;
 
-        Pending = new Introduction(r.ReadInt32(), r.ReadDouble())
-        {
-            Spawned = r.ReadBoolean(),
-            ToldWaiting = r.ReadBoolean(),
-            ToldArrived = r.ReadBoolean(),
-        };
+        int number = r.ReadInt32();
+        double due = r.ReadDouble();
+        bool spawned = r.ReadBoolean(), toldWaiting = r.ReadBoolean(), toldArrived = r.ReadBoolean();
+        string faction = version >= 2 ? r.ReadString() : "";
+        Pending = new Introduction(number, due, faction) { Spawned = spawned, ToldWaiting = toldWaiting, ToldArrived = toldArrived };
     }
 
     /// <summary>
@@ -433,6 +474,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         hasher.Add(p.Spawned);
         hasher.Add(p.ToldWaiting);
         hasher.Add(p.ToldArrived);
+        hasher.Add(Rng.StableHash(p.Faction));
     }
 
     #endregion

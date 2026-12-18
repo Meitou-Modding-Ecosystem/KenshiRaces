@@ -1,8 +1,8 @@
 {
   "id": "kenshi.races",
-  "version": "0.24.20",
+  "version": "0.24.21",
   "apiVersion": 3,
-  "gameVersion": ">=0.27.0",
+  "gameVersion": ">=0.28.0",
   "assemblies": [
     "KenshiRaces.dll"
   ],
