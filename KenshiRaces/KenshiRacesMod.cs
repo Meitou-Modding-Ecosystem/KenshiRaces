@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using GutenStructure.WhatsNew;
 using KenshiRaces.Introductions;
 using KenshiRaces.LoadCheck;
@@ -34,6 +35,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
 
     public void Initialize(ModContext c)
     {
+        ModText.Register(c);
         var settings = new KenshiRacesSettings();
         HatParts.ShowLoaded(c, settings);
         WhatsNewWindow.Add(c, c.AddSettings(settings));
@@ -65,7 +67,7 @@ public sealed class KenshiRacesMod : IMod, IModDataPhase
         if (Races.All.Any(s => c.Data.Find(s.RaceId) is not null)) return;
 
         c.LogError(WarningText.NoPacks);
-        warning.Show([WarningText.NoPacks]);
+        warning.Show([ModText.Get(WarningText.NoPacks)]);
     }
 
     /// <summary>

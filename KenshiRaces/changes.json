@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.24.21",
+    "lines": [
+      "In a shared game, the friend Marlo sends now goes to the outpost of the player who asked, and the news about them goes to that player."
+    ]
+  },
+  {
+    "version": "0.24.20",
+    "lines": [
+      "Kenshi Races now speaks every language Kenshi does. Race lore, Marlo's talk, race names, settings and warnings are translated."
+    ]
+  },
+  {
     "version": "0.24.19",
     "lines": [
       "Hats and helmets now hide the Wolfkin and Batfolk ears, the Tiefling horns and the Lagoviera ears, and the Lagoviera may now wear any head gear.",

@@ -363,16 +363,18 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   actions `270-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
   number is the `tag` is in the data; actions `240-` on, one per subrace); each character choice needs 10,000 cats (DC 2) and no introduction on its way (condition 5000), pays him (DA 8) and
   orders it (effect 5000, value = the character's record number). Three game days later the friend's platoon (squad `300 + number`, added by
-  the character's pack, the character alone, Drifters) is added 300 to 500 units from the player's first outpost and sent there; with no outpost the player is told
-  once and it waits until there is one. Loaded, it walks to the outpost's centre and offers to join with the [recruit talk](#recruiting).
-  The introduction ends when the friend joins, dies or leaves the world; until then Marlo refuses another. Messages tell the player each step.
+  the character's pack, the character alone, Drifters) is added 300 to 500 units from the asking faction's first outpost and sent there (in a shared game the faction of whichever
+  speaker a human plays, a clan's as well as the host's); with no outpost that faction is told once and it waits until there is one. Loaded, it walks to the outpost's centre and offers to join with the [recruit talk](#recruiting).
+  The introduction ends when the friend joins, dies or leaves the world; until then Marlo refuses another. Messages tell the asking faction each step. One introduction at a time for the whole world.
 - **F10 Kenshi Races: spawn race**: the field takes a character's or subrace's name from the [table](#races) (`crabman`, `leomafemale`,
   `leoma female`) and `join` (default: into the selected character's squad, else the first player squad) or `hostile` (alone, as a Dust
   Bandit, `200-gamedata.base`, held where it stands); it spawns at the camera target. A joining character puts on a Standard (quality 40)
-  Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept).
+  Dustcoat (`3061-gamedata.base`) to show the clothing's fit, and the character editor opens on it as a recruit's edit (race and gender kept). The row is the host's
+  only: its command is not networked (a cheat, and a mod's command can't tell an admin's seat), and the editor opens only for seat 0.
   A character whose pack is not loaded has no record, so the row names the pack to enable instead of spawning; its help (an empty or
   unknown field) lists only the loaded races.
-- The pending introduction is saved in the mod's save data (system `introductions`).
+- The pending introduction is saved in the mod's save data (system `introductions`, version 2 adds the asking faction's FACTION id;
+  version 1 reads as the host's).
 
 ## Testing in game
 
@@ -395,3 +397,10 @@ hands still poke through tight armour and gloves.
 Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
 docs/whats-new.md) lists each release since from `KenshiRaces/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
 the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top. The core package (`kenshi.races`) shows it for every pack: its list names changes in the race packs too.
+
+## Languages
+
+The mod's text is in every language Kenshi ships (GutenStructure docs/translations.md): `KenshiRaces/Locale/<code>.json` holds one catalogue per
+language, embedded in the assembly. `ModText.Register` gives it to the engine for the settings and other engine-drawn texts; other texts go
+through `ModText.Get`/`Format` where the mod makes them. A new or changed text needs its line in all nine catalogues (the shared tests check).
+

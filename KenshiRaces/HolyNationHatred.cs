@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data.Fcs;
 using Meitou.Modding;
 
@@ -38,13 +39,13 @@ static class HolyNationHatred
     /// </summary>
     static readonly string[] Shouts =
     [
-        "Abomination!",
-        "A beast walks among us!",
-        "Unclean creature! Okran's fire will cleanse you!",
-        "Foul beast! You'll burn for this!",
-        "Narko's spawn, here in the light!",
-        "I see you, monster! Okran sees you too!",
-        "Burn the animal! Burn it!",
+        ModText.Mark("Abomination!"),
+        ModText.Mark("A beast walks among us!"),
+        ModText.Mark("Unclean creature! Okran's fire will cleanse you!"),
+        ModText.Mark("Foul beast! You'll burn for this!"),
+        ModText.Mark("Narko's spawn, here in the light!"),
+        ModText.Mark("I see you, monster! Okran sees you too!"),
+        ModText.Mark("Burn the animal! Burn it!"),
     ];
 
     /// <summary>
@@ -89,7 +90,7 @@ static class HolyNationHatred
         line.Ints["score bonus"] = ScoreBonus;
         line.Ints["speaker"] = 0;
         line.Ints["target is type"] = 0;
-        foreach (var (i, text) in Shouts.Index()) line.Strings[$"text{i}"] = text;
+        foreach (var (i, text) in Shouts.Index()) line.Strings[$"text{i}"] = ModText.Get(text);
 
         line.References["target race"] = targets;
         line.References["effects"] = [new FcsReference(Attack, 0, 0, 0)];
