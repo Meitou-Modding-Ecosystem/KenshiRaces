@@ -1,4 +1,5 @@
 using System.Numerics;
+using Meitou.Data.Gameplay;
 using Meitou.Data.World;
 using Meitou.Simulation;
 using Meitou.Simulation.Factions;
@@ -14,9 +15,16 @@ namespace KenshiRaces.Introductions;
 sealed class Introducer(PopulationSystem population, string modId, Action<string> log)
 {
     /// <summary>
-    /// Black Scratch's TOWN record and the SQUAD_TEMPLATE of its bar's residents ("Adventurer Waystation Bar"), whose home is the bar.
+    /// Black Scratch's TOWN record, the SQUAD_TEMPLATE of its bar's residents ("Adventurer Waystation Bar"), whose home is the bar, and that
+    /// template's leader, the barman. A mod may give the town other bar residents with the same barman (Universal Wasteland Expansion swaps in
+    /// "Adventurer Waystation Bar (BS)", <c>5030376-Universal Wasteland Expansion.mod</c>).
     /// </summary>
-    public const string Town = "55656-rebirth.mod", BarResidents = "44856-rebirth.mod";
+    public const string Town = "55656-rebirth.mod", BarResidents = "44856-rebirth.mod", Barman = "44860-rebirth.mod";
+
+    /// <summary>
+    /// The editor's BuildingDesignation BD_BAR on a SQUAD_TEMPLATE.
+    /// </summary>
+    const int DesignationBar = 3;
 
     /// <summary>
     /// The tag that finds his platoon again after a load (<see cref="Platoon.ModTags"/>).
@@ -59,13 +67,20 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
     bool _toldFailed;
 
     /// <summary>
-    /// One check: places him while the bar is loaded and his platoon is not in the world yet, and keeps his loaded self at the bar.
+    /// Whether finding no bar in a loaded Black Scratch was logged (once).
+    /// </summary>
+    bool _toldNoBar;
+
+    /// <summary>
+    /// One check: places him while the bar is loaded and his platoon is not in the world yet, and keeps his loaded self at the bar (also after a
+    /// load, when his platoon is found by its tag).
     /// </summary>
     public void Run(World world)
     {
         var platoon = world.Platoons.FindByTag(modId, Tag);
-        if (platoon is null && Spot(world) is { } spot) platoon = Spawn(world, spot);
-        if (platoon is null || _spot is not { } at) return;
+        var spot = Spot(world);
+        if (platoon is null && spot is { } free) platoon = Spawn(world, free);
+        if (platoon is null || spot is not { } at) return;
 
         PopulationSystem.HoldPlatoon(world, platoon.Id, modId, true);
         if (platoon.SquadId < 0 || world.Squads.Find(platoon.SquadId) is not { } squad || Placing.Member(world, squad) is not { } him) return;
@@ -74,14 +89,19 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
     }
 
     /// <summary>
-    /// His spot: the bar's first general node, else its first bar node, else its origin; null while Black Scratch, its bar or the bar's doors are
-    /// not in the world.
+    /// His spot: the bar's first general node, else its first bar node, else its origin; null while Black Scratch or a bar with doors is not in the
+    /// world.
     /// </summary>
     Vector3? Spot(World world)
     {
         if (_spot is not null) return _spot;
-        if (population.Data.Sites.FirstOrDefault(s => s.Record.Id == Town) is not { } site || Bar(world, site) is not { } bar) return null;
-        if (!world.Fixtures.DoorsByBuilding[bar.Key].Any()) return null;
+        if (population.Data.Sites.FirstOrDefault(s => s.Record.Id == Town) is not { } site || site.Buildings.Count == 0) return null;
+        if (Bar(world, site) is not { } bar)
+        {
+            if (!_toldNoBar) log("kenshi races: Black Scratch has no bar with doors for the introducer yet; looking again while it is loaded");
+            _toldNoBar = true;
+            return null;
+        }
 
         var node = bar.Of(HomeSpotKind.General).Concat(bar.Of(HomeSpotKind.Bar)).Select(s => (HomeSpot?)s).FirstOrDefault();
         _site = site;
@@ -90,11 +110,36 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
     }
 
     /// <summary>
-    /// The building the bar's residents live in, else the town's first bar.
+    /// The town's bar with doors that best fits (<see cref="BarRank"/>), the first in the town's order among equals; null when none fits.
     /// </summary>
-    static TownBuilding? Bar(World world, TownSite site) =>
-        site.Buildings.FirstOrDefault(b => world.Fixtures.ResidentsTemplate(b) == BarResidents)
-        ?? site.Buildings.FirstOrDefault(b => b.IsBar);
+    TownBuilding? Bar(World world, TownSite site) =>
+        site.Buildings
+            .Select(b => (Building: b, Rank: BarRank(world.Fixtures.ResidentsTemplate(b), b.IsBar)))
+            .Where(x => x.Rank >= 0 && world.Fixtures.DoorsByBuilding[x.Building.Key].Any())
+            .OrderBy(x => x.Rank)
+            .Select(x => (TownBuilding?)x.Building)
+            .FirstOrDefault();
+
+    /// <summary>
+    /// How well a building whose residents are <paramref name="template"/> fits as his bar, from the data: see <see cref="Rank"/>.
+    /// </summary>
+    int BarRank(string template, bool isBar)
+    {
+        var record = template.Length == 0 ? null : population.Data.Db.Find(template);
+        var squad = record is null ? null : SquadTemplate.From(record);
+        return Rank(template, squad?.Leader?.Id, squad?.BuildingDesignation ?? 0, isBar);
+    }
+
+    /// <summary>
+    /// How well a building fits as his bar, lower first: 0 the waystation bar's residents, 1 other residents led by its barman (a mod's
+    /// replacement), 2 other bar residents (BuildingDesignation BD_BAR), 3 any other building with a bar; -1 not a bar.
+    /// </summary>
+    internal static int Rank(string template, string? leader, int designation, bool isBar) =>
+        template == BarResidents ? 0
+        : leader == Barman ? 1
+        : designation == DesignationBar ? 2
+        : isBar ? 3
+        : -1;
 
     /// <summary>
     /// Adds his platoon at his spot, tagged; null when that fails, tried again an hour later.

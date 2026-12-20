@@ -163,6 +163,27 @@ public sealed class IntroductionTests
 
     #endregion
 
+    #region Bar
+
+    [Fact]
+    public void The_waystation_bar_comes_first_then_a_mods_bar_with_its_barman_then_other_bars()
+    {
+        int waystation = Introducer.Rank(Introducer.BarResidents, Introducer.Barman, 3, true);
+        int replaced = Introducer.Rank("5030376-Universal Wasteland Expansion.mod", Introducer.Barman, 3, true);
+        int otherBar = Introducer.Rank("1534422-rebirth.mod", "9-test.mod", 3, false);
+        int counterOnly = Introducer.Rank("9-test.mod", null, 0, true);
+
+        Assert.Equal([0, 1, 2, 3], [waystation, replaced, otherBar, counterOnly]);
+    }
+
+    [Theory]
+    [InlineData("", null, 0)]
+    [InlineData("2759027-Minor Factions Expansion.mod", "9-test.mod", 7)]
+    public void A_building_without_a_bar_is_never_his_bar(string template, string? leader, int designation) =>
+        Assert.Equal(-1, Introducer.Rank(template, leader, designation, false));
+
+    #endregion
+
     #region Game
 
     [Fact]
