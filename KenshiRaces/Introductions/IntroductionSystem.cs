@@ -95,6 +95,16 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     readonly Introducer? _introducer;
 
     /// <summary>
+    /// What Marlo and the Beastmaster say about each other.
+    /// </summary>
+    readonly Chatter _chatter = new();
+
+    /// <summary>
+    /// Whether Husbandry is loaded; null until the first check.
+    /// </summary>
+    bool? _husbandry;
+
+    /// <summary>
     /// The system of a world; null when it has none (Kenshi Races not running in it, or before its first tick).
     /// </summary>
     public static IntroductionSystem? For(World world) => ByWorld.TryGetValue(world, out var system) ? system : null;
@@ -116,6 +126,8 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
         if (_population is null || world.Tick % CheckTicks != 0) return;
 
         _introducer!.Run(world);
+        bool mourn = _introducer.Home == IntroducerHome.Mourn, walking = _introducer.Stroll.Now != MournStroll.Phase.None;
+        _chatter.Run(world, _introducer.Him, mourn, _husbandry ??= HusbandryLink.Loaded(_population.Data.Db), walking);
         if (Pending is { } introduction) Advance(world, introduction);
     }
 
@@ -425,15 +437,16 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     /// <summary>
     /// The save format's version.
     /// </summary>
-    const byte Version = 2;
+    const byte Version = 3;
 
     /// <summary>
-    /// Writes the introduction on its way.
+    /// Writes where the introducer lives and the introduction on its way.
     /// </summary>
     public void Write(Stream stream)
     {
         using var w = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true);
         w.Write(Version);
+        w.Write((byte)(_introducer?.Home ?? IntroducerHome.BlackScratch));
         w.Write(Pending is not null);
         if (Pending is not { } p) return;
 
@@ -446,13 +459,18 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     }
 
     /// <summary>
-    /// Reads the introduction on its way: version 1 has no faction (the host's); a newer version's data is ignored.
+    /// Reads where the introducer lives and the introduction on its way: version 1 has no faction (the host's), versions 1 and 2 no home (Black
+    /// Scratch); a newer version's data is ignored.
     /// </summary>
     public void Read(Stream stream)
     {
         using var r = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);
         byte version = r.ReadByte();
-        if (version is < 1 or > Version || !r.ReadBoolean()) return;
+        if (version is < 1 or > Version) return;
+
+        var home = version >= 3 ? (IntroducerHome)r.ReadByte() : IntroducerHome.BlackScratch;
+        if (_introducer is not null) _introducer.Home = home;
+        if (!r.ReadBoolean()) return;
 
         int number = r.ReadInt32();
         double due = r.ReadDouble();
@@ -462,10 +480,17 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     }
 
     /// <summary>
-    /// Adds the introduction on its way to the state hash.
+    /// Adds where the introducer lives, his walk and the introduction on its way to the state hash.
     /// </summary>
     public void Hash(ref StateHasher hasher)
     {
+        if (_introducer is { } introducer)
+        {
+            hasher.Add((int)introducer.Home);
+            hasher.Add((int)introducer.Stroll.Now);
+            hasher.Add(introducer.Stroll.Walks);
+        }
+
         hasher.Add(Pending is not null);
         if (Pending is not { } p) return;
 
