@@ -71,7 +71,7 @@ public static class HumanImport
     static void WritePartMap(string kenshiFolder, HumanRig rig, string path, IReadOnlyList<Attachment> parts)
     {
         var human = Rgba.Decode(File.ReadAllBytes(KenshiSkeleton.GameFile(kenshiFolder, rig.Mask)));
-        var hat = new Rgba(1, 1, (0xFF, 0xFF, 0x00, 0xFF));
+        var hat = new Rgba(1, 1, (0x00, 0x80, 0x80, 0xFF));
         var tiles = parts.Select(p => p.Spec.Bones.Contains("Bip01 Head") ? hat : null).ToList();
         if (tiles.Any(t => t is not null))
             File.WriteAllBytes(PartMap.BarePath(path), PartMap.Png(BodyTextures.Atlas(AtlasLayout.Strip, human.Height, human, [], default)));
