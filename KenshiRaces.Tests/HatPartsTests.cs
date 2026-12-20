@@ -24,6 +24,13 @@ public sealed class HatPartsTests
     }
 
     [Fact]
+    public void Hats_hide_teal_and_leave_the_editors_yellow_to_other_races()
+    {
+        Assert.Equal(0x200, HatParts.Bit);
+        Assert.Equal(0, HatParts.HatEdits(RaceRecordsTests.Load([RaceRecordsTests.Armour("h1-test.mod", "Rattan Hat", 3)])).Single().HideParts & 0x10);
+    }
+
+    [Fact]
     public void Every_body_with_head_parts_has_a_setting()
     {
         var switched = HatParts.Switches().SelectMany(s => s.Group.Subraces).ToHashSet();

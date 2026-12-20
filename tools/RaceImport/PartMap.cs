@@ -56,7 +56,7 @@ public static class PartMap
     /// The part of parts worn on the head (ears, horns): a colour the game's own bodies leave unused, which Kenshi Races adds to every hat's
     /// <c>hide parts</c> (docs/kenshi-races.md "Head parts under hats"), so a hat hides them.
     /// </summary>
-    public const uint HatPart = 0xFFFF00;
+    public const uint HatPart = 0x008080;
 
     /// <summary>
     /// The path of a body's part map with its head parts in no part (docs/kenshi-races.md "Head parts under hats"): <c>&lt;stem&gt;_parts_bare.png</c>

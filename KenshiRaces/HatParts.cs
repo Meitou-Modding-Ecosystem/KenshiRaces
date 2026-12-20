@@ -14,9 +14,10 @@ namespace KenshiRaces;
 internal static class HatParts
 {
     /// <summary>
-    /// The <c>hide parts</c> bit of the part map's yellow (0xFFFF00), which the game's own part maps leave unused.
+    /// The <c>hide parts</c> bit of the part map's teal (0x008080): read by the game but not among the editor's part-map colours, so no other
+    /// race paints it. Yellow (0x10), used before, is an editor colour other races paint, which every hat then hid (issue 235).
     /// </summary>
-    public const int Bit = 0x10;
+    public const int Bit = 0x200;
 
     /// <summary>
     /// The FCS ARMOUR slot of head gear.
