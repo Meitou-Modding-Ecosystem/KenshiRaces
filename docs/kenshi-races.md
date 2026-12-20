@@ -361,6 +361,18 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
   (BuildingDesignation 3), else any building with a bar. Once the town's zone is loaded the mod adds his platoon at the bar's first general
   node (else bar node), holds it in its name (saved, so he is added once), and, also after a load, walks him back whenever he stands idle away
   from it. It logs once when the loaded town has no such bar.
+- **Mourn instead**: when Black Scratch can't hold him (no Black Scratch site, the town is ruins, its residents have no bar template, or
+  the loaded town has no bar with doors for one game hour), he lives in Mourn's town square (TOWN `963-gamedata.base`) for good: walkable
+  ground nearest the town centre at street level (the median of its buildings' lowest doors). A platoon he left in Black Scratch is removed
+  while off screen. The home is saved (system `introductions` version 3); versions 1 and 2 read as Black Scratch.
+- **Marlo and the Beastmaster** (with Husbandry, found by its CHARACTER `3-Husbandry.mod` and platoon tag `husbandry.beastmaster`; no
+  assembly reference): while Marlo lives in Mourn, every 6 to 12 game hours he walks to the Beastmaster's bar, and the two walk to the
+  square and back, talking about their crabs (`CrabTalk.Walks`, a different talk each walk, never sure whether the other means a crab or a
+  Crabfolk). The Beastmaster's platoon carries Husbandry's `husbandry.away` tag under `kenshi.races` meanwhile, so Husbandry's keeper lets
+  him go (Husbandry 0.11.38; it drops the tag itself after 3 hours). A walk ends after 2.5 game hours, or when either fights or is down.
+- **Barks about each other**: with Husbandry loaded, Marlo or the Beastmaster says a line about the other when idle with a player character
+  within 60 units, at most every 1.5 game hours each; lines about missing the other while Marlo is in Black Scratch, lines about the walks
+  while he is in Mourn. Speech is shown and logged only, never saved.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
   race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
   actions `270-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
@@ -386,7 +398,7 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
    hostile` spawns a hostile one); the console's `spawn leomafemale` also works (talk to recruit).
 3. F10 **Kenshi Races: races** lists every fitted race loaded (the packs' and dependents').
 4. New game: the editor's race arrows reach Leoma, Crevan and Crabfolk.
-5. Black Scratch's bar: Marlo sells an introduction for 10,000 cats; it arrives at your outpost three game days later.
+5. Black Scratch's bar (Mourn's town square when Black Scratch can't hold him): Marlo sells an introduction for 10,000 cats; it arrives at your outpost three game days later.
 
 ## Clothing
 
