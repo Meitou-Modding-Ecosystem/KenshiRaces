@@ -386,10 +386,11 @@ public sealed class BodyFileTests
         var bare = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts_bare.png")));
 
         Assert.Equal((parts.Width, parts.Height), (bare.Width, bare.Height));
-        Assert.True(Count(parts, Yellow) > 1000, "the head parts are painted yellow");
-        Assert.Equal(0, Count(bare, Yellow));
+        Assert.True(Count(parts, Teal) > 1000, "the head parts are painted teal");
+        Assert.Equal(0, Count(bare, Teal));
+        Assert.Equal(0, Count(parts, Yellow));
         for (int i = 0; i < parts.Pixels.Length; i += 4)
-            if (!Yellow(parts.Pixels, i)) Assert.True(parts.Pixels.AsSpan(i, 4).SequenceEqual(bare.Pixels.AsSpan(i, 4)), $"texel {i / 4} differs");
+            if (!Teal(parts.Pixels, i)) Assert.True(parts.Pixels.AsSpan(i, 4).SequenceEqual(bare.Pixels.AsSpan(i, 4)), $"texel {i / 4} differs");
     }
 
     [Fact]
@@ -400,7 +401,13 @@ public sealed class BodyFileTests
     }
 
     /// <summary>
-    /// Whether the texel at byte <paramref name="i"/> is the part map's yellow (0xFFFF00), the colour of <see cref="HatParts.Bit"/>.
+    /// Whether the texel at byte <paramref name="i"/> is the part map's teal (0x008080), the colour of <see cref="HatParts.Bit"/>.
+    /// </summary>
+    static bool Teal(byte[] pixels, int i) => pixels[i] == 0 && pixels[i + 1] == 128 && pixels[i + 2] == 128;
+
+    /// <summary>
+    /// Whether the texel at byte <paramref name="i"/> is the part map's yellow (0xFFFF00), an editor colour other races paint, which hats
+    /// leave alone.
     /// </summary>
     static bool Yellow(byte[] pixels, int i) => pixels[i] == 255 && pixels[i + 1] == 255 && pixels[i + 2] == 0;
 

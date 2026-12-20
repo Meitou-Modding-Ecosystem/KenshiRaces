@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.24.22",
+    "lines": [
+      "Hats no longer hide parts of other races, such as Hiver eyes. Only the ears and horns of Kenshi Races races go under a hat."
+    ]
+  },
+  {
     "version": "0.24.21",
     "lines": [
       "In a shared game, the friend Marlo sends now goes to the outpost of the player who asked, and the news about them goes to that player."

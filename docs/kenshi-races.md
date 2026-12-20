@@ -195,10 +195,11 @@ top right of the human body's strip (centre 0.9, 0.125, radius 0.09).
 ## Head parts under hats
 
 Parts on the head (the Wolfkin's and Batfolk's wolf ears, the tieflings' horns, the Lagoviera's ears; `RaceBody.HeadParts`, internal) are
-painted in the part map's yellow (0xFFFF00, `hide parts` bit 0x10, `HatParts.Bit`), which no game item hides ([race
+painted in the part map's teal (0x008080, `hide parts` bit 0x200, `HatParts.Bit`), which no game item hides and the editor's
+part-map colours leave out, so no other race paints it (yellow, 0x10, used before, made every hat hide other races' yellow parts) ([race
 import](race-import.md#part-map)). Kenshi Races' late data pass sets that bit in every hat's `hide parts` (ARMOUR `slot` 3, any mod's), so a
 worn hat hides them. Each race has a setting under Head gear, on by default and shown while its pack is loaded. Records can't change after
-the data phase, so off draws the race's body with `<stem>_parts_bare.png`, the map without the yellow (a look extras `LookBody`, MeitouClient
+the data phase, so off draws the race's body with `<stem>_parts_bare.png`, the map without the teal (a look extras `LookBody`, MeitouClient
 docs/modding.md "Look extras", Meitou 0.27.0): the parts show through hats, and the body loses the strong and skinny normal maps (a game body's
 build) while it is off. On, the race's head gear limit (`HatsOnly`) is lifted. A change applies when a look is next built (gear, a load).
 
