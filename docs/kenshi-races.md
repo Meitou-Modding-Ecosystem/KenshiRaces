@@ -355,10 +355,12 @@ action 18 (join squad) adds the character to the player's squad.
 Kenshi Races stays a framework: one NPC sells introductions, and the debug menu spawns the races. Code in `KenshiRaces/Introductions/`.
 
 - **Marlo the Far-Walker** (CHARACTER `200-`, squad `201-`, talk `202-`): a Drifter Greenlander in Armoured Rags (`2307-clothes_v1.mod`) and
-  an Ashland Hat (`55393-rebirth.mod`), of the Drifters (`51707-rebirth.mod`), in the bar of Black Scratch (TOWN `55656-rebirth.mod`; the bar
-  is the home of its "Adventurer Waystation Bar" residents, `44856-rebirth.mod`, else its first bar). Once the town's zone is loaded the mod
-  adds his platoon at the bar's first general node (else bar node), holds it in its name (saved, so he is added once) and walks him back
-  whenever he stands idle away from it.
+  an Ashland Hat (`55393-rebirth.mod`), of the Drifters (`51707-rebirth.mod`), in the bar of Black Scratch (TOWN `55656-rebirth.mod`). The
+  bar is the building with doors whose residents fit best: the "Adventurer Waystation Bar" (`44856-rebirth.mod`), else residents led by its
+  barman `44860-rebirth.mod` (Universal Wasteland Expansion replaces the bar's residents with its own `5030376-`), else bar residents
+  (BuildingDesignation 3), else any building with a bar. Once the town's zone is loaded the mod adds his platoon at the bar's first general
+  node (else bar node), holds it in its name (saved, so he is added once), and, also after a load, walks him back whenever he stands idle away
+  from it. It logs once when the loaded town has no such bar.
 - **Introduction**: he tells of his travels beyond the maps and the friends he made there. "Introduce me to one of your friends." leads to a
   race (only those with a subrace loaded: condition 5001, true while a subrace of the race at index `tag` of `Races.Groups` is in the data;
   actions `270-` on, one per race), then a character (only those whose subrace is loaded: condition 5002, true while the RACE whose record
