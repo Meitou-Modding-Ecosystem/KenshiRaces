@@ -259,7 +259,7 @@ jackets, skin suits and Crab Armour 7; Holy Servant Rags, Monk Pants and hoods 0
 **Observed** (`FemaleMask_Default.png` at `human_female.mesh` uvs): red the bust (1,102 vertices), white the upper-arm bands (560), green the
 belly (250).
 
-With `human`, each head part's tile of the strip is painted yellow the same way, and `_parts_bare.png` is the map before it.
+With `human`, each head part's tile of the strip is painted teal the same way, and `_parts_bare.png` is the map before it.
 
 ## Hands
 
@@ -371,7 +371,7 @@ another way on another race):
 
 A double-sided material's triangles are doubled facing back (the game culls back faces). The part's vertices are no body part in the
 [part map](#part-map) (clothing never hides them), except a part on `Bip01 Head` (ears, horns): its vertices that `Bip01 Head` carries most
-are painted yellow (0xFFFF00, `hide parts` bit 0x10), which Kenshi Races sets on every hat (kenshi-races.md
+are painted teal (0x008080, `hide parts` bit 0x200), which Kenshi Races sets on every hat (kenshi-races.md
 [head parts under hats](kenshi-races.md#head-parts-under-hats)), and the map without them is written beside it as `_parts_bare.png`. They have
 no source vertex (-1, like the head's). The body texture becomes an atlas
 twice as wide ([Textures](#textures)): the body's uvs (not the head's) move into its left half, each part's into a 1024² tile of the right
