@@ -354,12 +354,12 @@ action 18 (join squad) adds the character to the player's squad.
 
 Kenshi Races stays a framework: one NPC sells introductions, and the debug menu spawns the races. Code in `KenshiRaces/Introductions/`.
 
-- **Marlo the Far-Walker** (CHARACTER `200-`, squad `201-`, talk `202-`): a Drifter Greenlander in Armoured Rags (`2307-clothes_v1.mod`) and
+- **Marlo the Far-Walker** (CHARACTER `200-`, not `named` so he keeps the record's name; the mod renames a random-named Marlo of an older save; squad `201-`, talk `202-`): a Drifter Greenlander in Armoured Rags (`2307-clothes_v1.mod`) and
   an Ashland Hat (`55393-rebirth.mod`), of the Drifters (`51707-rebirth.mod`), in the bar of Black Scratch (TOWN `55656-rebirth.mod`). The
   bar is the building with doors whose residents fit best: the "Adventurer Waystation Bar" (`44856-rebirth.mod`), else residents led by its
   barman `44860-rebirth.mod` (Universal Wasteland Expansion replaces the bar's residents with its own `5030376-`), else bar residents
   (BuildingDesignation 3), else any building with a bar. Once the town's zone is loaded the mod adds his platoon at the bar's first general
-  node (else bar node), holds it in its name (saved, so he is added once), and, also after a load, walks him back whenever he stands idle away
+  node (else bar node, other node, furniture, bed, and only with none of them the bar's origin, its doorway), holds it in its name (saved, so he is added once), and, also after a load, walks him back whenever he stands idle away
   from it. It logs once when the loaded town has no such bar.
 - **Mourn instead**: when Black Scratch can't hold him (no Black Scratch site, the town is ruins, its residents have no bar template, or
   the loaded town has no bar with doors for one game hour), he lives in Mourn's town square (TOWN `963-gamedata.base`) for good: walkable

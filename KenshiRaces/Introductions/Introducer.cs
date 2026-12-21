@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data.Gameplay;
 using Meitou.Data.World;
 using Meitou.Simulation;
@@ -213,6 +214,7 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
         if (platoon.SquadId < 0 || world.Squads.Find(platoon.SquadId) is not { } squad || Placing.Member(world, squad) is not { } him) return;
 
         Him = him;
+        KeepName(world, him);
         if (_stroll.Run(world, him, at, Home == IntroducerHome.Mourn)) return;
 
         KeepAtSpot(world, him, at);
@@ -260,9 +262,21 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
             return null;
         }
 
-        var node = bar.Of(HomeSpotKind.General).Concat(bar.Of(HomeSpotKind.Bar)).Select(s => (HomeSpot?)s).FirstOrDefault();
-        return node?.Position ?? bar.Position;
+        return Inside(bar) ?? bar.Position;
     }
+
+    /// <summary>
+    /// His spot inside a bar: its first general node, else its first bar node, else its first other node that is no bed, else its first furniture,
+    /// else its first bed; null when its layout has none (a mod's bar may have no general or bar node).
+    /// </summary>
+    internal static Vector3? Inside(TownBuilding bar) =>
+        bar.Of(HomeSpotKind.General)
+            .Concat(bar.Of(HomeSpotKind.Bar))
+            .Concat(bar.Spots.Where(s => s.Kind != HomeSpotKind.Bed))
+            .Concat(bar.Furniture)
+            .Concat(bar.Spots)
+            .Select(s => (Vector3?)s.Position)
+            .FirstOrDefault();
 
     /// <summary>
     /// His spot in Mourn's town square; null while Mourn is not loaded.
@@ -379,6 +393,15 @@ sealed class Introducer(PopulationSystem population, string modId, Action<string
         string where = Home == IntroducerHome.Mourn ? "Mourn's town square" : "Black Scratch's bar";
         log($"kenshi races: {IntroducerData.Name} takes his place in {where} at {spot.X:0}, {spot.Z:0}");
         return platoon;
+    }
+
+    /// <summary>
+    /// Gives him his own name back: the mod's records before 0.24.25 left him <c>named</c>, so a Marlo saved then has a random name.
+    /// </summary>
+    static void KeepName(World world, int him)
+    {
+        string name = ModText.Get(IntroducerData.Name);
+        if (world.Characters.Cold(him) is { } cold && cold.Name != name) cold.Name = name;
     }
 
     /// <summary>
