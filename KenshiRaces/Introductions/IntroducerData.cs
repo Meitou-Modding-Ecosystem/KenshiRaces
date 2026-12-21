@@ -137,12 +137,13 @@ static class IntroducerData
 
     /// <summary>
     /// The introducer: a Drifter (<see cref="RaceRecords.FillCharacter"/>'s model) of the Greenlander race, a man, in Armoured Rags and an Ashland
-    /// Hat, with his conversation.
+    /// Hat, with his conversation. Not <c>named</c>, which the Drifter is: a named character takes a random name at its spawn instead of the record's.
     /// </summary>
     static FcsRecord CharacterRecord(GameDatabase game)
     {
         var record = New(Character, FcsRecordType.Character, ModText.Get(Name));
         RaceRecords.CopyFrom(RaceRecords.Model(game, FcsRecordType.Character, RaceRecords.Drifter, RaceRecords.DrifterName), record);
+        record.Bools["named"] = false;
         record.Ints["female chance"] = 0;
         record.Ints["money min"] = 0;
         record.Ints["money max"] = 0;

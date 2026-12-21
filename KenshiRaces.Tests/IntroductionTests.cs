@@ -1,6 +1,8 @@
+using System.Numerics;
 using KenshiRaces.Introductions;
 using Meitou.Data;
 using Meitou.Data.Fcs;
+using Meitou.Data.World;
 
 namespace KenshiRaces.Tests;
 
@@ -23,6 +25,10 @@ public sealed class IntroductionTests
         Assert.Equal(0, him.Ints["female chance"]);
         Assert.Empty(him.References["weapons"]);
     }
+
+    [Fact]
+    public void The_introducer_keeps_his_own_name_at_his_spawn() =>
+        Assert.False(Records()[IntroducerData.Character].Bools["named"]);
 
     [Fact]
     public void Every_link_of_the_conversation_names_one_of_its_records()
@@ -160,6 +166,42 @@ public sealed class IntroductionTests
     [InlineData("hostile")]
     [InlineData("shek")]
     public void A_field_naming_no_race_spawns_nothing(string field) => Assert.Null(SpawnRaceRow.Parse(field));
+
+    #endregion
+
+    #region Bar
+
+    [Fact]
+    public void The_waystation_bar_comes_first_then_a_mods_bar_with_its_barman_then_other_bars()
+    {
+        int waystation = Introducer.Rank(Introducer.BarResidents, Introducer.Barman, 3, true);
+        int replaced = Introducer.Rank("5030376-Universal Wasteland Expansion.mod", Introducer.Barman, 3, true);
+        int otherBar = Introducer.Rank("1534422-rebirth.mod", "9-test.mod", 3, false);
+        int counterOnly = Introducer.Rank("9-test.mod", null, 0, true);
+
+        Assert.Equal([0, 1, 2, 3], [waystation, replaced, otherBar, counterOnly]);
+    }
+
+    [Theory]
+    [InlineData("", null, 0)]
+    [InlineData("2759027-Minor Factions Expansion.mod", "9-test.mod", 7)]
+    public void A_building_without_a_bar_is_never_his_bar(string template, string? leader, int designation) =>
+        Assert.Equal(-1, Introducer.Rank(template, leader, designation, false));
+
+    [Fact]
+    public void In_a_bar_with_no_general_or_bar_node_he_takes_another_node_before_a_bed_and_never_the_doorway()
+    {
+        var bed = new HomeSpot(HomeSpotKind.Bed, new Vector3(1, 0, 0), 0);
+        var chair = new HomeSpot(HomeSpotKind.Chair, new Vector3(2, 0, 0), 0);
+        var general = new HomeSpot(HomeSpotKind.General, new Vector3(3, 0, 0), 0);
+
+        Assert.Equal(general.Position, Introducer.Inside(Bar([bed, chair, general])));
+        Assert.Equal(chair.Position, Introducer.Inside(Bar([bed, chair])));
+        Assert.Equal(bed.Position, Introducer.Inside(Bar([bed])));
+        Assert.Null(Introducer.Inside(Bar([])));
+    }
+
+    static TownBuilding Bar(HomeSpot[] spots) => new("1-test", "2-test", "Bar", new Vector3(9, 0, 9), 0, false, true, spots);
 
     #endregion
 
