@@ -67,7 +67,7 @@ static class IntroducerData
     /// <summary>
     /// What the player reads for each race character in messages: "crab queen", "Leoma woman".
     /// </summary>
-    static readonly Dictionary<string, string> Labels = new()
+    internal static readonly Dictionary<string, string> Labels = new()
     {
         [Races.LeomaMaleCharacter] = ModText.Mark("Leoma man"),
         [Races.LeomaFemaleCharacter] = ModText.Mark("Leoma woman"),
@@ -104,6 +104,8 @@ static class IntroducerData
         [Races.LeviathanMaleCharacter] = ModText.Mark("Leviathan man"),
         [Races.LeviathanFemaleCharacter] = ModText.Mark("Leviathan woman"),
         [Races.ScavmenCharacter] = ModText.Mark("Scavman"),
+        [Races.Moonfang.Characters[0].Id] = ModText.Mark("Moonfang man"),
+        [Races.Moonfang.Characters[1].Id] = ModText.Mark("Moonfang woman"),
         [Races.InkolCharacter] = ModText.Mark("Inkol"),
         [Races.BunnyMaleCharacter] = ModText.Mark("Lagoviera man"),
         [Races.BunnyFemaleCharacter] = ModText.Mark("Lagoviera woman"),
@@ -405,7 +407,7 @@ static class IntroducerData
     /// <summary>
     /// The player's name for each race character.
     /// </summary>
-    static readonly Dictionary<string, string> Characters = new()
+    internal static readonly Dictionary<string, string> Characters = new()
     {
         [Races.LeomaMaleCharacter] = ModText.Mark("A Leoma man."),
         [Races.LeomaFemaleCharacter] = ModText.Mark("A Leoma woman."),
@@ -442,6 +444,8 @@ static class IntroducerData
         [Races.LeviathanMaleCharacter] = ModText.Mark("A Leviathan man."),
         [Races.LeviathanFemaleCharacter] = ModText.Mark("A Leviathan woman."),
         [Races.ScavmenCharacter] = ModText.Mark("A Scavman."),
+        [Races.Moonfang.Characters[0].Id] = ModText.Mark("A Moonfang man."),
+        [Races.Moonfang.Characters[1].Id] = ModText.Mark("A Moonfang woman."),
         [Races.InkolCharacter] = ModText.Mark("An Inkol."),
         [Races.BunnyMaleCharacter] = ModText.Mark("A Lagoviera man."),
         [Races.BunnyFemaleCharacter] = ModText.Mark("A Lagoviera woman."),
