@@ -95,6 +95,11 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     readonly Introducer? _introducer;
 
     /// <summary>
+    /// The introducer's keeper; null without a population.
+    /// </summary>
+    internal Introducer? Introducer => _introducer;
+
+    /// <summary>
     /// What Marlo and the Beastmaster say about each other.
     /// </summary>
     readonly Chatter _chatter = new();
@@ -437,16 +442,17 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     /// <summary>
     /// The save format's version.
     /// </summary>
-    const byte Version = 3;
+    const byte Version = 4;
 
     /// <summary>
-    /// Writes where the introducer lives and the introduction on its way.
+    /// Writes where the introducer lives, his walks with the Beastmaster and the introduction on its way.
     /// </summary>
     public void Write(Stream stream)
     {
         using var w = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true);
         w.Write(Version);
         w.Write((byte)(_introducer?.Home ?? IntroducerHome.BlackScratch));
+        (_introducer?.Stroll ?? new MournStroll(_modId)).Write(w);
         w.Write(Pending is not null);
         if (Pending is not { } p) return;
 
@@ -459,8 +465,8 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
     }
 
     /// <summary>
-    /// Reads where the introducer lives and the introduction on its way: version 1 has no faction (the host's), versions 1 and 2 no home (Black
-    /// Scratch); a newer version's data is ignored.
+    /// Reads where the introducer lives, his walks and the introduction on its way: version 1 has no faction (the host's), versions 1 and 2 no
+    /// home (Black Scratch), versions 1 to 3 no walks (none made); a newer version's data is ignored.
     /// </summary>
     public void Read(Stream stream)
     {
@@ -470,6 +476,7 @@ sealed class IntroductionSystem : ITickSystem, IStateHashed, IModSaveData
 
         var home = version >= 3 ? (IntroducerHome)r.ReadByte() : IntroducerHome.BlackScratch;
         if (_introducer is not null) _introducer.Home = home;
+        if (version >= 4) (_introducer?.Stroll ?? new MournStroll(_modId)).Read(r);
         if (!r.ReadBoolean()) return;
 
         int number = r.ReadInt32();

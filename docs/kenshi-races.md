@@ -364,12 +364,13 @@ Kenshi Races stays a framework: one NPC sells introductions, and the debug menu 
 - **Mourn instead**: when Black Scratch can't hold him (no Black Scratch site, the town is ruins, its residents have no bar template, or
   the loaded town has no bar with doors for one game hour), he lives in Mourn's town square (TOWN `963-gamedata.base`) for good: walkable
   ground nearest the town centre at street level (the median of its buildings' lowest doors). A platoon he left in Black Scratch is removed
-  while off screen. The home is saved (system `introductions` version 3); versions 1 and 2 read as Black Scratch.
+  while off screen. The home is saved (system `introductions` version 4); versions 1 and 2 read as Black Scratch.
 - **Marlo and the Beastmaster** (with Husbandry, found by its CHARACTER `3-Husbandry.mod` and platoon tag `husbandry.beastmaster`; no
   assembly reference): while Marlo lives in Mourn, every 6 to 12 game hours he walks to the Beastmaster's bar, and the two walk to the
   square and back, talking about their crabs (`CrabTalk.Walks`, a different talk each walk, never sure whether the other means a crab or a
   Crabfolk). The Beastmaster's platoon carries Husbandry's `husbandry.away` tag under `kenshi.races` meanwhile, so Husbandry's keeper lets
   him go (Husbandry 0.11.38; it drops the tag itself after 3 hours). A walk ends after 2.5 game hours, or when either fights or is down.
+  The walks made and when the next may start are saved (version 4; older saves read as none made); a load ends a walk under way.
 - **Barks about each other**: with Husbandry loaded, Marlo or the Beastmaster says a line about the other when idle with a player character
   within 60 units, at most every 1.5 game hours each; lines about missing the other while Marlo is in Black Scratch, lines about the walks
   while he is in Mourn. Speech is shown and logged only, never saved.
