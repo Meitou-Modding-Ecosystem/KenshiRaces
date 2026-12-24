@@ -45,13 +45,19 @@ Husbandry for its clips.
 2. Per gender, `python -m motionlab rig human_<gender>.mesh --skeleton <gender>_skeleton.skeleton -o <out> --clips idle --reference
    <clip>.glb ...` (every clip): retargets them onto the game's body (a few minutes for 135).
 3. `python tools/AnimationExport/export.py <out>/human_<gender>_rigged.glb <gender>_skeleton.skeleton
-   KenshiAnimations/items/animations/kenshiraces_anims_<gender>.skeleton <clips>.json`: names them `kr_<clip lower case>` and writes the file.
+   KenshiAnimations/items/animations/kenshiraces_anims_<gender>.skeleton <clips>.json`: names them `kr_<clip lower case>`, writes the file and gives every clip the game's grip (below).
 
 Every clip plays in place: where a source clip travelled (the Travel column, metres), the root's ground travel is taken out as a straight
 line, sway and bob kept. All face the game's forward: the root's yaw matches the bind pose's -90°, as the game's own idles do (**Verified**,
 `idle_stand_normal` in `male_skeleton.skeleton`). A new clip also needs its line in `RaceAnimations`, with the next free technique id (529 on), and its row here. New clips can be added
 without redoing the rest: retarget only them, export them, and append the export's animation chunks (what follows its copy of the game
 skeleton's bones) to the end of each library file.
+
+The weapon in hand hangs on `Bip01 Prop2` (engine `CharacterAppearance`), whose long axis (y) lies along the forearm in the bind pose. The
+source clips have no weapon, so every key of every clip's Prop2 track is set to the game's own grip, the first Prop2 key of `combatstance` in
+the gender's game skeleton (across the palm, about 84° to the hand bone), by `python tools/AnimationExport/grip.py <library file>
+<gender>_skeleton.skeleton` (export.py runs it). **Verified**: every melee stance of the game (`combatstance`, `guard 1h`, `guard hi`,
+`crouch idle`) keys Prop2 across the hand, and `AnimationFileTests` checks every clip of both files.
 
 ## Clips
 
