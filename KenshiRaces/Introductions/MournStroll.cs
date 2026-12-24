@@ -10,8 +10,8 @@ namespace KenshiRaces.Introductions;
 /// Marlo's walks with Husbandry's Beastmaster while Marlo lives in Mourn (docs/kenshi-races.md "Marlo and the Beastmaster"): every
 /// <see cref="Interval"/> game hours, when both stand idle, Marlo walks to the Beastmaster in the bar, the two walk to the town square and back to
 /// the bar talking about crabs (<see cref="CrabTalk.Walks"/>, the next conversation each walk), and Marlo walks home to the square. While they walk the
-/// Beastmaster's platoon carries Husbandry's away tag, so Husbandry does not take him back. Not saved: a load ends a walk and takes the tag off.
-/// Serial steps only.
+/// Beastmaster's platoon carries Husbandry's away tag, so Husbandry does not take him back. Saved: the walks made and when the next may start
+/// (<see cref="Write"/>); a load ends a walk under way and takes the tag off. Serial steps only.
 /// </summary>
 sealed class MournStroll(string modId)
 {
@@ -226,6 +226,24 @@ sealed class MournStroll(string modId)
     {
         var cold = world.Characters.Cold(slot)!;
         return cold.InCombat || CharacterFacts.Down(cold);
+    }
+
+    /// <summary>
+    /// Writes the walks made and when the next may start; a walk under way is not saved.
+    /// </summary>
+    public void Write(BinaryWriter w)
+    {
+        w.Write(Walks);
+        w.Write(Next);
+    }
+
+    /// <summary>
+    /// Reads what <see cref="Write"/> wrote.
+    /// </summary>
+    public void Read(BinaryReader r)
+    {
+        Walks = r.ReadInt32();
+        Next = r.ReadDouble();
     }
 
     #endregion
