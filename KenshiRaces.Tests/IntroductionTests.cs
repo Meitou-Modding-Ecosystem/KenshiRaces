@@ -66,6 +66,16 @@ public sealed class IntroductionTests
     }
 
     [Fact]
+    public void Each_race_character_is_named_and_offered_in_words_never_by_its_spawn_name()
+    {
+        var unnamed = Races.All.SelectMany(s => s.Characters)
+            .Where(c => !IntroducerData.Labels.ContainsKey(c.Id) || !IntroducerData.Characters.ContainsKey(c.Id))
+            .Select(c => c.Name);
+
+        Assert.Empty(unnamed);
+    }
+
+    [Fact]
     public void Each_race_is_offered_only_while_a_subrace_of_it_is_loaded()
     {
         var records = Records();

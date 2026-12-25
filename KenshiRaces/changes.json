@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.24.27",
+    "lines": [
+      "Marlo and the Beastmaster keep to their next talk and their next walk through a save instead of starting their talks over after every load."
+    ]
+  },
+  {
+    "version": "0.24.26",
+    "lines": [
+      "Marlo names the Moonfang he can introduce as a Moonfang man or woman instead of by their spawn names."
+    ]
+  },
+  {
     "version": "0.24.25",
     "lines": [
       "Marlo goes by his own name instead of a random one, also in saves where he already has one, and waits inside the bar rather than in its doorway."

@@ -1,10 +1,11 @@
+using System.Numerics;
 using Meitou.Data.Ogre;
 
 namespace KenshiRaces.Tests;
 
 /// <summary>
 /// The animation library's files are committed where its ANIMATION_FILE points, each holding every clip of <see cref="RaceAnimations"/> at its
-/// length on its skeleton's bones, and the clips' names and technique ids are unique.
+/// length on its skeleton's bones, holding a weapon across the palm, and the clips' names and technique ids are unique.
 /// </summary>
 public sealed class AnimationFileTests
 {
@@ -20,6 +21,30 @@ public sealed class AnimationFileTests
         {
             var animation = Assert.Single(skeleton.Animations, a => a.Name == clip.Name);
             Assert.Equal(clip.Length, animation.Length, 0.01f);
+        }
+    }
+
+    /// <summary>
+    /// The weapon hangs on <c>Bip01 Prop2</c>, whose long axis (y) lies along the forearm in its bind pose: every key of every clip must turn it
+    /// across the hand (within 15 degrees of square to the hand bone's x axis, as the game's own grip is), or the blade sticks out of the fist.
+    /// </summary>
+    [Theory]
+    [InlineData("kenshiraces_anims_male.skeleton")]
+    [InlineData("kenshiraces_anims_female.skeleton")]
+    public void Every_clip_holds_the_weapon_across_the_hand(string file)
+    {
+        var skeleton = OgreSkeletonReader.Read(File.ReadAllBytes(Path.Combine(Folder(), file)));
+        var prop = skeleton.Bones.Single(b => b.Name == "Bip01 Prop2");
+        float limit = MathF.Sin(15 * MathF.PI / 180);
+
+        foreach (var animation in skeleton.Animations)
+        {
+            var track = Assert.Single(animation.Tracks, t => t.Bone == prop.Handle);
+            Assert.All(track.KeyFrames, key =>
+            {
+                var blade = Vector3.Transform(Vector3.UnitY, prop.Orientation * key.Rotation);
+                Assert.True(MathF.Abs(blade.X) < limit, $"{animation.Name} at {key.Time}: the blade runs along the forearm ({blade}).");
+            });
         }
     }
 
