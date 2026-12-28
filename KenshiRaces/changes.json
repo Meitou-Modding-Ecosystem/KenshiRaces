@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.24.28",
+    "lines": [
+      "Kenshi Races now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
+    ]
+  },
+  {
     "version": "0.24.27",
     "lines": [
       "Marlo and the Beastmaster keep to their next talk and their next walk through a save instead of starting their talks over after every load."
