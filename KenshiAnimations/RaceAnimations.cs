@@ -1164,6 +1164,16 @@ public static class RaceAnimations
     public static readonly RaceAnimation Labor = new("kr_labor", "Labor", 7.5f, Technique(528));
 
     /// <summary>
+    /// Meshy's <c>Cradling</c> (the chibot rig), 4.97 s: standing, rocking a baby held in both arms.
+    /// </summary>
+    public static readonly RaceAnimation Cradling = new("kr_cradling", "Cradling", 4.967f, Technique(529));
+
+    /// <summary>
+    /// Meshy's <c>Cradling_2</c> (the chibot rig), 4.97 s: a second take of standing with a baby held in both arms.
+    /// </summary>
+    public static readonly RaceAnimation Cradling2 = new("kr_cradling_2", "Cradling_2", 4.967f, Technique(530));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1198,7 +1208,8 @@ public static class RaceAnimations
         SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
         StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble, AlertQuickTurnRight, ClimbAttemptAndFall3, FastStairClimb,
-        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor
+        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor,
+        Cradling, Cradling2
     ];
 
     /// <summary>
