@@ -17,7 +17,7 @@ jobs:
   release-gate:
     permissions:
       contents: read
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@376e79c91e04d6e9ffbac13bef637e97cc072ef7
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@70d71946382f5f1e16c3dbe1168366bc3cd10a46
 
   # Every package on a push to release; on a tag push only the package whose <slug>-v the tag starts with.
   packages:
@@ -47,7 +47,7 @@ jobs:
         package: ${{ fromJSON(needs.packages.outputs.list) }}
     permissions:
       contents: write
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@376e79c91e04d6e9ffbac13bef637e97cc072ef7
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@70d71946382f5f1e16c3dbe1168366bc3cd10a46
     with:
       mod-folder: ${{ matrix.package.folder }}
       slug: ${{ matrix.package.slug }}

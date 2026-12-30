@@ -1164,6 +1164,32 @@ public static class RaceAnimations
     public static readonly RaceAnimation Labor = new("kr_labor", "Labor", 7.5f, Technique(528));
 
     /// <summary>
+    /// Meshy's <c>Cradling</c> (the chibot rig), 4.97 s: standing, rocking a baby held in both arms.
+    /// </summary>
+    public static readonly RaceAnimation Cradling = new("kr_cradling", "Cradling", 4.967f, Technique(529));
+
+    /// <summary>
+    /// Meshy's <c>Cradling_2</c> (the chibot rig), 4.97 s: a second take of standing with a baby held in both arms.
+    /// </summary>
+    public static readonly RaceAnimation Cradling2 = new("kr_cradling_2", "Cradling_2", 4.967f, Technique(530));
+
+    /// <summary>
+    /// <c>Cradling</c> played backwards from its end (frame 120 at 24 fps, arms at the sides) to frame 99, 0.80 s: the arms come up to hold a
+    /// baby. Then <see cref="CradlingHold"/>, and <see cref="CradlingOut"/> to finish.
+    /// </summary>
+    public static readonly RaceAnimation CradlingIn = new("kr_cradling_in", "Cradling_In", 0.8f, Technique(531));
+
+    /// <summary>
+    /// <c>Cradling</c> from frame 99 back to frame 20 and forward to 99 again, 6.57 s: rocking a baby, looping on itself.
+    /// </summary>
+    public static readonly RaceAnimation CradlingHold = new("kr_cradling_hold", "Cradling_Hold", 6.567f, Technique(532));
+
+    /// <summary>
+    /// <c>Cradling</c> from frame 99 to its end, 0.80 s: the arms fall back to the sides.
+    /// </summary>
+    public static readonly RaceAnimation CradlingOut = new("kr_cradling_out", "Cradling_Out", 0.8f, Technique(533));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1198,7 +1224,8 @@ public static class RaceAnimations
         SitToStandTransitionFemale2, SittingAnsweringQuestions, SittingClap, Situps, AngryToTantrumSit, CarSteering, CarSteeringLeft,
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
         StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble, AlertQuickTurnRight, ClimbAttemptAndFall3, FastStairClimb,
-        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor
+        LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor,
+        Cradling, Cradling2, CradlingIn, CradlingHold, CradlingOut
     ];
 
     /// <summary>
