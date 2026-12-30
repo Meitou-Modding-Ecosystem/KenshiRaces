@@ -1174,6 +1174,22 @@ public static class RaceAnimations
     public static readonly RaceAnimation Cradling2 = new("kr_cradling_2", "Cradling_2", 4.967f, Technique(530));
 
     /// <summary>
+    /// <c>Cradling</c> played backwards from its end (frame 120 at 24 fps, arms at the sides) to frame 99, 0.80 s: the arms come up to hold a
+    /// baby. Then <see cref="CradlingHold"/>, and <see cref="CradlingOut"/> to finish.
+    /// </summary>
+    public static readonly RaceAnimation CradlingIn = new("kr_cradling_in", "Cradling_In", 0.8f, Technique(531));
+
+    /// <summary>
+    /// <c>Cradling</c> from frame 99 back to frame 20 and forward to 99 again, 6.57 s: rocking a baby, looping on itself.
+    /// </summary>
+    public static readonly RaceAnimation CradlingHold = new("kr_cradling_hold", "Cradling_Hold", 6.567f, Technique(532));
+
+    /// <summary>
+    /// <c>Cradling</c> from frame 99 to its end, 0.80 s: the arms fall back to the sides.
+    /// </summary>
+    public static readonly RaceAnimation CradlingOut = new("kr_cradling_out", "Cradling_Out", 0.8f, Technique(533));
+
+    /// <summary>
     /// Every clip, in id order.
     /// </summary>
     public static IReadOnlyList<RaceAnimation> All { get; } =
@@ -1209,7 +1225,7 @@ public static class RaceAnimations
         CarSteeringRight, ChairSitIdleM, LookBackAndSit, RunToWalkTransition, RunToWalkTransitionInplace, SitHandsOnHeadLeanBack,
         StandClapAndSitDown, StandDodge, WalkToSit, DrunkenStagger, DrunkenStumble, AlertQuickTurnRight, ClimbAttemptAndFall3, FastStairClimb,
         LadderClimbFinish, LadderClimbLoop, ClimbingDownWall, ClimbingUpWall, BigSpoon, LittleSpoon, Labor,
-        Cradling, Cradling2
+        Cradling, Cradling2, CradlingIn, CradlingHold, CradlingOut
     ];
 
     /// <summary>
