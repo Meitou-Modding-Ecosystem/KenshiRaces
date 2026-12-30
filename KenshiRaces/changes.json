@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.24.29",
+    "lines": [
+      "Kenshi Races works with Kenshi Animations 0.23, which adds two clips of a character cradling a baby."
+    ]
+  },
+  {
     "version": "0.24.28",
     "lines": [
       "Kenshi Races now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
