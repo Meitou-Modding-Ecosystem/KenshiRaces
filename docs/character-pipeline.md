@@ -1,13 +1,14 @@
 # Character pipeline: from a `.glb` to a playable race
 
 The order of work that turns a character `.glb` (Meshy, Hi3D, Blender) into a race the game animates, dresses and shapes with its editor
-sliders. What each step does inside the tool: [race-import.md](race-import.md). The races made this way: [kenshi-races.md](kenshi-races.md#races).
+sliders. The fitter is [Blendshi](https://github.com/Meitou-Modding-Ecosystem/Blendshi)'s: what each step does inside it is in its [docs/races.md](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md). The races made this way: [kenshi-races.md](kenshi-races.md#races).
 
 Folders, as PowerShell variables (set them once; every command below uses them):
 
 ```powershell
 $Repo      = "C:\Users\<you>\source\repos\KenshiRaces"            # this repo (or a dependent mod's KenshiRaces clone)
 $Kenshi    = "C:\Program Files (x86)\Steam\steamapps\common\Kenshi"
+$Fitter    = "$env:APPDATA\Blender Foundation\Blender\4.2\extensions\user_default\blendshi\fitter\RaceImport.exe"   # Blendshi's race fitter
 $MotionLab = "C:\Users\<you>\source\repos\PZAKenshiMotionLab"     # only for animations (step 8)
 $Models    = "C:\Users\<you>\Models"                              # the source .glb files, outside the repo
 ```
@@ -21,9 +22,9 @@ cd $Repo
 ## 1. Get a model the import reads
 
 - Meshy: export a humanoid with the **3ds Max Biped** skeleton template (joints `Bip001 ...`). A Mixamo rig (`mixamorig:Hips`, ...) also
-  works. The required joints: [race-import.md "What the model needs"](race-import.md#what-the-model-needs). Meshy's smaller auto-rig
+  works. The required joints: [races.md "What the model needs"](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#what-the-model-needs). Meshy's smaller auto-rig
   (no `Spine1`, clavicles or `Head`, the head weighted to the neck) works too: the import adds those joints
-  ([reduced rigs](race-import.md#reduced-rigs)).
+  ([reduced rigs](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#reduced-rigs)).
 - Meshy's rigged low poly has only a normal map. Keep its unrigged original (the textured high poly) next to it for `colour=` (step 3).
 - One skinned mesh, one material, a base colour texture. A normal map and a metallic-roughness map are used when present.
 - Any rest pose (T-pose, A-pose).
@@ -59,15 +60,15 @@ the low-poly). In Blender (or Blender as Python, `pip install bpy`):
 | Should wear the human head, its hair and face sliders | `headless`; `ears` keeps the model's ears; `earless` takes the human ears off (for ears of its own, e.g. `attach=wolfears.glb`); `nohair` drops the model's hair |
 | Should take the editor's Skin Tone slider | `skintone` (with the human head) |
 | Wing membranes under the arms | `wings` |
-| Separate ears, horns or folded wings | `attach=<part>.glb` with a spec in `tools/RaceImport/parts/` |
+| Separate ears, horns or folded wings | `attach=<part>.glb` with a spec in Blendshi's `fitter/RaceImport/parts/` |
 | A mechanical body (open ribs, springs, joints) | `rigid` |
 | Red skin that should take the editor's Skin Tone, reds to black, plates kept | `redtone` |
-| A Meshy rigged low poly with only a normal map | `colour=<high.glb>`: its unrigged original's colours baked on ([Colour bake](race-import.md#colour-bake)) |
+| A Meshy rigged low poly with only a normal map | `colour=<high.glb>`: its unrigged original's colours baked on ([Colour bake](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#colour-bake)) |
 
 ## 4. Run the import
 
 ```powershell
-dotnet run --project tools\RaceImport -c Release -- "$Models\owlkindmale-rigged.glb" $Kenshi KenshiRaces\items\races kenshiraces_owlkindmale male palms
+& $Fitter "$Models\owlkindmale-rigged.glb" $Kenshi KenshiRaces\items\races kenshiraces_owlkindmale male palms
 ```
 
 - A dependent mod: its own output folder (`<Mod>\items\races`) and stem (`<modfolder lower case>_<character>`).
@@ -79,20 +80,20 @@ dotnet run --project tools\RaceImport -c Release -- "$Models\owlkindmale-rigged.
 
 | Problem seen in game | Fix in the import | Details |
 | --- | --- | --- |
-| Misshapen chest: sheared where spine and clavicle weights blend | Pelvis, spines, neck and clavicles fitted as one rigid piece | [How the fit works](race-import.md#how-the-fit-works), step 4 |
-| Bust or chest sits below the clothing's chest | Bust raised to the rig's human's (or the female human's with `bust=female`), its shape kept | [Bust](race-import.md#bust) |
-| Folded chest above the bust, cone-shaped bust, ledge under the collar | Smoothstep fade below, even squash up to 0.4 above the clavicles | [Bust](race-import.md#bust) |
-| Twisted hands (palms forward or down) | `palms`: each hand turned about its forearm, palm to thigh; the forearm takes half the turn | [Hands](race-import.md#hands) |
-| Thumbs left behind when the hand turns or moves | `palms`: a helper joint in the forearm's last quarter (Meshy's thumb) follows the hand | [Hands](race-import.md#hands) |
-| Talons, claws and fingers bend apart from the hand | Joints without a game bone follow their nearest Biped ancestor (the hand: one rigid shape) | [What the model needs](race-import.md#what-the-model-needs) |
-| Body shows through coats, sleeves, trousers, boots | Slimming to the human's extent, then skin conform onto the human's skin | [Slimming](race-import.md#slimming), [Skin conform](race-import.md#skin-conform) |
-| Bulky arms through sleeves; a groin tuft through trousers | Arms pulled onto their own arm's human skin; the front of the crotch onto the pelvis skin | [Skin conform](race-import.md#skin-conform) |
-| Skin drawn through coats and jackets | Part map from the human's, by nearest human vertex on the same bone | [Part map](race-import.md#part-map) |
-| Holes at the elbows under a jacket | Part map grows only within a bone, so hanging forearms don't take the hip band | [Part map](race-import.md#part-map) |
-| Chest and Neck sliders do nothing, Stomach and Waist drag the chest | Human weights copied onto the torso, neck and upper limbs (Meshy leaves `Spine2` and `Neck` empty) | [Human weights](race-import.md#human-weights) |
-| Webs between arms, hips and legs when walking | A limb vertex takes only its own limb's weights and the torso's next to it | [Human weights](race-import.md#human-weights) |
-| Tail swings with a leg | A tail bound to a leg moves to `Bip01 Pelvis`; slimming spares it | [Human weights](race-import.md#human-weights) |
-| Paws or crab feet below the ground | Feet kept upright and squashed onto the ground | [How the fit works](race-import.md#how-the-fit-works), step 6 |
+| Misshapen chest: sheared where spine and clavicle weights blend | Pelvis, spines, neck and clavicles fitted as one rigid piece | [How the fit works](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#how-the-fit-works), step 4 |
+| Bust or chest sits below the clothing's chest | Bust raised to the rig's human's (or the female human's with `bust=female`), its shape kept | [Bust](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#bust) |
+| Folded chest above the bust, cone-shaped bust, ledge under the collar | Smoothstep fade below, even squash up to 0.4 above the clavicles | [Bust](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#bust) |
+| Twisted hands (palms forward or down) | `palms`: each hand turned about its forearm, palm to thigh; the forearm takes half the turn | [Hands](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#hands) |
+| Thumbs left behind when the hand turns or moves | `palms`: a helper joint in the forearm's last quarter (Meshy's thumb) follows the hand | [Hands](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#hands) |
+| Talons, claws and fingers bend apart from the hand | Joints without a game bone follow their nearest Biped ancestor (the hand: one rigid shape) | [What the model needs](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#what-the-model-needs) |
+| Body shows through coats, sleeves, trousers, boots | Slimming to the human's extent, then skin conform onto the human's skin | [Slimming](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#slimming), [Skin conform](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#skin-conform) |
+| Bulky arms through sleeves; a groin tuft through trousers | Arms pulled onto their own arm's human skin; the front of the crotch onto the pelvis skin | [Skin conform](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#skin-conform) |
+| Skin drawn through coats and jackets | Part map from the human's, by nearest human vertex on the same bone | [Part map](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#part-map) |
+| Holes at the elbows under a jacket | Part map grows only within a bone, so hanging forearms don't take the hip band | [Part map](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#part-map) |
+| Chest and Neck sliders do nothing, Stomach and Waist drag the chest | Human weights copied onto the torso, neck and upper limbs (Meshy leaves `Spine2` and `Neck` empty) | [Human weights](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#human-weights) |
+| Webs between arms, hips and legs when walking | A limb vertex takes only its own limb's weights and the torso's next to it | [Human weights](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#human-weights) |
+| Tail swings with a leg | A tail bound to a leg moves to `Bip01 Pelvis`; slimming spares it | [Human weights](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#human-weights) |
+| Paws or crab feet below the ground | Feet kept upright and squashed onto the ground | [How the fit works](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#how-the-fit-works), step 6 |
 
 ## 6. Check the poses
 
@@ -106,18 +107,18 @@ Check each body before committing:
   in a Drifter's Jacket (`hide parts` 1), a Longcoat (3), Armoured Rags (0: nothing hidden, so bulky arms and chest show) and Monk Pants
   (0), and move the editor's sliders.
 - Clothing fit without the game: measure and render against the human body as in
-  [race-import.md "Re-import every race"](race-import.md#re-import-every-race), steps 3 and 4.
+  [races.md "Re-import every race"](https://github.com/Meitou-Modding-Ecosystem/Blendshi/blob/beta/docs/races.md#re-import-every-race), steps 3 and 4.
 - Without Windows or the game installed (an agent in a Linux container): the import needs only these files of the install, kept in their
   folders under any root passed as the Kenshi folder: `data/character/meshes/human/human_male.mesh` and `human_female.mesh`,
   `data/character/meshes/male_skeleton/male_skeleton.skeleton`, `.../female_skeleton/female_skeleton.skeleton`, and
   `data/character/skins/masks/MaleMask_Default.png` and `FemaleMask_Default.png`. Never commit them.
 
-## After changing the import
+## After a new Blendshi fitter
 
-A change to `tools/RaceImport` must leave the committed bodies as they are unless it means to change them. Re-import one or more bodies
-whose options the change doesn't touch, from their source models with the options in [kenshi-races.md](kenshi-races.md#races), into a
-scratch folder, and compare the `.mesh` byte for byte with the committed one (`fc /b` on Windows, `cmp` elsewhere). Re-import the bodies it
-does change and commit them with the change.
+A Blendshi release that changes the fitter must leave the committed bodies as they are unless it means to change them. Re-import one or
+more bodies whose options the change doesn't touch, from their source models with the options in [kenshi-races.md](kenshi-races.md#races),
+into a scratch folder, and compare the `.mesh` byte for byte with the committed one (`fc /b` on Windows, `cmp` elsewhere). Re-import the
+bodies it does change and commit them here.
 
 ## 7. Make it a race
 
@@ -164,7 +165,7 @@ them packed and export GLB and FBX (Path Mode Copy, embedded textures, no leaf b
 
 ## The Motion Lab and the race import
 
-| | Race import (`tools/RaceImport`) | [PZA's Kenshi Motion Lab](https://github.com/Meitou-Modding-Ecosystem/PZAKenshiMotionLab) |
+| | Race fitter (Blendshi's `fitter/RaceImport`) | [PZA's Kenshi Motion Lab](https://github.com/Meitou-Modding-Ecosystem/PZAKenshiMotionLab) |
 | --- | --- | --- |
 | Skeleton | The game's `male_skeleton` / `female_skeleton`; no `.skeleton` written | The model's own (a `Bip001` rig kept, others auto-rigged from the shape); writes a new `.skeleton` |
 | Animations | The game's human animations, combat moves and the `kr_` library | Its own baked clips (idle, walk, run, knockdowns, rolls, jumps, `ref_` retargets); no combat moves |

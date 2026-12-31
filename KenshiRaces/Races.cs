@@ -250,7 +250,7 @@ public static class Races
         ]) { NoHats = true, NoShoes = true };
 
     /// <summary>
-    /// The Cheropon's spaded tail (docs/race-import.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9
+    /// The Cheropon's spaded tail (Blendshi's docs/races.md "Tails"): baked from <c>spade tail.glb</c> with the import's defaults (6.5 units long, 9
     /// poses, 30 degrees of bend), placed on each body by <c>tailfit</c> with its defaults.
     /// </summary>
     const string CheroponTail = "kenshiraces_cheropontail";
@@ -261,7 +261,7 @@ public static class Races
     public static readonly RaceTraits TieflingTraits = new([], []) { Model = RaceModel.Scorchlander };
 
     /// <summary>
-    /// The tieflings' spaded tail (docs/race-import.md "Tails"): <c>spade tail.glb</c> baked into their own pack with the import's defaults, as
+    /// The tieflings' spaded tail (Blendshi's docs/races.md "Tails"): <c>spade tail.glb</c> baked into their own pack with the import's defaults, as
     /// the Cheropon's.
     /// </summary>
     const string TieflingTail = "kenshiraces_tieflingtail";
@@ -474,7 +474,7 @@ public static class Races
     };
 
     /// <summary>
-    /// Squid people whose tall mantle stands on the neck, tentacles hanging over the chest, from Meshy's reduced rig (docs/race-import.md
+    /// Squid people whose tall mantle stands on the neck, tentacles hanging over the chest, from Meshy's reduced rig (Blendshi's docs/races.md
     /// "Reduced rigs"), imported <c>colour=&lt;high poly&gt;</c> (male fit, single gender, <see cref="InkolTraits"/>).
     /// </summary>
     public static readonly Subrace Inkol = new("inkol", InkolRace, Body(InkolFolder, "inkol", true), null,

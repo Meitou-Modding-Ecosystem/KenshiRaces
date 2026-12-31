@@ -14,7 +14,7 @@ other mods add their own races and subraces with. GPL-3.0-or-later.
 - Using these races or adding your own from another mod: [docs/depending-on-kenshi-races.md](docs/depending-on-kenshi-races.md) (agent skill
   `.claude/skills/kenshi-races-dependent`).
 - The animation library (229 clips for every race on the human skeletons) and how it was made: [docs/animations.md](docs/animations.md).
-- Fitting a rigged `.glb` body (Meshy, Hi3D "3ds Max Biped") onto the game's skeleton: [docs/race-import.md](docs/race-import.md).
+- Fitting a rigged `.glb` body (Meshy, Hi3D "3ds Max Biped") onto the game's skeleton: [Blendshi](https://github.com/Meitou-Modding-Ecosystem/Blendshi)'s race fitter ([docs/race-import.md](docs/race-import.md)).
 - The whole character pipeline, `.glb` to playable race (hands, chest, clothing, sliders), and how it compares with the Motion Lab: [docs/character-pipeline.md](docs/character-pipeline.md).
 
 - Build and run locally with Visual Studio, VS Code or the terminal (this repo's engine or the installed launcher, deployed to the game): [docs/play.md](docs/play.md).
@@ -57,8 +57,7 @@ Block 5000-5099.
 - `Play/`: one-click build, deploy and run.
 - `tools/`: `Update-Local.ps1`, the local pull and engine-pin check ([keep clones current](docs/local-development.md#keep-clones-current));
   `Switch-Engine.ps1` and `Use-ForkEngine.ps1`, local engine switching ([play every mod on the fork](docs/local-development.md#play-every-mod-on-the-fork));
-  `refcheck.sh` and `RefCheck/`, the engine-reference check ([docs/refcheck.md](docs/refcheck.md)); `StructureImport/`, the model import ([docs/structures.md](docs/structures.md)); `RaceImport/`, the body fitting
-  ([docs/race-import.md](docs/race-import.md)); `model-info.py` and `prepare-model.py`,
+  `refcheck.sh` and `RefCheck/`, the engine-reference check ([docs/refcheck.md](docs/refcheck.md)); `StructureImport/`, the model import ([docs/structures.md](docs/structures.md)); `model-info.py` and `prepare-model.py`,
   model checks and texture shrinking ([docs/model-prep.md](docs/model-prep.md)).
 - `Directory.Build.props` imports the engine's, so mods build with the game's settings (warnings are errors).
 - `Directory.Build.rsp` stamps the engine references as the oldest Meitou release the mods support, equal to each `gameVersion` floor: the
