@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Kenshi Races character editor limits for bodies whose red skin takes the skin tone (docs/kenshi-races.md "Character editor"):
      kenshiraces_editor.xml with a Skin Tone slider from an orange red through white (the skin's own red, the default) and darker reds to
-     black. The tone multiplies only the red skin the body mask covers (docs/race-import.md "Red tone"). -->
+     black. The tone multiplies only the red skin the body mask covers (Blendshi's docs/races.md "Red tone"). -->
 <Editor>
  <Config gender="Male">
   <Category name="Face">

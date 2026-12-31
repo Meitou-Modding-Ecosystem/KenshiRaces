@@ -1,7 +1,6 @@
 using System.Numerics;
 using Meitou.Data.Characters;
 using Meitou.Data.Ogre;
-using RaceImport;
 
 namespace KenshiRaces.Tests;
 
@@ -223,21 +222,6 @@ public sealed class BodyFileTests
         Assert.DoesNotContain(edges.Values, n => n == 1);
     }
 
-    [Fact]
-    public void The_vulpan_womans_tail_keeps_no_fur_on_her_flanks()
-    {
-        const string stem = "kenshiraces_vulpanfemale";
-        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
-        var sub = Assert.Single(mesh.SubMeshes);
-        var positions = sub.VertexData!.ReadPositions()!;
-        var bones = sub.BoneAssignments.GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.Select(a => a.BoneIndex).ToList());
-        bool[] tail = [.. positions.Select((_, v) => bones[(uint)v] is [1])];
-
-        // Bip01 Pelvis is handle 1; the same test the import's tailtrim makes (docs/race-import.md "Tail trim").
-        var (_, dropped) = TailTrim.Apply(positions, [.. sub.Indices.Indices.Select(i => (int)i)], tail, new Vector3(0, 9.93f, 0));
-        Assert.Equal(0, dropped);
-    }
-
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -316,6 +300,11 @@ public sealed class BodyFileTests
     }
 
     /// <summary>
+    /// How far over the hip joints the fitter's <c>hips</c> lets thigh weights reach (Blendshi's fitter, HipWeights.Above).
+    /// </summary>
+    const float HipsAbove = 0.75f;
+
+    /// <summary>
     /// Imported with <c>hips</c>, the Shekdom's thighs carry nothing over the hip (docs/race-import.md "Hips"): their Meshy rig let the thighs carry
     /// the belly up to the ribs, so the crouch of <c>kr_mounted_crossbow</c> dragged it down and pinched the waist.
     /// </summary>
@@ -329,7 +318,7 @@ public sealed class BodyFileTests
         var positions = sub.VertexData!.ReadPositions()!;
 
         // Both rigs: Bip01 L Thigh 2, R Thigh 7, their joints at height 9.93 to 9.96.
-        var over = sub.BoneAssignments.Where(a => a.BoneIndex is 2 or 7 && a.Weight > 0.01f && positions[a.VertexIndex].Y > 9.96f + HipWeights.Above);
+        var over = sub.BoneAssignments.Where(a => a.BoneIndex is 2 or 7 && a.Weight > 0.01f && positions[a.VertexIndex].Y > 9.96f + HipsAbove);
 
         Assert.Empty(over);
     }
