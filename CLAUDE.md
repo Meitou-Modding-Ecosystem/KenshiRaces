@@ -81,5 +81,6 @@ A `needs-release` label means the merged change only reaches players after promo
   follows the newest upstream tag (`engine-update.yml`). Docs `docs/kenshi-races.md`, `docs/race-import.md`, `docs/animations.md`.
 - Its API (`Races`, `RaceRecords`, `RacePack`, `RaceBody`/`RaceTail`/`RaceTails`/`Subrace`/`RaceTraits`/`RaceGroup`, `RaceAnimations`, `AnimationRecords`) is the dependent contract: a
   change updates `docs/depending-on-kenshi-races.md` and `.claude/skills/kenshi-races-dependent`, and bumps the minor version.
-- `tools/RaceImport` and `tools/AnimationExport` need the game install, so their output is
-  committed (`<pack>/items/races/`, `KenshiAnimations/items/animations/`); rerun them when a body, the fit or a clip changes.
+- Bodies are fitted with Blendshi's race fitter (Meitou-Modding-Ecosystem/Blendshi, `docs/races.md`) and clips exported with
+  `tools/AnimationExport`; both need the game install, so their output is committed (`<pack>/items/races/`,
+  `KenshiAnimations/items/animations/`). Rerun them when a body, the fit or a clip changes.

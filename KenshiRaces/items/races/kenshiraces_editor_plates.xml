@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Kenshi Races character editor limits for bodies whose bright plates take the skin tone (docs/kenshi-races.md "Character editor"):
      kenshiraces_editor.xml with a Skin Tone slider from white (the plates' own dusty tan, the default) down to the Skeleton's dark
-     brownish grey. The tone multiplies only the plates the body mask covers (docs/race-import.md "Plate tone"). -->
+     brownish grey. The tone multiplies only the plates the body mask covers (Blendshi's docs/races.md "Plate tone"). -->
 <Editor>
  <Config gender="Male">
   <Category name="Face">

@@ -2,7 +2,7 @@
 <!-- Kenshi Races character editor limits for skin-toned bodies wearing the human head (docs/kenshi-races.md "Character editor"):
      kenshiraces_editor_faces.xml with a Skin Tone slider from the human tones through crimson, purple (the middle, the editor's
      default), plum and indigo to blue-grey. Each colour multiplies the Greenlander head's bare skin, which the body's skin is
-     repainted to (docs/race-import.md "Skin tone"), so a colour is the wanted skin over (204, 143, 112). -->
+     repainted to (Blendshi's docs/races.md "Skin tone"), so a colour is the wanted skin over (204, 143, 112). -->
 <Editor>
  <Config gender="Male">
   <Category name="Face">

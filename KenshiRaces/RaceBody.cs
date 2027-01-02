@@ -1,17 +1,17 @@
 namespace KenshiRaces;
 
 /// <summary>
-/// One body fitted by the race import (docs/race-import.md): where its files sit. The files are <c>&lt;Stem&gt;.mesh</c>, <c>&lt;Stem&gt;_d.dds</c>,
+/// One body fitted by the race import (Blendshi's docs/races.md): where its files sit. The files are <c>&lt;Stem&gt;.mesh</c>, <c>&lt;Stem&gt;_d.dds</c>,
 /// <c>&lt;Stem&gt;_n.dds</c> (with <see cref="NormalMap"/>) and <c>&lt;Stem&gt;_parts.png</c> in the mod folder <see cref="Folder"/>'s
 /// <c>items/races</c>. A male body is fitted to the game's male skeleton, a female one to its female skeleton.
 /// </summary>
 /// <param name="Folder">The folder of the mod holding the files, under the game's <c>mods</c> folder (or the Workshop's).</param>
 /// <param name="Stem">The files' common name, e.g. <c>kenshiraces_leomamale</c>; unique across mods, since the game finds files by bare name.</param>
 /// <param name="NormalMap">Whether the body has a normal map.</param>
-/// <param name="HumanHead">Whether the body wears the human head (imported <c>headless</c>, docs/race-import.md "Headless"): the race then keeps the
+/// <param name="HumanHead">Whether the body wears the human head (imported <c>headless</c>, Blendshi's docs/races.md "Headless"): the race then keeps the
 /// Greenlander's heads, hair, face sliders and random faces.</param>
 /// <param name="SkinTone">Whether the body's skin takes the character editor's skin tone with the head (imported <c>skintone</c>,
-/// docs/race-import.md "Skin tone"): the race then has the body mask <c>&lt;Stem&gt;_mask.dds</c> and the tinted editor limits.</param>
+/// Blendshi's docs/races.md "Skin tone"): the race then has the body mask <c>&lt;Stem&gt;_mask.dds</c> and the tinted editor limits.</param>
 public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool HumanHead = false, bool SkinTone = false)
 {
     /// <summary>
@@ -58,7 +58,7 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     public string Mask => SkinTone || PlateTone || RedTone || GameBody ? File("_mask.dds") : "";
 
     /// <summary>
-    /// Whether the body is the game's own human body with parts merged into it (imported with <c>human</c>, docs/race-import.md "Human body"):
+    /// Whether the body is the game's own human body with parts merged into it (imported with <c>human</c>, Blendshi's docs/races.md "Human body"):
     /// it keeps the human's uv layout, face poses and weights, so the subrace keeps its model's editor limits (every body slider), and it has
     /// the human's skinny and strong normal maps (<see cref="SkinnyNormals"/>, <see cref="StrongNormals"/>) and skin-tone mask.
     /// </summary>
@@ -86,19 +86,19 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
     internal IReadOnlyList<RaceColour> Colours { get; init; } = [];
 
     /// <summary>
-    /// Whether the editor's skin tone tints the body's bright plates (imported <c>platetone</c>, docs/race-import.md "Plate tone"): the mask covers
+    /// Whether the editor's skin tone tints the body's bright plates (imported <c>platetone</c>, Blendshi's docs/races.md "Plate tone"): the mask covers
     /// them and the subrace gets <see cref="RaceRecords.PlateEditorLimits"/>.
     /// </summary>
     internal bool PlateTone { get; init; }
 
     /// <summary>
-    /// Whether the editor's skin tone tints the body's red skin (imported <c>redtone</c>, docs/race-import.md "Red tone"): the mask covers it and
+    /// Whether the editor's skin tone tints the body's red skin (imported <c>redtone</c>, Blendshi's docs/races.md "Red tone"): the mask covers it and
     /// the subrace gets <see cref="RaceRecords.RedEditorLimits"/>, reds down to black.
     /// </summary>
     internal bool RedTone { get; init; }
 
     /// <summary>
-    /// The body's own hair as a hairstyle (imported <c>hair</c>, docs/race-import.md "Hair"), null for none: the race lists it as its only
+    /// The body's own hair as a hairstyle (imported <c>hair</c>, Blendshi's docs/races.md "Hair"), null for none: the race lists it as its only
     /// hairstyle, so the editor's hair sliders tint it, and its colour is the race's hair colour.
     /// </summary>
     internal RaceHair? Hair { get; init; }
@@ -134,7 +134,7 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
 
 /// <summary>
 /// A part of a body whose colour the editor sets (docs/kenshi-races.md "Colours"): a colour row on the character editor's HAIR tab, laid over a
-/// disk of the body texture (the part's tile, docs/race-import.md "Human body") as a tint that keeps each texel's brightness and takes the colour's
+/// disk of the body texture (the part's tile, Blendshi's docs/races.md "Human body") as a tint that keeps each texel's brightness and takes the colour's
 /// hue and saturation.
 /// </summary>
 /// <param name="Key">The look record's key for the colour.</param>
@@ -145,7 +145,7 @@ public sealed record RaceBody(string Folder, string Stem, bool NormalMap, bool H
 internal sealed record RaceColour(string Key, string Caption, System.Numerics.Vector2 Centre, float Radius, System.Numerics.Vector3 Default);
 
 /// <summary>
-/// A choice of parts on a body (docs/kenshi-races.md "Options"): imported as the parts of one option (docs/race-import.md "Options"), each
+/// A choice of parts on a body (docs/kenshi-races.md "Options"): imported as the parts of one option (Blendshi's docs/races.md "Options"), each
 /// folded away by its pose <c>&lt;Key&gt;_&lt;n&gt;_off</c> (n from 1, in attach order), and offered in the character editor's FACE tab as a list.
 /// </summary>
 /// <param name="Key">The option's name, as the import's (e.g. <c>horns</c>); also the look record's key for the choice.</param>
@@ -173,7 +173,7 @@ internal sealed record RaceOption(string Key, string Caption, IReadOnlyList<stri
 internal sealed record RaceHair(string Id, string ColourId, int Colour);
 
 /// <summary>
-/// A tail baked by the race import's <c>tail</c> command (docs/race-import.md "Tails") and placed on one body by its <c>tailfit</c>: the poses
+/// A tail baked by the race import's <c>tail</c> command (Blendshi's docs/races.md "Tails") and placed on one body by its <c>tailfit</c>: the poses
 /// <c>&lt;Stem&gt;_0.mesh</c> to <c>&lt;Stem&gt;_&lt;Steps - 1&gt;.mesh</c>, from bent fully to one side to fully to the other, coloured by
 /// <c>&lt;Stem&gt;_d.dds</c>, found by bare name in the pack's <c>items/races</c>; hung on <c>Bip01 Pelvis</c> at <paramref name="Offset"/> turned
 /// by <paramref name="Rotation"/>, both in the bone's frame (the values <c>tailfit</c> logs).
