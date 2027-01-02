@@ -1,6 +1,6 @@
 {
   "id": "kenshi.races.wolfkin",
-  "version": "0.24.5",
+  "version": "0.24.6",
   "apiVersion": 3,
   "gameVersion": ">=0.24.0",
   "assemblies": [

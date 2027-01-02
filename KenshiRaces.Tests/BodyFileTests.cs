@@ -198,14 +198,55 @@ public sealed class BodyFileTests
     [InlineData("kenshiraces_midnightcrevanmale", false)]
     [InlineData("kenshiraces_valkyricrevanfemale", true)]
     [InlineData("kenshiraces_valkyricrevanmale", false)]
+    [InlineData("kenshiraces_beepbot", false)]
+    [InlineData("kenshiraces_bunnyfemale", true)]
+    [InlineData("kenshiraces_bunnymale", false)]
+    [InlineData("kenshiraces_catlady", false)]
+    [InlineData("kenshiraces_cheroponfemale", true)]
+    [InlineData("kenshiraces_cheroponmale", false)]
+    [InlineData("kenshiraces_chibot", false)]
+    [InlineData("kenshiraces_crabman", false)]
+    [InlineData("kenshiraces_crabqueen", false)]
+    [InlineData("kenshiraces_ghostcrab", false)]
+    [InlineData("kenshiraces_spidercrab", false)]
+    [InlineData("kenshiraces_inkol", false)]
+    [InlineData("kenshiraces_katlon", false)]
+    [InlineData("kenshiraces_leomafemale", true)]
+    [InlineData("kenshiraces_leomamale", false)]
+    [InlineData("kenshiraces_leviathanfemale", true)]
+    [InlineData("kenshiraces_leviathanmale", false)]
+    [InlineData("kenshiraces_moonfangfemale", true)]
+    [InlineData("kenshiraces_moonfangmale", false)]
+    [InlineData("kenshiraces_owlkindfemale", true)]
+    [InlineData("kenshiraces_owlkindmale", false)]
+    [InlineData("kenshiraces_scavmen", false)]
+    [InlineData("kenshiraces_shekdomfemale", true)]
+    [InlineData("kenshiraces_shekdommale", false)]
+    [InlineData("kenshiraces_tieflingfemale", true)]
+    [InlineData("kenshiraces_tieflingmale", false)]
+    [InlineData("kenshiraces_duskvulpanfemale", true)]
+    [InlineData("kenshiraces_duskvulpanmale", false)]
+    [InlineData("kenshiraces_vulpanfemale", true)]
+    [InlineData("kenshiraces_vulpanmale", false)]
+    [InlineData("kenshiraces_wolfkinfemale", true)]
+    [InlineData("kenshiraces_wolfkinmale", false)]
     public void The_upper_arm_below_the_humans_band_is_not_hidden(string stem, bool female)
     {
         var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var maps = Directory.GetFiles(BodyFolder(stem), stem + "_parts*.png");
+        Assert.NotEmpty(maps);
+        foreach (var file in maps) Upper_arm_below_the_band_is_shown(mesh, StructureImport.Rgba.Decode(File.ReadAllBytes(file)), female);
+    }
+
+    /// <summary>
+    /// Checks one part map of the body (its own or its bare one): no upper-arm vertex below the human's band is hidden.
+    /// </summary>
+    static void Upper_arm_below_the_band_is_shown(OgreMesh mesh, StructureImport.Rgba map, bool female)
+    {
         var sub = Assert.Single(mesh.SubMeshes);
         var data = sub.VertexData!;
         var positions = data.ReadPositions()!;
         var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
-        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
 
         // The upper arms' bones (handles 16 and 24 on the female skeleton, 16 and 26 on the male). The human's upper-arm band (white) ends
         // 14.25 up at its lowest; below it a short sleeve's hem (the Impaler's Armored Cuirass) leaves the arm bare (Blendshi docs/races.md
