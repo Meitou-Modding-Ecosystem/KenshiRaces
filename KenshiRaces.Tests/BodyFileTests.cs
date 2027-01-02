@@ -191,6 +191,37 @@ public sealed class BodyFileTests
         Assert.All(v, i => Assert.Equal(0, map.Pixels[Texel(map, uvs[2 * i], uvs[2 * i + 1]) + 3]));
     }
 
+    [Theory]
+    [InlineData("kenshiraces_crevanfemale", true)]
+    [InlineData("kenshiraces_crevanmale", false)]
+    [InlineData("kenshiraces_midnightcrevanfemale", true)]
+    [InlineData("kenshiraces_midnightcrevanmale", false)]
+    [InlineData("kenshiraces_valkyricrevanfemale", true)]
+    [InlineData("kenshiraces_valkyricrevanmale", false)]
+    public void The_upper_arm_below_the_humans_band_is_not_hidden(string stem, bool female)
+    {
+        var mesh = OgreMeshReader.Read(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + ".mesh")));
+        var sub = Assert.Single(mesh.SubMeshes);
+        var data = sub.VertexData!;
+        var positions = data.ReadPositions()!;
+        var uvs = data.ReadFloats(data.Find(OgreVertexSemantic.TextureCoordinates)!);
+        var map = StructureImport.Rgba.Decode(File.ReadAllBytes(Path.Combine(BodyFolder(stem), stem + "_parts.png")));
+
+        // The upper arms' bones (handles 16 and 24 on the female skeleton, 16 and 26 on the male). The human's upper-arm band (white) ends
+        // 14.25 up at its lowest; below it a short sleeve's hem (the Impaler's Armored Cuirass) leaves the arm bare (Blendshi docs/races.md
+        // "Part map").
+        ushort[] arms = female ? [16, 24] : [16, 26];
+        var heaviest = sub.BoneAssignments.GroupBy(a => a.VertexIndex).ToDictionary(g => g.Key, g => g.MaxBy(a => a.Weight)!.BoneIndex);
+        int TexelOf(int v) => Texel(map, uvs[2 * v], uvs[2 * v + 1]);
+        var shared = Enumerable.Range(0, positions.Length).Where(v => positions[v].Y >= 14.1f).Select(TexelOf).ToHashSet();
+        var low = Enumerable.Range(0, positions.Length)
+            .Where(v => arms.Contains(heaviest[(uint)v]) && positions[v].Y < 14.1f)
+            .Where(v => !shared.Contains(TexelOf(v))) // a texel a vertex higher up shares (2 of the man's 173) keeps its part
+            .ToList();
+        Assert.NotEmpty(low);
+        Assert.All(low, v => Assert.Equal(0, map.Pixels[TexelOf(v) + 3]));
+    }
+
     [Fact]
     public void The_cheropon_womans_own_tail_lies_on_her_seat_and_leaves_no_hole()
     {
